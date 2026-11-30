@@ -456,11 +456,10 @@
     </script>
   </header>
 
-  <!-- MAIN DASHBOARD LAYOUT WITH SIDEBAR -->
+  <!-- Main Dashboard -->
   <div class="flex-1 max-w-[1600px] mx-auto w-full flex flex-col md:flex-row items-start">
 
-    <!-- SIDEBAR (Now Sticky) -->
-    <!-- Added sticky, top-28, self-start, and dynamic height so it locks in place -->
+    <!-- Sidebar -->
     <aside
       class="w-full md:w-72 bg-white border-r border-slate-200/80 p-6 flex flex-col justify-between shrink-0 sticky top-28 self-start h-[calc(100vh-112px)] overflow-y-auto">
       <div class="space-y-6">
@@ -470,7 +469,7 @@
           <p id="sidebar-user-name" class="text-sm font-extrabold text-slate-900 truncate">Loading...</p>
         </div>
 
-        <!-- Navigation Links (Updated with # anchor links) -->
+        <!-- Navigation Links -->
         <nav class="space-y-1">
           <a href="#dashboard"
             class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold bg-blue-50 text-blue-600 transition">
@@ -504,7 +503,7 @@
       </div>
     </aside>
 
-    <!-- DASHBOARD CONTENT AREA -->
+    <!-- Dashboard Content -->
     <main class="flex-1 p-6 sm:p-10 lg:p-12">
 
       <!-- Section 1: Dashboard -->
@@ -569,7 +568,6 @@
         </div>
 
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-6 sm:p-8">
-          <!-- Read-only summary view -->
           <div id="account-details-summary" class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div>
               <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Email Address</h3>
@@ -665,6 +663,7 @@
         <a href="/terms.html" class="hover:text-white transition-colors">Terms &amp; Conditions</a>
         <a href="/privacy.html" class="hover:text-white transition-colors">Privacy Notice</a>
         <a href="/login.html" class="hover:text-white transition-colors">Login</a>
+        <a href="/contact-us.html" class="hover:text-white transition-colors">Contact Us</a>
       </span>
     </div>
   </footer>
