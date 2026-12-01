@@ -232,6 +232,7 @@
 
     /* Monthly Rental box -> soft airy teal tint matching original blue-50 lightness */
     #live-price-container {
+      position: relative;
       background-color: #f0f9fa !important;
       border-color: #d4edf1 !important;
     }
@@ -255,17 +256,96 @@
       color: #ffffff !important;
     }
 
-    /* Save Quote button -> soft light tint matching Monthly Rental box, solid #00859b on hover */
-    #save-quote-btn:not(:disabled) {
-      background-color: #f0f9fa !important;
-      border-color: #d4edf1 !important;
+    #save-quote-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 34px;
+      padding: 0 9px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background-color: transparent !important;
       color: #00859b !important;
+      cursor: pointer;
+      overflow: hidden;
+      transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        color 0.25s ease,
+        padding 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.25s ease;
     }
 
-    #save-quote-btn:not(:disabled):hover {
+    #save-quote-btn .save-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      fill: transparent;
+      stroke: currentColor;
+      stroke-width: 2;
+      transition: fill 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #save-quote-btn .save-label {
+      display: inline-block;
+      max-width: 0;
+      opacity: 0;
+      margin-left: 0;
+      white-space: nowrap;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      overflow: hidden;
+      transition:
+        max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.22s ease,
+        margin-left 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Hover: fill in the bookmark icon */
+    #save-quote-btn:not(:disabled):not(.is-saved):hover {
+      background-color: rgba(0, 133, 155, 0.08) !important;
+      border-color: rgba(0, 133, 155, 0.2) !important;
+    }
+
+    #save-quote-btn:not(:disabled):hover .save-icon {
+      fill: currentColor;
+      transform: scale(1.08);
+    }
+
+    /* While saving */
+    #save-quote-btn.is-saving .save-icon {
+      fill: currentColor;
+      opacity: 0.65;
+    }
+
+    /* Saved state: smoothly expands to show filled icon + "Saved" */
+    #save-quote-btn.is-saved {
+      padding: 0 12px 0 10px;
       background-color: #00859b !important;
       border-color: #00859b !important;
       color: #ffffff !important;
+      box-shadow: 0 4px 10px rgba(0, 133, 155, 0.2);
+      cursor: default;
+    }
+
+    #save-quote-btn.is-saved .save-icon {
+      fill: currentColor;
+      transform: scale(1);
+    }
+
+    #save-quote-btn.is-saved .save-label {
+      max-width: 56px;
+      opacity: 1;
+      margin-left: 6px;
+    }
+
+    #save-quote-btn:disabled:not(.is-saved) {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
   </style>
   <link rel="canonical" href="https://leasio.co.uk/vehicles/1">
@@ -694,6 +774,13 @@
             <!-- Static Price Box (always present on load) -->
             <div id="live-price-container"
               class="mb-6 border border-blue-100 bg-blue-50 p-5 text-center rounded-2xl shadow-sm">
+              <button type="button" id="save-quote-btn" aria-label="Save quote" title="Save quote">
+                <svg class="save-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span class="save-label">Saved</span>
+              </button>
               <p class="font-mono text-[10px] tracking-widest text-blue-700 uppercase mb-1 font-bold">Monthly Rental</p>
               <p id="live-price-display" class="font-extrabold text-3xl text-blue-600">Calculating...</p>
             </div>
@@ -792,15 +879,15 @@
 
               <!-- Action Buttons -->
               <div class="flex flex-col gap-3">
-                <button type="button" id="save-quote-btn"
+                <button type="button" id="open-enquiry-btn"
                   class="w-full mt-4 py-3 px-5 rounded-xl font-bold text-sm border border-[#00859b]/30 bg-[#00859b]/10 text-[#00859b] hover:bg-[#00859b] hover:text-white transition">
-                  Save Quote
+                  Enquire
                 </button>
 
                 <!-- Trigger Button -->
-                <button type="button" id="open-enquiry-btn" disabled
+                <button type="button" id="order-vehicle-btn" disabled
                   class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm px-6 py-3.5 rounded-xl shadow-md shadow-blue-600/20 transition flex items-center justify-center gap-2 opacity-50 cursor-not-allowed">
-                  <span>Enquire</span>
+                  <span>Order Vehicle</span>
                   <span>&rarr;</span>
                 </button>
               </div>
@@ -1038,22 +1125,19 @@
 
         function setSaveButtonSavedState(btn) {
           if (!btn) return;
-          btn.innerHTML = "✓ Saved to Dashboard";
+          btn.classList.remove("is-saving");
+          btn.classList.add("is-saved");
           btn.disabled = true;
-          btn.classList.remove("bg-blue-50", "hover:bg-blue-100", "text-blue-500", "opacity-50", "cursor-not-allowed");
-          btn.classList.add("text-white");
-          btn.style.backgroundColor = "#059669";
+          btn.setAttribute("aria-label", "Quote saved to dashboard");
+          btn.setAttribute("title", "Saved to dashboard");
         }
 
         window.resetSaveQuoteButton = function (isLoading = false) {
           if (!saveBtn) return;
-          saveBtn.innerHTML = "Save Quote";
-          saveBtn.style.backgroundColor = "";
-          saveBtn.classList.remove("text-white");
-          saveBtn.classList.add("bg-blue-50", "hover:bg-blue-100", "text-blue-500");
+          saveBtn.classList.remove("is-saved", "is-saving");
           saveBtn.disabled = isLoading;
-          saveBtn.classList.toggle("opacity-50", isLoading);
-          saveBtn.classList.toggle("cursor-not-allowed", isLoading);
+          saveBtn.setAttribute("aria-label", "Save quote");
+          saveBtn.setAttribute("title", "Save quote");
         };
 
         window.fetchValuation = async function () {
@@ -1103,7 +1187,7 @@
                 window.resetSaveQuoteButton(false);
 
                 saveBtn.onclick = async () => {
-                  saveBtn.innerHTML = "Saving...";
+                  saveBtn.classList.add("is-saving");
                   saveBtn.disabled = true;
 
                   try {
@@ -1136,63 +1220,63 @@
 
                     setSaveButtonSavedState(saveBtn);
                   } catch (e) {
-                    saveBtn.innerHTML = "Error saving";
+                    saveBtn.classList.remove("is-saving");
                     saveBtn.disabled = false;
+                    saveBtn.setAttribute("title", "Error saving quote — try again");
                     console.error("Exact Save Error:", e.message);
                   }
                 };
+              } else {
+                priceDisplayBox.innerText = "POA";
+                setEnquireButtonLoading(false);
               }
-            } else {
-              priceDisplayBox.innerText = "POA";
+            } catch (e) {
+              priceDisplayBox.innerText = "Unavailable";
               setEnquireButtonLoading(false);
+              console.error("Calculation fetch failed:", e);
             }
-          } catch (e) {
-            priceDisplayBox.innerText = "Unavailable";
-            setEnquireButtonLoading(false);
-            console.error("Calculation fetch failed:", e);
-          }
-        };
+          };
 
-        window.fetchValuation();
-
-        function selectCalculatorPill(rowContainer, clickedBtn) {
-          if (!rowContainer) return;
-          rowContainer.querySelectorAll('button.lease-option-btn').forEach(b => {
-            b.classList.remove('is-selected', 'bg-blue-600', 'text-white', 'shadow-sm');
-            b.classList.add('text-slate-600');
-            b.setAttribute('aria-pressed', 'false');
-          });
-          clickedBtn.classList.remove('text-slate-600');
-          clickedBtn.classList.add('is-selected', 'bg-blue-600', 'text-white', 'shadow-sm');
-          clickedBtn.setAttribute('aria-pressed', 'true');
-        }
-
-        window.setInitial = function (months, clickedBtn) {
-          window.leaseState.initial = months;
-          const lbl = document.getElementById('label-initial');
-          if (lbl) lbl.innerText = `${months} mo`;
-
-          selectCalculatorPill(clickedBtn.closest('.lease-pill-group'), clickedBtn);
           window.fetchValuation();
-        }
 
-        calculatorContainer.querySelectorAll('button.lease-option-btn').forEach(btn => {
-          if (btn.getAttribute('onclick')?.includes('setInitial')) return;
+          function selectCalculatorPill(rowContainer, clickedBtn) {
+            if (!rowContainer) return;
+            rowContainer.querySelectorAll('button.lease-option-btn').forEach(b => {
+              b.classList.remove('is-selected', 'bg-blue-600', 'text-white', 'shadow-sm');
+              b.classList.add('text-slate-600');
+              b.setAttribute('aria-pressed', 'false');
+            });
+            clickedBtn.classList.remove('text-slate-600');
+            clickedBtn.classList.add('is-selected', 'bg-blue-600', 'text-white', 'shadow-sm');
+            clickedBtn.setAttribute('aria-pressed', 'true');
+          }
 
-          btn.addEventListener('click', (e) => {
-            const text = e.currentTarget.innerText.trim();
-            if (text.includes('mo')) {
-              window.leaseState.term = parseInt(text);
-            } else if (text.includes('k')) {
-              window.leaseState.mileage = parseInt(text) * 1000;
-            }
+          window.setInitial = function (months, clickedBtn) {
+            window.leaseState.initial = months;
+            const lbl = document.getElementById('label-initial');
+            if (lbl) lbl.innerText = `${months} mo`;
 
-            selectCalculatorPill(e.currentTarget.closest('.lease-pill-group'), e.currentTarget);
+            selectCalculatorPill(clickedBtn.closest('.lease-pill-group'), clickedBtn);
             window.fetchValuation();
+          }
+
+          calculatorContainer.querySelectorAll('button.lease-option-btn').forEach(btn => {
+            if (btn.getAttribute('onclick')?.includes('setInitial')) return;
+
+            btn.addEventListener('click', (e) => {
+              const text = e.currentTarget.innerText.trim();
+              if (text.includes('mo')) {
+                window.leaseState.term = parseInt(text);
+              } else if (text.includes('k')) {
+                window.leaseState.mileage = parseInt(text) * 1000;
+              }
+
+              selectCalculatorPill(e.currentTarget.closest('.lease-pill-group'), e.currentTarget);
+              window.fetchValuation();
+            });
           });
-        });
-      }
-    });
+        }
+      });
 
     // Auth Nav Swap
     (function () {
