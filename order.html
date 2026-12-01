@@ -654,26 +654,75 @@
 
       <div class="order-layout-grid">
 
-        <!-- LEFT COLUMN: Embedded HubSpot Order Form -->
+        <!-- LEFT COLUMN: Embedded HubSpot Order Form + Step 2 Payment -->
         <section class="order-card shadow-sm" style="padding: 32px;">
-          <span
+          <span id="order-step-badge"
             style="display: inline-block; background: #f0f9fa; color: #00859b; border: 1px solid #d4edf1; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; margin-bottom: 12px;">
-            Vehicle Order Application
+            Step 1 of 2 &bull; Your Details
           </span>
-          <h1 style="font-size: clamp(28px, 3vw, 36px); font-weight: 800; color: #363732; margin: 0;">Complete Your
-            Order</h1>
-          <p style="font-size: 15px; color: #5c5d56; margin: 8px 0 22px; line-height: 1.55;">
+          <h1 id="order-step-heading"
+            style="font-size: clamp(28px, 3vw, 36px); font-weight: 800; color: #363732; margin: 0;">
+            Complete Your Order
+          </h1>
+          <p id="order-step-subtext" style="font-size: 15px; color: #5c5d56; margin: 8px 0 22px; line-height: 1.55;">
             Fill in your details below to start your lease order. Your selected vehicle and quote options are attached
             automatically.
           </p>
 
           <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 0 0 24px;">
 
-          <!-- HubSpot Form Mount Target -->
+          <!-- STEP 1: HubSpot Form Mount Target -->
           <div id="hubspot-order-form-container">
             <p id="hs-form-loading" style="font-size: 14px; color: #64748b; text-align: center; padding: 24px 0;">
               Loading order form...
             </p>
+          </div>
+
+          <!-- STEP 2: Payment Section (Hidden until Step 1 submits) -->
+          <div id="order-payment-step" style="display: none;">
+            <div
+              style="background: #f0f9fa; border: 1.5px solid #d4edf1; border-radius: 14px; padding: 16px 20px; margin-bottom: 22px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+              <div>
+                <p
+                  style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #00859b; margin: 0 0 2px;">
+                  Details Saved
+                </p>
+                <p id="payment-customer-summary" style="font-size: 14px; color: #363732; margin: 0; font-weight: 600;">
+                  Application details received &mdash; proceed with payment below.
+                </p>
+              </div>
+              <span
+                style="font-size: 12px; font-weight: 700; color: #059669; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 4px 10px; border-radius: 999px;">
+                &#10003; Step 1 Complete
+              </span>
+            </div>
+
+            <div id="payment-widget-container" style="border: 1.5px solid #cfd5df; border-radius: 16px; padding: 24px; background: #ffffff;">
+              <h2 style="font-size: 19px; font-weight: 700; color: #363732; margin: 0 0 6px;">Initial Rental Payment</h2>
+              <p style="font-size: 14px; color: #5c5d56; margin: 0 0 18px; line-height: 1.55;">
+                Review your initial rental calculation for <strong id="payment-vehicle-label">your selected vehicle</strong> (<strong id="payment-price-label">-</strong>) and proceed to Stripe Checkout.
+              </p>
+
+              <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 16px; margin-bottom: 18px; font-size: 14px; color: #363732;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+                  <span style="color: #64748b;">Monthly Rental</span>
+                  <strong id="payment-monthly-rate">-</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                  <span style="color: #64748b;">Initial Rental</span>
+                  <strong id="payment-initial-months">-</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding-top: 10px; border-top: 1px solid #e2e8f0; font-size: 16px;">
+                  <strong>Total Initial Payment Due</strong>
+                  <strong id="payment-total-due" style="color: #00859b;">-</strong>
+                </div>
+              </div>
+
+              <button type="button" id="stripe-pay-btn" class="l-btn l-btn-pri" style="width: 100%;">
+                Pay Initial Rental via Stripe &rarr;
+              </button>
+              <p id="stripe-pay-error" style="display: none; color: #dc2626; font-size: 13px; font-weight: 600; margin-top: 10px; margin-bottom: 0;"></p>
+            </div>
           </div>
         </section>
 
@@ -945,6 +994,91 @@
         });
       });
     });
+  </script>
+  <script>
+    (function () {
+      // Optional status notice when returning from Stripe Checkout
+      const params = new URLSearchParams(window.location.search);
+      const paymentStatus = params.get('payment');
+      const container = document.getElementById('payment-widget-container');
+      if (paymentStatus && container) {
+        const notice = document.createElement('div');
+        notice.style.cssText = paymentStatus === 'success'
+          ? 'background:#ecfdf5;border:1.5px solid #a7f3d0;color:#065f46;border-radius:12px;padding:14px 16px;margin-bottom:18px;font-size:14px;font-weight:600;'
+          : 'background:#fef2f2;border:1.5px solid #fecaca;color:#991b1b;border-radius:12px;padding:14px 16px;margin-bottom:18px;font-size:14px;font-weight:600;';
+        notice.textContent = paymentStatus === 'success'
+          ? 'Payment received. Your initial rental payment is complete and our team will be in touch shortly.'
+          : 'Payment was cancelled before completion. No payment was taken.';
+        container.prepend(notice);
+      }
+
+      window.initLeasioPayment = function ({ capCode, email, monthly, initialMonths, isBusiness }) {
+        const payBtn = document.getElementById('stripe-pay-btn');
+        const errEl = document.getElementById('stripe-pay-error');
+        if (!payBtn) return;
+
+        const monthlyNum = parseFloat(monthly) || 0;
+        const monthsNum = parseInt(initialMonths, 10) || 1;
+        const totalInitial = Number((monthlyNum * monthsNum).toFixed(2));
+        const vatSuffix = isBusiness ? '+VAT' : 'inc VAT';
+        const vehicleName = document.getElementById('order-vehicle-name')?.textContent?.trim() || 'Lease Vehicle';
+        const termNum = parseInt((document.getElementById('order-term')?.textContent || '').replace(/[^0-9]/g, ''), 10) || null;
+        const mileageNum = parseInt((document.getElementById('order-mileage')?.textContent || '').replace(/[^0-9]/g, ''), 10) || null;
+
+        const rateEl = document.getElementById('payment-monthly-rate');
+        const initEl = document.getElementById('payment-initial-months');
+        const totalEl = document.getElementById('payment-total-due');
+        if (rateEl) rateEl.textContent = monthlyNum > 0 ? `£${monthlyNum.toFixed(2)} ${vatSuffix}` : 'POA';
+        if (initEl) initEl.textContent = `${monthsNum} month${monthsNum === 1 ? '' : 's'}`;
+        if (totalEl) totalEl.textContent = totalInitial > 0 ? `£${totalInitial.toFixed(2)} ${vatSuffix}` : 'POA';
+
+        if (totalInitial > 0) {
+          payBtn.innerHTML = `Pay £${totalInitial.toFixed(2)} ${vatSuffix} via Stripe &rarr;`;
+          payBtn.disabled = false;
+        } else {
+          payBtn.innerHTML = 'Payment Amount Unavailable';
+          payBtn.disabled = true;
+        }
+
+        payBtn.onclick = async () => {
+          if (totalInitial <= 0) return;
+          payBtn.disabled = true;
+          payBtn.textContent = 'Redirecting to Stripe...';
+          if (errEl) errEl.style.display = 'none';
+
+          try {
+            const res = await fetch('https://leasio-api.onrender.com/api/create-checkout-session', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                cap_code: capCode,
+                vehicle_name: vehicleName,
+                email: email || '',
+                amount_gbp: totalInitial,
+                customer_type: isBusiness ? 'Business' : 'Personal',
+                term: termNum,
+                mileage: mileageNum,
+                initial_months: monthsNum
+              })
+            });
+
+            const data = await res.json();
+            if (!res.ok || !data.checkout_url) {
+              throw new Error(data.detail || 'Unable to start Stripe Checkout');
+            }
+
+            window.location.href = data.checkout_url;
+          } catch (err) {
+            if (errEl) {
+              errEl.textContent = err.message || 'Payment error. Please try again.';
+              errEl.style.display = 'block';
+            }
+            payBtn.disabled = false;
+            payBtn.innerHTML = `Pay £${totalInitial.toFixed(2)} ${vatSuffix} via Stripe &rarr;`;
+          }
+        };
+      };
+    })();
   </script>
 </body>
 
