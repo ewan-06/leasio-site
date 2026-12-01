@@ -1138,10 +1138,10 @@
             const params = new URLSearchParams({
               cap_code: capCode,
               vehicle_name: `${make} ${model} ${derivative}`.trim(),
-              term: `${window.leaseState.term} months`,
-              mileage: `${window.leaseState.mileage} miles`,
-              initial: `${window.leaseState.initial} months`,
-              monthly: monthlyPrice === 'POA' ? 'POA' : `£${monthlyPrice} ${isBusiness ? '+VAT' : 'inc VAT'}`,
+              term: String(window.leaseState.term),
+              mileage: String(window.leaseState.mileage),
+              initial: String(window.leaseState.initial),
+              monthly: monthlyPrice === 'POA' ? '' : monthlyPrice,
               customer_type: isBusiness ? 'Business' : 'Personal',
               type: isVans ? 'vans' : 'car'
             });

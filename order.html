@@ -282,6 +282,7 @@
     #hubspot-order-form-container .hbspt-form {
       width: 100% !important;
     }
+
     /* HubSpot Raw HTML Form — Leasio Theme Styling */
 
     #hubspot-order-form-container .hbspt-form,
@@ -352,7 +353,7 @@
     }
 
     /* Field labels */
-    #hubspot-order-form-container .hs-form-field > label {
+    #hubspot-order-form-container .hs-form-field>label {
       display: block;
       font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 12px;
@@ -639,8 +640,8 @@
     <!-- Order Layout -->
     <div class="l-wrap" style="padding-top: 36px; padding-bottom: 56px;">
       <!-- Missing vehicle fallback banner -->
-      <div id="missing-vehicle-banner"
-        class="hidden order-card" style="margin-bottom: 24px; padding: 20px 24px; display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
+      <div id="missing-vehicle-banner" class="hidden order-card"
+        style="margin-bottom: 24px; padding: 20px 24px; display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
         <div>
           <p class="font-bold text-base text-[#363732] m-0">No vehicle selected yet</p>
           <p class="text-sm text-slate-600 mt-1 mb-0">
@@ -659,7 +660,8 @@
             style="display: inline-block; background: #f0f9fa; color: #00859b; border: 1px solid #d4edf1; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; margin-bottom: 12px;">
             Vehicle Order Application
           </span>
-          <h1 style="font-size: clamp(28px, 3vw, 36px); font-weight: 800; color: #363732; margin: 0;">Complete Your Order</h1>
+          <h1 style="font-size: clamp(28px, 3vw, 36px); font-weight: 800; color: #363732; margin: 0;">Complete Your
+            Order</h1>
           <p style="font-size: 15px; color: #5c5d56; margin: 8px 0 22px; line-height: 1.55;">
             Fill in your details below to start your lease order. Your selected vehicle and quote options are attached
             automatically.
@@ -677,16 +679,19 @@
 
         <!-- RIGHT COLUMN: Compact Sticky Order Summary Box -->
         <aside class="order-card order-summary-box shadow-sm">
-          <p style="font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #00859b; margin: 0 0 12px;">
+          <p
+            style="font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #00859b; margin: 0 0 12px;">
             Your Selected Vehicle
           </p>
 
           <!-- Vehicle Image Placeholder (ready to connect up later) -->
           <div class="order-vehicle-image-wrap" id="order-vehicle-image-wrap">
             <img id="order-vehicle-img" src="" alt="Selected vehicle">
-            <div id="order-vehicle-img-placeholder" style="display: flex; flex-direction: column; align-items: center; gap: 6px; color: #94a3b8;">
+            <div id="order-vehicle-img-placeholder"
+              style="display: flex; flex-direction: column; align-items: center; gap: 6px; color: #94a3b8;">
               <svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
                 <path
                   d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2">
                 </path>
@@ -698,7 +703,8 @@
             </div>
           </div>
 
-          <h2 id="order-vehicle-name" style="font-size: 18px; font-weight: 800; color: #363732; line-height: 1.3; margin: 0;">
+          <h2 id="order-vehicle-name"
+            style="font-size: 18px; font-weight: 800; color: #363732; line-height: 1.3; margin: 0;">
             Selected Vehicle
           </h2>
           <p style="font-size: 12px; color: #64748b; margin: 6px 0 0;">
@@ -706,7 +712,8 @@
           </p>
 
           <div class="order-price-box">
-            <p style="font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #00859b; margin: 0 0 4px;">
+            <p
+              style="font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #00859b; margin: 0 0 4px;">
               Monthly Rental
             </p>
             <p id="order-price" style="font-size: 24px; font-weight: 800; color: #00859b; margin: 0;">-</p>
@@ -789,14 +796,29 @@
         if (el) el.textContent = p.get(key) || fallback;
       };
 
+      const getParam = (...keys) => {
+        for (const k of keys) {
+          const v = p.get(k);
+          if (v && v.trim()) return v.trim();
+        }
+        return '';
+      };
+
+      const rawTerm = getParam('term', 'lease_term').replace(/[^0-9]/g, '');
+      const rawMileage = getParam('mileage', 'annual_mileage').replace(/[^0-9]/g, '');
+      const rawInitial = getParam('initial', 'initial_rental_months').replace(/[^0-9]/g, '');
+      const rawMonthly = getParam('monthly', 'monthly_price').replace(/[^0-9.]/g, '');
+      const customerType = getParam('customer_type') || 'Personal';
+      const isBizOrder = customerType.toLowerCase() === 'business';
+
       // Populate core vehicle & lease summary
-      setText('order-vehicle-name', 'vehicle_name', 'No vehicle selected');
-      setText('order-cap-code', 'cap_code');
-      setText('order-type', 'customer_type');
-      setText('order-term', 'term');
-      setText('order-mileage', 'mileage');
-      setText('order-initial', 'initial');
-      setText('order-price', 'monthly');
+      document.getElementById('order-vehicle-name').textContent = getParam('vehicle_name') || 'No vehicle selected';
+      document.getElementById('order-cap-code').textContent = cap || '-';
+      document.getElementById('order-type').textContent = customerType;
+      document.getElementById('order-term').textContent = rawTerm ? `${rawTerm} months` : '-';
+      document.getElementById('order-mileage').textContent = rawMileage ? `${Number(rawMileage).toLocaleString('en-GB')} miles` : '-';
+      document.getElementById('order-initial').textContent = rawInitial ? `${rawInitial} months` : '-';
+      document.getElementById('order-price').textContent = rawMonthly ? `£${rawMonthly} ${isBizOrder ? '+VAT' : 'inc VAT'}` : 'POA';
 
       // Populate future options if passed in URL (ready to connect up later)
       setText('order-opt-colour', 'colour', 'Standard');
@@ -850,36 +872,35 @@
           region: "eu1",
           target: "#hubspot-order-form-container",
           onFormReady: function ($form) {
-            // Also explicitly populate hidden/visible fields matching URL params
             const formEl = $form && $form[0] ? $form[0] : $form;
             if (!formEl || !formEl.querySelector) return;
 
-            const fieldsToSync = [
-              'cap_code',
-              'vehicle_name',
-              'term',
-              'mileage',
-              'initial',
-              'monthly',
-              'customer_type',
-              'colour',
-              'maintenance',
-              'extras',
-              'firstname',
-              'lastname',
-              'email',
-              'phone'
-            ];
+            const nativeSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
 
-            fieldsToSync.forEach((key) => {
-              const val = p.get(key);
+            const hsValues = {
+              cap_code: cap,
+              vehicle_name: getParam('vehicle_name'),
+              customer_type: customerType,
+              term: rawTerm,
+              mileage: rawMileage,
+              initial: rawInitial,
+              monthly: rawMonthly,
+              colour: getParam('colour'),
+              maintenance: getParam('maintenance'),
+              extras: getParam('extras'),
+              firstname: getParam('firstname'),
+              lastname: getParam('lastname'),
+              email: getParam('email'),
+              phone: getParam('phone')
+            };
+
+            Object.entries(hsValues).forEach(([name, val]) => {
               if (!val) return;
-              const input = formEl.querySelector(`input[name="${key}"], select[name="${key}"], textarea[name="${key}"]`);
-              if (input) {
-                input.value = val;
-                input.dispatchEvent(new Event('input', { bubbles: true }));
-                input.dispatchEvent(new Event('change', { bubbles: true }));
-              }
+              const input = formEl.querySelector(`input[name="${name}"]`);
+              if (!input) return;
+              nativeSetter.call(input, val);
+              input.dispatchEvent(new Event('input', { bubbles: true }));
+              input.dispatchEvent(new Event('change', { bubbles: true }));
             });
           }
         });
