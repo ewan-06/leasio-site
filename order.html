@@ -12,14 +12,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,600;9..40,700;9..40,800&family=Source+Sans+3:wght@400;500;600;700&display=block"
     rel="stylesheet">
-  <script charset="utf-8" type="text/javascript" src="//js-eu1.hsforms.net/forms/embed/v2.js"></script>
-  <script>
-    hbspt.forms.create({
-      portalId: "149894181",
-      formId: "dd69ffa0-23f8-49a5-bfb2-031c6ccde66b",
-      region: "eu1"
-    });
-  </script>
+  <script charset="utf-8" type="text/javascript" src="https://js-eu1.hsforms.net/forms/embed/v2.js"></script>
   <style>
     body {
       margin: 0;
@@ -145,16 +138,152 @@
       background-color: #ffffff !important;
     }
 
+    /* Breadcrumb top strip: generous height & clean white/light surface */
+    .order-breadcrumb-strip {
+      background-color: #ffffff !important;
+      border-bottom: 1px solid #dce1e9;
+      padding: 18px 0;
+    }
+
+    .order-breadcrumb-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Two-column order layout (explicit CSS so it never relies on uncompiled Tailwind arbitrary grid classes) */
+    .order-layout-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .order-layout-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .order-card {
       background-color: #ffffff !important;
       border: 1.5px solid #cfd5df !important;
       border-radius: 20px;
+      box-sizing: border-box;
+    }
+
+    /* Compact sticky sidebar box for "Your Selected Vehicle" */
+    .order-summary-box {
+      padding: 24px;
+      position: sticky;
+      top: 102px;
+    }
+
+    @media (max-width: 980px) {
+      .order-summary-box {
+        position: static;
+        order: -1;
+      }
+    }
+
+    /* Vehicle image slot inside the summary box */
+    .order-vehicle-image-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: #f4f6f8;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .order-vehicle-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
     }
 
     .order-price-box {
       background-color: #f0f9fa !important;
       border: 1px solid #d4edf1 !important;
       border-radius: 14px;
+      padding: 14px 16px;
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    .order-spec-list {
+      margin: 16px 0 0;
+      padding: 0;
+    }
+
+    .order-spec-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid #eef2f6;
+      font-size: 13.5px;
+    }
+
+    .order-spec-row:last-child {
+      border-bottom: none;
+    }
+
+    .order-spec-row dt {
+      color: #64748b;
+      margin: 0;
+    }
+
+    .order-spec-row dd {
+      font-weight: 700;
+      color: #363732;
+      margin: 0;
+      text-align: right;
+    }
+
+    .order-options-section {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1.5px solid #e2e8f0;
+    }
+
+    .order-options-heading {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #00859b;
+      margin: 0 0 8px;
+    }
+
+    .order-option-pill {
+      display: inline-block;
+      background-color: #f4f6f8;
+      border: 1px solid #dce1e9;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    /* Ensure HubSpot embedded form stretches cleanly inside the card */
+    #hubspot-order-form-container {
+      min-height: 220px;
+    }
+
+    #hubspot-order-form-container iframe,
+    #hubspot-order-form-container .hbspt-form {
+      width: 100% !important;
     }
   </style>
 </head>
@@ -241,29 +370,29 @@
   <!-- Main Content -->
   <main class="flex-1">
     <!-- Breadcrumb Bar -->
-    <div class="border-b border-slate-200 bg-white">
-      <div class="l-wrap py-4 flex flex-wrap items-center justify-between gap-3">
+    <div class="order-breadcrumb-strip">
+      <div class="l-wrap order-breadcrumb-inner">
         <nav aria-label="Breadcrumb"
-          class="flex items-center gap-2 font-mono text-[10px] tracking-[0.14em] text-slate-400">
-          <a class="transition-colors hover:text-slate-900" href="/main.html">Home</a>
+          style="display: flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #64748b;">
+          <a style="color: inherit; text-decoration: none;" href="/main.html">Home</a>
           <span>&rsaquo;</span>
-          <a id="order-crumb-type" class="transition-colors hover:text-slate-900" href="/search.html">Cars</a>
+          <a id="order-crumb-type" style="color: inherit; text-decoration: none;" href="/search.html">Cars</a>
           <span>&rsaquo;</span>
-          <span class="text-slate-900 font-bold">Order Vehicle</span>
+          <span style="color: #363732; font-weight: 700;">Order Vehicle</span>
         </nav>
 
         <a id="back-to-vehicle-link" href="/search.html"
-          class="text-xs font-bold text-[#00859b] hover:underline transition-colors">
+          style="font-size: 13px; font-weight: 700; color: #00859b; text-decoration: none;">
           &larr; Back to vehicle
         </a>
       </div>
     </div>
 
     <!-- Order Layout -->
-    <div class="l-wrap py-10 sm:py-12">
+    <div class="l-wrap" style="padding-top: 36px; padding-bottom: 56px;">
       <!-- Missing vehicle fallback banner -->
       <div id="missing-vehicle-banner"
-        class="hidden mb-8 order-card p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        class="hidden order-card" style="margin-bottom: 24px; padding: 20px 24px; display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
         <div>
           <p class="font-bold text-base text-[#363732] m-0">No vehicle selected yet</p>
           <p class="text-sm text-slate-600 mt-1 mb-0">
@@ -274,79 +403,109 @@
           Deals</a>
       </div>
 
-      <div class="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_380px] items-start">
+      <div class="order-layout-grid">
 
         <!-- LEFT COLUMN: Embedded HubSpot Order Form -->
-        <section class="order-card p-6 sm:p-10 shadow-sm">
+        <section class="order-card shadow-sm" style="padding: 32px;">
           <span
-            class="inline-block bg-[#f0f9fa] text-[#00859b] border border-[#d4edf1] font-mono text-[10px] tracking-widest uppercase font-bold px-3 py-1 rounded-full mb-3">
+            style="display: inline-block; background: #f0f9fa; color: #00859b; border: 1px solid #d4edf1; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; margin-bottom: 12px;">
             Vehicle Order Application
           </span>
-          <h1 class="text-3xl sm:text-4xl font-extrabold text-[#363732] m-0">Complete Your Order</h1>
-          <p class="text-sm sm:text-base text-slate-600 mt-2 mb-6 leading-relaxed">
+          <h1 style="font-size: clamp(28px, 3vw, 36px); font-weight: 800; color: #363732; margin: 0;">Complete Your Order</h1>
+          <p style="font-size: 15px; color: #5c5d56; margin: 8px 0 22px; line-height: 1.55;">
             Fill in your details below to start your lease order. Your selected vehicle and quote options are attached
             automatically.
           </p>
 
-          <hr class="border-slate-200 mb-6">
+          <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 0 0 24px;">
 
-          <!-- HubSpot Form Container -->
+          <!-- HubSpot Form Mount Target -->
           <div id="hubspot-order-form-container">
-            <!-- =================================================================
-                 PASTE YOUR HUBSPOT EMBEDDED FORM CODE BELOW THIS COMMENT.
-                 HubSpot will automatically read ?cap_code, ?vehicle_name,
-                 ?lease_term, ?annual_mileage, ?initial_rental_months,
-                 ?monthly_price, and ?customer_type from the URL and populate
-                 your hidden form fields.
-            ================================================================== -->
-            <div
-              class="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center text-sm text-slate-500">
-              <p class="font-bold text-slate-700 mb-1">HubSpot Order Form Placeholder</p>
-              <p class="m-0">Replace this box with your HubSpot form embed code from <strong>Marketing &rarr; Forms
-                  &rarr; Embed</strong>.</p>
-            </div>
+            <p id="hs-form-loading" style="font-size: 14px; color: #64748b; text-align: center; padding: 24px 0;">
+              Loading order form...
+            </p>
           </div>
         </section>
 
-        <!-- RIGHT COLUMN: Sticky Order Summary -->
-        <aside class="order-card p-6 sm:p-7 shadow-sm lg:sticky lg:top-28">
-          <p class="font-mono text-[10px] tracking-[0.18em] uppercase font-bold text-[#00859b] mb-2">
+        <!-- RIGHT COLUMN: Compact Sticky Order Summary Box -->
+        <aside class="order-card order-summary-box shadow-sm">
+          <p style="font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #00859b; margin: 0 0 12px;">
             Your Selected Vehicle
           </p>
-          <h2 id="order-vehicle-name" class="text-xl font-extrabold text-[#363732] leading-snug m-0">
-            Selected Vehicle
-          </h2>
-          <p class="text-xs text-slate-500 mt-1.5 mb-0">
-            CAP Code: <span id="order-cap-code" class="font-mono font-bold text-[#363732]">-</span>
-          </p>
 
-          <div class="order-price-box p-4 text-center mt-5">
-            <p class="font-mono text-[10px] tracking-widest uppercase font-bold text-[#00859b] mb-1">Monthly Rental</p>
-            <p id="order-price" class="text-2xl font-extrabold text-[#00859b] m-0">-</p>
+          <!-- Vehicle Image Placeholder (ready to connect up later) -->
+          <div class="order-vehicle-image-wrap" id="order-vehicle-image-wrap">
+            <img id="order-vehicle-img" src="" alt="Selected vehicle">
+            <div id="order-vehicle-img-placeholder" style="display: flex; flex-direction: column; align-items: center; gap: 6px; color: #94a3b8;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path
+                  d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2">
+                </path>
+                <circle cx="7" cy="17" r="2"></circle>
+                <path d="M9 17h6"></path>
+                <circle cx="17" cy="17" r="2"></circle>
+              </svg>
+              <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.04em;">Vehicle image</span>
+            </div>
           </div>
 
-          <dl class="mt-5 divide-y divide-slate-100 text-sm">
-            <div class="flex items-center justify-between py-2.5">
-              <dt class="text-slate-500">Customer Type</dt>
-              <dd id="order-type" class="font-bold text-[#363732]">-</dd>
+          <h2 id="order-vehicle-name" style="font-size: 18px; font-weight: 800; color: #363732; line-height: 1.3; margin: 0;">
+            Selected Vehicle
+          </h2>
+          <p style="font-size: 12px; color: #64748b; margin: 6px 0 0;">
+            CAP Code: <span id="order-cap-code" style="font-weight: 700; color: #363732;">-</span>
+          </p>
+
+          <div class="order-price-box">
+            <p style="font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #00859b; margin: 0 0 4px;">
+              Monthly Rental
+            </p>
+            <p id="order-price" style="font-size: 24px; font-weight: 800; color: #00859b; margin: 0;">-</p>
+          </div>
+
+          <!-- Core Lease Terms -->
+          <dl class="order-spec-list">
+            <div class="order-spec-row">
+              <dt>Customer Type</dt>
+              <dd id="order-type">-</dd>
             </div>
-            <div class="flex items-center justify-between py-2.5">
-              <dt class="text-slate-500">Contract Length</dt>
-              <dd id="order-term" class="font-bold text-[#363732]">-</dd>
+            <div class="order-spec-row">
+              <dt>Contract Length</dt>
+              <dd id="order-term">-</dd>
             </div>
-            <div class="flex items-center justify-between py-2.5">
-              <dt class="text-slate-500">Annual Mileage</dt>
-              <dd id="order-mileage" class="font-bold text-[#363732]">-</dd>
+            <div class="order-spec-row">
+              <dt>Annual Mileage</dt>
+              <dd id="order-mileage">-</dd>
             </div>
-            <div class="flex items-center justify-between py-2.5">
-              <dt class="text-slate-500">Initial Rental</dt>
-              <dd id="order-initial" class="font-bold text-[#363732]">-</dd>
+            <div class="order-spec-row">
+              <dt>Initial Rental</dt>
+              <dd id="order-initial">-</dd>
             </div>
           </dl>
 
-          <p class="text-xs text-slate-500 mt-5 mb-0 leading-relaxed">
+          <!-- Future Options Section (Colour, Maintenance, Extras) -->
+          <div class="order-options-section">
+            <p class="order-options-heading">Selected Options</p>
+            <dl class="order-spec-list" style="margin-top: 0;">
+              <div class="order-spec-row">
+                <dt>Colour</dt>
+                <dd><span id="order-opt-colour" class="order-option-pill">Standard</span></dd>
+              </div>
+              <div class="order-spec-row">
+                <dt>Maintenance</dt>
+                <dd><span id="order-opt-maintenance" class="order-option-pill">Not included</span></dd>
+              </div>
+              <div class="order-spec-row">
+                <dt>Extras</dt>
+                <dd><span id="order-opt-extras" class="order-option-pill">None selected</span></dd>
+              </div>
+            </dl>
+          </div>
+
+          <p style="font-size: 12px; color: #64748b; margin: 16px 0 0; line-height: 1.5;">
             Want to change term or mileage? <a id="edit-deal-link" href="/search.html"
-              class="text-[#00859b] font-semibold underline">Return to the calculator</a>.
+              style="color: #00859b; font-weight: 600; text-decoration: underline;">Return to the calculator</a>.
           </p>
         </aside>
 
@@ -371,7 +530,6 @@
   </footer>
 
   <script>
-    // Populate Order Summary from URL query parameters
     document.addEventListener('DOMContentLoaded', () => {
       const p = new URLSearchParams(window.location.search);
       const cap = (p.get('cap_code') || '').trim();
@@ -383,6 +541,7 @@
         if (el) el.textContent = p.get(key) || fallback;
       };
 
+      // Populate core vehicle & lease summary
       setText('order-vehicle-name', 'vehicle_name', 'No vehicle selected');
       setText('order-cap-code', 'cap_code');
       setText('order-type', 'customer_type');
@@ -390,6 +549,24 @@
       setText('order-mileage', 'annual_mileage');
       setText('order-initial', 'initial_rental_months');
       setText('order-price', 'monthly_price');
+
+      // Populate future options if passed in URL (ready to connect up later)
+      setText('order-opt-colour', 'colour', 'Standard');
+      setText('order-opt-maintenance', 'maintenance', 'Not included');
+      setText('order-opt-extras', 'extras', 'None selected');
+
+      // Populate vehicle image if image URL is passed in URL later
+      const imgUrl = (p.get('image') || '').trim();
+      if (imgUrl) {
+        const imgEl = document.getElementById('order-vehicle-img');
+        const placeholderEl = document.getElementById('order-vehicle-img-placeholder');
+        if (imgEl) {
+          imgEl.src = imgUrl;
+          imgEl.alt = p.get('vehicle_name') || 'Selected vehicle';
+          imgEl.style.display = 'block';
+          if (placeholderEl) placeholderEl.style.display = 'none';
+        }
+      }
 
       const crumbType = document.getElementById('order-crumb-type');
       if (crumbType) {
@@ -407,7 +584,59 @@
         if (vName) document.title = `Order ${vName} | Leasio`;
       } else {
         const banner = document.getElementById('missing-vehicle-banner');
-        if (banner) banner.classList.remove('hidden');
+        if (banner) {
+          banner.classList.remove('hidden');
+          banner.style.display = 'flex';
+        }
+      }
+
+      // Mount HubSpot embedded form inside #hubspot-order-form-container
+      const hsContainer = document.getElementById('hubspot-order-form-container');
+      if (window.hbspt && window.hbspt.forms && hsContainer) {
+        const loadingEl = document.getElementById('hs-form-loading');
+        if (loadingEl) loadingEl.remove();
+
+        window.hbspt.forms.create({
+          portalId: "149894181",
+          formId: "dd69ffa0-23f8-49a5-bfb2-031c6ccde66b",
+          region: "eu1",
+          target: "#hubspot-order-form-container",
+          onFormReady: function ($form) {
+            // Also explicitly populate hidden/visible fields matching URL params
+            const formEl = $form && $form[0] ? $form[0] : $form;
+            if (!formEl || !formEl.querySelector) return;
+
+            const fieldsToSync = [
+              'cap_code',
+              'vehicle_name',
+              'lease_term',
+              'annual_mileage',
+              'initial_rental_months',
+              'monthly_price',
+              'customer_type',
+              'colour',
+              'maintenance',
+              'extras',
+              'firstname',
+              'lastname',
+              'email',
+              'phone'
+            ];
+
+            fieldsToSync.forEach((key) => {
+              const val = p.get(key);
+              if (!val) return;
+              const input = formEl.querySelector(`input[name="${key}"], select[name="${key}"], textarea[name="${key}"]`);
+              if (input) {
+                input.value = val;
+                input.dispatchEvent(new Event('input', { bubbles: true }));
+                input.dispatchEvent(new Event('change', { bubbles: true }));
+              }
+            });
+          }
+        });
+      } else if (hsContainer) {
+        hsContainer.innerHTML = '<p style="font-size: 14px; color: #b91c1c; padding: 16px 0;">Unable to load the order form. Please disable any ad/tracker blockers and refresh the page.</p>';
       }
 
       // Auth Nav Swap
