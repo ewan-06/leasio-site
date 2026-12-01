@@ -1138,10 +1138,10 @@
             const params = new URLSearchParams({
               cap_code: capCode,
               vehicle_name: `${make} ${model} ${derivative}`.trim(),
-              lease_term: `${window.leaseState.term} months`,
-              annual_mileage: `${window.leaseState.mileage} miles`,
-              initial_rental_months: `${window.leaseState.initial} months`,
-              monthly_price: monthlyPrice === 'POA' ? 'POA' : `£${monthlyPrice} ${isBusiness ? '+VAT' : 'inc VAT'}`,
+              term: `${window.leaseState.term} months`,
+              mileage: `${window.leaseState.mileage} miles`,
+              initial: `${window.leaseState.initial} months`,
+              monthly: monthlyPrice === 'POA' ? 'POA' : `£${monthlyPrice} ${isBusiness ? '+VAT' : 'inc VAT'}`,
               customer_type: isBusiness ? 'Business' : 'Personal',
               type: isVans ? 'vans' : 'car'
             });
