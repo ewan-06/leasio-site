@@ -765,8 +765,14 @@
     </header>
 
     <main>
-        <script src="https://js-eu1.hsforms.net/forms/embed/149894181.js" defer></script>
-        <div class="hs-form-frame" data-region="eu1" data-form-id="6c726f80-1c79-45e0-b8da-f0d17ea2249a" data-portal-id="149894181"></div>
+        <script charset="utf-8" type="text/javascript" src="//js-eu1.hsforms.net/forms/embed/v2.js"></script>
+        <script>
+            hbspt.forms.create({
+                portalId: "149894181",
+                formId: "257e8cee-ffda-46a1-81ac-b5467a885f40",
+                region: "eu1"
+            });
+        </script>
 
 
     </main>
@@ -789,85 +795,85 @@
 
     <script>
         function toggleMobileMenu() {
-          const drawer = document.getElementById('mobile-nav-drawer');
-          if (drawer) drawer.classList.toggle('hidden');
+            const drawer = document.getElementById('mobile-nav-drawer');
+            if (drawer) drawer.classList.toggle('hidden');
         }
         // Header Mega Menus
         function toggleMegaMenu(id) {
-          const menus = document.querySelectorAll('.leasio-mega-menu');
-          const target = document.getElementById(id);
-          menus.forEach(menu => { if (menu !== target) menu.classList.add('hidden'); });
-          target.classList.toggle('hidden');
+            const menus = document.querySelectorAll('.leasio-mega-menu');
+            const target = document.getElementById(id);
+            menus.forEach(menu => { if (menu !== target) menu.classList.add('hidden'); });
+            target.classList.toggle('hidden');
         }
         document.addEventListener('click', function (event) {
-          if (!event.target.closest('.leasio-nav-container')) {
-            document.querySelectorAll('.leasio-mega-menu').forEach(menu => menu.classList.add('hidden'));
-          }
+            if (!event.target.closest('.leasio-nav-container')) {
+                document.querySelectorAll('.leasio-mega-menu').forEach(menu => menu.classList.add('hidden'));
+            }
         });
-    
+
         // Category Filter Pills
         document.querySelectorAll('#guide-filters .filter-pill').forEach(btn => {
-          btn.addEventListener('click', () => {
-            document.querySelectorAll('#guide-filters .filter-pill').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-    
-            const filter = btn.dataset.filter;
-            document.querySelectorAll('#guides-grid .guide-card').forEach(card => {
-              if (filter === 'all' || card.dataset.category === filter) {
-                card.style.display = 'flex';
-              } else {
-                card.style.display = 'none';
-              }
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#guide-filters .filter-pill').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.dataset.filter;
+                document.querySelectorAll('#guides-grid .guide-card').forEach(card => {
+                    if (filter === 'all' || card.dataset.category === filter) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
             });
-          });
         });
-    
+
         // Auth Nav Swap
         (function () {
-          const userJson = localStorage.getItem('leasio_user');
-          if (!userJson) return;
-          try {
-            JSON.parse(userJson);
-            document.querySelectorAll('header a[href="/login.html"], header a[href="/register.html"]').forEach(link => {
-              if (link.textContent.includes("Login") || link.getAttribute("href") === "login.html") {
-                link.textContent = "Account";
-                link.setAttribute("href", "dashboard.html");
-                link.className = "px-3 py-2 text-[15px] font-semibold text-slate-700 transition-colors";
-              }
-            });
-          } catch (e) {
-            console.error("Failed to parse user session", e);
-            localStorage.removeItem('leasio_user');
-          }
+            const userJson = localStorage.getItem('leasio_user');
+            if (!userJson) return;
+            try {
+                JSON.parse(userJson);
+                document.querySelectorAll('header a[href="/login.html"], header a[href="/register.html"]').forEach(link => {
+                    if (link.textContent.includes("Login") || link.getAttribute("href") === "login.html") {
+                        link.textContent = "Account";
+                        link.setAttribute("href", "dashboard.html");
+                        link.className = "px-3 py-2 text-[15px] font-semibold text-slate-700 transition-colors";
+                    }
+                });
+            } catch (e) {
+                console.error("Failed to parse user session", e);
+                localStorage.removeItem('leasio_user');
+            }
         })();
-    
+
         // Global VAT Toggle Sync
         (function () {
-          const vatInputs = document.querySelectorAll('.vat-toggle-input');
-          const isBusiness = localStorage.getItem('leasio_vat_mode') === 'business';
-    
-          function syncVisuals(businessMode) {
-            vatInputs.forEach(input => input.checked = businessMode);
-            const lblPersonal = document.getElementById('label-personal');
-            const lblBusiness = document.getElementById('label-business');
-    
-            if (lblPersonal && lblBusiness) {
-              lblPersonal.style.color = businessMode ? '#989990' : '#00859b';
-              lblBusiness.style.color = businessMode ? '#00859b' : '#989990';
+            const vatInputs = document.querySelectorAll('.vat-toggle-input');
+            const isBusiness = localStorage.getItem('leasio_vat_mode') === 'business';
+
+            function syncVisuals(businessMode) {
+                vatInputs.forEach(input => input.checked = businessMode);
+                const lblPersonal = document.getElementById('label-personal');
+                const lblBusiness = document.getElementById('label-business');
+
+                if (lblPersonal && lblBusiness) {
+                    lblPersonal.style.color = businessMode ? '#989990' : '#00859b';
+                    lblBusiness.style.color = businessMode ? '#00859b' : '#989990';
+                }
             }
-          }
-    
-          syncVisuals(isBusiness);
-    
-          vatInputs.forEach(input => {
-            input.addEventListener('change', (e) => {
-              const isBusinessMode = e.target.checked;
-              localStorage.setItem('leasio_vat_mode', isBusinessMode ? 'business' : 'personal');
-              syncVisuals(isBusinessMode);
+
+            syncVisuals(isBusiness);
+
+            vatInputs.forEach(input => {
+                input.addEventListener('change', (e) => {
+                    const isBusinessMode = e.target.checked;
+                    localStorage.setItem('leasio_vat_mode', isBusinessMode ? 'business' : 'personal');
+                    syncVisuals(isBusinessMode);
+                });
             });
-          });
         })();
-      </script>
-    </body>
-    
-    </html>
+    </script>
+</body>
+
+</html>
