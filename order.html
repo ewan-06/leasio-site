@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/x-icon" href="/images/base_icon_transparent_background.ico">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Vehicle | Leasio</title>
+  <link href="/output.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,600;9..40,700;9..40,800&family=Source+Sans+3:wght@400;500;600;700&display=block"
+    rel="stylesheet">
+  <script charset="utf-8" type="text/javascript" src="//js-eu1.hsforms.net/forms/embed/v2.js"></script>
+  <script>
+    hbspt.forms.create({
+      portalId: "149894181",
+      formId: "dd69ffa0-23f8-49a5-bfb2-031c6ccde66b",
+      region: "eu1"
+    });
+  </script>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f4f6f8 !important;
+      color: #363732 !important;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .l-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 32px;
+      box-sizing: border-box;
+    }
+
+    .l-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 26px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 16px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      text-decoration: none;
+    }
+
+    .l-btn-pri {
+      background: #00859b;
+      color: #ffffff;
+    }
+
+    .l-btn-pri:hover {
+      background: #006f82;
+    }
+
+    .l-btn-sec {
+      background: #ffffff;
+      color: #00859b;
+      border-color: #00859b;
+    }
+
+    .l-btn-sec:hover {
+      background: #00859b;
+      color: #ffffff;
+    }
+
+    @media (max-width: 640px) {
+      .l-wrap {
+        padding: 0 20px;
+      }
+    }
+
+    .leasio-nav-container>button {
+      border-radius: 10px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .leasio-nav-container>button:hover {
+      background-color: #00859b !important;
+      color: #ffffff !important;
+    }
+
+    header nav>a {
+      border-radius: 10px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    header nav>a:hover {
+      background-color: #00859b !important;
+      color: #ffffff !important;
+    }
+
+    .leasio-mega-menu a {
+      display: inline-block;
+      padding: 6px 10px;
+      margin: -6px -10px;
+      border-radius: 8px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .leasio-mega-menu a:hover {
+      background-color: #00859b !important;
+      color: #ffffff !important;
+    }
+
+    @media (min-width: 768px) {
+
+      #mobile-menu-btn,
+      #mobile-nav-drawer {
+        display: none !important;
+      }
+    }
+
+    header,
+    header .leasio-mega-menu,
+    header #mobile-nav-drawer {
+      background-color: #ffffff !important;
+    }
+
+    main {
+      background-color: #f4f6f8 !important;
+      color: #363732 !important;
+    }
+
+    label:has(.vat-toggle-input)>div::after,
+    label:has(.vat-toggle-input)>div:checked::after {
+      background-color: #ffffff !important;
+    }
+
+    .order-card {
+      background-color: #ffffff !important;
+      border: 1.5px solid #cfd5df !important;
+      border-radius: 20px;
+    }
+
+    .order-price-box {
+      background-color: #f0f9fa !important;
+      border: 1px solid #d4edf1 !important;
+      border-radius: 14px;
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-[#00859b] selection:text-white flex flex-col min-h-screen">
+
+  <!-- Header -->
+  <header class="relative z-50 sticky top-0 bg-white border-b border-slate-200/70">
+    <div class="l-wrap flex items-center justify-between gap-4 relative" style="height: 78px;">
+      <div class="flex items-center gap-4 lg:gap-8">
+        <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle navigation menu"
+          class="md:hidden inline-flex items-center justify-center p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-[#00859b] hover:text-white transition-colors">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+
+        <a aria-label="Leasio home" class="min-w-0 shrink-0 block" href="/main.html">
+          <img src="/images/base_logo_transparent_background.png" alt="Leasio Logo" width="260" height="80"
+            loading="eager" class="block w-auto object-contain" style="height: 66px; max-height: 66px; filter: none;">
+        </a>
+
+        <nav aria-label="Main navigation"
+          class="hidden md:flex items-center gap-1 text-[15px] font-medium text-slate-700">
+          <a class="px-3 py-2 text-[15px] font-medium text-slate-700 transition-colors" href="/search.html">Cars</a>
+          <a class="px-3 py-2 text-[15px] font-medium text-slate-700 transition-colors"
+            href="/search.html?type=vans">Vans</a>
+          <a class="px-3 py-2 text-[15px] font-medium text-slate-700 transition-colors"
+            href="/main.html#best-offers-section">Offers</a>
+          <a class="px-3 py-2 text-[15px] font-medium text-slate-700 transition-colors" href="/guides.html">Guides</a>
+          <a class="px-3 py-2 text-[15px] font-medium text-slate-700 transition-colors" href="/about-us.html">About
+            Us</a>
+          <a class="px-3 py-2 text-[15px] font-medium text-slate-700 transition-colors" href="/login.html">Login</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <div class="flex items-center gap-2 shrink-0 whitespace-nowrap">
+          <span
+            class="text-[10px] font-mono tracking-widest uppercase font-bold leading-none transition-colors text-[#00859b]"
+            id="label-personal">Personal</span>
+
+          <label class="relative inline-flex items-center cursor-pointer shrink-0">
+            <input type="checkbox" class="sr-only peer vat-toggle-input">
+            <div
+              class="w-11 h-6 bg-[#00859b] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-200 after:border after:rounded-full after:h-5 after:w-5 after:transition-all">
+            </div>
+          </label>
+
+          <span
+            class="text-[10px] font-mono tracking-widest uppercase font-bold leading-none transition-colors text-slate-400"
+            id="label-business">Business</span>
+        </div>
+
+        <a class="l-btn l-btn-pri shrink-0" style="min-height: 42px; height: 42px; padding: 0 22px; font-size: 14px;"
+          href="/search.html">Search deals</a>
+      </div>
+    </div>
+
+    <div id="mobile-nav-drawer" class="hidden md:hidden border-t border-slate-200 bg-white px-5 py-4 space-y-3">
+      <div class="flex flex-col gap-1 text-base font-semibold text-slate-800">
+        <a href="/search.html"
+          class="px-3 py-2.5 rounded-xl hover:bg-[#00859b] hover:text-white transition-colors">Cars</a>
+        <a href="/search.html?type=vans"
+          class="px-3 py-2.5 rounded-xl hover:bg-[#00859b] hover:text-white transition-colors">Vans</a>
+        <a href="/main.html#best-offers-section"
+          class="px-3 py-2.5 rounded-xl hover:bg-[#00859b] hover:text-white transition-colors">Offers</a>
+        <a href="/guides.html"
+          class="px-3 py-2.5 rounded-xl hover:bg-[#00859b] hover:text-white transition-colors">Guides</a>
+        <a href="/about-us.html"
+          class="px-3 py-2.5 rounded-xl hover:bg-[#00859b] hover:text-white transition-colors">About Us</a>
+        <a href="/login.html"
+          class="px-3 py-2.5 rounded-xl hover:bg-[#00859b] hover:text-white transition-colors">Login</a>
+      </div>
+    </div>
+    <script>
+      function toggleMobileMenu() {
+        const drawer = document.getElementById('mobile-nav-drawer');
+        if (drawer) drawer.classList.toggle('hidden');
+      }
+    </script>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1">
+    <!-- Breadcrumb Bar -->
+    <div class="border-b border-slate-200 bg-white">
+      <div class="l-wrap py-4 flex flex-wrap items-center justify-between gap-3">
+        <nav aria-label="Breadcrumb"
+          class="flex items-center gap-2 font-mono text-[10px] tracking-[0.14em] text-slate-400">
+          <a class="transition-colors hover:text-slate-900" href="/main.html">Home</a>
+          <span>&rsaquo;</span>
+          <a id="order-crumb-type" class="transition-colors hover:text-slate-900" href="/search.html">Cars</a>
+          <span>&rsaquo;</span>
+          <span class="text-slate-900 font-bold">Order Vehicle</span>
+        </nav>
+
+        <a id="back-to-vehicle-link" href="/search.html"
+          class="text-xs font-bold text-[#00859b] hover:underline transition-colors">
+          &larr; Back to vehicle
+        </a>
+      </div>
+    </div>
+
+    <!-- Order Layout -->
+    <div class="l-wrap py-10 sm:py-12">
+      <!-- Missing vehicle fallback banner -->
+      <div id="missing-vehicle-banner"
+        class="hidden mb-8 order-card p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <p class="font-bold text-base text-[#363732] m-0">No vehicle selected yet</p>
+          <p class="text-sm text-slate-600 mt-1 mb-0">
+            Choose a car or van first so your CAP code and lease terms are attached automatically to your order.
+          </p>
+        </div>
+        <a href="/search.html" class="l-btn l-btn-pri shrink-0" style="min-height: 42px; font-size: 14px;">Browse
+          Deals</a>
+      </div>
+
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_380px] items-start">
+
+        <!-- LEFT COLUMN: Embedded HubSpot Order Form -->
+        <section class="order-card p-6 sm:p-10 shadow-sm">
+          <span
+            class="inline-block bg-[#f0f9fa] text-[#00859b] border border-[#d4edf1] font-mono text-[10px] tracking-widest uppercase font-bold px-3 py-1 rounded-full mb-3">
+            Vehicle Order Application
+          </span>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-[#363732] m-0">Complete Your Order</h1>
+          <p class="text-sm sm:text-base text-slate-600 mt-2 mb-6 leading-relaxed">
+            Fill in your details below to start your lease order. Your selected vehicle and quote options are attached
+            automatically.
+          </p>
+
+          <hr class="border-slate-200 mb-6">
+
+          <!-- HubSpot Form Container -->
+          <div id="hubspot-order-form-container">
+            <!-- =================================================================
+                 PASTE YOUR HUBSPOT EMBEDDED FORM CODE BELOW THIS COMMENT.
+                 HubSpot will automatically read ?cap_code, ?vehicle_name,
+                 ?lease_term, ?annual_mileage, ?initial_rental_months,
+                 ?monthly_price, and ?customer_type from the URL and populate
+                 your hidden form fields.
+            ================================================================== -->
+            <div
+              class="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center text-sm text-slate-500">
+              <p class="font-bold text-slate-700 mb-1">HubSpot Order Form Placeholder</p>
+              <p class="m-0">Replace this box with your HubSpot form embed code from <strong>Marketing &rarr; Forms
+                  &rarr; Embed</strong>.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- RIGHT COLUMN: Sticky Order Summary -->
+        <aside class="order-card p-6 sm:p-7 shadow-sm lg:sticky lg:top-28">
+          <p class="font-mono text-[10px] tracking-[0.18em] uppercase font-bold text-[#00859b] mb-2">
+            Your Selected Vehicle
+          </p>
+          <h2 id="order-vehicle-name" class="text-xl font-extrabold text-[#363732] leading-snug m-0">
+            Selected Vehicle
+          </h2>
+          <p class="text-xs text-slate-500 mt-1.5 mb-0">
+            CAP Code: <span id="order-cap-code" class="font-mono font-bold text-[#363732]">-</span>
+          </p>
+
+          <div class="order-price-box p-4 text-center mt-5">
+            <p class="font-mono text-[10px] tracking-widest uppercase font-bold text-[#00859b] mb-1">Monthly Rental</p>
+            <p id="order-price" class="text-2xl font-extrabold text-[#00859b] m-0">-</p>
+          </div>
+
+          <dl class="mt-5 divide-y divide-slate-100 text-sm">
+            <div class="flex items-center justify-between py-2.5">
+              <dt class="text-slate-500">Customer Type</dt>
+              <dd id="order-type" class="font-bold text-[#363732]">-</dd>
+            </div>
+            <div class="flex items-center justify-between py-2.5">
+              <dt class="text-slate-500">Contract Length</dt>
+              <dd id="order-term" class="font-bold text-[#363732]">-</dd>
+            </div>
+            <div class="flex items-center justify-between py-2.5">
+              <dt class="text-slate-500">Annual Mileage</dt>
+              <dd id="order-mileage" class="font-bold text-[#363732]">-</dd>
+            </div>
+            <div class="flex items-center justify-between py-2.5">
+              <dt class="text-slate-500">Initial Rental</dt>
+              <dd id="order-initial" class="font-bold text-[#363732]">-</dd>
+            </div>
+          </dl>
+
+          <p class="text-xs text-slate-500 mt-5 mb-0 leading-relaxed">
+            Want to change term or mileage? <a id="edit-deal-link" href="/search.html"
+              class="text-[#00859b] font-semibold underline">Return to the calculator</a>.
+          </p>
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer style="background: #363732; color: #ffffff; margin-top: auto;">
+    <div class="l-wrap"
+      style="padding-top: 28px; padding-bottom: 28px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-size: 14px;">
+      <span class="text-slate-300">&copy; 2026 Leasio. Car &amp; van leasing made simple.</span>
+      <span style="display: flex; gap: 24px; flex-wrap: wrap;" class="text-slate-300">
+        <a href="/about-us.html" class="hover:text-white transition-colors">About Us</a>
+        <a href="/guides.html" class="hover:text-white transition-colors">Guides</a>
+        <a href="/terms.html" class="hover:text-white transition-colors">Terms &amp; Conditions</a>
+        <a href="/privacy.html" class="hover:text-white transition-colors">Privacy Notice</a>
+        <a href="/login.html" class="hover:text-white transition-colors">Login</a>
+        <a href="/contact-us.html" class="hover:text-white transition-colors">Contact Us</a>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    // Populate Order Summary from URL query parameters
+    document.addEventListener('DOMContentLoaded', () => {
+      const p = new URLSearchParams(window.location.search);
+      const cap = (p.get('cap_code') || '').trim();
+      const vehicleType = (p.get('type') || 'car').toLowerCase();
+      const isVans = ['van', 'vans'].includes(vehicleType);
+
+      const setText = (id, key, fallback = '-') => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = p.get(key) || fallback;
+      };
+
+      setText('order-vehicle-name', 'vehicle_name', 'No vehicle selected');
+      setText('order-cap-code', 'cap_code');
+      setText('order-type', 'customer_type');
+      setText('order-term', 'lease_term');
+      setText('order-mileage', 'annual_mileage');
+      setText('order-initial', 'initial_rental_months');
+      setText('order-price', 'monthly_price');
+
+      const crumbType = document.getElementById('order-crumb-type');
+      if (crumbType) {
+        crumbType.textContent = isVans ? 'Vans' : 'Cars';
+        crumbType.href = isVans ? '/search.html?type=vans' : '/search.html?type=car';
+      }
+
+      if (cap) {
+        const backUrl = `/vehicles.html?cap=${encodeURIComponent(cap)}&type=${isVans ? 'vans' : 'car'}`;
+        const backLink = document.getElementById('back-to-vehicle-link');
+        const editLink = document.getElementById('edit-deal-link');
+        if (backLink) backLink.href = backUrl;
+        if (editLink) editLink.href = backUrl;
+        const vName = p.get('vehicle_name');
+        if (vName) document.title = `Order ${vName} | Leasio`;
+      } else {
+        const banner = document.getElementById('missing-vehicle-banner');
+        if (banner) banner.classList.remove('hidden');
+      }
+
+      // Auth Nav Swap
+      const userJson = localStorage.getItem('leasio_user');
+      if (userJson) {
+        try {
+          JSON.parse(userJson);
+          document.querySelectorAll('header a[href="/login.html"]').forEach(link => {
+            link.textContent = 'Account';
+            link.setAttribute('href', '/dashboard.html');
+          });
+        } catch (_) {
+          localStorage.removeItem('leasio_user');
+        }
+      }
+
+      // Global VAT Toggle Sync
+      const vatInputs = document.querySelectorAll('.vat-toggle-input');
+      const isBusiness = localStorage.getItem('leasio_vat_mode') === 'business';
+
+      function syncVisuals(biz) {
+        vatInputs.forEach(input => input.checked = biz);
+        const lblPersonal = document.getElementById('label-personal');
+        const lblBusiness = document.getElementById('label-business');
+        if (lblPersonal && lblBusiness) {
+          lblPersonal.style.color = biz ? '#989990' : '#00859b';
+          lblBusiness.style.color = biz ? '#00859b' : '#989990';
+        }
+      }
+
+      syncVisuals(isBusiness);
+      vatInputs.forEach(input => {
+        input.addEventListener('change', (e) => {
+          localStorage.setItem('leasio_vat_mode', e.target.checked ? 'business' : 'personal');
+          syncVisuals(e.target.checked);
+        });
+      });
+    });
+  </script>
+</body>
+
+</html>

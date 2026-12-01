@@ -1115,12 +1115,50 @@
         const priceDisplayBox = document.getElementById('live-price-display');
         const saveBtn = document.getElementById('save-quote-btn');
         const enquireBtn = document.getElementById('open-enquiry-btn');
+        const orderBtn = document.getElementById('order-vehicle-btn');
 
-        function setEnquireButtonLoading(isLoading) {
-          if (!enquireBtn) return;
-          enquireBtn.disabled = isLoading;
-          enquireBtn.classList.toggle('opacity-50', isLoading);
-          enquireBtn.classList.toggle('cursor-not-allowed', isLoading);
+        function setActionButtonsLoading(isLoading) {
+          [enquireBtn, orderBtn].forEach(btn => {
+            if (!btn) return;
+            btn.disabled = isLoading;
+            btn.classList.toggle('opacity-50', isLoading);
+            btn.classList.toggle('cursor-not-allowed', isLoading);
+          });
+        }
+        if (orderBtn) {
+          orderBtn.addEventListener('click', () => {
+            const isBusiness = localStorage.getItem('leasio_vat_mode') === 'business';
+            const priceEl = document.querySelector('#live-price-display .js-dynamic-price');
+            const monthlyPrice = priceEl ? parseFloat(priceEl.dataset.currentPrice).toFixed(2) : 'POA';
+
+            const make = (document.getElementById('dyn-make')?.innerText || '').trim();
+            const model = (document.getElementById('dyn-model')?.innerText || '').trim();
+            const derivative = (document.getElementById('dyn-derivative')?.innerText || '').trim();
+
+            const params = new URLSearchParams({
+              cap_code: capCode,
+              vehicle_name: `${make} ${model} ${derivative}`.trim(),
+              lease_term: `${window.leaseState.term} months`,
+              annual_mileage: `${window.leaseState.mileage} miles`,
+              initial_rental_months: `${window.leaseState.initial} months`,
+              monthly_price: monthlyPrice === 'POA' ? 'POA' : `£${monthlyPrice} ${isBusiness ? '+VAT' : 'inc VAT'}`,
+              customer_type: isBusiness ? 'Business' : 'Personal',
+              type: isVans ? 'vans' : 'car'
+            });
+
+            // Optional: pre-fill visible HubSpot contact fields if user is signed in
+            try {
+              const user = JSON.parse(localStorage.getItem('leasio_user') || 'null');
+              if (user) {
+                if (user.first_name) params.set('firstname', user.first_name);
+                if (user.last_name) params.set('lastname', user.last_name);
+                if (user.email) params.set('email', user.email);
+                if (user.phone) params.set('phone', user.phone);
+              }
+            } catch (_) { }
+
+            window.location.href = `/order?${params.toString()}`;
+          });
         }
 
         function setSaveButtonSavedState(btn) {
@@ -1145,7 +1183,7 @@
           priceDisplayBox.innerHTML = "Calculating...";
 
           // Keep both buttons visible, just disabled while calculating
-          setEnquireButtonLoading(true);
+          setActionButtonsLoading(true);
           if (localStorage.getItem('leasio_user') && saveBtn) {
             window.resetSaveQuoteButton(true);
           }
@@ -1179,7 +1217,7 @@
               }
 
               // Re-enable buttons once price is ready
-              setEnquireButtonLoading(false);
+              setActionButtonsLoading(false);
 
               const userJson = localStorage.getItem('leasio_user');
               if (userJson && saveBtn) {
@@ -1229,11 +1267,11 @@
               }
             } else {
               priceDisplayBox.innerText = "POA";
-              setEnquireButtonLoading(false);
+              setActionButtonsLoading(false);
             }
           } catch (e) {
             priceDisplayBox.innerText = "Unavailable";
-            setEnquireButtonLoading(false);
+            setActionButtonsLoading(false);
             console.error("Calculation fetch failed:", e);
           }
         };
