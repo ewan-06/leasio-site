@@ -138,7 +138,6 @@
       background-color: #ffffff !important;
     }
 
-    /* Breadcrumb top strip: generous height & clean white/light surface */
     .order-breadcrumb-strip {
       background-color: #ffffff !important;
       border-bottom: 1px solid #dce1e9;
@@ -153,7 +152,6 @@
       gap: 12px;
     }
 
-    /* Two-column order layout (explicit CSS so it never relies on uncompiled Tailwind arbitrary grid classes) */
     .order-layout-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr) 360px;
@@ -174,7 +172,6 @@
       box-sizing: border-box;
     }
 
-    /* Compact sticky sidebar box for "Your Selected Vehicle" */
     .order-summary-box {
       padding: 24px;
       position: sticky;
@@ -284,6 +281,257 @@
     #hubspot-order-form-container iframe,
     #hubspot-order-form-container .hbspt-form {
       width: 100% !important;
+    }
+    /* HubSpot Raw HTML Form — Leasio Theme Styling */
+
+    #hubspot-order-form-container .hbspt-form,
+    #hubspot-order-form-container form.hs-form {
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif !important;
+      color: #363732 !important;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    /* Headings & rich text blocks inside the HubSpot form */
+    #hubspot-order-form-container .hs-richtext h1,
+    #hubspot-order-form-container .hs-richtext h2,
+    #hubspot-order-form-container .hs-richtext h3,
+    #hubspot-order-form-container .hs-richtext h4 {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+      color: #363732 !important;
+      font-weight: 700;
+      margin: 0 0 6px;
+      letter-spacing: -0.02em;
+    }
+
+    #hubspot-order-form-container .hs-richtext p {
+      margin: 0 0 12px;
+      color: #5c5d56;
+      font-size: 14.5px;
+    }
+
+    /* Optional: hide the duplicate Leasio logo inside the HubSpot form */
+    #hubspot-order-form-container .hs-richtext img {
+      max-height: 72px;
+      width: auto;
+      margin: 0 auto 16px;
+      display: block;
+    }
+
+    /* Fieldsets & 2-column rows (e.g. First name / Last name) */
+    #hubspot-order-form-container fieldset {
+      border: none !important;
+      padding: 0 !important;
+      margin: 0 0 18px !important;
+      max-width: 100% !important;
+    }
+
+    #hubspot-order-form-container fieldset.form-columns-2 {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 16px !important;
+    }
+
+    #hubspot-order-form-container fieldset.form-columns-2 .hs-form-field {
+      width: 100% !important;
+      float: none !important;
+    }
+
+    @media (max-width: 640px) {
+      #hubspot-order-form-container fieldset.form-columns-2 {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    #hubspot-order-form-container .hs-form-field {
+      margin-bottom: 18px;
+    }
+
+    #hubspot-order-form-container fieldset.form-columns-2 .hs-form-field {
+      margin-bottom: 0;
+    }
+
+    /* Field labels */
+    #hubspot-order-form-container .hs-form-field > label {
+      display: block;
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #5c5d56;
+      margin-bottom: 7px;
+    }
+
+    #hubspot-order-form-container .hs-form-required {
+      color: #00859b;
+      margin-left: 2px;
+    }
+
+    /* Text, email, tel, number, select, textarea inputs */
+    #hubspot-order-form-container .hs-input:not([type="radio"]):not([type="checkbox"]) {
+      width: 100% !important;
+      box-sizing: border-box;
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif !important;
+      font-size: 15px;
+      font-weight: 500;
+      color: #363732 !important;
+      background-color: #ffffff !important;
+      border: 1.5px solid #cfd5df !important;
+      border-radius: 11px !important;
+      padding: 11px 14px !important;
+      outline: none !important;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    #hubspot-order-form-container .hs-input:not([type="radio"]):not([type="checkbox"]):focus {
+      border-color: #00859b !important;
+      box-shadow: 0 0 0 3px rgba(0, 133, 155, 0.14) !important;
+    }
+
+    #hubspot-order-form-container .hs-input.error:not([type="radio"]):not([type="checkbox"]) {
+      border-color: #dc2626 !important;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1) !important;
+    }
+
+    /* Radio button group (Title: Mr, Mrs, Ms, Miss, Dr, Prof) -> horizontal pill row */
+    #hubspot-order-form-container ul.inputs-list {
+      list-style: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    #hubspot-order-form-container ul.inputs-list:has(.hs-form-radio) {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    #hubspot-order-form-container .hs-form-radio-display {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border: 1.5px solid #cfd5df;
+      border-radius: 999px;
+      background-color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      color: #363732;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    #hubspot-order-form-container .hs-form-radio-display:hover {
+      border-color: #00859b;
+    }
+
+    #hubspot-order-form-container .hs-form-radio-display:has(input:checked) {
+      border-color: #00859b;
+      background-color: #f0f9fa;
+      color: #00859b;
+    }
+
+    #hubspot-order-form-container input[type="radio"],
+    #hubspot-order-form-container input[type="checkbox"] {
+      accent-color: #00859b;
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* GDPR & Consent checkboxes */
+    #hubspot-order-form-container .legal-consent-container {
+      margin-top: 22px;
+      padding: 18px 20px;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      font-size: 13.5px;
+      color: #4b4c46;
+    }
+
+    #hubspot-order-form-container .legal-consent-container .hs-richtext p {
+      font-size: 13.5px;
+      margin-bottom: 10px;
+    }
+
+    #hubspot-order-form-container .hs-form-booleancheckbox-display {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #363732;
+      cursor: pointer;
+      margin: 8px 0;
+    }
+
+    #hubspot-order-form-container .hs-form-booleancheckbox-display input {
+      margin-top: 3px;
+    }
+
+    #hubspot-order-form-container .legal-consent-container a {
+      color: #00859b;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    /* Validation error messages */
+    #hubspot-order-form-container ul.hs-error-msgs {
+      list-style: none !important;
+      margin: 6px 0 0 !important;
+      padding: 0 !important;
+    }
+
+    #hubspot-order-form-container ul.hs-error-msgs label,
+    #hubspot-order-form-container .hs_error_rollup label {
+      font-size: 12.5px !important;
+      font-weight: 600 !important;
+      color: #dc2626 !important;
+      text-transform: none !important;
+      letter-spacing: 0 !important;
+    }
+
+    #hubspot-order-form-container .hs_error_rollup {
+      margin: 14px 0 0;
+      padding: 10px 14px;
+      background-color: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 10px;
+    }
+
+    /* Submit button -> matches Leasio primary CTA (#00859b) */
+    #hubspot-order-form-container .hs-submit {
+      margin-top: 22px;
+    }
+
+    #hubspot-order-form-container .hs-button,
+    #hubspot-order-form-container input[type="submit"] {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 26px !important;
+      border-radius: 999px !important;
+      border: none !important;
+      background-color: #00859b !important;
+      color: #ffffff !important;
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+      font-size: 15.5px !important;
+      font-weight: 700 !important;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 133, 155, 0.2);
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    #hubspot-order-form-container .hs-button:hover,
+    #hubspot-order-form-container input[type="submit"]:hover {
+      background-color: #006f82 !important;
+    }
+
+    #hubspot-order-form-container .hs-button:active,
+    #hubspot-order-form-container input[type="submit"]:active {
+      transform: scale(0.99);
     }
   </style>
 </head>
