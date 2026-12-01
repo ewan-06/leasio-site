@@ -808,14 +808,18 @@
       const customerType = getParam('customer_type') || 'Personal';
       const isBizOrder = customerType.toLowerCase() === 'business';
 
-      // Populate core vehicle & lease summary
-      document.getElementById('order-vehicle-name').textContent = getParam('vehicle_name') || 'No vehicle selected';
-      document.getElementById('order-cap-code').textContent = cap || '-';
-      document.getElementById('order-type').textContent = customerType;
-      document.getElementById('order-term').textContent = rawTerm ? `${rawTerm} months` : '-';
-      document.getElementById('order-mileage').textContent = rawMileage ? `${Number(rawMileage).toLocaleString('en-GB')} miles` : '-';
-      document.getElementById('order-initial').textContent = rawInitial ? `${rawInitial} months` : '-';
-      document.getElementById('order-price').textContent = rawMonthly ? `£${rawMonthly} ${isBizOrder ? '+VAT' : 'inc VAT'}` : 'POA';
+      const setElText = (id, text) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+      };
+
+      setElText('order-vehicle-name', getParam('vehicle_name') || 'No vehicle selected');
+      setElText('order-cap-code', cap || '-');
+      setElText('order-type', customerType);
+      setElText('order-term', rawTerm ? `${rawTerm} months` : '-');
+      setElText('order-mileage', rawMileage ? `${Number(rawMileage).toLocaleString('en-GB')} miles` : '-');
+      setElText('order-initial', rawInitial ? `${rawInitial} months` : '-');
+      setElText('order-price', rawMonthly ? `£${rawMonthly} ${isBizOrder ? '+VAT' : 'inc VAT'}` : 'POA');
 
       // Populate future options if passed in URL (ready to connect up later)
       setText('order-opt-colour', 'colour', 'Standard');
