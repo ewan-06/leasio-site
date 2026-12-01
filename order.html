@@ -534,6 +534,23 @@
     #hubspot-order-form-container input[type="submit"]:active {
       transform: scale(0.99);
     }
+
+    /* Fix text highlight colour globally and inside form inputs */
+    ::selection,
+    input::selection,
+    textarea::selection,
+    #hubspot-order-form-container .hs-input::selection {
+      background-color: #00859b !important;
+      color: #ffffff !important;
+    }
+
+    ::-moz-selection,
+    input::-moz-selection,
+    textarea::-moz-selection,
+    #hubspot-order-form-container .hs-input::-moz-selection {
+      background-color: #00859b !important;
+      color: #ffffff !important;
+    }
   </style>
 </head>
 
