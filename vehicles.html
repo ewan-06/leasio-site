@@ -1226,57 +1226,58 @@
                     console.error("Exact Save Error:", e.message);
                   }
                 };
-              } else {
-                priceDisplayBox.innerText = "POA";
-                setEnquireButtonLoading(false);
               }
-            } catch (e) {
-              priceDisplayBox.innerText = "Unavailable";
+            } else {
+              priceDisplayBox.innerText = "POA";
               setEnquireButtonLoading(false);
-              console.error("Calculation fetch failed:", e);
             }
-          };
-
-          window.fetchValuation();
-
-          function selectCalculatorPill(rowContainer, clickedBtn) {
-            if (!rowContainer) return;
-            rowContainer.querySelectorAll('button.lease-option-btn').forEach(b => {
-              b.classList.remove('is-selected', 'bg-blue-600', 'text-white', 'shadow-sm');
-              b.classList.add('text-slate-600');
-              b.setAttribute('aria-pressed', 'false');
-            });
-            clickedBtn.classList.remove('text-slate-600');
-            clickedBtn.classList.add('is-selected', 'bg-blue-600', 'text-white', 'shadow-sm');
-            clickedBtn.setAttribute('aria-pressed', 'true');
+          } catch (e) {
+            priceDisplayBox.innerText = "Unavailable";
+            setEnquireButtonLoading(false);
+            console.error("Calculation fetch failed:", e);
           }
+        };
 
-          window.setInitial = function (months, clickedBtn) {
-            window.leaseState.initial = months;
-            const lbl = document.getElementById('label-initial');
-            if (lbl) lbl.innerText = `${months} mo`;
+        window.fetchValuation();
 
-            selectCalculatorPill(clickedBtn.closest('.lease-pill-group'), clickedBtn);
-            window.fetchValuation();
-          }
-
-          calculatorContainer.querySelectorAll('button.lease-option-btn').forEach(btn => {
-            if (btn.getAttribute('onclick')?.includes('setInitial')) return;
-
-            btn.addEventListener('click', (e) => {
-              const text = e.currentTarget.innerText.trim();
-              if (text.includes('mo')) {
-                window.leaseState.term = parseInt(text);
-              } else if (text.includes('k')) {
-                window.leaseState.mileage = parseInt(text) * 1000;
-              }
-
-              selectCalculatorPill(e.currentTarget.closest('.lease-pill-group'), e.currentTarget);
-              window.fetchValuation();
-            });
+        function selectCalculatorPill(rowContainer, clickedBtn) {
+          if (!rowContainer) return;
+          rowContainer.querySelectorAll('button.lease-option-btn').forEach(b => {
+            b.classList.remove('is-selected', 'bg-blue-600', 'text-white', 'shadow-sm');
+            b.classList.add('text-slate-600');
+            b.setAttribute('aria-pressed', 'false');
           });
+          clickedBtn.classList.remove('text-slate-600');
+          clickedBtn.classList.add('is-selected', 'bg-blue-600', 'text-white', 'shadow-sm');
+          clickedBtn.setAttribute('aria-pressed', 'true');
         }
-      });
+
+        window.setInitial = function (months, clickedBtn) {
+          window.leaseState.initial = months;
+          const lbl = document.getElementById('label-initial');
+          if (lbl) lbl.innerText = `${months} mo`;
+
+          selectCalculatorPill(clickedBtn.closest('.lease-pill-group'), clickedBtn);
+          window.fetchValuation();
+        }
+
+        calculatorContainer.querySelectorAll('button.lease-option-btn').forEach(btn => {
+          if (btn.getAttribute('onclick')?.includes('setInitial')) return;
+
+          btn.addEventListener('click', (e) => {
+            const text = e.currentTarget.innerText.trim();
+            if (text.includes('mo')) {
+              window.leaseState.term = parseInt(text);
+            } else if (text.includes('k')) {
+              window.leaseState.mileage = parseInt(text) * 1000;
+            }
+
+            selectCalculatorPill(e.currentTarget.closest('.lease-pill-group'), e.currentTarget);
+            window.fetchValuation();
+          });
+        });
+      }
+    });
 
     // Auth Nav Swap
     (function () {
