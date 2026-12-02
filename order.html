@@ -918,32 +918,33 @@
 
             <div id="payment-widget-container"
               style="border: 1.5px solid #cfd5df; border-radius: 16px; padding: 24px; background: #ffffff;">
-              <h2 style="font-size: 19px; font-weight: 700; color: #363732; margin: 0 0 6px;">Initial Rental Payment
+              <h2 style="font-size: 19px; font-weight: 700; color: #363732; margin: 0 0 6px;">Order Fee (£350)
               </h2>
               <p style="font-size: 14px; color: #5c5d56; margin: 0 0 18px; line-height: 1.55;">
-                Review your initial rental calculation for <strong id="payment-vehicle-label">your selected
-                  vehicle</strong> (<strong id="payment-price-label">-</strong>) and proceed to Stripe Checkout.
+                Pay the £350 order fee today for <strong id="payment-vehicle-label">your selected
+                  vehicle</strong> (<strong id="payment-price-label">-</strong>) via Stripe Checkout. Your monthly and
+                initial rental figures are recorded for your finance quote.
               </p>
 
               <div
                 style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 16px; margin-bottom: 18px; font-size: 14px; color: #363732;">
                 <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
-                  <span style="color: #64748b;">Monthly Rental</span>
+                  <span style="color: #64748b;">Monthly Rental (recorded)</span>
                   <strong id="payment-monthly-rate">-</strong>
                 </div>
                 <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
-                  <span style="color: #64748b;">Initial Rental</span>
+                  <span style="color: #64748b;">Initial Rental (recorded)</span>
                   <strong id="payment-initial-months">-</strong>
                 </div>
                 <div
                   style="display: flex; justify-content: space-between; padding-top: 10px; border-top: 1px solid #e2e8f0; font-size: 16px;">
-                  <strong>Total Initial Payment Due</strong>
-                  <strong id="payment-total-due" style="color: #00859b;">-</strong>
+                  <strong>Order Fee Due Today</strong>
+                  <strong id="payment-total-due" style="color: #00859b;">£350.00</strong>
                 </div>
               </div>
 
               <button type="button" id="stripe-pay-btn" class="l-btn l-btn-pri" style="width: 100%;">
-                Pay Initial Rental via Stripe &rarr;
+                Pay £350.00 via Stripe &rarr;
               </button>
               <p id="stripe-pay-error"
                 style="display: none; color: #dc2626; font-size: 13px; font-weight: 600; margin-top: 10px; margin-bottom: 0;">
@@ -1214,7 +1215,9 @@
               mileage: mileageNum,
               initial_months: monthsNum,
               monthly_price_gbp: monthlyNum,
+              quoted_initial_rental_gbp: totalInitial,
               total_initial_gbp: totalInitial,
+              charged_fee_gbp: 350,
               vat_status: isBusiness ? '+VAT' : 'inc VAT',
               colour: currentOrder.colour || 'Standard',
               maintenance: currentOrder.maintenance || 'Not included',
@@ -1338,8 +1341,8 @@
           if (successHeading) successHeading.textContent = 'Thank You for Your Order';
           if (successSubtext) {
             successSubtext.textContent = orderRef
-              ? `Order ${orderRef}: your initial rental payment has been received. Our team will review your order and be in touch shortly with your next steps.`
-              : 'Your initial rental payment has been received. Our team will review your order and be in touch shortly with your next steps.';
+              ? `Order ${orderRef}: your £350 order fee has been received. Our team will review your order and be in touch shortly with your next steps.`
+              : 'Your £350 order fee has been received. Our team will review your order and be in touch shortly with your next steps.';
           }
 
           const step1Banner = document.querySelector('#order-payment-step > div:first-child');
@@ -1352,11 +1355,13 @@
             if (widgetHeading) widgetHeading.textContent = 'Payment Summary';
             if (widgetIntro) {
               const vName = getParam('vehicle_name') || 'your selected vehicle';
-              widgetIntro.textContent = `Your initial rental payment for ${vName} has been completed via Stripe.`;
+              widgetIntro.textContent = `Your £350 order fee for ${vName} has been completed via Stripe.`;
             }
 
             const totalRowLabel = document.getElementById('payment-total-due')?.previousElementSibling;
-            if (totalRowLabel) totalRowLabel.textContent = 'Total Initial Payment Paid';
+            const totalRowVal = document.getElementById('payment-total-due');
+            if (totalRowLabel) totalRowLabel.textContent = 'Order Fee Paid';
+            if (totalRowVal) totalRowVal.textContent = '£350.00';
           }
 
           const payBtn = document.getElementById('stripe-pay-btn');
@@ -1492,9 +1497,10 @@
         const errEl = document.getElementById('stripe-pay-error');
         if (!payBtn) return;
 
+        const FIXED_FEE_GBP = 350;
         const monthlyNum = parseFloat(monthly) || 0;
         const monthsNum = parseInt(initialMonths, 10) || 1;
-        const totalInitial = Number((monthlyNum * monthsNum).toFixed(2));
+        const quotedInitialRental = Number((monthlyNum * monthsNum).toFixed(2));
         const vatSuffix = isBusiness ? '+VAT' : 'inc VAT';
         const vehicleName = document.getElementById('order-vehicle-name')?.textContent?.trim() || 'Lease Vehicle';
         const termNum = parseInt((document.getElementById('order-term')?.textContent || '').replace(/[^0-9]/g, ''), 10) || null;
@@ -1504,19 +1510,17 @@
         const initEl = document.getElementById('payment-initial-months');
         const totalEl = document.getElementById('payment-total-due');
         if (rateEl) rateEl.textContent = monthlyNum > 0 ? `£${monthlyNum.toFixed(2)} ${vatSuffix}` : 'POA';
-        if (initEl) initEl.textContent = `${monthsNum} month${monthsNum === 1 ? '' : 's'}`;
-        if (totalEl) totalEl.textContent = totalInitial > 0 ? `£${totalInitial.toFixed(2)} ${vatSuffix}` : 'POA';
-
-        if (totalInitial > 0) {
-          payBtn.innerHTML = `Pay £${totalInitial.toFixed(2)} ${vatSuffix} via Stripe &rarr;`;
-          payBtn.disabled = false;
-        } else {
-          payBtn.innerHTML = 'Payment Amount Unavailable';
-          payBtn.disabled = true;
+        if (initEl) {
+          initEl.textContent = quotedInitialRental > 0
+            ? `${monthsNum} month${monthsNum === 1 ? '' : 's'} (£${quotedInitialRental.toFixed(2)} ${vatSuffix})`
+            : `${monthsNum} month${monthsNum === 1 ? '' : 's'}`;
         }
+        if (totalEl) totalEl.textContent = `£${FIXED_FEE_GBP.toFixed(2)}`;
+
+        payBtn.innerHTML = `Pay £${FIXED_FEE_GBP.toFixed(2)} via Stripe &rarr;`;
+        payBtn.disabled = false;
 
         payBtn.onclick = async () => {
-          if (totalInitial <= 0) return;
           payBtn.disabled = true;
           payBtn.textContent = 'Redirecting to Stripe...';
           if (errEl) errEl.style.display = 'none';
@@ -1545,11 +1549,14 @@
                 cap_code: capCode,
                 vehicle_name: vehicleName,
                 email: email || '',
-                amount_gbp: totalInitial,
+                amount_gbp: FIXED_FEE_GBP,
+                charged_fee_gbp: FIXED_FEE_GBP,
+                monthly_price_gbp: monthlyNum,
+                initial_months: monthsNum,
+                quoted_initial_rental_gbp: quotedInitialRental,
                 customer_type: isBusiness ? 'Business' : 'Personal',
                 term: termNum,
-                mileage: mileageNum,
-                initial_months: monthsNum
+                mileage: mileageNum
               })
             });
 
@@ -1565,7 +1572,7 @@
               errEl.style.display = 'block';
             }
             payBtn.disabled = false;
-            payBtn.innerHTML = `Pay £${totalInitial.toFixed(2)} ${vatSuffix} via Stripe &rarr;`;
+            payBtn.innerHTML = `Pay £${FIXED_FEE_GBP.toFixed(2)} via Stripe &rarr;`;
           }
         };
       };
