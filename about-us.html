@@ -211,22 +211,26 @@
       color: #ffffff !important;
     }
 
-    @media (max-width: 900px) {
-      .about-split-grid {
-        grid-template-columns: 1fr !important;
-      }
+    .about-photo-float {
+      float: right;
+      width: 380px;
+      max-width: 100%;
+      margin: 0 0 24px 32px;
+    }
 
-      .about-photo-aside {
-        position: static !important;
-        order: -1;
+    @media (max-width: 820px) {
+      .about-photo-float {
+        float: none;
+        width: 100%;
+        margin: 0 0 24px 0;
       }
     }
 
-    #about-page-photo[src]:not([src="/images/about-us-image"]) {
+    #about-page-photo[src]:not([src=""]) {
       display: block !important;
     }
 
-    #about-page-photo[src]:not([src="/images/about-us-image"])+div {
+    #about-page-photo[src]:not([src=""])+div {
       display: none !important;
     }
   </style>
@@ -534,149 +538,48 @@
       </div>
     </section>
 
-    <!-- Story + Right-Hand Photo Slot -->
+    <!-- Story with Right-Floated Photo Card -->
     <section style="padding: 44px 0 64px;">
       <div class="l-wrap">
         <div
-          style="display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 32px; align-items: start;"
-          class="about-split-grid">
+          style="background: #ffffff; border: 1.5px solid #cfd5df; border-radius: 20px; padding: 36px; line-height: 1.7; overflow: hidden;">
 
-          <!-- Left Column: Editorial Story -->
-          <div style="display: flex; flex-direction: column; gap: 24px;">
-            <article
-              style="background: #ffffff; border: 1.5px solid #cfd5df; border-radius: 20px; padding: 32px; line-height: 1.65;">
-              <h2 style="font-size: 22px; font-weight: 800; color: #363732; margin: 0 0 12px;">
-                Founded on Over Three Decades in Automotive
-              </h2>
-              <p style="font-size: 15.5px; color: #4b4c46; margin: 0 0 14px;">
-                The business was founded by David Robertson, whose career in the UK motor industry spans more than three
-                decades. Having worked in automotive since 1989, David has gained extensive experience across every
-                major
-                area of the industry, providing a unique perspective that directly benefits Leasio customers.
-              </p>
-              <p style="font-size: 15.5px; color: #4b4c46; margin: 0 0 12px;">
-                Throughout his career, David has held senior positions within:
-              </p>
-              <ul
-                style="margin: 0 0 16px; padding-left: 20px; color: #363732; font-weight: 600; font-size: 15px; display: grid; gap: 6px;">
-                <li>Vehicle dealerships</li>
-                <li>Fleet management companies</li>
-                <li>Vehicle manufacturers (OEMs)</li>
-                <li>Leasing and automotive finance organisations</li>
-              </ul>
-              <p style="font-size: 15.5px; color: #4b4c46; margin: 0 0 14px;">
-                Most recently, David operated at Senior Director level within one of the UK&rsquo;s Top 10 leasing
-                companies, working closely with major manufacturers, finance providers, corporate fleets and broker
-                networks across the country.
-              </p>
-              <p style="font-size: 15.5px; color: #4b4c46; margin: 0;">
-                This breadth of experience means Leasio understands the vehicle market from every angle. We know how
-                manufacturers structure their programmes, how funders assess risk, how leasing companies operate, and
-                most
-                importantly, how to secure the right solution for our customers.
-              </p>
-            </article>
-
-            <article
-              style="background: #ffffff; border: 1.5px solid #cfd5df; border-radius: 20px; padding: 32px; line-height: 1.65;">
-              <h2 style="font-size: 22px; font-weight: 800; color: #363732; margin: 0 0 12px;">
-                Big Company Expertise. Personal Service.
-              </h2>
-              <p style="font-size: 15.5px; color: #4b4c46; margin: 0 0 14px;">
-                The leasing industry has become increasingly automated, and while technology has its place, we believe
-                customers still value honest advice, expert guidance and a real person at the end of the phone.
-              </p>
-              <p style="font-size: 15.5px; color: #4b4c46; margin: 0 0 14px;">
-                Leasio combines corporate-level expertise with the personal touch of an independent business. We are
-                large
-                enough to understand the complexities of the modern automotive and leasing landscape, yet small enough
-                to
-                genuinely care about every customer and every vehicle we supply.
-              </p>
-              <p style="font-size: 15.5px; color: #4b4c46; margin: 0;">
-                Whether you&rsquo;re a private individual looking for your next car, a business operating a growing
-                fleet, or an organisation seeking strategic vehicle funding advice, you&rsquo;ll receive a professional,
-                responsive and tailored service from people who understand the industry inside out.
-              </p>
-            </article>
-
-            <article
-              style="background: #ffffff; border: 1.5px solid #cfd5df; border-radius: 20px; padding: 32px; line-height: 1.65;">
-              <h2 style="font-size: 22px; font-weight: 800; color: #363732; margin: 0 0 14px;">
-                Our Promise
-              </h2>
-              <p style="font-size: 15.5px; color: #4b4c46; margin: 0 0 14px;">
-                When you work with Leasio, you can expect:
-              </p>
-              <ul
-                style="list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 10px; font-size: 15px; color: #363732; font-weight: 600;">
-                <li style="display: flex; align-items: center; gap: 10px;">
-                  <span style="color: #00859b; font-weight: 800;">&#10003;</span>
-                  <span>Honest, straightforward advice</span>
-                </li>
-                <li style="display: flex; align-items: center; gap: 10px;">
-                  <span style="color: #00859b; font-weight: 800;">&#10003;</span>
-                  <span>Competitive and carefully selected leasing solutions</span>
-                </li>
-                <li style="display: flex; align-items: center; gap: 10px;">
-                  <span style="color: #00859b; font-weight: 800;">&#10003;</span>
-                  <span>Industry expertise built over 35+ years</span>
-                </li>
-                <li style="display: flex; align-items: center; gap: 10px;">
-                  <span style="color: #00859b; font-weight: 800;">&#10003;</span>
-                  <span>Personal service from experienced professionals</span>
-                </li>
-                <li style="display: flex; align-items: center; gap: 10px;">
-                  <span style="color: #00859b; font-weight: 800;">&#10003;</span>
-                  <span>A commitment to doing what&rsquo;s right for our customers</span>
-                </li>
-              </ul>
-              <p style="font-size: 15.5px; color: #4b4c46; margin: 0 0 12px;">
-                We are proud of our experience, but we are equally proud of the relationships we build. Our goal is
-                simple: to make vehicle leasing easier, more transparent and more enjoyable for every customer.
-              </p>
-              <p style="font-size: 15.5px; font-weight: 700; color: #00859b; margin: 0;">
-                Leasio &mdash; Experience Matters. Service Matters More.
-              </p>
-            </article>
-          </div>
-
-          <!-- Right Column: Picture Frame -->
-          <aside class="about-photo-aside" style="position: sticky; top: 102px;">
-            <div style="background: #ffffff; border: 1.5px solid #cfd5df; border-radius: 20px; padding: 18px;">
+          <!-- Right-Floated Picture Card (text wraps underneath automatically) -->
+          <aside class="about-photo-float">
+            <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 14px;">
               <div
-                style="width: 100%; aspect-ratio: 4 / 3; background-color: #f0f9fa; border: 1.5px dashed #7fc1cc; border-radius: 14px; overflow: hidden; display: flex; align-items: center; justify-content: center; position: relative;">
+                style="width: 100%; aspect-ratio: 4 / 3; background-color: #f0f9fa; border: 1.5px dashed #7fc1cc; border-radius: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center; position: relative;">
                 <img id="about-page-photo" src="/images/about-us-image" alt="David Robertson and Leasio vehicle leasing"
                   style="display: none; width: 100%; height: 100%; object-fit: cover;">
-                <div style="text-align: center; padding: 24px; color: #00859b;">
+                <div style="text-align: center; padding: 20px; color: #00859b;">
                   <p
-                    style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin: 0 0 6px;">
+                    style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin: 0 0 6px;">
                     Photo Slot
                   </p>
-                  <p style="font-size: 13.5px; color: #5c5d56; margin: 0;">
+                  <p style="font-size: 13px; color: #5c5d56; margin: 0;">
                     Add your image path to <code>#about-page-photo</code> to display it here.
                   </p>
                 </div>
               </div>
 
-              <div style="padding: 16px 6px 4px;">
+              <div style="padding: 14px 4px 2px;">
                 <p
                   style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: #00859b; margin: 0 0 4px;">
                   Since 1989
                 </p>
-                <p style="font-size: 16px; font-weight: 700; color: #363732; margin: 0 0 8px;">
+                <p style="font-size: 15.5px; font-weight: 700; color: #363732; margin: 0 0 6px;">
                   35+ Years of UK Motor &amp; Leasing Experience
                 </p>
-                <p style="font-size: 14px; color: #5c5d56; margin: 0 0 18px; line-height: 1.55;">
+                <p style="font-size: 13.5px; color: #5c5d56; margin: 0 0 14px; line-height: 1.5;">
                   Personal and business contract hire backed by direct industry knowledge.
                 </p>
-                <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                <div style="display: flex; flex-wrap: wrap; gap: 8px;">
                   <a href="/search.html" class="l-btn l-btn-pri"
-                    style="min-height: 42px; font-size: 14px; padding: 0 20px;">
+                    style="min-height: 40px; font-size: 13.5px; padding: 0 18px;">
                     Search deals &rarr;
                   </a>
                   <a href="/main.html" class="l-btn"
-                    style="min-height: 42px; font-size: 14px; padding: 0 18px; background: #ffffff; color: #00859b; border-color: #00859b;">
+                    style="min-height: 40px; font-size: 13.5px; padding: 0 16px; background: #ffffff; color: #00859b; border-color: #00859b;">
                     Back to Home
                   </a>
                 </div>
@@ -684,8 +587,125 @@
             </div>
           </aside>
 
+          <!-- Editorial Copy (flows beside the photo card, then wraps full-width underneath) -->
+          <h2 style="font-size: 22px; font-weight: 800; color: #363732; margin: 0 0 12px;">
+            Founded on Over Three Decades in Automotive
+          </h2>
+          <p style="font-size: 15.5px; color: #4b4c46; margin: 0 0 14px;">
+            The business was founded by David Robertson, whose career in the UK motor industry spans more than three
+            decades. Having worked in automotive since 1989, David has gained extensive experience across every major
+            area of the industry, providing a unique perspective that directly benefits Leasio customers.
+          </p>
+          <p style="font-size: 15.5px; color: #4b4c46; margin: 0 0 10px;">
+            Throughout his career, David has held senior positions within:
+          </p>
+          <ul
+            style="margin: 0 0 16px; padding-left: 20px; color: #363732; font-weight: 600; font-size: 15px; line-height: 1.8;">
+            <li>Vehicle dealerships</li>
+            <li>Fleet management companies</li>
+            <li>Vehicle manufacturers (OEMs)</li>
+            <li>Leasing and automotive finance organisations</li>
+          </ul>
+          <p style="font-size: 15.5px; color: #4b4c46; margin: 0 0 14px;">
+            Most recently, David operated at Senior Director level within one of the UK&rsquo;s Top 10 leasing
+            companies, working closely with major manufacturers, finance providers, corporate fleets and broker
+            networks across the country.
+          </p>
+          <p style="font-size: 15.5px; color: #4b4c46; margin: 0 0 28px;">
+            This breadth of experience means Leasio understands the vehicle market from every angle. We know how
+            manufacturers structure their programmes, how funders assess risk, how leasing companies operate, and most
+            importantly, how to secure the right solution for our customers.
+          </p>
+
+          <hr style="border: none; border-top: 1px solid #eef2f6; margin: 0 0 26px;">
+
+          <h2 style="font-size: 22px; font-weight: 800; color: #363732; margin: 0 0 12px;">
+            Big Company Expertise. Personal Service.
+          </h2>
+          <p style="font-size: 15.5px; color: #4b4c46; margin: 0 0 14px;">
+            The leasing industry has become increasingly automated, and while technology has its place, we believe
+            customers still value honest advice, expert guidance and a real person at the end of the phone.
+          </p>
+          <p style="font-size: 15.5px; color: #4b4c46; margin: 0 0 14px;">
+            Leasio combines corporate-level expertise with the personal touch of an independent business. We are large
+            enough to understand the complexities of the modern automotive and leasing landscape, yet small enough to
+            genuinely care about every customer and every vehicle we supply.
+          </p>
+          <p style="font-size: 15.5px; color: #4b4c46; margin: 0 0 28px;">
+            Whether you&rsquo;re a private individual looking for your next car, a business operating a growing fleet,
+            or an organisation seeking strategic vehicle funding advice, you&rsquo;ll receive a professional, responsive
+            and tailored service from people who understand the industry inside out.
+          </p>
+
+          <hr style="border: none; border-top: 1px solid #eef2f6; margin: 0 0 26px;">
+
+          <h2 style="font-size: 22px; font-weight: 800; color: #363732; margin: 0 0 12px;">
+            Our Promise
+          </h2>
+          <p style="font-size: 15.5px; color: #4b4c46; margin: 0 0 14px;">
+            When you work with Leasio, you can expect:
+          </p>
+          <ul
+            style="list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 10px; font-size: 15px; color: #363732; font-weight: 600;">
+            <li style="display: flex; align-items: center; gap: 10px;">
+              <span style="color: #00859b; font-weight: 800;">&#10003;</span>
+              <span>Honest, straightforward advice</span>
+            </li>
+            <li style="display: flex; align-items: center; gap: 10px;">
+              <span style="color: #00859b; font-weight: 800;">&#10003;</span>
+              <span>Competitive and carefully selected leasing solutions</span>
+            </li>
+            <li style="display: flex; align-items: center; gap: 10px;">
+              <span style="color: #00859b; font-weight: 800;">&#10003;</span>
+              <span>Industry expertise built over 35+ years</span>
+            </li>
+            <li style="display: flex; align-items: center; gap: 10px;">
+              <span style="color: #00859b; font-weight: 800;">&#10003;</span>
+              <span>Personal service from experienced professionals</span>
+            </li>
+            <li style="display: flex; align-items: center; gap: 10px;">
+              <span style="color: #00859b; font-weight: 800;">&#10003;</span>
+              <span>A commitment to doing what&rsquo;s right for our customers</span>
+            </li>
+          </ul>
+          <p style="font-size: 15.5px; color: #4b4c46; margin: 0 0 12px;">
+            We are proud of our experience, but we are equally proud of the relationships we build. Our goal is simple:
+            to make vehicle leasing easier, more transparent and more enjoyable for every customer.
+          </p>
+          <p style="font-size: 16px; font-weight: 700; color: #00859b; margin: 0;">
+            Leasio &mdash; Experience Matters. Service Matters More.
+          </p>
+
         </div>
       </div>
+    </section>
+
+        <div style="padding: 16px 6px 4px;">
+          <p
+            style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: #00859b; margin: 0 0 4px;">
+            Since 1989
+          </p>
+          <p style="font-size: 16px; font-weight: 700; color: #363732; margin: 0 0 8px;">
+            35+ Years of UK Motor &amp; Leasing Experience
+          </p>
+          <p style="font-size: 14px; color: #5c5d56; margin: 0 0 18px; line-height: 1.55;">
+            Personal and business contract hire backed by direct industry knowledge.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <a href="/search.html" class="l-btn l-btn-pri" style="min-height: 42px; font-size: 14px; padding: 0 20px;">
+              Search deals &rarr;
+            </a>
+            <a href="/main.html" class="l-btn"
+              style="min-height: 42px; font-size: 14px; padding: 0 18px; background: #ffffff; color: #00859b; border-color: #00859b;">
+              Back to Home
+            </a>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    </div>
+    </div>
     </section>
   </main>
 
