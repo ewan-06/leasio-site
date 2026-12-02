@@ -256,7 +256,6 @@
     .order-options-heading {
       font-size: 10px;
       font-weight: 700;
-      text-transform: uppercase;
       letter-spacing: 0.14em;
       color: #00859b;
       margin: 0 0 8px;
@@ -358,7 +357,6 @@
       font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 12px;
       font-weight: 700;
-      text-transform: uppercase;
       letter-spacing: 0.08em;
       color: #5c5d56;
       margin-bottom: 7px;
@@ -841,7 +839,7 @@
     <div class="order-breadcrumb-strip">
       <div class="l-wrap order-breadcrumb-inner">
         <nav aria-label="Breadcrumb"
-          style="display: flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #64748b;">
+          style="display: flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: 0.08em; color: #64748b;">
           <a style="color: inherit; text-decoration: none;" href="/main.html">Home</a>
           <span>&rsaquo;</span>
           <a id="order-crumb-type" style="color: inherit; text-decoration: none;" href="/search.html">Cars</a>
@@ -876,7 +874,7 @@
         <!-- LEFT COLUMN: Embedded HubSpot Order Form + Step 2 Payment -->
         <section class="order-card shadow-sm" style="padding: 32px;">
           <span id="order-step-badge"
-            style="display: inline-block; background: #f0f9fa; color: #00859b; border: 1px solid #d4edf1; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; margin-bottom: 12px;">
+            style="display: inline-block; background: #f0f9fa; color: #00859b; border: 1px solid #d4edf1; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; padding: 5px 12px; border-radius: 999px; margin-bottom: 12px;">
             Step 1 of 2 &bull; Your Details
           </span>
           <h1 id="order-step-heading"
@@ -903,7 +901,7 @@
               style="background: #f0f9fa; border: 1.5px solid #d4edf1; border-radius: 14px; padding: 16px 20px; margin-bottom: 22px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
               <div>
                 <p
-                  style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #00859b; margin: 0 0 2px;">
+                  style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #00859b; margin: 0 0 2px;">
                   Details Saved
                 </p>
                 <p id="payment-customer-summary" style="font-size: 14px; color: #363732; margin: 0; font-weight: 600;">
@@ -918,12 +916,12 @@
 
             <div id="payment-widget-container"
               style="border: 1.5px solid #cfd5df; border-radius: 16px; padding: 24px; background: #ffffff;">
-              <h2 style="font-size: 19px; font-weight: 700; color: #363732; margin: 0 0 6px;">Order Fee (£350)
+              <h2 style="font-size: 19px; font-weight: 700; color: #363732; margin: 0 0 6px;">Order Processing Fee (£350)
               </h2>
               <p style="font-size: 14px; color: #5c5d56; margin: 0 0 18px; line-height: 1.55;">
-                Pay the £350 order fee today for <strong id="payment-vehicle-label">your selected
-                  vehicle</strong> (<strong id="payment-price-label">-</strong>) via Stripe Checkout. Your monthly and
-                initial rental figures are recorded for your finance quote.
+                Pay the £350 order processing fee today for <strong id="payment-vehicle-label">your selected
+                  vehicle</strong> (<strong id="payment-price-label">-</strong>) via Stripe Checkout. Your selection is being
+                  processed and your details are being sent to a finance provider to ensure you get the best deal available.
               </p>
 
               <div
@@ -938,7 +936,7 @@
                 </div>
                 <div
                   style="display: flex; justify-content: space-between; padding-top: 10px; border-top: 1px solid #e2e8f0; font-size: 16px;">
-                  <strong>Order Fee Due Today</strong>
+                  <strong>Order Processing Fee Due Today</strong>
                   <strong id="payment-total-due" style="color: #00859b;">£350.00</strong>
                 </div>
               </div>
@@ -956,7 +954,7 @@
         <!-- RIGHT COLUMN: Compact Sticky Order Summary Box -->
         <aside class="order-card order-summary-box shadow-sm">
           <p
-            style="font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #00859b; margin: 0 0 12px;">
+            style="font-size: 10px; font-weight: 700; letter-spacing: 0.16em; color: #00859b; margin: 0 0 12px;">
             Your Selected Vehicle
           </p>
 
@@ -986,7 +984,7 @@
 
           <div class="order-price-box">
             <p
-              style="font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #00859b; margin: 0 0 4px;">
+              style="font-size: 10px; font-weight: 700; letter-spacing: 0.14em; color: #00859b; margin: 0 0 4px;">
               Monthly Rental
             </p>
             <p id="order-price" style="font-size: 24px; font-weight: 800; color: #00859b; margin: 0;">-</p>
@@ -1282,7 +1280,7 @@
         const subtext = document.getElementById('order-step-subtext');
         if (badge) badge.innerHTML = 'Step 2 of 2 &bull; Payment';
         if (heading) heading.textContent = 'Payment Details';
-        if (subtext) subtext.textContent = 'Your order details have been saved. Complete your initial rental payment below to finalise your lease order.';
+        if (subtext) subtext.textContent = 'Your order details have been saved. Complete the order processing payment below to finalise your lease order.';
 
         const custSummary = document.getElementById('payment-customer-summary');
         if (custSummary && (finalFirst || finalEmail)) {
