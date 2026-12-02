@@ -535,7 +535,6 @@
       transform: scale(0.99);
     }
 
-    /* Fix text highlight colour globally and inside form inputs */
     ::selection,
     input::selection,
     textarea::selection,
@@ -1060,22 +1059,31 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const p = new URLSearchParams(window.location.search);
-      const cap = (p.get('cap_code') || '').trim();
-      const vehicleType = (p.get('type') || 'car').toLowerCase();
-      const isVans = ['van', 'vans'].includes(vehicleType);
+      const stripeStatus = p.get('payment');
 
-      const setText = (id, key, fallback = '-') => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = p.get(key) || fallback;
-      };
+      // Restore saved order details when returning from Stripe Checkout
+      let savedOrder = {};
+      if (stripeStatus === 'success' || stripeStatus === 'cancelled') {
+        try {
+          savedOrder = JSON.parse(localStorage.getItem('leasio_last_order') || '{}');
+        } catch (_) {
+          savedOrder = {};
+        }
+      }
 
       const getParam = (...keys) => {
         for (const k of keys) {
-          const v = p.get(k);
-          if (v && v.trim()) return v.trim();
+          const urlVal = p.get(k);
+          if (urlVal && urlVal.trim()) return urlVal.trim();
+          const savedVal = savedOrder[k];
+          if (savedVal && String(savedVal).trim()) return String(savedVal).trim();
         }
         return '';
       };
+
+      const cap = getParam('cap_code');
+      const vehicleType = (getParam('type') || 'car').toLowerCase();
+      const isVans = ['van', 'vans'].includes(vehicleType);
 
       const rawTerm = getParam('term', 'lease_term').replace(/[^0-9]/g, '');
       const rawMileage = getParam('mileage', 'annual_mileage').replace(/[^0-9]/g, '');
@@ -1089,6 +1097,10 @@
         if (el) el.textContent = text;
       };
 
+      const setText = (id, key, fallback = '-') => {
+        setElText(id, getParam(key) || fallback);
+      };
+
       setElText('order-vehicle-name', getParam('vehicle_name') || 'No vehicle selected');
       setElText('order-cap-code', cap || '-');
       setElText('order-type', customerType);
@@ -1097,19 +1109,19 @@
       setElText('order-initial', rawInitial ? `${rawInitial} months` : '-');
       setElText('order-price', rawMonthly ? `£${rawMonthly} ${isBizOrder ? '+VAT' : 'inc VAT'}` : 'POA');
 
-      // Populate future options if passed in URL (ready to connect up later)
+      // Populate future options if passed in URL or restored from storage
       setText('order-opt-colour', 'colour', 'Standard');
       setText('order-opt-maintenance', 'maintenance', 'Not included');
       setText('order-opt-extras', 'extras', 'None selected');
 
-      // Populate vehicle image if image URL is passed in URL later
-      const imgUrl = (p.get('image') || '').trim();
+      // Populate vehicle image if image URL is passed
+      const imgUrl = getParam('image');
       if (imgUrl) {
         const imgEl = document.getElementById('order-vehicle-img');
         const placeholderEl = document.getElementById('order-vehicle-img-placeholder');
         if (imgEl) {
           imgEl.src = imgUrl;
-          imgEl.alt = p.get('vehicle_name') || 'Selected vehicle';
+          imgEl.alt = getParam('vehicle_name') || 'Selected vehicle';
           imgEl.style.display = 'block';
           if (placeholderEl) placeholderEl.style.display = 'none';
         }
@@ -1127,9 +1139,9 @@
         const editLink = document.getElementById('edit-deal-link');
         if (backLink) backLink.href = backUrl;
         if (editLink) editLink.href = backUrl;
-        const vName = p.get('vehicle_name');
+        const vName = getParam('vehicle_name');
         if (vName) document.title = `Order ${vName} | Leasio`;
-      } else {
+      } else if (stripeStatus !== 'success') {
         const banner = document.getElementById('missing-vehicle-banner');
         if (banner) {
           banner.classList.remove('hidden');
@@ -1144,6 +1156,31 @@
         if (paymentStepRevealed) return;
         paymentStepRevealed = true;
 
+        const finalFirst = submittedFirst || getParam('firstname');
+        const finalEmail = submittedEmail || getParam('email');
+
+        // Persist order details so Stripe return (?payment=success / ?payment=cancelled) keeps them
+        if (cap || rawMonthly) {
+          try {
+            localStorage.setItem('leasio_last_order', JSON.stringify({
+              cap_code: cap,
+              vehicle_name: getParam('vehicle_name'),
+              type: vehicleType,
+              customer_type: customerType,
+              term: rawTerm,
+              mileage: rawMileage,
+              initial: rawInitial,
+              monthly: rawMonthly,
+              colour: getParam('colour'),
+              maintenance: getParam('maintenance'),
+              extras: getParam('extras'),
+              image: imgUrl,
+              firstname: finalFirst,
+              email: finalEmail
+            }));
+          } catch (_) { }
+        }
+
         if (hsContainer) hsContainer.style.display = 'none';
 
         const paymentStep = document.getElementById('order-payment-step');
@@ -1157,8 +1194,8 @@
         if (subtext) subtext.textContent = 'Your order details have been saved. Complete your initial rental payment below to finalise your lease order.';
 
         const custSummary = document.getElementById('payment-customer-summary');
-        if (custSummary && (submittedFirst || submittedEmail)) {
-          custSummary.textContent = `Order registered for ${submittedFirst || 'Customer'}${submittedEmail ? ` (${submittedEmail})` : ''}.`;
+        if (custSummary && (finalFirst || finalEmail)) {
+          custSummary.textContent = `Order registered for ${finalFirst || 'Customer'}${finalEmail ? ` (${finalEmail})` : ''}.`;
         }
 
         const vLabel = document.getElementById('payment-vehicle-label');
@@ -1171,7 +1208,7 @@
         if (typeof window.initLeasioPayment === 'function') {
           window.initLeasioPayment({
             capCode: cap,
-            email: submittedEmail || getParam('email') || '',
+            email: finalEmail || '',
             monthly: rawMonthly,
             initialMonths: rawInitial,
             isBusiness: isBizOrder
@@ -1180,12 +1217,51 @@
       }
 
       // If returning from Stripe Checkout (?payment=success or ?payment=cancelled), show Step 2 immediately
-      const stripeStatus = p.get('payment');
       if (stripeStatus === 'success' || stripeStatus === 'cancelled') {
         revealPaymentStep(getParam('firstname'), getParam('email'));
+
         if (stripeStatus === 'success') {
+          const badge = document.getElementById('order-step-badge');
+          const heading = document.getElementById('order-step-heading');
+          const subtext = document.getElementById('order-step-subtext');
+          if (badge) {
+            badge.innerHTML = '&#10003; Order Confirmed';
+            badge.style.background = '#ecfdf5';
+            badge.style.color = '#059669';
+            badge.style.borderColor = '#a7f3d0';
+          }
+          if (heading) heading.textContent = 'Thank You for Your Order';
+          if (subtext) subtext.textContent = 'Your initial rental payment has been received. Our team will review your order and be in touch shortly with your next steps.';
+
+          // Hide the "Step 1 Complete — proceed with payment below" banner
+          const step1Banner = document.querySelector('#order-payment-step > div:first-child');
+          if (step1Banner) step1Banner.style.display = 'none';
+
+          // Update inner payment box into a receipt summary
+          const widget = document.getElementById('payment-widget-container');
+          if (widget) {
+            const widgetHeading = widget.querySelector('h2');
+            const widgetIntro = widget.querySelector('h2 + p');
+            if (widgetHeading) widgetHeading.textContent = 'Payment Summary';
+            if (widgetIntro) {
+              const vName = getParam('vehicle_name') || 'your selected vehicle';
+              widgetIntro.textContent = `Your initial rental payment for ${vName} has been completed via Stripe.`;
+            }
+
+            const totalRowLabel = document.getElementById('payment-total-due')?.previousElementSibling;
+            if (totalRowLabel) totalRowLabel.textContent = 'Total Initial Payment Paid';
+          }
+
+          // Replace Stripe Pay button with a Return to Home button
           const payBtn = document.getElementById('stripe-pay-btn');
-          if (payBtn) payBtn.style.display = 'none';
+          if (payBtn) {
+            const homeLink = document.createElement('a');
+            homeLink.href = '/main.html';
+            homeLink.className = 'l-btn l-btn-pri';
+            homeLink.style.cssText = 'width: 100%; box-sizing: border-box;';
+            homeLink.textContent = 'Return to Home';
+            payBtn.replaceWith(homeLink);
+          }
         }
       } else {
         // Backup global listener for HubSpot form submission
