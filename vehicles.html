@@ -1206,30 +1206,40 @@
             const make = (document.getElementById('dyn-make')?.innerText || '').trim();
             const model = (document.getElementById('dyn-model')?.innerText || '').trim();
             const derivative = (document.getElementById('dyn-derivative')?.innerText || '').trim();
+            const vehicleName = `${make} ${model} ${derivative}`.trim();
 
-            const params = new URLSearchParams({
+            let user = null;
+            try {
+              user = JSON.parse(localStorage.getItem('leasio_user') || 'null');
+            } catch (_) {
+              user = null;
+            }
+
+            const orderPayload = {
               cap_code: capCode,
-              vehicle_name: `${make} ${model} ${derivative}`.trim(),
+              vehicle_name: vehicleName,
               term: String(window.leaseState.term),
               mileage: String(window.leaseState.mileage),
               initial: String(window.leaseState.initial),
               monthly: monthlyPrice === 'POA' ? '' : monthlyPrice,
               customer_type: isBusiness ? 'Business' : 'Personal',
-              type: isVans ? 'vans' : 'car'
-            });
+              type: isVans ? 'vans' : 'car',
+              colour: 'Standard',
+              maintenance: 'Not included',
+              extras: 'None selected',
+              image: '',
+              firstname: user?.first_name || '',
+              lastname: user?.last_name || '',
+              email: user?.email || '',
+              phone: user?.phone || ''
+            };
 
-            // Optional: pre-fill visible HubSpot contact fields if user is signed in
             try {
-              const user = JSON.parse(localStorage.getItem('leasio_user') || 'null');
-              if (user) {
-                if (user.first_name) params.set('firstname', user.first_name);
-                if (user.last_name) params.set('lastname', user.last_name);
-                if (user.email) params.set('email', user.email);
-                if (user.phone) params.set('phone', user.phone);
-              }
+              localStorage.setItem('leasio_last_order', JSON.stringify(orderPayload));
             } catch (_) { }
 
-            window.location.href = `/order?${params.toString()}`;
+            // Clean /order redirect using localStorage; swap to `/order?${new URLSearchParams(orderPayload).toString()}` if you also want URL params
+            window.location.href = '/order';
           });
         }
 

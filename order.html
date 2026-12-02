@@ -1061,16 +1061,15 @@
       const p = new URLSearchParams(window.location.search);
       const stripeStatus = p.get('payment');
 
-      // Restore saved order details when returning from Stripe Checkout
+      // 1. Always load any saved order from localStorage
       let savedOrder = {};
-      if (stripeStatus === 'success' || stripeStatus === 'cancelled') {
-        try {
-          savedOrder = JSON.parse(localStorage.getItem('leasio_last_order') || '{}');
-        } catch (_) {
-          savedOrder = {};
-        }
+      try {
+        savedOrder = JSON.parse(localStorage.getItem('leasio_last_order') || '{}');
+      } catch (_) {
+        savedOrder = {};
       }
 
+      // 2. URL params override localStorage if present, otherwise fall back to localStorage
       const getParam = (...keys) => {
         for (const k of keys) {
           const urlVal = p.get(k);
@@ -1084,13 +1083,45 @@
       const cap = getParam('cap_code');
       const vehicleType = (getParam('type') || 'car').toLowerCase();
       const isVans = ['van', 'vans'].includes(vehicleType);
-
       const rawTerm = getParam('term', 'lease_term').replace(/[^0-9]/g, '');
       const rawMileage = getParam('mileage', 'annual_mileage').replace(/[^0-9]/g, '');
       const rawInitial = getParam('initial', 'initial_rental_months').replace(/[^0-9]/g, '');
       const rawMonthly = getParam('monthly', 'monthly_price').replace(/[^0-9.]/g, '');
       const customerType = getParam('customer_type') || 'Personal';
       const isBizOrder = customerType.toLowerCase() === 'business';
+      const imgUrl = getParam('image');
+
+      // 3. Persist the active order to localStorage immediately on load
+      if (cap || rawMonthly) {
+        try {
+          localStorage.setItem('leasio_last_order', JSON.stringify({
+            cap_code: cap,
+            vehicle_name: getParam('vehicle_name'),
+            type: vehicleType,
+            customer_type: customerType,
+            term: rawTerm,
+            mileage: rawMileage,
+            initial: rawInitial,
+            monthly: rawMonthly,
+            colour: getParam('colour') || 'Standard',
+            maintenance: getParam('maintenance') || 'Not included',
+            extras: getParam('extras') || 'None selected',
+            image: imgUrl,
+            firstname: getParam('firstname'),
+            lastname: getParam('lastname'),
+            email: getParam('email'),
+            phone: getParam('phone')
+          }));
+        } catch (_) { }
+      }
+
+      // 4. Clean the address bar (keeps ?payment=success / ?payment=cancelled if present)
+      if (window.location.search) {
+        const cleanUrl = stripeStatus
+          ? `${window.location.pathname}?payment=${encodeURIComponent(stripeStatus)}`
+          : window.location.pathname;
+        window.history.replaceState({}, '', cleanUrl);
+      }
 
       const setElText = (id, text) => {
         const el = document.getElementById(id);
@@ -1115,7 +1146,6 @@
       setText('order-opt-extras', 'extras', 'None selected');
 
       // Populate vehicle image if image URL is passed
-      const imgUrl = getParam('image');
       if (imgUrl) {
         const imgEl = document.getElementById('order-vehicle-img');
         const placeholderEl = document.getElementById('order-vehicle-img-placeholder');
@@ -1152,6 +1182,65 @@
       const hsContainer = document.getElementById('hubspot-order-form-container');
       let paymentStepRevealed = false;
 
+      async function recordOrderAndHubSpot({ capCode, email, firstName, lastName, phone, address, monthly, initialMonths, isBusiness }) {
+        let currentOrder = {};
+        try {
+          currentOrder = JSON.parse(localStorage.getItem('leasio_last_order') || '{}');
+        } catch (_) {
+          currentOrder = {};
+        }
+
+        if (currentOrder.order_number) {
+          return currentOrder.order_number;
+        }
+
+        const monthlyNum = parseFloat(monthly) || 0;
+        const monthsNum = parseInt(initialMonths, 10) || 1;
+        const totalInitial = Number((monthlyNum * monthsNum).toFixed(2));
+        const vehicleName = document.getElementById('order-vehicle-name')?.textContent?.trim() || currentOrder.vehicle_name || '';
+        const termNum = parseInt(currentOrder.term || (document.getElementById('order-term')?.textContent || '').replace(/[^0-9]/g, ''), 10) || null;
+        const mileageNum = parseInt(currentOrder.mileage || (document.getElementById('order-mileage')?.textContent || '').replace(/[^0-9]/g, ''), 10) || null;
+
+        try {
+          const res = await fetch('https://leasio-api.onrender.com/api/orders', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              cap_code: capCode || currentOrder.cap_code || '',
+              vehicle_name: vehicleName,
+              vehicle_type: currentOrder.type || vehicleType || 'car',
+              customer_type: isBusiness ? 'Business' : 'Personal',
+              term: termNum,
+              mileage: mileageNum,
+              initial_months: monthsNum,
+              monthly_price_gbp: monthlyNum,
+              total_initial_gbp: totalInitial,
+              vat_status: isBusiness ? '+VAT' : 'inc VAT',
+              colour: currentOrder.colour || 'Standard',
+              maintenance: currentOrder.maintenance || 'Not included',
+              extras: currentOrder.extras || 'None selected',
+              first_name: firstName || currentOrder.firstname || '',
+              last_name: lastName || currentOrder.lastname || '',
+              email: email || currentOrder.email || '',
+              phone: phone || currentOrder.phone || '',
+              address: address || currentOrder.address || ''
+            })
+          });
+
+          const data = await res.json();
+          if (res.ok && data.order_number) {
+            currentOrder.order_number = data.order_number;
+            try {
+              localStorage.setItem('leasio_last_order', JSON.stringify(currentOrder));
+            } catch (_) { }
+            return data.order_number;
+          }
+        } catch (err) {
+          console.error('Failed to record order:', err);
+        }
+        return null;
+      }
+
       function revealPaymentStep(submittedFirst, submittedEmail) {
         if (paymentStepRevealed) return;
         paymentStepRevealed = true;
@@ -1159,7 +1248,6 @@
         const finalFirst = submittedFirst || getParam('firstname');
         const finalEmail = submittedEmail || getParam('email');
 
-        // Persist order details so Stripe return (?payment=success / ?payment=cancelled) keeps them
         if (cap || rawMonthly) {
           try {
             localStorage.setItem('leasio_last_order', JSON.stringify({
@@ -1214,6 +1302,18 @@
             isBusiness: isBizOrder
           });
         }
+
+        recordOrderAndHubSpot({
+          capCode: cap,
+          email: finalEmail || '',
+          firstName: finalFirst || '',
+          lastName: getParam('lastname'),
+          phone: getParam('phone'),
+          address: getParam('address'),
+          monthly: rawMonthly,
+          initialMonths: rawInitial,
+          isBusiness: isBizOrder
+        });
       }
 
       // If returning from Stripe Checkout (?payment=success or ?payment=cancelled), show Step 2 immediately
@@ -1221,23 +1321,30 @@
         revealPaymentStep(getParam('firstname'), getParam('email'));
 
         if (stripeStatus === 'success') {
-          const badge = document.getElementById('order-step-badge');
-          const heading = document.getElementById('order-step-heading');
-          const subtext = document.getElementById('order-step-subtext');
-          if (badge) {
-            badge.innerHTML = '&#10003; Order Confirmed';
-            badge.style.background = '#ecfdf5';
-            badge.style.color = '#059669';
-            badge.style.borderColor = '#a7f3d0';
-          }
-          if (heading) heading.textContent = 'Thank You for Your Order';
-          if (subtext) subtext.textContent = 'Your initial rental payment has been received. Our team will review your order and be in touch shortly with your next steps.';
+          let orderRef = '';
+          try {
+            orderRef = JSON.parse(localStorage.getItem('leasio_last_order') || '{}').order_number || '';
+          } catch (_) { }
 
-          // Hide the "Step 1 Complete — proceed with payment below" banner
+          const successBadge = document.getElementById('order-step-badge');
+          const successHeading = document.getElementById('order-step-heading');
+          const successSubtext = document.getElementById('order-step-subtext');
+          if (successBadge) {
+            successBadge.innerHTML = '&#10003; Order Confirmed';
+            successBadge.style.background = '#ecfdf5';
+            successBadge.style.color = '#059669';
+            successBadge.style.borderColor = '#a7f3d0';
+          }
+          if (successHeading) successHeading.textContent = 'Thank You for Your Order';
+          if (successSubtext) {
+            successSubtext.textContent = orderRef
+              ? `Order ${orderRef}: your initial rental payment has been received. Our team will review your order and be in touch shortly with your next steps.`
+              : 'Your initial rental payment has been received. Our team will review your order and be in touch shortly with your next steps.';
+          }
+
           const step1Banner = document.querySelector('#order-payment-step > div:first-child');
           if (step1Banner) step1Banner.style.display = 'none';
 
-          // Update inner payment box into a receipt summary
           const widget = document.getElementById('payment-widget-container');
           if (widget) {
             const widgetHeading = widget.querySelector('h2');
@@ -1252,7 +1359,6 @@
             if (totalRowLabel) totalRowLabel.textContent = 'Total Initial Payment Paid';
           }
 
-          // Replace Stripe Pay button with a Return to Home button
           const payBtn = document.getElementById('stripe-pay-btn');
           if (payBtn) {
             const homeLink = document.createElement('a');
@@ -1363,6 +1469,7 @@
       });
     });
   </script>
+
   <script>
     (function () {
       // Optional status notice when returning from Stripe Checkout
@@ -1414,11 +1521,27 @@
           payBtn.textContent = 'Redirecting to Stripe...';
           if (errEl) errEl.style.display = 'none';
 
+          let orderNumber = '';
+          try {
+            orderNumber = JSON.parse(localStorage.getItem('leasio_last_order') || '{}').order_number || '';
+          } catch (_) { }
+
+          if (!orderNumber && typeof recordOrderAndHubSpot === 'function') {
+            orderNumber = await recordOrderAndHubSpot({
+              capCode,
+              email: email || '',
+              monthly: monthlyNum,
+              initialMonths: monthsNum,
+              isBusiness
+            }) || '';
+          }
+
           try {
             const res = await fetch('https://leasio-api.onrender.com/api/create-checkout-session', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
+                order_number: orderNumber,
                 cap_code: capCode,
                 vehicle_name: vehicleName,
                 email: email || '',
