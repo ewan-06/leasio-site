@@ -919,7 +919,7 @@
               <h2 style="font-size: 19px; font-weight: 700; color: #363732; margin: 0 0 6px;">Order Processing Fee (£350)
               </h2>
               <p style="font-size: 14px; color: #5c5d56; margin: 0 0 18px; line-height: 1.55;">
-                Pay the £350 order processing fee today for <strong id="payment-vehicle-label">your selected
+                Pay the order processing fee today for <strong id="payment-vehicle-label">your selected
                   vehicle</strong> (<strong id="payment-price-label">-</strong>) via Stripe Checkout. Your selection is being
                   processed and your details are being sent to a finance provider to ensure you get the best deal available.
               </p>
@@ -1339,8 +1339,8 @@
           if (successHeading) successHeading.textContent = 'Thank You for Your Order';
           if (successSubtext) {
             successSubtext.textContent = orderRef
-              ? `Order ${orderRef}: your £350 order fee has been received. Our team will review your order and be in touch shortly with your next steps.`
-              : 'Your £350 order fee has been received. Our team will review your order and be in touch shortly with your next steps.';
+              ? `Order ${orderRef}: your processing fee has been received. Our team will review your order and be in touch shortly with your next steps.`
+              : 'Your order processing fee has been received. Our team will review your order and be in touch shortly with your next steps.';
           }
 
           const step1Banner = document.querySelector('#order-payment-step > div:first-child');
@@ -1353,7 +1353,7 @@
             if (widgetHeading) widgetHeading.textContent = 'Payment Summary';
             if (widgetIntro) {
               const vName = getParam('vehicle_name') || 'your selected vehicle';
-              widgetIntro.textContent = `Your £350 order fee for ${vName} has been completed via Stripe.`;
+              widgetIntro.textContent = `Your order fee for ${vName} has been completed via Stripe.`;
             }
 
             const totalRowLabel = document.getElementById('payment-total-due')?.previousElementSibling;
@@ -1485,7 +1485,7 @@
           ? 'background:#ecfdf5;border:1.5px solid #a7f3d0;color:#065f46;border-radius:12px;padding:14px 16px;margin-bottom:18px;font-size:14px;font-weight:600;'
           : 'background:#fef2f2;border:1.5px solid #fecaca;color:#991b1b;border-radius:12px;padding:14px 16px;margin-bottom:18px;font-size:14px;font-weight:600;';
         notice.textContent = paymentStatus === 'success'
-          ? 'Payment received. Your initial rental payment is complete and our team will be in touch shortly.'
+          ? 'Payment received. Your processing fee payment is complete and our team will be in touch shortly.'
           : 'Payment was cancelled before completion. No payment was taken.';
         container.prepend(notice);
       }
