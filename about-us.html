@@ -2,63 +2,36 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8">
-  <link rel="icon" type="image/x-icon" href="images/base_icon_transparent_background.ico">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Coming Soon | Leasio</title>
-  <link href="output.css" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/x-icon" href="/images/base_icon_transparent_background.ico">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leasing Guides & Advice | Leasio</title>
+  <link href="/output.css" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,600;9..40,700;9..40,800&family=Source+Sans+3:wght@400;500;600;700&display=block"
     rel="stylesheet">
-  <link rel="canonical" href="https://leasio.co.uk/search">
   <style>
     body {
-
-      background-color: #00282f;
+      margin: 0;
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #DCE1E9;
+      color: #363732;
     }
 
-    /* Sets the GIF as the background, covering the full screen */
-    .gif-background {
-      background-image: url('comingsoongif.gif');
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      letter-spacing: -0.02em;
     }
 
-    /* Header Container & CTA Button Sizing */
-    .l-wrap {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 32px;
-      box-sizing: border-box;
-    }
-
-    .l-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 48px;
-      padding: 0 26px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 16px;
-      border: 2px solid transparent;
-      cursor: pointer;
-      font-family: inherit;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-      text-decoration: none;
-    }
-
-    .l-btn-pri {
-      background: #00859b;
-      color: #ffffff;
-    }
-
-    .l-btn-pri:hover {
-      background: #006f82;
+    .font-mono {
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     /* Header Container & CTA Button Sizing */
@@ -146,28 +119,120 @@
       }
     }
 
+    /* Guide Cards */
+    .guide-card {
+      background: #ffffff;
+      border: 1.5px solid #cfd5df;
+      border-radius: 20px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .guide-card:hover {
+      transform: translateY(-3px);
+      border-color: #7fc1cc;
+      box-shadow: 0 14px 32px rgba(54, 55, 50, 0.08);
+    }
+
+    .guide-card:hover .guide-arrow {
+      transform: translateX(4px);
+    }
+
+    .guide-arrow {
+      transition: transform 0.2s ease;
+    }
+
+    .filter-pill {
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1.5px solid #cfd5df;
+      background: #ffffff;
+      color: #5c5d56;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: #7fc1cc;
+      color: #363732;
+    }
+
+    .filter-pill.active {
+      background: #00859b;
+      border-color: #00859b;
+      color: #ffffff;
+    }
+
+    @media (max-width: 640px) {
+      .l-wrap {
+        padding: 0 20px;
+      }
+    }
+
     header,
     header .leasio-mega-menu,
     header #mobile-nav-drawer {
       background-color: #ffffff !important;
     }
-          body,
-        main {
-            background-color: #ffffff !important;
-        }
 
-        label:has(.vat-toggle-input) > div::after,
-        label:has(.vat-toggle-input) > div:checked::after {
-            background-color: #ffffff !important;
-        }
-    </style>
+    body,
+    main {
+      background-color: #ffffff !important;
+    }
+
+    label:has(.vat-toggle-input)>div::after,
+    label:has(.vat-toggle-input)>div:checked::after {
+      background-color: #ffffff !important;
+    }
+
+    /* Bottom "Ready to compare live lease deals?" banner -> match .guide-card white box + border */
+    main section:last-of-type>div.mt-14 {
+      background-color: #ffffff !important;
+      border: 1.5px solid #cfd5df !important;
+      color: #363732 !important;
+    }
+
+    /* Ensure "Browse Vans" secondary CTA stays legible with #00859b border & text */
+    main section:last-of-type>div.mt-14 .l-btn-sec {
+      background-color: #ffffff !important;
+      color: #00859b !important;
+      border: 2px solid #00859b !important;
+    }
+
+    main section:last-of-type>div.mt-14 .l-btn-sec:hover {
+      background-color: #00859b !important;
+      color: #ffffff !important;
+    }
+
+    @media (max-width: 900px) {
+      .about-split-grid {
+        grid-template-columns: 1fr !important;
+      }
+
+      .about-photo-aside {
+        position: static !important;
+        order: -1;
+      }
+    }
+
+    #about-page-photo[src]:not([src="/images/about-us-image"]) {
+      display: block !important;
+    }
+
+    #about-page-photo[src]:not([src="/images/about-us-image"])+div {
+      display: none !important;
+    }
+  </style>
 </head>
 
-<body
-  class="antialiased selection:bg-blue-600 selection:text-white min-h-screen flex flex-col justify-between gif-background relative">
-
-  <!-- Dark Overlay to ensure text readability over the background GIF -->
-  <div class="absolute inset-0 bg-[#00282f]/80 z-0"></div>
+<body class="antialiased selection:bg-blue-600 selection:text-white flex flex-col min-h-screen">
 
   <!-- Header -->
   <header class="relative z-50 sticky top-0 bg-white border-b border-slate-200/70">
@@ -183,8 +248,8 @@
         </button>
 
         <!-- Logo -->
-        <a aria-label="Leasio home" class="min-w-0 shrink-0 block" href="main.html">
-          <img src="images/base_logo_transparent_background.png" alt="Leasio Logo" width="260" height="80"
+        <a aria-label="Leasio home" class="min-w-0 shrink-0 block" href="/main.html">
+          <img src="/images/base_logo_transparent_background.png" alt="Leasio Logo" width="260" height="80"
             loading="eager" class="block w-auto object-contain" style="height: 66px; max-height: 66px; filter: none;">
         </a>
 
@@ -208,72 +273,72 @@
                 Manufacturers</h3>
               <div class="grid text-slate-800"
                 style="grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px 24px; font-size: 14px;">
-                <a href="search.html?make=Abarth" class="hover:text-blue-600 transition-colors">Abarth</a>
-                <a href="search.html?make=Aion" class="hover:text-blue-600 transition-colors">Aion</a>
-                <a href="search.html?make=Alfa+Romeo" class="hover:text-blue-600 transition-colors">Alfa
+                <a href="/search.html?make=Abarth" class="hover:text-blue-600 transition-colors">Abarth</a>
+                <a href="/search.html?make=Aion" class="hover:text-blue-600 transition-colors">Aion</a>
+                <a href="/search.html?make=Alfa+Romeo" class="hover:text-blue-600 transition-colors">Alfa
                   Romeo</a>
-                <a href="search.html?make=Alpine" class="hover:text-blue-600 transition-colors">Alpine</a>
-                <a href="search.html?make=Audi" class="hover:text-blue-600 transition-colors">Audi</a>
-                <a href="search.html?make=BMW" class="hover:text-blue-600 transition-colors">BMW</a>
-                <a href="search.html?make=BYD" class="hover:text-blue-600 transition-colors">BYD</a>
-                <a href="search.html?make=Cadillac" class="hover:text-blue-600 transition-colors">Cadillac</a>
-                <a href="search.html?make=Changen" class="hover:text-blue-600 transition-colors">Changen</a>
-                <a href="search.html?make=Chery" class="hover:text-blue-600 transition-colors">Chery</a>
-                <a href="search.html?make=Chevrolet" class="hover:text-blue-600 transition-colors">Chevrolet</a>
-                <a href="search.html?make=Citroen" class="hover:text-blue-600 transition-colors">Citroen</a>
-                <a href="search.html?make=Cupra" class="hover:text-blue-600 transition-colors">Cupra</a>
-                <a href="search.html?make=Dacia" class="hover:text-blue-600 transition-colors">Dacia</a>
-                <a href="search.html?make=Denza" class="hover:text-blue-600 transition-colors">Denza</a>
-                <a href="search.html?make=DS+Automobiles" class="hover:text-blue-600 transition-colors">DS
+                <a href="/search.html?make=Alpine" class="hover:text-blue-600 transition-colors">Alpine</a>
+                <a href="/search.html?make=Audi" class="hover:text-blue-600 transition-colors">Audi</a>
+                <a href="/search.html?make=BMW" class="hover:text-blue-600 transition-colors">BMW</a>
+                <a href="/search.html?make=BYD" class="hover:text-blue-600 transition-colors">BYD</a>
+                <a href="/search.html?make=Cadillac" class="hover:text-blue-600 transition-colors">Cadillac</a>
+                <a href="/search.html?make=Changen" class="hover:text-blue-600 transition-colors">Changen</a>
+                <a href="/search.html?make=Chery" class="hover:text-blue-600 transition-colors">Chery</a>
+                <a href="/search.html?make=Chevrolet" class="hover:text-blue-600 transition-colors">Chevrolet</a>
+                <a href="/search.html?make=Citroen" class="hover:text-blue-600 transition-colors">Citroen</a>
+                <a href="/search.html?make=Cupra" class="hover:text-blue-600 transition-colors">Cupra</a>
+                <a href="/search.html?make=Dacia" class="hover:text-blue-600 transition-colors">Dacia</a>
+                <a href="/search.html?make=Denza" class="hover:text-blue-600 transition-colors">Denza</a>
+                <a href="/search.html?make=DS+Automobiles" class="hover:text-blue-600 transition-colors">DS
                   Automobiles</a>
-                <a href="search.html?make=Fiat" class="hover:text-blue-600 transition-colors">Fiat</a>
-                <a href="search.html?make=Ford" class="hover:text-blue-600 transition-colors">Ford</a>
-                <a href="search.html?make=Geely" class="hover:text-blue-600 transition-colors">Geely</a>
-                <a href="search.html?make=Genesis" class="hover:text-blue-600 transition-colors">Genesis</a>
-                <a href="search.html?make=GWM+ORA" class="hover:text-blue-600 transition-colors">GWM
+                <a href="/search.html?make=Fiat" class="hover:text-blue-600 transition-colors">Fiat</a>
+                <a href="/search.html?make=Ford" class="hover:text-blue-600 transition-colors">Ford</a>
+                <a href="/search.html?make=Geely" class="hover:text-blue-600 transition-colors">Geely</a>
+                <a href="/search.html?make=Genesis" class="hover:text-blue-600 transition-colors">Genesis</a>
+                <a href="/search.html?make=GWM+ORA" class="hover:text-blue-600 transition-colors">GWM
                   ORA</a>
-                <a href="search.html?make=Honda" class="hover:text-blue-600 transition-colors">Honda</a>
-                <a href="search.html?make=Hyundai" class="hover:text-blue-600 transition-colors">Hyundai</a>
-                <a href="search.html?make=Ineos" class="hover:text-blue-600 transition-colors">Ineos</a>
-                <a href="search.html?make=Jaecoo" class="hover:text-blue-600 transition-colors">Jaecoo</a>
-                <a href="search.html?make=Jeep" class="hover:text-blue-600 transition-colors">Jeep</a>
-                <a href="search.html?make=KG+Mobility" class="hover:text-blue-600 transition-colors">KG
+                <a href="/search.html?make=Honda" class="hover:text-blue-600 transition-colors">Honda</a>
+                <a href="/search.html?make=Hyundai" class="hover:text-blue-600 transition-colors">Hyundai</a>
+                <a href="/search.html?make=Ineos" class="hover:text-blue-600 transition-colors">Ineos</a>
+                <a href="/search.html?make=Jaecoo" class="hover:text-blue-600 transition-colors">Jaecoo</a>
+                <a href="/search.html?make=Jeep" class="hover:text-blue-600 transition-colors">Jeep</a>
+                <a href="/search.html?make=KG+Mobility" class="hover:text-blue-600 transition-colors">KG
                   Mobility</a>
-                <a href="search.html?make=Kia" class="hover:text-blue-600 transition-colors">Kia</a>
-                <a href="search.html?make=Land+Rover" class="hover:text-blue-600 transition-colors">Land
+                <a href="/search.html?make=Kia" class="hover:text-blue-600 transition-colors">Kia</a>
+                <a href="/search.html?make=Land+Rover" class="hover:text-blue-600 transition-colors">Land
                   Rover</a>
-                <a href="search.html?make=Leapmotor" class="hover:text-blue-600 transition-colors">Leapmotor</a>
-                <a href="search.html?make=Lepas" class="hover:text-blue-600 transition-colors">Lepas</a>
-                <a href="search.html?make=Lexus" class="hover:text-blue-600 transition-colors">Lexus</a>
-                <a href="search.html?make=Lotus" class="hover:text-blue-600 transition-colors">Lotus</a>
-                <a href="search.html?make=Maserati" class="hover:text-blue-600 transition-colors">Maserati</a>
-                <a href="search.html?make=Mazda" class="hover:text-blue-600 transition-colors">Mazda</a>
-                <a href="search.html?make=Mercedes" class="hover:text-blue-600 transition-colors">Mercedes</a>
-                <a href="search.html?make=MG+Motor+UK" class="hover:text-blue-600 transition-colors">MG
+                <a href="/search.html?make=Leapmotor" class="hover:text-blue-600 transition-colors">Leapmotor</a>
+                <a href="/search.html?make=Lepas" class="hover:text-blue-600 transition-colors">Lepas</a>
+                <a href="/search.html?make=Lexus" class="hover:text-blue-600 transition-colors">Lexus</a>
+                <a href="/search.html?make=Lotus" class="hover:text-blue-600 transition-colors">Lotus</a>
+                <a href="/search.html?make=Maserati" class="hover:text-blue-600 transition-colors">Maserati</a>
+                <a href="/search.html?make=Mazda" class="hover:text-blue-600 transition-colors">Mazda</a>
+                <a href="/search.html?make=Mercedes" class="hover:text-blue-600 transition-colors">Mercedes</a>
+                <a href="/search.html?make=MG+Motor+UK" class="hover:text-blue-600 transition-colors">MG
                   Motor UK</a>
-                <a href="search.html?make=Mini" class="hover:text-blue-600 transition-colors">Mini</a>
-                <a href="search.html?make=Mitsubishi" class="hover:text-blue-600 transition-colors">Mitsubishi</a>
-                <a href="search.html?make=Nissan" class="hover:text-blue-600 transition-colors">Nissan</a>
-                <a href="search.html?make=Omoda" class="hover:text-blue-600 transition-colors">Omoda</a>
-                <a href="search.html?make=Peugeot" class="hover:text-blue-600 transition-colors">Peugeot</a>
-                <a href="search.html?make=Polestar" class="hover:text-blue-600 transition-colors">Polestar</a>
-                <a href="search.html?make=Porsche" class="hover:text-blue-600 transition-colors">Porsche</a>
-                <a href="search.html?make=Raipiar" class="hover:text-blue-600 transition-colors">Raipiar</a>
-                <a href="search.html?make=Renault" class="hover:text-blue-600 transition-colors">Renault</a>
-                <a href="search.html?make=Seat" class="hover:text-blue-600 transition-colors">SEAT</a>
-                <a href="search.html?make=Skoda" class="hover:text-blue-600 transition-colors">Skoda</a>
-                <a href="search.html?make=Smart" class="hover:text-blue-600 transition-colors">SMART</a>
-                <a href="search.html?make=Subaru" class="hover:text-blue-600 transition-colors">Subaru</a>
-                <a href="search.html?make=Suzuki" class="hover:text-blue-600 transition-colors">Suzuki</a>
-                <a href="search.html?make=Tesla" class="hover:text-blue-600 transition-colors">Tesla</a>
-                <a href="search.html?make=Toyota" class="hover:text-blue-600 transition-colors">Toyota</a>
-                <a href="search.html?make=Vauxhall" class="hover:text-blue-600 transition-colors">Vauxhall</a>
-                <a href="search.html?make=Volkswagen" class="hover:text-blue-600 transition-colors">Volkswagen</a>
-                <a href="search.html?make=Volvo" class="hover:text-blue-600 transition-colors">Volvo</a>
-                <a href="search.html?make=Xpeng" class="hover:text-blue-600 transition-colors">Xpeng</a>
+                <a href="/search.html?make=Mini" class="hover:text-blue-600 transition-colors">Mini</a>
+                <a href="/search.html?make=Mitsubishi" class="hover:text-blue-600 transition-colors">Mitsubishi</a>
+                <a href="/search.html?make=Nissan" class="hover:text-blue-600 transition-colors">Nissan</a>
+                <a href="/search.html?make=Omoda" class="hover:text-blue-600 transition-colors">Omoda</a>
+                <a href="/search.html?make=Peugeot" class="hover:text-blue-600 transition-colors">Peugeot</a>
+                <a href="/search.html?make=Polestar" class="hover:text-blue-600 transition-colors">Polestar</a>
+                <a href="/search.html?make=Porsche" class="hover:text-blue-600 transition-colors">Porsche</a>
+                <a href="/search.html?make=Raipiar" class="hover:text-blue-600 transition-colors">Raipiar</a>
+                <a href="/search.html?make=Renault" class="hover:text-blue-600 transition-colors">Renault</a>
+                <a href="/search.html?make=Seat" class="hover:text-blue-600 transition-colors">SEAT</a>
+                <a href="/search.html?make=Skoda" class="hover:text-blue-600 transition-colors">Skoda</a>
+                <a href="/search.html?make=Smart" class="hover:text-blue-600 transition-colors">SMART</a>
+                <a href="/search.html?make=Subaru" class="hover:text-blue-600 transition-colors">Subaru</a>
+                <a href="/search.html?make=Suzuki" class="hover:text-blue-600 transition-colors">Suzuki</a>
+                <a href="/search.html?make=Tesla" class="hover:text-blue-600 transition-colors">Tesla</a>
+                <a href="/search.html?make=Toyota" class="hover:text-blue-600 transition-colors">Toyota</a>
+                <a href="/search.html?make=Vauxhall" class="hover:text-blue-600 transition-colors">Vauxhall</a>
+                <a href="/search.html?make=Volkswagen" class="hover:text-blue-600 transition-colors">Volkswagen</a>
+                <a href="/search.html?make=Volvo" class="hover:text-blue-600 transition-colors">Volvo</a>
+                <a href="/search.html?make=Xpeng" class="hover:text-blue-600 transition-colors">Xpeng</a>
               </div>
               <div class="mt-8 border-t border-slate-100 pt-4">
-                <a href="search.html"
+                <a href="/search.html"
                   class="font-bold text-sm text-blue-600 hover:text-blue-700 transition-colors">Browse
                   all cars &rarr;</a>
               </div>
@@ -297,41 +362,43 @@
                 Manufacturers</h3>
               <div class="grid text-slate-800"
                 style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; font-size: 14px;">
-                <a href="search.html?make=BYD&type=vans" class="hover:text-blue-600 transition-colors">BYD</a>
-                <a href="search.html?make=Citroen&type=vans" class="hover:text-blue-600 transition-colors">Citroen</a>
-                <a href="search.html?make=Dacia&type=vans" class="hover:text-blue-600 transition-colors">Dacia</a>
-                <a href="search.html?make=Farizon&type=vans" class="hover:text-blue-600 transition-colors">Farizon</a>
-                <a href="search.html?make=Fiat&type=vans" class="hover:text-blue-600 transition-colors">Fiat</a>
-                <a href="search.html?make=Ford&type=vans" class="hover:text-blue-600 transition-colors">Ford</a>
-                <a href="search.html?make=GWM+ORA&type=vans" class="hover:text-blue-600 transition-colors">GWM ORA</a>
-                <a href="search.html?make=Ineos&type=vans" class="hover:text-blue-600 transition-colors">Ineos</a>
-                <a href="search.html?make=Isuzu&type=vans" class="hover:text-blue-600 transition-colors">Isuzu</a>
-                <a href="search.html?make=Isuzu+Trucks&type=vans" class="hover:text-blue-600 transition-colors">Isuzu
+                <a href="/search.html?make=BYD&type=vans" class="hover:text-blue-600 transition-colors">BYD</a>
+                <a href="/search.html?make=Citroen&type=vans" class="hover:text-blue-600 transition-colors">Citroen</a>
+                <a href="/search.html?make=Dacia&type=vans" class="hover:text-blue-600 transition-colors">Dacia</a>
+                <a href="/search.html?make=Farizon&type=vans" class="hover:text-blue-600 transition-colors">Farizon</a>
+                <a href="/search.html?make=Fiat&type=vans" class="hover:text-blue-600 transition-colors">Fiat</a>
+                <a href="/search.html?make=Ford&type=vans" class="hover:text-blue-600 transition-colors">Ford</a>
+                <a href="/search.html?make=GWM+ORA&type=vans" class="hover:text-blue-600 transition-colors">GWM ORA</a>
+                <a href="/search.html?make=Ineos&type=vans" class="hover:text-blue-600 transition-colors">Ineos</a>
+                <a href="/search.html?make=Isuzu&type=vans" class="hover:text-blue-600 transition-colors">Isuzu</a>
+                <a href="/search.html?make=Isuzu+Trucks&type=vans" class="hover:text-blue-600 transition-colors">Isuzu
                   Trucks</a>
-                <a href="search.html?make=Iveco&type=vans" class="hover:text-blue-600 transition-colors">Iveco</a>
-                <a href="search.html?make=KG+Mobility&type=vans" class="hover:text-blue-600 transition-colors">KG
+                <a href="/search.html?make=Iveco&type=vans" class="hover:text-blue-600 transition-colors">Iveco</a>
+                <a href="/search.html?make=KG+Mobility&type=vans" class="hover:text-blue-600 transition-colors">KG
                   Mobility</a>
-                <a href="search.html?make=Kia&type=vans" class="hover:text-blue-600 transition-colors">KIA</a>
-                <a href="search.html?make=Land+Rover&type=vans" class="hover:text-blue-600 transition-colors">Land
+                <a href="/search.html?make=Kia&type=vans" class="hover:text-blue-600 transition-colors">KIA</a>
+                <a href="/search.html?make=Land+Rover&type=vans" class="hover:text-blue-600 transition-colors">Land
                   Rover</a>
-                <a href="search.html?make=MAN&type=vans" class="hover:text-blue-600 transition-colors">MAN</a>
-                <a href="search.html?make=Mercedes&type=vans" class="hover:text-blue-600 transition-colors">Mercedes</a>
-                <a href="search.html?make=Mitsubishi&type=vans"
+                <a href="/search.html?make=MAN&type=vans" class="hover:text-blue-600 transition-colors">MAN</a>
+                <a href="/search.html?make=Mercedes&type=vans"
+                  class="hover:text-blue-600 transition-colors">Mercedes</a>
+                <a href="/search.html?make=Mitsubishi&type=vans"
                   class="hover:text-blue-600 transition-colors">Mitsubishi</a>
-                <a href="search.html?make=Nissan&type=vans" class="hover:text-blue-600 transition-colors">Nissan</a>
-                <a href="search.html?make=Peugeot&type=vans" class="hover:text-blue-600 transition-colors">Peugeot</a>
-                <a href="search.html?make=Renault&type=vans" class="hover:text-blue-600 transition-colors">Renault</a>
-                <a href="search.html?make=Renault+Trucks&type=vans"
+                <a href="/search.html?make=Nissan&type=vans" class="hover:text-blue-600 transition-colors">Nissan</a>
+                <a href="/search.html?make=Peugeot&type=vans" class="hover:text-blue-600 transition-colors">Peugeot</a>
+                <a href="/search.html?make=Renault&type=vans" class="hover:text-blue-600 transition-colors">Renault</a>
+                <a href="/search.html?make=Renault+Trucks&type=vans"
                   class="hover:text-blue-600 transition-colors">Renault Trucks</a>
-                <a href="search.html?make=Skoda&type=vans" class="hover:text-blue-600 transition-colors">Skoda</a>
-                <a href="search.html?make=Toyota&type=vans" class="hover:text-blue-600 transition-colors">Toyota</a>
-                <a href="search.html?make=Vauxhall&type=vans" class="hover:text-blue-600 transition-colors">Vauxhall</a>
-                <a href="search.html?make=Volkswagen&type=vans"
+                <a href="/search.html?make=Skoda&type=vans" class="hover:text-blue-600 transition-colors">Skoda</a>
+                <a href="/search.html?make=Toyota&type=vans" class="hover:text-blue-600 transition-colors">Toyota</a>
+                <a href="/search.html?make=Vauxhall&type=vans"
+                  class="hover:text-blue-600 transition-colors">Vauxhall</a>
+                <a href="/search.html?make=Volkswagen&type=vans"
                   class="hover:text-blue-600 transition-colors">Volkswagen</a>
-                <a href="search.html?make=Volvo&type=vans" class="hover:text-blue-600 transition-colors">Volvo</a>
+                <a href="/search.html?make=Volvo&type=vans" class="hover:text-blue-600 transition-colors">Volvo</a>
               </div>
               <div class="mt-8 border-t border-slate-100 pt-4">
-                <a href="search.html?type=vans"
+                <a href="/search.html?type=vans"
                   class="font-bold text-sm text-blue-600 hover:text-blue-700 transition-colors">Browse
                   all vans &rarr;</a>
               </div>
@@ -339,7 +406,7 @@
           </div>
 
           <a class="px-3 py-2 text-[15px] font-medium text-slate-700 transition-colors hover:text-blue-600"
-            href="main.html#best-offers-section">Offers</a>
+            href="/main.html#best-offers-section">Offers</a>
 
           <!-- Guides Dropdown -->
           <div class="relative inline-block leasio-nav-container">
@@ -381,9 +448,9 @@
           </div>
 
           <a class="px-3 py-2 text-[15px] font-medium text-slate-700 transition-colors hover:text-blue-600"
-            href="about-us.html">About Us</a>
+            href="/about-us.html">About Us</a>
           <a class="px-3 py-2 text-[15px] font-medium text-slate-700 transition-colors hover:text-blue-600"
-            href="login.html">Login</a>
+            href="/login.html">Login</a>
         </nav>
       </div>
 
@@ -407,7 +474,7 @@
         </div>
 
         <a class="l-btn l-btn-pri shrink-0" style="min-height: 42px; height: 42px; padding: 0 22px; font-size: 14px;"
-          href="search.html">Search
+          href="/search.html">Search
           deals</a>
       </div>
     </div>
@@ -415,18 +482,18 @@
     <!-- Mobile Navigation Drawer -->
     <div id="mobile-nav-drawer" class="hidden md:hidden border-t border-slate-200 bg-white px-5 py-4 space-y-3">
       <div class="flex flex-col gap-1 text-base font-semibold text-slate-800">
-        <a href="search.html"
+        <a href="/search.html"
           class="px-3 py-2.5 rounded-xl hover:bg-blue-600 hover:text-white transition-colors">Cars</a>
-        <a href="search.html?type=vans"
+        <a href="/search.html?type=vans"
           class="px-3 py-2.5 rounded-xl hover:bg-blue-600 hover:text-white transition-colors">Vans</a>
-        <a href="main.html#best-offers-section"
+        <a href="/main.html#best-offers-section"
           class="px-3 py-2.5 rounded-xl hover:bg-blue-600 hover:text-white transition-colors">Offers</a>
-        <a href="guides.html"
+        <a href="/guides.html"
           class="px-3 py-2.5 rounded-xl hover:bg-blue-600 hover:text-white transition-colors">Guides</a>
-        <a href="about-us.html"
+        <a href="/about-us.html"
           class="px-3 py-2.5 rounded-xl hover:bg-blue-600 hover:text-white transition-colors">About
           Us</a>
-        <a href="login.html"
+        <a href="/login.html"
           class="px-3 py-2.5 rounded-xl hover:bg-blue-600 hover:text-white transition-colors">Login</a>
       </div>
     </div>
@@ -449,28 +516,177 @@
     </script>
   </header>
 
-  <!-- CONTENT SECTION -->
-  <main class="relative z-10 flex-1 flex items-center justify-center px-4 py-16">
-    <div class="max-w-md w-full text-center">
+  <!-- Main Content -->
+  <main class="flex-1" style="background-color: #f4f6f8 !important; color: #363732 !important;">
+    <!-- Top Page Strip -->
+    <section style="background-color: #ffffff; border-bottom: 1px solid #dce1e9; padding: 36px 0;">
+      <div class="l-wrap">
+        <span
+          style="display: inline-block; background: #f0f9fa; color: #00859b; border: 1px solid #d4edf1; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; margin-bottom: 12px;">
+          About Leasio
+        </span>
+        <h1 style="font-size: clamp(30px, 3.6vw, 42px); font-weight: 800; color: #363732; margin: 0 0 10px;">
+          Experience You Can Trust. Service You&rsquo;ll Remember.
+        </h1>
+        <p style="font-size: 16px; color: #5c5d56; margin: 0; max-width: 720px; line-height: 1.6;">
+          At Leasio, we believe arranging your next vehicle should be straightforward, transparent and enjoyable.
+        </p>
+      </div>
+    </section>
 
-      <!-- Badge -->
-      <span
-        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#00859b]/20 text-[#00859b] border border-[#00859b]/30 mb-6">
-        Launching Soon
-      </span>
+    <!-- Story + Right-Hand Photo Slot -->
+    <section style="padding: 44px 0 64px;">
+      <div class="l-wrap">
+        <div
+          style="display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 32px; align-items: start;"
+          class="about-split-grid">
 
-      <!-- Heading & Text -->
-      <h1 class="text-3xl font-extrabold text-[#00859b] mb-3">Something exciting is on the way</h1>
-      <p class="text-sm font-medium text-[#00859b]/90 leading-relaxed mb-8">
-        We are currently upgrading our platform. Please check back shortly.
-      </p>
+          <!-- Left Column: Editorial Story -->
+          <div style="display: flex; flex-direction: column; gap: 24px;">
+            <article
+              style="background: #ffffff; border: 1.5px solid #cfd5df; border-radius: 20px; padding: 32px; line-height: 1.65;">
+              <h2 style="font-size: 22px; font-weight: 800; color: #363732; margin: 0 0 12px;">
+                Founded on Over Three Decades in Automotive
+              </h2>
+              <p style="font-size: 15.5px; color: #4b4c46; margin: 0 0 14px;">
+                The business was founded by David Robertson, whose career in the UK motor industry spans more than three
+                decades. Having worked in automotive since 1989, David has gained extensive experience across every
+                major
+                area of the industry, providing a unique perspective that directly benefits Leasio customers.
+              </p>
+              <p style="font-size: 15.5px; color: #4b4c46; margin: 0 0 12px;">
+                Throughout his career, David has held senior positions within:
+              </p>
+              <ul
+                style="margin: 0 0 16px; padding-left: 20px; color: #363732; font-weight: 600; font-size: 15px; display: grid; gap: 6px;">
+                <li>Vehicle dealerships</li>
+                <li>Fleet management companies</li>
+                <li>Vehicle manufacturers (OEMs)</li>
+                <li>Leasing and automotive finance organisations</li>
+              </ul>
+              <p style="font-size: 15.5px; color: #4b4c46; margin: 0 0 14px;">
+                Most recently, David operated at Senior Director level within one of the UK&rsquo;s Top 10 leasing
+                companies, working closely with major manufacturers, finance providers, corporate fleets and broker
+                networks across the country.
+              </p>
+              <p style="font-size: 15.5px; color: #4b4c46; margin: 0;">
+                This breadth of experience means Leasio understands the vehicle market from every angle. We know how
+                manufacturers structure their programmes, how funders assess risk, how leasing companies operate, and
+                most
+                importantly, how to secure the right solution for our customers.
+              </p>
+            </article>
 
-      <!-- Back to Home Button -->
-      <a href="main.html"
-        class="inline-block bg-[#00859b] hover:bg-[#006f81] text-white font-bold text-xs uppercase tracking-wider px-6 py-3 rounded-xl shadow-md transition">
-        &larr; Back to Home
-      </a>
-    </div>
+            <article
+              style="background: #ffffff; border: 1.5px solid #cfd5df; border-radius: 20px; padding: 32px; line-height: 1.65;">
+              <h2 style="font-size: 22px; font-weight: 800; color: #363732; margin: 0 0 12px;">
+                Big Company Expertise. Personal Service.
+              </h2>
+              <p style="font-size: 15.5px; color: #4b4c46; margin: 0 0 14px;">
+                The leasing industry has become increasingly automated, and while technology has its place, we believe
+                customers still value honest advice, expert guidance and a real person at the end of the phone.
+              </p>
+              <p style="font-size: 15.5px; color: #4b4c46; margin: 0 0 14px;">
+                Leasio combines corporate-level expertise with the personal touch of an independent business. We are
+                large
+                enough to understand the complexities of the modern automotive and leasing landscape, yet small enough
+                to
+                genuinely care about every customer and every vehicle we supply.
+              </p>
+              <p style="font-size: 15.5px; color: #4b4c46; margin: 0;">
+                Whether you&rsquo;re a private individual looking for your next car, a business operating a growing
+                fleet, or an organisation seeking strategic vehicle funding advice, you&rsquo;ll receive a professional,
+                responsive and tailored service from people who understand the industry inside out.
+              </p>
+            </article>
+
+            <article
+              style="background: #ffffff; border: 1.5px solid #cfd5df; border-radius: 20px; padding: 32px; line-height: 1.65;">
+              <h2 style="font-size: 22px; font-weight: 800; color: #363732; margin: 0 0 14px;">
+                Our Promise
+              </h2>
+              <p style="font-size: 15.5px; color: #4b4c46; margin: 0 0 14px;">
+                When you work with Leasio, you can expect:
+              </p>
+              <ul
+                style="list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 10px; font-size: 15px; color: #363732; font-weight: 600;">
+                <li style="display: flex; align-items: center; gap: 10px;">
+                  <span style="color: #00859b; font-weight: 800;">&#10003;</span>
+                  <span>Honest, straightforward advice</span>
+                </li>
+                <li style="display: flex; align-items: center; gap: 10px;">
+                  <span style="color: #00859b; font-weight: 800;">&#10003;</span>
+                  <span>Competitive and carefully selected leasing solutions</span>
+                </li>
+                <li style="display: flex; align-items: center; gap: 10px;">
+                  <span style="color: #00859b; font-weight: 800;">&#10003;</span>
+                  <span>Industry expertise built over 35+ years</span>
+                </li>
+                <li style="display: flex; align-items: center; gap: 10px;">
+                  <span style="color: #00859b; font-weight: 800;">&#10003;</span>
+                  <span>Personal service from experienced professionals</span>
+                </li>
+                <li style="display: flex; align-items: center; gap: 10px;">
+                  <span style="color: #00859b; font-weight: 800;">&#10003;</span>
+                  <span>A commitment to doing what&rsquo;s right for our customers</span>
+                </li>
+              </ul>
+              <p style="font-size: 15.5px; color: #4b4c46; margin: 0 0 12px;">
+                We are proud of our experience, but we are equally proud of the relationships we build. Our goal is
+                simple: to make vehicle leasing easier, more transparent and more enjoyable for every customer.
+              </p>
+              <p style="font-size: 15.5px; font-weight: 700; color: #00859b; margin: 0;">
+                Leasio &mdash; Experience Matters. Service Matters More.
+              </p>
+            </article>
+          </div>
+
+          <!-- Right Column: Picture Frame -->
+          <aside class="about-photo-aside" style="position: sticky; top: 102px;">
+            <div style="background: #ffffff; border: 1.5px solid #cfd5df; border-radius: 20px; padding: 18px;">
+              <div
+                style="width: 100%; aspect-ratio: 4 / 3; background-color: #f0f9fa; border: 1.5px dashed #7fc1cc; border-radius: 14px; overflow: hidden; display: flex; align-items: center; justify-content: center; position: relative;">
+                <img id="about-page-photo" src="/images/about-us-image" alt="David Robertson and Leasio vehicle leasing"
+                  style="display: none; width: 100%; height: 100%; object-fit: cover;">
+                <div style="text-align: center; padding: 24px; color: #00859b;">
+                  <p
+                    style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin: 0 0 6px;">
+                    Photo Slot
+                  </p>
+                  <p style="font-size: 13.5px; color: #5c5d56; margin: 0;">
+                    Add your image path to <code>#about-page-photo</code> to display it here.
+                  </p>
+                </div>
+              </div>
+
+              <div style="padding: 16px 6px 4px;">
+                <p
+                  style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: #00859b; margin: 0 0 4px;">
+                  Since 1989
+                </p>
+                <p style="font-size: 16px; font-weight: 700; color: #363732; margin: 0 0 8px;">
+                  35+ Years of UK Motor &amp; Leasing Experience
+                </p>
+                <p style="font-size: 14px; color: #5c5d56; margin: 0 0 18px; line-height: 1.55;">
+                  Personal and business contract hire backed by direct industry knowledge.
+                </p>
+                <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                  <a href="/search.html" class="l-btn l-btn-pri"
+                    style="min-height: 42px; font-size: 14px; padding: 0 20px;">
+                    Search deals &rarr;
+                  </a>
+                  <a href="/main.html" class="l-btn"
+                    style="min-height: 42px; font-size: 14px; padding: 0 18px; background: #ffffff; color: #00859b; border-color: #00859b;">
+                    Back to Home
+                  </a>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Footer -->
@@ -489,47 +705,86 @@
     </div>
   </footer>
 
-  <!-- VAT TOGGLE SYNC SCRIPT -->
   <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const vatInputs = document.querySelectorAll('.vat-toggle-input');
-      const isBusiness = localStorage.getItem('leasio_vat_mode') === 'business';
-
-      // Set initial visual state on page load
-      function syncVisuals(businessMode) {
-        vatInputs.forEach(input => input.checked = businessMode);
-
-        const lblPersonal = document.getElementById('label-personal');
-        const lblBusiness = document.getElementById('label-business');
-
-        if (lblPersonal && lblBusiness) {
-          // Whichever side is active gets blue (#00859b), inactive gets muted slate (#989990)
-          lblPersonal.style.color = businessMode ? '#989990' : '#00859b';
-          lblBusiness.style.color = businessMode ? '#00859b' : '#989990';
-        }
-
-        document.querySelectorAll('.vat-status-text').forEach(el => {
-          el.innerText = businessMode ? 'Business' : 'Personal';
-          el.style.color = '#00859b';
-        });
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobile-nav-drawer');
+      if (drawer) drawer.classList.toggle('hidden');
+    }
+    // Header Mega Menus
+    function toggleMegaMenu(id) {
+      const menus = document.querySelectorAll('.leasio-mega-menu');
+      const target = document.getElementById(id);
+      menus.forEach(menu => { if (menu !== target) menu.classList.add('hidden'); });
+      target.classList.toggle('hidden');
+    }
+    document.addEventListener('click', function (event) {
+      if (!event.target.closest('.leasio-nav-container')) {
+        document.querySelectorAll('.leasio-mega-menu').forEach(menu => menu.classList.add('hidden'));
       }
+    });
 
-      syncVisuals(isBusiness);
+    // Category Filter Pills
+    document.querySelectorAll('#guide-filters .filter-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#guide-filters .filter-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
 
-      // Listen for slider clicks
-      vatInputs.forEach(input => {
-        input.addEventListener('change', (e) => {
-          const newMode = e.target.checked ? 'business' : 'personal';
-          localStorage.setItem('leasio_vat_mode', newMode);
-          syncVisuals(e.target.checked);
-
-          // Re-calculate the live price if we are on the vehicles page
-          if (typeof window.fetchValuation === 'function') {
-            window.fetchValuation();
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('#guides-grid .guide-card').forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
           }
         });
       });
     });
+
+    // Auth Nav Swap
+    (function () {
+      const userJson = localStorage.getItem('leasio_user');
+      if (!userJson) return;
+      try {
+        JSON.parse(userJson);
+        document.querySelectorAll('header a[href="/login.html"], header a[href="/register.html"]').forEach(link => {
+          if (link.textContent.includes("Login") || link.getAttribute("href") === "login.html") {
+            link.textContent = "Account";
+            link.setAttribute("href", "dashboard.html");
+            link.className = "px-3 py-2 text-[15px] font-semibold text-slate-700 transition-colors";
+          }
+        });
+      } catch (e) {
+        console.error("Failed to parse user session", e);
+        localStorage.removeItem('leasio_user');
+      }
+    })();
+
+    // Global VAT Toggle Sync
+    (function () {
+      const vatInputs = document.querySelectorAll('.vat-toggle-input');
+      const isBusiness = localStorage.getItem('leasio_vat_mode') === 'business';
+
+      function syncVisuals(businessMode) {
+        vatInputs.forEach(input => input.checked = businessMode);
+        const lblPersonal = document.getElementById('label-personal');
+        const lblBusiness = document.getElementById('label-business');
+
+        if (lblPersonal && lblBusiness) {
+          lblPersonal.style.color = businessMode ? '#989990' : '#00859b';
+          lblBusiness.style.color = businessMode ? '#00859b' : '#989990';
+        }
+      }
+
+      syncVisuals(isBusiness);
+
+      vatInputs.forEach(input => {
+        input.addEventListener('change', (e) => {
+          const isBusinessMode = e.target.checked;
+          localStorage.setItem('leasio_vat_mode', isBusinessMode ? 'business' : 'personal');
+          syncVisuals(isBusinessMode);
+        });
+      });
+    })();
   </script>
 </body>
 
