@@ -264,6 +264,91 @@
       color: #ffffff !important;
     }
 
+    /* Documents section inputs, selects, file picker & download pills */
+    #documents select,
+    #documents input[type="file"] {
+      width: 100%;
+      background-color: #ffffff !important;
+      border: 1.5px solid #cfd5df !important;
+      border-radius: 11px !important;
+      color: #363732 !important;
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif !important;
+      font-size: 15px !important;
+      font-weight: 500 !important;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    #documents select {
+      padding: 11px 14px !important;
+      cursor: pointer;
+    }
+
+    #documents input[type="file"] {
+      padding: 9px 12px !important;
+      font-size: 14px !important;
+    }
+
+    #documents input[type="file"]::file-selector-button {
+      background-color: #f0f9fa;
+      color: #00859b;
+      border: 1px solid #d4edf1;
+      border-radius: 999px;
+      padding: 6px 14px;
+      margin-right: 12px;
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    #documents input[type="file"]::file-selector-button:hover {
+      background-color: #00859b;
+      color: #ffffff;
+    }
+
+    #documents select:focus,
+    #documents input[type="file"]:focus {
+      border-color: #00859b !important;
+      box-shadow: 0 0 0 3px rgba(0, 133, 155, 0.14) !important;
+      outline: none !important;
+    }
+
+    #doc-upload-btn {
+      background-color: #00859b !important;
+      color: #ffffff !important;
+      border-radius: 999px !important;
+      min-height: 48px !important;
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+      font-size: 15.5px !important;
+      font-weight: 700 !important;
+      box-shadow: 0 6px 16px rgba(0, 133, 155, 0.2);
+      cursor: pointer;
+    }
+
+    #doc-upload-btn:hover {
+      background-color: #006f82 !important;
+    }
+
+    .doc-download-btn {
+      background-color: #ffffff;
+      color: #00859b;
+      border: 1.5px solid #00859b;
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .doc-download-btn:hover {
+      background-color: #00859b;
+      color: #ffffff;
+    }
+
     ::selection {
       background-color: #00859b !important;
       color: #ffffff !important;
@@ -650,18 +735,18 @@
           <!-- Upload Finance Proof Documents -->
           <div style="background:#ffffff;border:1.5px solid #cfd5df;border-radius:20px;padding:24px;">
             <h3 class="text-lg font-extrabold text-slate-900 mb-1">Upload Finance Application Proof</h3>
-            <p class="text-xs text-slate-500 mb-5">
+            <p class="text-sm text-slate-500 mb-5">
               Upload supporting documents (such as proof of ID, proof of address, or bank statements) for your finance
               application. Accepted formats: PDF, JPG, PNG, WEBP (max 10 MB).
             </p>
 
             <form id="doc-upload-form" class="space-y-4">
               <div>
-                <label for="doc-type" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                <label for="doc-type" style="color:#5c5d56;"
+                  class="block text-xs font-bold uppercase tracking-wider mb-1.5">
                   Document Type
                 </label>
-                <select id="doc-type" name="doc_type"
-                  class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-semibold text-slate-900 focus:bg-white focus:outline-none">
+                <select id="doc-type" name="doc_type">
                   <option value="Proof of ID">Proof of ID (Passport / Driving Licence)</option>
                   <option value="Proof of Address">Proof of Address (Utility Bill / Bank Statement)</option>
                   <option value="Proof of Income / Bank Statements">Proof of Income / Bank Statements</option>
@@ -671,23 +756,21 @@
               </div>
 
               <div>
-                <label for="doc-order-select"
-                  class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                <label for="doc-order-select" style="color:#5c5d56;"
+                  class="block text-xs font-bold uppercase tracking-wider mb-1.5">
                   Related Order (Optional)
                 </label>
-                <select id="doc-order-select" name="order_number"
-                  class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-semibold text-slate-900 focus:bg-white focus:outline-none">
+                <select id="doc-order-select" name="order_number">
                   <option value="">General / Not linked to a specific order</option>
                 </select>
               </div>
 
               <div>
-                <label for="doc-file-input"
-                  class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                <label for="doc-file-input" style="color:#5c5d56;"
+                  class="block text-xs font-bold uppercase tracking-wider mb-1.5">
                   Select File
                 </label>
-                <input type="file" id="doc-file-input" name="file" accept=".pdf,.jpg,.jpeg,.png,.webp" required
-                  class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-800">
+                <input type="file" id="doc-file-input" name="file" accept=".pdf,.jpg,.jpeg,.png,.webp" required>
               </div>
 
               <p id="doc-upload-error"
@@ -697,9 +780,7 @@
                 class="hidden text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-2.5 text-xs font-semibold">
               </p>
 
-              <button type="submit" id="doc-upload-btn"
-                style="background:#00859b;color:#ffffff;border-radius:999px;min-height:44px;"
-                class="w-full font-bold text-sm px-6 py-2.5 transition">
+              <button type="submit" id="doc-upload-btn" class="w-full px-6 py-3 transition">
                 Upload Document
               </button>
             </form>
@@ -708,7 +789,7 @@
           <!-- Receipts, Invoices & Uploaded Files -->
           <div style="background:#ffffff;border:1.5px solid #cfd5df;border-radius:20px;padding:24px;">
             <h3 class="text-lg font-extrabold text-slate-900 mb-1">Receipts, Invoices &amp; Uploaded Files</h3>
-            <p class="text-xs text-slate-500 mb-5">
+            <p class="text-sm text-slate-500 mb-5">
               Download your payment receipts and invoices anytime, or review files you have uploaded.
             </p>
             <div id="documents-list-container" class="space-y-3">
@@ -957,17 +1038,16 @@
               const metaParts = [doc.OrderNumber ? `Order ${doc.OrderNumber}` : '', dateText, sizeText].filter(Boolean).join(' • ');
 
               return `
-              <div style="border:1px solid #e2e8f0;border-radius:14px;padding:14px 16px;" class="flex items-center justify-between gap-3">
+              <div style="background:#f4f6f8;border:1.5px solid #cfd5df;border-radius:14px;padding:14px 16px;" class="flex items-center justify-between gap-3">
                 <div class="min-w-0">
                   <div class="flex flex-wrap items-center gap-2 mb-1">
                     ${badgeHtml}
-                    <span class="text-xs font-bold text-slate-800">${escapeHtml(doc.DocumentType)}</span>
+                    <span class="text-xs font-bold text-slate-900">${escapeHtml(doc.DocumentType)}</span>
                   </div>
-                  <p class="text-xs font-semibold text-slate-700 truncate">${escapeHtml(doc.FileName)}</p>
-                  ${metaParts ? `<p class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(metaParts)}</p>` : ''}
+                  <p class="text-sm font-semibold text-slate-700 truncate">${escapeHtml(doc.FileName)}</p>
+                  ${metaParts ? `<p class="text-xs text-slate-500 mt-0.5">${escapeHtml(metaParts)}</p>` : ''}
                 </div>
-                <a href="${downloadUrl}" target="_blank" rel="noopener"
-                  style="background:#ffffff;color:#00859b;border:1.5px solid #00859b;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:700;white-space:nowrap;text-decoration:none;">
+                <a href="${downloadUrl}" target="_blank" rel="noopener" class="doc-download-btn">
                   Download
                 </a>
               </div>
@@ -1032,7 +1112,7 @@
         }
       });
 
-      loadCustomerDocuments(user.email);  
+      loadCustomerDocuments(user.email);
 
       function escapeHtml(str) {
         return String(str ?? '')
