@@ -892,15 +892,35 @@
 
       function populateOrderSelect(orders) {
         const selectEl = document.getElementById('doc-order-select');
-        if (!selectEl || !Array.isArray(orders)) return;
+        if (!selectEl) return;
+
         const currentVal = selectEl.value;
-        selectEl.innerHTML = `<option value="">General / Not linked to a specific order</option>` +
-          orders.map(o => {
-            const num = escapeHtml(o.OrderNumber || '');
-            const veh = escapeHtml(o.VehicleName || '');
-            return `<option value="${num}">${num}${veh ? ` — ${veh}` : ''}</option>`;
-          }).join('');
-        if (currentVal) selectEl.value = currentVal;
+        const list = Array.isArray(orders) ? [...orders] : [];
+
+        try {
+          const lastOrder = JSON.parse(localStorage.getItem('leasio_last_order') || '{}');
+          if (lastOrder.order_number && !list.some(o => (o.OrderNumber || '').trim() === lastOrder.order_number.trim())) {
+            list.unshift({
+              OrderNumber: lastOrder.order_number.trim(),
+              VehicleName: lastOrder.vehicle_name || 'Saved Order'
+            });
+          }
+        } catch (_) { }
+
+        selectEl.innerHTML =
+          `<option value="">General / Not linked to a specific order</option>` +
+          list
+            .filter(o => o && o.OrderNumber)
+            .map(o => {
+              const num = escapeHtml(String(o.OrderNumber).trim());
+              const veh = escapeHtml(String(o.VehicleName || '').trim());
+              return `<option value="${num}">${num}${veh ? ` — ${veh}` : ''}</option>`;
+            })
+            .join('');
+
+        if (currentVal && Array.from(selectEl.options).some(opt => opt.value === currentVal)) {
+          selectEl.value = currentVal;
+        }
       }
 
       function formatBytes(bytes) {
@@ -1057,6 +1077,7 @@
             return res.json();
           })
           .then(orders => {
+            populateOrderSelect(orders);
             if (!Array.isArray(orders) || orders.length === 0) {
               container.classList.remove('grid', 'grid-cols-1', 'gap-5', 'p-6', 'text-left');
               container.classList.add('p-8', 'text-center');
@@ -1149,6 +1170,7 @@
       }
 
       loadCustomerContracts(user.email);
+      populateOrderSelect([]);
 
       function getExpiryBadge(savedAtIso) {
         if (!savedAtIso) {
