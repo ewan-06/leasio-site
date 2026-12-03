@@ -1068,36 +1068,26 @@
         savedOrder = {};
       }
 
-      function readHubSpotFormValues(formOrPayload) {
-        const container = document.getElementById('hubspot-order-form-container');
-        const formEl =
-          (formOrPayload && formOrPayload[0] && formOrPayload[0].querySelector ? formOrPayload[0] : null) ||
-          (formOrPayload && formOrPayload.querySelector ? formOrPayload : null) ||
-          container?.querySelector('form') ||
-          null;
+      const liveFormValues = {
+        firstname: '',
+        lastname: '',
+        email: '',
+        phone: '',
+        address: ''
+      };
 
-        const fromDom = (name) => {
-          if (!formEl) return '';
-          const field = formEl.querySelector(`[name="${name}"]`);
-          if (!field) return '';
-          if (field.type === 'checkbox') return field.checked ? 'true' : 'false';
-          return (field.value || '').trim();
+      const hsFormContainerEl = document.getElementById('hubspot-order-form-container');
+      if (hsFormContainerEl) {
+        const syncLiveField = (e) => {
+          const target = e.target;
+          if (!target || !target.name) return;
+          const key = target.name.toLowerCase();
+          if (key in liveFormValues) {
+            liveFormValues[key] = (target.value || '').trim();
+          }
         };
-
-        const payloadValues =
-          (formOrPayload && formOrPayload.submissionValues) ||
-          (formOrPayload && formOrPayload.data && formOrPayload.data.submissionValues) ||
-          {};
-
-        const pick = (name) => fromDom(name) || String(payloadValues[name] || '').trim();
-
-        return {
-          firstname: pick('firstname'),
-          lastname: pick('lastname'),
-          email: pick('email'),
-          phone: pick('phone'),
-          address: pick('address'),
-        };
+        hsFormContainerEl.addEventListener('input', syncLiveField, true);
+        hsFormContainerEl.addEventListener('change', syncLiveField, true);
       }
       // 2. URL params override localStorage if present, otherwise fall back to localStorage
       const getParam = (...keys) => {
@@ -1122,9 +1112,9 @@
       const imgUrl = getParam('image');
 
       // 3. Persist the active order to localStorage immediately on load
-      if (cap || rawMonthly) {
-        try {
+      try {
           localStorage.setItem('leasio_last_order', JSON.stringify({
+            order_number: savedOrder.order_number || '',
             cap_code: cap,
             vehicle_name: getParam('vehicle_name'),
             type: vehicleType,
@@ -1144,7 +1134,6 @@
             address: getParam('address')
           }));
         } catch (_) { }
-      }
 
       // 4. Clean the address bar (keeps ?payment=success / ?payment=cancelled if present)
       if (window.location.search) {
@@ -1470,7 +1459,8 @@
                 firstname: getParam('firstname'),
                 lastname: getParam('lastname'),
                 email: getParam('email'),
-                phone: getParam('phone')
+                phone: getParam('phone'),
+                address: getParam('address')
               };
 
               Object.entries(hsValues).forEach(([name, val]) => {
