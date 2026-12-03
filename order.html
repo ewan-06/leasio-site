@@ -1113,27 +1113,27 @@
 
       // 3. Persist the active order to localStorage immediately on load
       try {
-          localStorage.setItem('leasio_last_order', JSON.stringify({
-            order_number: savedOrder.order_number || '',
-            cap_code: cap,
-            vehicle_name: getParam('vehicle_name'),
-            type: vehicleType,
-            customer_type: customerType,
-            term: rawTerm,
-            mileage: rawMileage,
-            initial: rawInitial,
-            monthly: rawMonthly,
-            colour: getParam('colour') || 'Standard',
-            maintenance: getParam('maintenance') || 'Not included',
-            extras: getParam('extras') || 'None selected',
-            image: imgUrl,
-            firstname: getParam('firstname'),
-            lastname: getParam('lastname'),
-            email: getParam('email'),
-            phone: getParam('phone'),
-            address: getParam('address')
-          }));
-        } catch (_) { }
+        localStorage.setItem('leasio_last_order', JSON.stringify({
+          order_number: savedOrder.order_number || '',
+          cap_code: cap,
+          vehicle_name: getParam('vehicle_name'),
+          type: vehicleType,
+          customer_type: customerType,
+          term: rawTerm,
+          mileage: rawMileage,
+          initial: rawInitial,
+          monthly: rawMonthly,
+          colour: getParam('colour') || 'Standard',
+          maintenance: getParam('maintenance') || 'Not included',
+          extras: getParam('extras') || 'None selected',
+          image: imgUrl,
+          firstname: getParam('firstname'),
+          lastname: getParam('lastname'),
+          email: getParam('email'),
+          phone: getParam('phone'),
+          address: getParam('address')
+        }));
+      } catch (_) { }
 
       // 4. Clean the address bar (keeps ?payment=success / ?payment=cancelled if present)
       if (window.location.search) {
@@ -1202,6 +1202,47 @@
       const hsContainer = document.getElementById('hubspot-order-form-container');
       let paymentStepRevealed = false;
       let orderRequestPromise = null;
+
+      function readHubSpotFormValues(formOrPayload) {
+        const formEl =
+          (formOrPayload && formOrPayload[0] && formOrPayload[0].querySelector ? formOrPayload[0] : null) ||
+          (formOrPayload && formOrPayload.querySelector ? formOrPayload : null) ||
+          hsContainer?.querySelector('form') ||
+          null;
+
+        const fromDom = (name) => {
+          if (!formEl) return '';
+          const field = formEl.querySelector(`[name="${name}"]`);
+          if (!field) return '';
+          if (field.type === 'checkbox') return field.checked ? 'true' : 'false';
+          return (field.value || '').trim();
+        };
+
+        const rawPayload =
+          (formOrPayload && formOrPayload.submissionValues) ||
+          (formOrPayload && formOrPayload.data && formOrPayload.data.submissionValues) ||
+          {};
+
+        const payloadMap = Array.isArray(rawPayload)
+          ? rawPayload.reduce((acc, item) => {
+            if (item && item.name) acc[item.name] = item.value;
+            return acc;
+          }, {})
+          : rawPayload;
+
+        const pick = (name) =>
+          liveFormValues[name] ||
+          fromDom(name) ||
+          String(payloadMap[name] || '').trim();
+
+        return {
+          firstname: pick('firstname'),
+          lastname: pick('lastname'),
+          email: pick('email'),
+          phone: pick('phone'),
+          address: pick('address')
+        };
+      }
 
       async function recordOrderAndHubSpot({ capCode, email, firstName, lastName, phone, address, monthly, initialMonths, isBusiness }) {
         let currentOrder = {};
@@ -1296,9 +1337,17 @@
         const finalPhone = submittedPhone || getParam('phone');
         const finalAddress = submittedAddress || getParam('address');
 
+        let existingOrder = {};
+        try {
+          existingOrder = JSON.parse(localStorage.getItem('leasio_last_order') || '{}');
+        } catch (_) {
+          existingOrder = {};
+        }
+
         if (cap || rawMonthly) {
           try {
             localStorage.setItem('leasio_last_order', JSON.stringify({
+              order_number: existingOrder.order_number || savedOrder.order_number || '',
               cap_code: cap,
               vehicle_name: getParam('vehicle_name'),
               type: vehicleType,
