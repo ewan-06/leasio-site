@@ -35,44 +35,25 @@
     href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,600;9..40,700;9..40,800&family=Source+Sans+3:wght@400;500;600;700&display=block"
     rel="stylesheet">
   <style>
-    body {
-
-      background-color: #DCE1E9;
-      /* Soft Slate-50 background */
-      color: #363732;
-      /* Deep Slate-900 text */
+    body,
+    main {
+      margin: 0;
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif !important;
+      background-color: #f4f6f8 !important;
+      color: #363732 !important;
     }
 
-    /* Custom Range Slider in Royal Blue */
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 6px;
-      background: #cfd5df;
-      border-radius: 999px;
-      outline: none;
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+      letter-spacing: -0.02em;
+      color: #363732 !important;
     }
 
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: #00859b;
-      cursor: pointer;
-      border: 2px solid #ffffff;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
-      transition: transform 0.15s ease;
-    }
-
-    input[type="range"]::-webkit-slider-thumb:hover {
-      transform: scale(1.15);
-      background: #006f82;
-    }
-
-    /* Header Container & CTA Button Sizing */
     .l-wrap {
       max-width: 1200px;
       margin: 0 auto;
@@ -112,7 +93,6 @@
       }
     }
 
-    /* Header dropdown button hover highlight */
     .leasio-nav-container>button {
       border-radius: 10px;
       transition: background-color 0.2s ease, color 0.2s ease;
@@ -123,7 +103,6 @@
       color: #ffffff !important;
     }
 
-    /* Match direct header nav links (Offers, About Us, Login) to dropdown button hover */
     header nav>a {
       border-radius: 10px;
       transition: background-color 0.2s ease, color 0.2s ease;
@@ -134,7 +113,6 @@
       color: #ffffff !important;
     }
 
-    /* Dropdown menu item hover highlight */
     .leasio-mega-menu a {
       display: inline-block;
       padding: 6px 10px;
@@ -148,7 +126,6 @@
       color: #ffffff !important;
     }
 
-    /* Hide mobile menu button/drawer on desktop and tablet (768px+) */
     @media (min-width: 768px) {
 
       #mobile-menu-btn,
@@ -162,16 +139,136 @@
     header #mobile-nav-drawer {
       background-color: #ffffff !important;
     }
-          body,
-        main {
-            background-color: #ffffff !important;
-        }
 
-        label:has(.vat-toggle-input) > div::after,
-        label:has(.vat-toggle-input) > div:checked::after {
-            background-color: #ffffff !important;
-        }
-    </style>
+    label:has(.vat-toggle-input)>div::after,
+    label:has(.vat-toggle-input)>div:checked::after {
+      background-color: #ffffff !important;
+    }
+
+    /* Sidebar -> crisp white panel with Leasio border & #00859b active pill */
+    aside {
+      background-color: #ffffff !important;
+      border-right: 1.5px solid #cfd5df !important;
+    }
+
+    aside nav a.bg-blue-50 {
+      background-color: #f0f9fa !important;
+      color: #00859b !important;
+      border: 1px solid #d4edf1 !important;
+    }
+
+    aside nav a:not(.bg-blue-50):hover {
+      background-color: #f4f6f8 !important;
+      color: #363732 !important;
+    }
+
+    #logout-btn {
+      border-radius: 999px !important;
+      cursor: pointer;
+    }
+
+    /* Main cards, section dividers, badges, and saved quote cards */
+    main .bg-white {
+      background-color: #ffffff !important;
+      border: 1.5px solid #cfd5df !important;
+      border-radius: 20px !important;
+    }
+
+    main section.border-t {
+      border-color: #dce1e9 !important;
+    }
+
+    main .bg-blue-100,
+    main .bg-blue-50 {
+      background-color: #f0f9fa !important;
+      color: #00859b !important;
+      border: 1px solid #d4edf1 !important;
+    }
+
+    main .text-blue-600,
+    main .text-blue-700 {
+      color: #00859b !important;
+    }
+
+    main .bg-slate-100 {
+      background-color: #f4f6f8 !important;
+      border: 1px solid #dce1e9 !important;
+      color: #475569 !important;
+    }
+
+    [id^="quote-card-"] {
+      background-color: #ffffff !important;
+      border: 1.5px solid #cfd5df !important;
+      border-radius: 16px !important;
+    }
+
+    [id^="quote-card-"]:hover {
+      border-color: #00859b !important;
+    }
+
+    /* Account details inputs & pill buttons */
+    main input[type="email"],
+    main input[type="tel"],
+    main input[type="password"],
+    main textarea {
+      background-color: #ffffff !important;
+      border: 1.5px solid #cfd5df !important;
+      border-radius: 11px !important;
+      color: #363732 !important;
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif !important;
+      font-size: 15px !important;
+      font-weight: 500 !important;
+    }
+
+    main input:focus,
+    main textarea:focus {
+      background-color: #ffffff !important;
+      border-color: #00859b !important;
+      box-shadow: 0 0 0 3px rgba(0, 133, 155, 0.14) !important;
+      outline: none !important;
+    }
+
+    #toggle-edit-details-btn,
+    #save-profile-btn {
+      background-color: #00859b !important;
+      color: #ffffff !important;
+      border-radius: 999px !important;
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+      font-size: 14px !important;
+      font-weight: 700 !important;
+      text-transform: none !important;
+      letter-spacing: normal !important;
+      padding: 10px 22px !important;
+      cursor: pointer;
+    }
+
+    #toggle-edit-details-btn:hover,
+    #save-profile-btn:hover {
+      background-color: #006f82 !important;
+    }
+
+    #cancel-edit-details-btn {
+      background-color: #ffffff !important;
+      color: #00859b !important;
+      border: 1.5px solid #00859b !important;
+      border-radius: 999px !important;
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+      font-size: 14px !important;
+      font-weight: 700 !important;
+      padding: 10px 22px !important;
+      cursor: pointer;
+    }
+
+    #cancel-edit-details-btn:hover {
+      background-color: #00859b !important;
+      color: #ffffff !important;
+    }
+
+    ::selection {
+      background-color: #00859b !important;
+      color: #ffffff !important;
+    }
+  </style>
 </head>
 
 <body class="antialiased selection:bg-blue-600 selection:text-white">

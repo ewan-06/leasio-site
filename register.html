@@ -13,44 +13,25 @@
     href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,600;9..40,700;9..40,800&family=Source+Sans+3:wght@400;500;600;700&display=block"
     rel="stylesheet">
   <style>
-    body {
-
-      background-color: #DCE1E9;
-      /* Soft Slate-50 background */
-      color: #363732;
-      /* Deep Slate-900 text */
+    body,
+    main {
+      margin: 0;
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif !important;
+      background-color: #f4f6f8 !important;
+      color: #363732 !important;
     }
 
-    /* Custom Range Slider in Royal Blue */
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 6px;
-      background: #cfd5df;
-      border-radius: 999px;
-      outline: none;
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+      letter-spacing: -0.02em;
+      color: #363732 !important;
     }
 
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: #00859b;
-      cursor: pointer;
-      border: 2px solid #ffffff;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
-      transition: transform 0.15s ease;
-    }
-
-    input[type="range"]::-webkit-slider-thumb:hover {
-      transform: scale(1.15);
-      background: #006f82;
-    }
-
-    /* Header Container & CTA Button Sizing */
     .l-wrap {
       max-width: 1200px;
       margin: 0 auto;
@@ -90,7 +71,6 @@
       }
     }
 
-    /* Header dropdown button hover highlight */
     .leasio-nav-container>button {
       border-radius: 10px;
       transition: background-color 0.2s ease, color 0.2s ease;
@@ -101,7 +81,6 @@
       color: #ffffff !important;
     }
 
-    /* Match direct header nav links (Offers, About Us, Login) to dropdown button hover */
     header nav>a {
       border-radius: 10px;
       transition: background-color 0.2s ease, color 0.2s ease;
@@ -112,7 +91,6 @@
       color: #ffffff !important;
     }
 
-    /* Dropdown menu item hover highlight */
     .leasio-mega-menu a {
       display: inline-block;
       padding: 6px 10px;
@@ -126,7 +104,6 @@
       color: #ffffff !important;
     }
 
-    /* Hide mobile menu button/drawer on desktop and tablet (768px+) */
     @media (min-width: 768px) {
 
       #mobile-menu-btn,
@@ -135,68 +112,82 @@
       }
     }
 
-    /* Dropdown boxes hover highlight */
-    select,
-    #hero-body-btn,
-    #filter-body-btn {
-      cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-    }
-
-    select:hover:not(:disabled),
-    #hero-body-btn:hover,
-    #filter-body-btn:hover {
-      background-color: #00859b !important;
-      border-color: #00859b !important;
-      color: #ffffff !important;
-    }
-
-    select option {
-      background-color: #ffffff;
-      color: #363732;
-    }
-
-    /* Standard <select> dropdowns & custom body-style trigger hover */
-    select,
-    #hero-body-btn,
-    #filter-body-btn {
-      cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-    }
-
-    select:hover:not(:disabled),
-    #hero-body-btn:hover,
-    #filter-body-btn:hover {
-      background-color: #00859b !important;
-      border-color: #00859b !important;
-      color: #ffffff !important;
-    }
-
-    /* Keep native <option> items readable when the browser menu opens */
-    select option {
-      background-color: #ffffff;
-      color: #363732;
-    }
-
-    select option:disabled {
-      color: #989990;
-    }
-
     header,
     header .leasio-mega-menu,
     header #mobile-nav-drawer {
       background-color: #ffffff !important;
     }
-          body,
-        main {
-            background-color: #ffffff !important;
-        }
 
-        label:has(.vat-toggle-input) > div::after,
-        label:has(.vat-toggle-input) > div:checked::after {
-            background-color: #ffffff !important;
-        }
-    </style>
+    label:has(.vat-toggle-input)>div::after,
+    label:has(.vat-toggle-input)>div:checked::after {
+      background-color: #ffffff !important;
+    }
+
+    /* Register card, inputs, links, and CTA button */
+    main .bg-white {
+      background-color: #ffffff !important;
+      border: 1.5px solid #cfd5df !important;
+      border-radius: 20px !important;
+    }
+
+    main label {
+      color: #5c5d56 !important;
+      letter-spacing: 0.08em;
+    }
+
+    main input[type="text"],
+    main input[type="email"],
+    main input[type="tel"],
+    main input[type="date"],
+    main input[type="password"],
+    main textarea {
+      background-color: #ffffff !important;
+      border: 1.5px solid #cfd5df !important;
+      border-radius: 11px !important;
+      color: #363732 !important;
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif !important;
+      font-size: 15px !important;
+      font-weight: 500 !important;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    main input:focus,
+    main textarea:focus {
+      background-color: #ffffff !important;
+      border-color: #00859b !important;
+      box-shadow: 0 0 0 3px rgba(0, 133, 155, 0.14) !important;
+      outline: none !important;
+    }
+
+    main a.text-blue-600 {
+      color: #00859b !important;
+    }
+
+    main a.text-blue-600:hover {
+      color: #006f82 !important;
+    }
+
+    #register-form button[type="submit"] {
+      min-height: 48px;
+      border-radius: 999px !important;
+      background-color: #00859b !important;
+      color: #ffffff !important;
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+      font-size: 15.5px !important;
+      font-weight: 700 !important;
+      box-shadow: 0 6px 16px rgba(0, 133, 155, 0.2);
+      cursor: pointer;
+    }
+
+    #register-form button[type="submit"]:hover {
+      background-color: #006f82 !important;
+    }
+
+    ::selection {
+      background-color: #00859b !important;
+      color: #ffffff !important;
+    }
+  </style>
 </head>
 
 <body class="bg-slate-50 min-h-screen flex flex-col">

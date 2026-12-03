@@ -1110,30 +1110,33 @@
       const customerType = getParam('customer_type') || 'Personal';
       const isBizOrder = customerType.toLowerCase() === 'business';
       const imgUrl = getParam('image');
+      const isReturningFromStripe = stripeStatus === 'success' || stripeStatus === 'cancelled';
 
       // 3. Persist the active order to localStorage immediately on load
-      try {
-        localStorage.setItem('leasio_last_order', JSON.stringify({
-          order_number: savedOrder.order_number || '',
-          cap_code: cap,
-          vehicle_name: getParam('vehicle_name'),
-          type: vehicleType,
-          customer_type: customerType,
-          term: rawTerm,
-          mileage: rawMileage,
-          initial: rawInitial,
-          monthly: rawMonthly,
-          colour: getParam('colour') || 'Standard',
-          maintenance: getParam('maintenance') || 'Not included',
-          extras: getParam('extras') || 'None selected',
-          image: imgUrl,
-          firstname: getParam('firstname'),
-          lastname: getParam('lastname'),
-          email: getParam('email'),
-          phone: getParam('phone'),
-          address: getParam('address')
-        }));
-      } catch (_) { }
+      if (cap || rawMonthly) {
+        try {
+          localStorage.setItem('leasio_last_order', JSON.stringify({
+            order_number: isReturningFromStripe ? (savedOrder.order_number || '') : '',
+            cap_code: cap,
+            vehicle_name: getParam('vehicle_name'),
+            type: vehicleType,
+            customer_type: customerType,
+            term: rawTerm,
+            mileage: rawMileage,
+            initial: rawInitial,
+            monthly: rawMonthly,
+            colour: getParam('colour') || 'Standard',
+            maintenance: getParam('maintenance') || 'Not included',
+            extras: getParam('extras') || 'None selected',
+            image: imgUrl,
+            firstname: getParam('firstname'),
+            lastname: getParam('lastname'),
+            email: getParam('email'),
+            phone: getParam('phone'),
+            address: getParam('address')
+          }));
+        } catch (_) { }
+      }
 
       // 4. Clean the address bar (keeps ?payment=success / ?payment=cancelled if present)
       if (window.location.search) {

@@ -13,45 +13,26 @@
     href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,600;9..40,700;9..40,800&family=Source+Sans+3:wght@400;500;600;700&display=block"
     rel="stylesheet">
   <style>
-    body {
-
-      background-color: #DCE1E9;
-      /* Soft Slate-50 background */
-      color: #363732;
-      /* Deep Slate-900 text */
+    body,
+    main {
+      margin: 0;
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif !important;
+      background: #f4f6f8 !important;
+      background-image: none !important;
+      color: #363732 !important;
     }
 
-    /* Custom Range Slider in Royal Blue */
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 6px;
-      background: #cfd5df;
-      border-radius: 999px;
-      outline: none;
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+      letter-spacing: -0.02em;
+      color: #363732 !important;
     }
 
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: #00859b;
-      cursor: pointer;
-      border: 2px solid #ffffff;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
-      transition: transform 0.15s ease;
-    }
-
-    input[type="range"]::-webkit-slider-thumb:hover {
-      transform: scale(1.15);
-      background: #006f82;
-    }
-
-    /* Header Container & CTA Button Sizing */
-    /* Header Container & CTA Button Sizing */
     .l-wrap {
       max-width: 1200px;
       margin: 0 auto;
@@ -91,7 +72,6 @@
       }
     }
 
-    /* Header dropdown button hover highlight */
     .leasio-nav-container>button {
       border-radius: 10px;
       transition: background-color 0.2s ease, color 0.2s ease;
@@ -102,7 +82,6 @@
       color: #ffffff !important;
     }
 
-    /* Match direct header nav links (Offers, About Us, Login) to dropdown button hover */
     header nav>a {
       border-radius: 10px;
       transition: background-color 0.2s ease, color 0.2s ease;
@@ -113,7 +92,6 @@
       color: #ffffff !important;
     }
 
-    /* Dropdown menu item hover highlight */
     .leasio-mega-menu a {
       display: inline-block;
       padding: 6px 10px;
@@ -127,7 +105,6 @@
       color: #ffffff !important;
     }
 
-    /* Hide mobile menu button/drawer on desktop and tablet (768px+) */
     @media (min-width: 768px) {
 
       #mobile-menu-btn,
@@ -136,61 +113,9 @@
       }
     }
 
-    /* Dropdown boxes hover highlight */
-    select,
-    #hero-body-btn,
-    #filter-body-btn {
-      cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-    }
-
-    select:hover:not(:disabled),
-    #hero-body-btn:hover,
-    #filter-body-btn:hover {
-      background-color: #00859b !important;
-      border-color: #00859b !important;
-      color: #ffffff !important;
-    }
-
-    select option {
-      background-color: #ffffff;
-      color: #363732;
-    }
-
-    /* Standard <select> dropdowns & custom body-style trigger hover */
-    select,
-    #hero-body-btn,
-    #filter-body-btn {
-      cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-    }
-
-    select:hover:not(:disabled),
-    #hero-body-btn:hover,
-    #filter-body-btn:hover {
-      background-color: #00859b !important;
-      border-color: #00859b !important;
-      color: #ffffff !important;
-    }
-
-    /* Keep native <option> items readable when the browser menu opens */
-    select option {
-      background-color: #ffffff;
-      color: #363732;
-    }
-
-    select option:disabled {
-      color: #989990;
-    }
-
     header,
     header .leasio-mega-menu,
     header #mobile-nav-drawer {
-      background-color: #ffffff !important;
-    }
-
-    body,
-    main {
       background-color: #ffffff !important;
     }
 
@@ -199,40 +124,79 @@
       background-color: #ffffff !important;
     }
 
-    /* Login page card, inputs, and badge -> crisp light surfaces with #00859b accents */
-    main .bg-white {
+    /* Login card, modal, inputs, badges, and buttons */
+    main .bg-white,
+    #forgot-modal .bg-white {
       background-color: #ffffff !important;
-      border-color: #e2e8f0 !important;
+      border: 1.5px solid #cfd5df !important;
+      border-radius: 20px !important;
+    }
+
+    main label,
+    #forgot-modal label {
+      color: #5c5d56 !important;
+      letter-spacing: 0.08em;
     }
 
     main input[type="text"],
     main input[type="email"],
-    main input[type="password"] {
+    main input[type="password"],
+    #forgot-modal input[type="email"] {
       background-color: #ffffff !important;
-      border-color: #cbd5e1 !important;
+      border: 1.5px solid #cfd5df !important;
+      border-radius: 11px !important;
       color: #363732 !important;
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif !important;
+      font-size: 15px !important;
+      font-weight: 500 !important;
     }
 
-    main input[type="text"]:focus,
-    main input[type="email"]:focus,
-    main input[type="password"]:focus {
+    main input:focus,
+    #forgot-modal input:focus {
       background-color: #ffffff !important;
       border-color: #00859b !important;
-      box-shadow: 0 0 0 3px rgba(0, 133, 155, 0.15) !important;
+      box-shadow: 0 0 0 3px rgba(0, 133, 155, 0.14) !important;
+      outline: none !important;
     }
 
-    main .bg-blue-100 {
-      background-color: #eef8fa !important;
+    main .bg-blue-100,
+    #forgot-modal .bg-blue-50 {
+      background-color: #f0f9fa !important;
+      color: #00859b !important;
+      border: 1px solid #d4edf1 !important;
+    }
+
+    main a.text-blue-600,
+    #open-forgot-btn {
       color: #00859b !important;
     }
 
-    #submit-btn {
-      background-color: #00859b !important;
-      color: #ffffff !important;
+    main a.text-blue-600:hover,
+    #open-forgot-btn:hover {
+      color: #006f82 !important;
     }
 
-    #submit-btn:hover {
+    #submit-btn,
+    #forgot-submit-btn {
+      min-height: 48px;
+      border-radius: 999px !important;
+      background-color: #00859b !important;
+      color: #ffffff !important;
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+      font-size: 15.5px !important;
+      font-weight: 700 !important;
+      box-shadow: 0 6px 16px rgba(0, 133, 155, 0.2) !important;
+      cursor: pointer;
+    }
+
+    #submit-btn:hover,
+    #forgot-submit-btn:hover {
       background-color: #006f82 !important;
+    }
+
+    ::selection {
+      background-color: #00859b !important;
+      color: #ffffff !important;
     }
   </style>
 </head>
@@ -520,8 +484,7 @@
   </header>
 
   <!-- 2. LOGIN SECTION -->
-  <main
-    class="flex-1 flex items-center justify-center px-4 py-12 bg-gradient-to-b from-white via-blue-50/40 to-slate-50">
+  <main class="flex-1 flex items-center justify-center px-4 py-12">
     <div
       class="bg-white p-8 sm:p-10 rounded-2xl shadow-xl shadow-slate-900/5 border border-slate-200/90 w-full max-w-md">
 
