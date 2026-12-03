@@ -633,8 +633,8 @@
       <!-- Section 2: Contracts -->
       <section id="contracts" class="scroll-mt-28 mb-20 border-t border-slate-200 pt-10">
         <h2 class="text-2xl font-bold text-slate-900 mb-4">Contracts</h2>
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-8 text-center">
-          <p class="text-slate-500 font-medium">You have no active contracts at this time.</p>
+        <div id="contracts-container" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-8 text-center">
+          <p class="text-slate-500 font-medium">Loading contracts...</p>
         </div>
       </section>
 
@@ -800,6 +800,151 @@
       document.getElementById('welcome-heading').textContent = `Welcome back, ${user.first_name}`;
       document.getElementById('user-name').textContent = `${user.first_name} ${user.last_name}`;
       document.getElementById('user-email').textContent = user.email;
+
+      const CONTRACT_STAGES = [
+        'Processing Fee Paid (£350)',
+        'Finance Application',
+        'Credit & Underwriting',
+        'Agreement Issued',
+        'Vehicle Delivery',
+        'Contract Live'
+      ];
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      window.resumeOrderPayment = function (encodedOrder) {
+        try {
+          const order = JSON.parse(decodeURIComponent(encodedOrder));
+          localStorage.setItem('leasio_last_order', JSON.stringify({
+            order_number: order.OrderNumber || '',
+            cap_code: order.CAP_Code || '',
+            vehicle_name: order.VehicleName || '',
+            type: order.VehicleType || 'car',
+            customer_type: order.CustomerType || 'Personal',
+            term: order.LeaseTerm ? String(order.LeaseTerm) : '',
+            mileage: order.AnnualMileage ? String(order.AnnualMileage) : '',
+            initial: order.InitialMonths ? String(order.InitialMonths) : '',
+            monthly: order.MonthlyPriceGBP ? String(order.MonthlyPriceGBP) : '',
+            colour: order.Colour || 'Standard',
+            maintenance: order.Maintenance || 'Not included',
+            extras: order.Extras || 'None selected',
+            firstname: order.FirstName || user.first_name || '',
+            lastname: order.LastName || user.last_name || '',
+            email: user.email || ''
+          }));
+        } catch (_) { }
+        window.location.href = 'order.html';
+      };
+
+      function loadCustomerContracts(email) {
+        const container = document.getElementById('contracts-container');
+        if (!container || !email) return;
+
+        fetch(`https://leasio-api.onrender.com/api/get_orders?email=${encodeURIComponent(email)}`)
+          .then(res => {
+            if (!res.ok) throw new Error(`HTTP Error: ${res.status}`);
+            return res.json();
+          })
+          .then(orders => {
+            if (!Array.isArray(orders) || orders.length === 0) {
+              container.classList.remove('grid', 'grid-cols-1', 'gap-5', 'p-6', 'text-left');
+              container.classList.add('p-8', 'text-center');
+              container.innerHTML = `<p class="text-slate-500 font-medium">You have no active contracts at this time.</p>`;
+              return;
+            }
+
+            container.classList.remove('p-8', 'text-center');
+            container.classList.add('grid', 'grid-cols-1', 'gap-5', 'p-6', 'text-left');
+
+            container.innerHTML = orders.map(order => {
+              const isPaid = (order.PaymentStatus || '').toLowerCase() === 'paid';
+              const totalSteps = Number(order.TotalSteps) || 6;
+              // 0/6 when unpaid, 1/6 when £350 processing fee is paid; steps 2..6 reserved for finance provider updates
+              const completedSteps = Math.max(0, Math.min(totalSteps, Number(order.ProgressStep ?? (isPaid ? 1 : 0))));
+              const fillPercent = (completedSteps / totalSteps) * 100;
+
+              const statusBadge = isPaid
+                ? `<span style="background:#ecfdf5;color:#059669;border:1px solid #a7f3d0;" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider">Fee Paid (£350)</span>`
+                : `<span style="background:#fef3c7;color:#b45309;border:1px solid #fde68a;" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider">Awaiting £350 Fee</span>`;
+
+              const stageSummary = completedSteps === 0
+                ? 'Order placed — awaiting £350 processing fee'
+                : `Stage ${completedSteps} of ${totalSteps}: ${CONTRACT_STAGES[completedSteps - 1] || 'In Progress'}`;
+
+              const segmentDividers = Array.from({ length: totalSteps - 1 }, (_, i) => {
+                const leftPct = ((i + 1) / totalSteps) * 100;
+                return `<span style="position:absolute;top:0;bottom:0;left:${leftPct}%;width:2px;background:#ffffff;z-index:2;"></span>`;
+              }).join('');
+
+              const stepLabels = CONTRACT_STAGES.map((label, idx) => {
+                const done = idx < completedSteps;
+                return `<span style="font-size:11px;font-weight:${done ? '700' : '500'};color:${done ? '#00859b' : '#94a3b8'};">${idx + 1}. ${escapeHtml(label)}</span>`;
+              }).join('');
+
+              const actionHtml = isPaid
+                ? `<a href="vehicles.html?cap=${encodeURIComponent(order.CAP_Code || '')}&type=${encodeURIComponent(order.VehicleType || 'car')}" style="color:#00859b;" class="text-xs font-bold hover:underline">View Vehicle &rarr;</a>`
+                : `<button type="button" onclick="resumeOrderPayment('${encodeURIComponent(JSON.stringify(order))}')" style="background:#00859b;color:#ffffff;border-radius:999px;padding:7px 16px;font-size:12px;font-weight:700;cursor:pointer;">Complete £350 Payment &rarr;</button>`;
+
+              return `
+              <div style="background:#ffffff;border:1.5px solid #cfd5df;border-radius:16px;padding:22px;">
+                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                      <span style="background:#f0f9fa;color:#00859b;border:1px solid #d4edf1;" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase">
+                        ${escapeHtml(order.OrderNumber)}
+                      </span>
+                      ${statusBadge}
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">${escapeHtml(order.VehicleName)}</h3>
+                    <div class="flex flex-wrap items-center gap-2 mt-2 text-xs text-slate-600">
+                      <span class="bg-slate-100 px-2.5 py-1 rounded-md font-semibold">${escapeHtml(order.CustomerType)}</span>
+                      ${order.LeaseTerm ? `<span class="bg-slate-100 px-2.5 py-1 rounded-md font-semibold">${escapeHtml(order.LeaseTerm)} mo term</span>` : ''}
+                      ${order.AnnualMileage ? `<span class="bg-slate-100 px-2.5 py-1 rounded-md font-semibold">${Number(order.AnnualMileage).toLocaleString('en-GB')} mi/yr</span>` : ''}
+                      ${order.InitialMonths ? `<span class="bg-slate-100 px-2.5 py-1 rounded-md font-semibold">${escapeHtml(order.InitialMonths)} mo initial</span>` : ''}
+                    </div>
+                  </div>
+
+                  <div class="text-left sm:text-right shrink-0">
+                    <p style="color:#00859b;" class="text-2xl font-extrabold">£${Number(order.MonthlyPriceGBP || 0).toFixed(2)}<span class="text-xs font-semibold text-slate-500">/mo</span></p>
+                    <p class="text-[11px] font-mono text-slate-400 uppercase">${escapeHtml(order.VatStatus)}</p>
+                    <div class="mt-3">${actionHtml}</div>
+                  </div>
+                </div>
+
+                <!-- 6-Stage Order & Contract Progress Bar -->
+                <div style="margin-top:18px;padding-top:16px;border-top:1px solid #eef2f6;">
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-bold text-slate-700">${stageSummary}</span>
+                    <span style="color:#00859b;" class="text-xs font-mono font-bold">${completedSteps}/${totalSteps}</span>
+                  </div>
+
+                  <div style="position:relative;width:100%;height:12px;background:#e2e8f0;border-radius:999px;overflow:hidden;">
+                    <div style="width:${fillPercent}%;height:100%;background:#00859b;border-radius:999px;transition:width 0.3s ease;"></div>
+                    ${segmentDividers}
+                  </div>
+
+                  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mt-2.5">
+                    ${stepLabels}
+                  </div>
+                </div>
+              </div>
+              `;
+            }).join('');
+          })
+          .catch(err => {
+            console.error('Failed to load contracts:', err);
+            container.innerHTML = `<p class="text-red-500 font-medium">Error loading contracts. Please refresh the page.</p>`;
+          });
+      }
+
+      loadCustomerContracts(user.email);
 
       function getExpiryBadge(savedAtIso) {
         if (!savedAtIso) {
