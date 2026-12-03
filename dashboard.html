@@ -344,6 +344,38 @@
       transition: background-color 0.15s ease, color 0.15s ease;
     }
 
+    /* Documents section layout and vertical spacing */
+    #documents .grid {
+      gap: 24px !important;
+    }
+
+    #documents-card-upload,
+    #documents-card-list {
+      padding: 28px !important;
+    }
+
+    #doc-upload-form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    #doc-upload-form label {
+      margin-bottom: 7px !important;
+    }
+
+    #doc-upload-btn {
+      margin-top: 6px !important;
+    }
+
+    #documents-list-container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
     .doc-download-btn:hover {
       background-color: #00859b;
       color: #ffffff;
@@ -729,21 +761,21 @@
 
       <!-- Section 3: Documents -->
       <section id="documents" class="scroll-mt-28 mb-20 border-t border-slate-200 pt-10">
-        <h2 class="text-2xl font-bold text-slate-900 mb-4">Documents</h2>
+        <h2 class="text-2xl font-bold text-slate-900 mb-6">Documents</h2>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <!-- Upload Finance Proof Documents -->
-          <div style="background:#ffffff;border:1.5px solid #cfd5df;border-radius:20px;padding:24px;">
-            <h3 class="text-lg font-extrabold text-slate-900 mb-1">Upload Finance Application Proof</h3>
-            <p class="text-sm text-slate-500 mb-5">
+          <div id="documents-card-upload"
+            style="background:#ffffff;border:1.5px solid #cfd5df;border-radius:20px;padding:28px;">
+            <h3 class="text-lg font-extrabold text-slate-900 mb-1.5">Upload Finance Application Proof</h3>
+            <p class="text-sm text-slate-500">
               Upload supporting documents (such as proof of ID, proof of address, or bank statements) for your finance
               application. Accepted formats: PDF, JPG, PNG, WEBP (max 10 MB).
             </p>
 
-            <form id="doc-upload-form" class="space-y-4">
+            <form id="doc-upload-form">
               <div>
-                <label for="doc-type" style="color:#5c5d56;"
-                  class="block text-xs font-bold uppercase tracking-wider mb-1.5">
+                <label for="doc-type" style="color:#5c5d56;" class="block text-xs font-bold uppercase tracking-wider">
                   Document Type
                 </label>
                 <select id="doc-type" name="doc_type">
@@ -757,7 +789,7 @@
 
               <div>
                 <label for="doc-order-select" style="color:#5c5d56;"
-                  class="block text-xs font-bold uppercase tracking-wider mb-1.5">
+                  class="block text-xs font-bold uppercase tracking-wider">
                   Related Order (Optional)
                 </label>
                 <select id="doc-order-select" name="order_number">
@@ -767,7 +799,7 @@
 
               <div>
                 <label for="doc-file-input" style="color:#5c5d56;"
-                  class="block text-xs font-bold uppercase tracking-wider mb-1.5">
+                  class="block text-xs font-bold uppercase tracking-wider">
                   Select File
                 </label>
                 <input type="file" id="doc-file-input" name="file" accept=".pdf,.jpg,.jpeg,.png,.webp" required>
@@ -787,12 +819,13 @@
           </div>
 
           <!-- Receipts, Invoices & Uploaded Files -->
-          <div style="background:#ffffff;border:1.5px solid #cfd5df;border-radius:20px;padding:24px;">
-            <h3 class="text-lg font-extrabold text-slate-900 mb-1">Receipts, Invoices &amp; Uploaded Files</h3>
-            <p class="text-sm text-slate-500 mb-5">
+          <div id="documents-card-list"
+            style="background:#cfd5df;border:1.5px solid #ffffff;border-radius:20px;padding:28px;">
+            <h3 class="text-lg font-extrabold text-slate-900 mb-1.5">Receipts, Invoices &amp; Uploaded Files</h3>
+            <p class="text-sm text-slate-500">
               Download your payment receipts and invoices anytime, or review files you have uploaded.
             </p>
-            <div id="documents-list-container" class="space-y-3">
+            <div id="documents-list-container">
               <p class="text-sm text-slate-500 font-medium">Loading documents...</p>
             </div>
           </div>
