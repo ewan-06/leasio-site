@@ -900,8 +900,7 @@
             <div
               style="background: #f0f9fa; border: 1.5px solid #d4edf1; border-radius: 14px; padding: 16px 20px; margin-bottom: 22px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
               <div>
-                <p
-                  style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #00859b; margin: 0 0 2px;">
+                <p style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #00859b; margin: 0 0 2px;">
                   Details Saved
                 </p>
                 <p id="payment-customer-summary" style="font-size: 14px; color: #363732; margin: 0; font-weight: 600;">
@@ -916,12 +915,15 @@
 
             <div id="payment-widget-container"
               style="border: 1.5px solid #cfd5df; border-radius: 16px; padding: 24px; background: #ffffff;">
-              <h2 style="font-size: 19px; font-weight: 700; color: #363732; margin: 0 0 6px;">Order Processing Fee (£350)
+              <h2 style="font-size: 19px; font-weight: 700; color: #363732; margin: 0 0 6px;">Order Processing Fee
+                (£350)
               </h2>
               <p style="font-size: 14px; color: #5c5d56; margin: 0 0 18px; line-height: 1.55;">
                 Pay the order processing fee today for <strong id="payment-vehicle-label">your selected
-                  vehicle</strong> (<strong id="payment-price-label">-</strong>) via Stripe Checkout. Your selection is being
-                  processed and your details are being sent to a finance provider to ensure you get the best deal available.
+                  vehicle</strong> (<strong id="payment-price-label">-</strong>) via Stripe Checkout. Your selection is
+                being
+                processed and your details are being sent to a finance provider to ensure you get the best deal
+                available.
               </p>
 
               <div
@@ -953,8 +955,7 @@
 
         <!-- RIGHT COLUMN: Compact Sticky Order Summary Box -->
         <aside class="order-card order-summary-box shadow-sm">
-          <p
-            style="font-size: 10px; font-weight: 700; letter-spacing: 0.16em; color: #00859b; margin: 0 0 12px;">
+          <p style="font-size: 10px; font-weight: 700; letter-spacing: 0.16em; color: #00859b; margin: 0 0 12px;">
             Your Selected Vehicle
           </p>
 
@@ -983,8 +984,7 @@
           </h2>
 
           <div class="order-price-box">
-            <p
-              style="font-size: 10px; font-weight: 700; letter-spacing: 0.14em; color: #00859b; margin: 0 0 4px;">
+            <p style="font-size: 10px; font-weight: 700; letter-spacing: 0.14em; color: #00859b; margin: 0 0 4px;">
               Monthly Rental
             </p>
             <p id="order-price" style="font-size: 24px; font-weight: 800; color: #00859b; margin: 0;">-</p>
@@ -1068,6 +1068,37 @@
         savedOrder = {};
       }
 
+      function readHubSpotFormValues(formOrPayload) {
+        const container = document.getElementById('hubspot-order-form-container');
+        const formEl =
+          (formOrPayload && formOrPayload[0] && formOrPayload[0].querySelector ? formOrPayload[0] : null) ||
+          (formOrPayload && formOrPayload.querySelector ? formOrPayload : null) ||
+          container?.querySelector('form') ||
+          null;
+
+        const fromDom = (name) => {
+          if (!formEl) return '';
+          const field = formEl.querySelector(`[name="${name}"]`);
+          if (!field) return '';
+          if (field.type === 'checkbox') return field.checked ? 'true' : 'false';
+          return (field.value || '').trim();
+        };
+
+        const payloadValues =
+          (formOrPayload && formOrPayload.submissionValues) ||
+          (formOrPayload && formOrPayload.data && formOrPayload.data.submissionValues) ||
+          {};
+
+        const pick = (name) => fromDom(name) || String(payloadValues[name] || '').trim();
+
+        return {
+          firstname: pick('firstname'),
+          lastname: pick('lastname'),
+          email: pick('email'),
+          phone: pick('phone'),
+          address: pick('address'),
+        };
+      }
       // 2. URL params override localStorage if present, otherwise fall back to localStorage
       const getParam = (...keys) => {
         for (const k of keys) {
@@ -1109,7 +1140,8 @@
             firstname: getParam('firstname'),
             lastname: getParam('lastname'),
             email: getParam('email'),
-            phone: getParam('phone')
+            phone: getParam('phone'),
+            address: getParam('address')
           }));
         } catch (_) { }
       }
@@ -1180,6 +1212,7 @@
 
       const hsContainer = document.getElementById('hubspot-order-form-container');
       let paymentStepRevealed = false;
+      let orderRequestPromise = null;
 
       async function recordOrderAndHubSpot({ capCode, email, firstName, lastName, phone, address, monthly, initialMonths, isBusiness }) {
         let currentOrder = {};
@@ -1213,24 +1246,27 @@
               mileage: mileageNum,
               initial_months: monthsNum,
               monthly_price_gbp: monthlyNum,
-              quoted_initial_rental_gbp: totalInitial,
               total_initial_gbp: totalInitial,
-              charged_fee_gbp: 350,
               vat_status: isBusiness ? '+VAT' : 'inc VAT',
               colour: currentOrder.colour || 'Standard',
               maintenance: currentOrder.maintenance || 'Not included',
               extras: currentOrder.extras || 'None selected',
-              first_name: firstName || currentOrder.firstname || '',
-              last_name: lastName || currentOrder.lastname || '',
-              email: email || currentOrder.email || '',
-              phone: phone || currentOrder.phone || '',
-              address: address || currentOrder.address || ''
+              first_name: firstName || '',
+              last_name: lastName || '',
+              email: email || '',
+              phone: phone || '',
+              address: address || ''
             })
           });
 
           const data = await res.json();
           if (res.ok && data.order_number) {
             currentOrder.order_number = data.order_number;
+            if (firstName) currentOrder.firstname = firstName;
+            if (lastName) currentOrder.lastname = lastName;
+            if (email) currentOrder.email = email;
+            if (phone) currentOrder.phone = phone;
+            if (address) currentOrder.address = address;
             try {
               localStorage.setItem('leasio_last_order', JSON.stringify(currentOrder));
             } catch (_) { }
@@ -1242,12 +1278,34 @@
         return null;
       }
 
-      function revealPaymentStep(submittedFirst, submittedEmail) {
+      function ensureOrderRecorded(details = {}) {
+        if (!orderRequestPromise) {
+          orderRequestPromise = recordOrderAndHubSpot({
+            capCode: cap,
+            email: details.email || getParam('email'),
+            firstName: details.firstname || getParam('firstname'),
+            lastName: details.lastname || getParam('lastname'),
+            phone: details.phone || getParam('phone'),
+            address: details.address || getParam('address'),
+            monthly: rawMonthly,
+            initialMonths: rawInitial,
+            isBusiness: isBizOrder
+          });
+        }
+        return orderRequestPromise;
+      }
+
+      window.ensureOrderRecorded = ensureOrderRecorded;
+
+      function revealPaymentStep(submittedFirst, submittedEmail, submittedLast, submittedPhone, submittedAddress) {
         if (paymentStepRevealed) return;
         paymentStepRevealed = true;
 
         const finalFirst = submittedFirst || getParam('firstname');
+        const finalLast = submittedLast || getParam('lastname');
         const finalEmail = submittedEmail || getParam('email');
+        const finalPhone = submittedPhone || getParam('phone');
+        const finalAddress = submittedAddress || getParam('address');
 
         if (cap || rawMonthly) {
           try {
@@ -1265,7 +1323,10 @@
               extras: getParam('extras'),
               image: imgUrl,
               firstname: finalFirst,
-              email: finalEmail
+              lastname: finalLast,
+              email: finalEmail,
+              phone: finalPhone,
+              address: finalAddress
             }));
           } catch (_) { }
         }
@@ -1280,11 +1341,12 @@
         const subtext = document.getElementById('order-step-subtext');
         if (badge) badge.innerHTML = 'Step 2 of 2 &bull; Payment';
         if (heading) heading.textContent = 'Payment Details';
-        if (subtext) subtext.textContent = 'Your order details have been saved. Complete the order processing payment below to finalise your lease order.';
+        if (subtext) subtext.textContent = 'Your order details have been saved. Complete your initial rental payment below to finalise your lease order.';
 
         const custSummary = document.getElementById('payment-customer-summary');
         if (custSummary && (finalFirst || finalEmail)) {
-          custSummary.textContent = `Order registered for ${finalFirst || 'Customer'}${finalEmail ? ` (${finalEmail})` : ''}.`;
+          const fullName = [finalFirst, finalLast].filter(Boolean).join(' ') || 'Customer';
+          custSummary.textContent = `Order registered for ${fullName}${finalEmail ? ` (${finalEmail})` : ''}.`;
         }
 
         const vLabel = document.getElementById('payment-vehicle-label');
@@ -1304,16 +1366,12 @@
           });
         }
 
-        recordOrderAndHubSpot({
-          capCode: cap,
-          email: finalEmail || '',
-          firstName: finalFirst || '',
-          lastName: getParam('lastname'),
-          phone: getParam('phone'),
-          address: getParam('address'),
-          monthly: rawMonthly,
-          initialMonths: rawInitial,
-          isBusiness: isBizOrder
+        ensureOrderRecorded({
+          firstname: finalFirst,
+          lastname: finalLast,
+          email: finalEmail,
+          phone: finalPhone,
+          address: finalAddress
         });
       }
 
@@ -1376,8 +1434,9 @@
         // Backup global listener for HubSpot form submission
         window.addEventListener('message', function (event) {
           if (event.data && event.data.type === 'hsFormCallback' && event.data.eventName === 'onFormSubmitted') {
-            const submitted = event.data.data?.submissionValues || {};
-            revealPaymentStep(submitted.firstname, submitted.email);
+            const vals = readHubSpotFormValues(event.data);
+            ensureOrderRecorded(vals);
+            revealPaymentStep(vals.firstname, vals.email, vals.lastname, vals.phone, vals.address);
           }
         });
 
@@ -1424,10 +1483,9 @@
               });
             },
             onFormSubmitted: function ($form) {
-              const formEl = $form && $form[0] ? $form[0] : $form;
-              const submittedEmail = formEl?.querySelector?.('input[name="email"]')?.value?.trim() || getParam('email');
-              const submittedFirst = formEl?.querySelector?.('input[name="firstname"]')?.value?.trim() || getParam('firstname');
-              revealPaymentStep(submittedFirst, submittedEmail);
+              const vals = readHubSpotFormValues($form);
+              ensureOrderRecorded(vals);
+              revealPaymentStep(vals.firstname, vals.email, vals.lastname, vals.phone, vals.address);
             }
           });
         } else if (hsContainer) {
@@ -1528,14 +1586,8 @@
             orderNumber = JSON.parse(localStorage.getItem('leasio_last_order') || '{}').order_number || '';
           } catch (_) { }
 
-          if (!orderNumber && typeof recordOrderAndHubSpot === 'function') {
-            orderNumber = await recordOrderAndHubSpot({
-              capCode,
-              email: email || '',
-              monthly: monthlyNum,
-              initialMonths: monthsNum,
-              isBusiness
-            }) || '';
+          if (!orderNumber && typeof window.ensureOrderRecorded === 'function') {
+            orderNumber = (await window.ensureOrderRecorded()) || '';
           }
 
           try {
