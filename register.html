@@ -138,7 +138,6 @@
     main input[type="text"],
     main input[type="email"],
     main input[type="tel"],
-    main input[type="date"],
     main input[type="password"],
     main textarea {
       background-color: #ffffff !important;
@@ -494,12 +493,6 @@
         </div>
 
         <div>
-          <label for="dob" class="block text-xs font-bold text-slate-500 uppercase mb-1">Date of Birth</label>
-          <input type="date" id="dob" required
-            class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:border-blue-600 focus:ring-1 focus:ring-blue-600 outline-none">
-        </div>
-
-        <div>
           <label for="email" class="block text-xs font-bold text-slate-500 uppercase mb-1">Email Address</label>
           <input type="email" id="email" name="email" required placeholder="name@example.com"
             class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600">
@@ -580,7 +573,6 @@
         const payload = {
           first_name: document.getElementById('first_name').value.trim(),
           last_name: document.getElementById('last_name').value.trim(),
-          date_of_birth: document.getElementById('dob').value,
           email: emailInput,
           phone: phoneInput,
           address: addressInput,
