@@ -1069,6 +1069,21 @@
         savedOrder = {};
       }
 
+      let signedInUser = {};
+      try {
+        signedInUser = JSON.parse(localStorage.getItem('leasio_user') || '{}') || {};
+      } catch (_) {
+        signedInUser = {};
+      }
+
+      const accountFallbacks = {
+        firstname: signedInUser.first_name || signedInUser.firstname || '',
+        lastname: signedInUser.last_name || signedInUser.lastname || '',
+        email: signedInUser.email || '',
+        phone: signedInUser.phone || signedInUser.phone_number || '',
+        address: signedInUser.address || ''
+      };
+
       const liveFormValues = {
         firstname: '',
         lastname: '',
@@ -1090,13 +1105,15 @@
         hsFormContainerEl.addEventListener('input', syncLiveField, true);
         hsFormContainerEl.addEventListener('change', syncLiveField, true);
       }
-      // 2. URL params override localStorage if present, otherwise fall back to localStorage
+      // 2. URL params override localStorage order, then fall back to the signed-in account
       const getParam = (...keys) => {
         for (const k of keys) {
           const urlVal = p.get(k);
           if (urlVal && urlVal.trim()) return urlVal.trim();
           const savedVal = savedOrder[k];
           if (savedVal && String(savedVal).trim()) return String(savedVal).trim();
+          const accountVal = accountFallbacks[k];
+          if (accountVal && String(accountVal).trim()) return String(accountVal).trim();
         }
         return '';
       };
@@ -1411,14 +1428,7 @@
             isBusiness: isBizOrder
           });
         }
-
-        ensureOrderRecorded({
-          firstname: finalFirst,
-          lastname: finalLast,
-          email: finalEmail,
-          phone: finalPhone,
-          address: finalAddress
-        });
+        
         if (!isReturningFromStripe && !isResumingOrder) {
           ensureOrderRecorded({
             firstname: finalFirst,
@@ -1501,6 +1511,68 @@
           }
         });
 
+        let mountedHsFormEl = null;
+
+        function applyHubSpotValues(formEl, values, onlyIfEmpty = false) {
+          if (!formEl || !formEl.querySelector) return;
+          const inputSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')?.set;
+          const textareaSetter = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, 'value')?.set;
+
+          Object.entries(values).forEach(([name, val]) => {
+            if (!val) return;
+            const field = formEl.querySelector(`[name="${name}"]`);
+            if (!field) return;
+            if (onlyIfEmpty && field.value && field.value.trim()) return;
+
+            const setter = field.tagName === 'TEXTAREA' ? textareaSetter : inputSetter;
+            if (setter) {
+              setter.call(field, val);
+            } else {
+              field.value = val;
+            }
+            field.dispatchEvent(new Event('input', { bubbles: true }));
+            field.dispatchEvent(new Event('change', { bubbles: true }));
+          });
+        }
+
+        // If signed in and phone/address/name aren't cached yet, fetch full profile from the API
+        if (signedInUser.email && (!accountFallbacks.phone || !accountFallbacks.address || !accountFallbacks.firstname || !accountFallbacks.lastname)) {
+          fetch(`https://leasio-api.onrender.com/api/customer_profile?email=${encodeURIComponent(signedInUser.email)}`)
+            .then(res => res.ok ? res.json() : null)
+            .then(profile => {
+              if (!profile || profile.error) return;
+              const updatedUser = {
+                ...signedInUser,
+                first_name: profile.first_name || signedInUser.first_name || '',
+                last_name: profile.last_name || signedInUser.last_name || '',
+                email: profile.email || signedInUser.email || '',
+                phone: profile.phone ?? signedInUser.phone ?? '',
+                address: profile.address ?? signedInUser.address ?? ''
+              };
+              try {
+                localStorage.setItem('leasio_user', JSON.stringify(updatedUser));
+              } catch (_) { }
+
+              accountFallbacks.firstname = updatedUser.first_name;
+              accountFallbacks.lastname = updatedUser.last_name;
+              accountFallbacks.email = updatedUser.email;
+              accountFallbacks.phone = updatedUser.phone;
+              accountFallbacks.address = updatedUser.address;
+
+              if (mountedHsFormEl) {
+                applyHubSpotValues(mountedHsFormEl, {
+                  firstname: updatedUser.first_name,
+                  lastname: updatedUser.last_name,
+                  email: updatedUser.email,
+                  phone: updatedUser.phone,
+                  mobilephone: updatedUser.phone,
+                  address: updatedUser.address
+                }, true);
+              }
+            })
+            .catch(err => console.error('Failed to hydrate customer profile:', err));
+        }
+
         // Mount HubSpot embedded form inside #hubspot-order-form-container
         if (window.hbspt && window.hbspt.forms && hsContainer) {
           const loadingEl = document.getElementById('hs-form-loading');
@@ -1514,10 +1586,10 @@
             onFormReady: function ($form) {
               const formEl = $form && $form[0] ? $form[0] : $form;
               if (!formEl || !formEl.querySelector) return;
+              mountedHsFormEl = formEl;
 
-              const nativeSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
-
-              const hsValues = {
+              const phoneVal = getParam('phone');
+              applyHubSpotValues(formEl, {
                 cap_code: cap,
                 vehicle_name: getParam('vehicle_name'),
                 customer_type: customerType,
@@ -1531,18 +1603,10 @@
                 firstname: getParam('firstname'),
                 lastname: getParam('lastname'),
                 email: getParam('email'),
-                phone: getParam('phone'),
+                phone: phoneVal,
+                mobilephone: phoneVal,
                 address: getParam('address')
-              };
-
-              Object.entries(hsValues).forEach(([name, val]) => {
-                if (!val) return;
-                const input = formEl.querySelector(`input[name="${name}"]`);
-                if (!input) return;
-                nativeSetter.call(input, val);
-                input.dispatchEvent(new Event('input', { bubbles: true }));
-                input.dispatchEvent(new Event('change', { bubbles: true }));
-              });
+              }, false);
             },
             onFormSubmitted: function ($form) {
               const vals = readHubSpotFormValues($form);
