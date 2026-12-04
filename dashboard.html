@@ -385,6 +385,31 @@
       background-color: #00859b !important;
       color: #ffffff !important;
     }
+
+    .doc-remove-btn {
+      background-color: #ffffff;
+      color: #dc2626;
+      border: 1.5px solid #fecaca;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .doc-remove-btn:hover:not(:disabled) {
+      background-color: #dc2626;
+      border-color: #dc2626;
+      color: #ffffff;
+    }
+
+    .doc-remove-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
   </style>
 </head>
 
@@ -1044,6 +1069,39 @@
         return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
       }
 
+      window.removeCustomerDocument = async function (docId, btnEl) {
+        if (!user || !user.email || !docId) return;
+        const originalText = btnEl ? btnEl.textContent : 'Remove';
+        if (btnEl) {
+          btnEl.disabled = true;
+          btnEl.textContent = 'Removing...';
+        }
+
+        try {
+          const res = await fetch('https://leasio-api.onrender.com/api/delete_document', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              email: user.email,
+              document_id: Number(docId)
+            })
+          });
+
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            throw new Error(data.detail || 'Could not remove document.');
+          }
+
+          loadCustomerDocuments(user.email);
+        } catch (err) {
+          console.error('Failed to remove document:', err);
+          if (btnEl) {
+            btnEl.disabled = false;
+            btnEl.textContent = originalText;
+          }
+        }
+      };
+
       function loadCustomerDocuments(email) {
         const listEl = document.getElementById('documents-list-container');
         if (!listEl || !email) return;
@@ -1060,7 +1118,8 @@
             }
 
             listEl.innerHTML = docs.map(doc => {
-              const isReceipt = (doc.Category || '').toLowerCase() === 'receipt' || (doc.Category || '').toLowerCase() === 'invoice';
+              const cat = (doc.Category || '').toLowerCase();
+              const isReceipt = cat === 'receipt' || cat === 'invoice';
               const badgeHtml = isReceipt
                 ? `<span style="background:#ecfdf5;color:#059669;border:1px solid #a7f3d0;" class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase">Receipt / Invoice</span>`
                 : `<span style="background:#f0f9fa;color:#00859b;border:1px solid #d4edf1;" class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase">Finance Proof</span>`;
@@ -1069,6 +1128,10 @@
               const dateText = doc.UploadedAt ? new Date(doc.UploadedAt).toLocaleDateString('en-GB') : '';
               const sizeText = formatBytes(doc.FileSizeBytes);
               const metaParts = [doc.OrderNumber ? `Order ${doc.OrderNumber}` : '', dateText, sizeText].filter(Boolean).join(' • ');
+
+              const removeBtnHtml = isReceipt
+                ? ''
+                : `<button type="button" onclick="removeCustomerDocument(${Number(doc.DocumentID)}, this)" class="doc-remove-btn">Remove</button>`;
 
               return `
               <div style="background:#f4f6f8;border:1.5px solid #cfd5df;border-radius:14px;padding:14px 16px;" class="flex items-center justify-between gap-3">
@@ -1080,9 +1143,12 @@
                   <p class="text-sm font-semibold text-slate-700 truncate">${escapeHtml(doc.FileName)}</p>
                   ${metaParts ? `<p class="text-xs text-slate-500 mt-0.5">${escapeHtml(metaParts)}</p>` : ''}
                 </div>
-                <a href="${downloadUrl}" target="_blank" rel="noopener" class="doc-download-btn">
-                  Download
-                </a>
+                <div class="flex items-center gap-2 shrink-0">
+                  <a href="${downloadUrl}" target="_blank" rel="noopener" class="doc-download-btn">
+                    Download
+                  </a>
+                  ${removeBtnHtml}
+                </div>
               </div>
               `;
             }).join('');
