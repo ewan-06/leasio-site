@@ -440,6 +440,32 @@
       font-weight: 700;
       color: #00859b;
     }
+
+    .contract-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 6px;
+      align-items: end;
+      margin-bottom: 8px;
+    }
+
+    .contract-steps-grid .contract-step-label {
+      display: block;
+      text-align: center;
+      line-height: 1.3;
+      padding: 0 2px;
+    }
+
+    @media (max-width: 640px) {
+      .contract-steps-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        row-gap: 8px;
+      }
+
+      .contract-steps-grid .contract-step-label {
+        font-size: 10px;
+      }
+    }
   </style>
 </head>
 
@@ -843,8 +869,7 @@
               </div>
 
               <div>
-                <label for="doc-order-select" style="color:#5c5d56;"
-                  class="block text-xs font-bold tracking-wider">
+                <label for="doc-order-select" style="color:#5c5d56;" class="block text-xs font-bold tracking-wider">
                   Related Order (Optional)
                 </label>
                 <select id="doc-order-select" name="order_number">
@@ -853,8 +878,7 @@
               </div>
 
               <div>
-                <label for="doc-file-input" style="color:#5c5d56;"
-                  class="block text-xs font-bold tracking-wider">
+                <label for="doc-file-input" style="color:#5c5d56;" class="block text-xs font-bold tracking-wider">
                   Select File
                 </label>
                 <input type="file" id="doc-file-input" name="file" accept=".pdf,.jpg,.jpeg,.png,.webp" required>
@@ -933,15 +957,15 @@
           <form id="account-details-form" class="hidden mt-6 pt-6 border-t border-slate-100 space-y-5" novalidate>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div>
-                <label for="edit-email"
-                  class="block text-xs font-bold tracking-wider text-slate-500 mb-1.5">Email Address</label>
+                <label for="edit-email" class="block text-xs font-bold tracking-wider text-slate-500 mb-1.5">Email
+                  Address</label>
                 <input type="email" id="edit-email" name="email"
                   class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-semibold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600">
               </div>
 
               <div>
-                <label for="edit-phone"
-                  class="block text-xs font-bold tracking-wider text-slate-500 mb-1.5">Phone Number</label>
+                <label for="edit-phone" class="block text-xs font-bold tracking-wider text-slate-500 mb-1.5">Phone
+                  Number</label>
                 <input type="tel" id="edit-phone" name="phone"
                   class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-semibold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600">
               </div>
@@ -965,8 +989,8 @@
               </div>
 
               <div>
-                <label for="edit-new-password"
-                  class="block text-xs font-bold tracking-wider text-slate-500 mb-1.5">New Password
+                <label for="edit-new-password" class="block text-xs font-bold tracking-wider text-slate-500 mb-1.5">New
+                  Password
                   (Optional)</label>
                 <input type="password" id="edit-new-password" name="new_password"
                   placeholder="Leave blank to keep current password"
@@ -1467,15 +1491,20 @@
 
                 <!-- 6-Stage Order & Contract Progress Bar -->
                 <div style="margin-top:18px;padding-top:16px;border-top:1px solid #eef2f6;">
-                  <div class="flex items-center justify-between gap-2 mb-2">
+                  <div class="flex items-center justify-between gap-2 mb-3">
                     <span class="contract-stage-summary text-xs font-bold text-slate-700">Order placed — awaiting £350 processing fee</span>
                     <span class="contract-step-count text-xs font-mono font-bold" style="color:#00859b;">0/${totalSteps}</span>
+                  </div>
+
+                  <div class="contract-steps-grid">
+                    ${stepLabels}
                   </div>
 
                   <div style="position:relative;width:100%;height:12px;background:#e2e8f0;border-radius:999px;overflow:hidden;">
                     <div class="contract-progress-fill" style="width:0%;"></div>
                     ${segmentDividers}
                   </div>
+                </div>
 
                   <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mt-2.5">
                     ${stepLabels}

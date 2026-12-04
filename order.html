@@ -929,11 +929,11 @@
               <div
                 style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 16px; margin-bottom: 18px; font-size: 14px; color: #363732;">
                 <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
-                  <span style="color: #64748b;">Monthly Rental (recorded)</span>
+                  <span style="color: #64748b;">Monthly Rental</span>
                   <strong id="payment-monthly-rate">-</strong>
                 </div>
                 <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
-                  <span style="color: #64748b;">Initial Rental (recorded)</span>
+                  <span style="color: #64748b;">Initial Rental</span>
                   <strong id="payment-initial-months">-</strong>
                 </div>
                 <div
@@ -1428,7 +1428,7 @@
             isBusiness: isBizOrder
           });
         }
-        
+
         if (!isReturningFromStripe && !isResumingOrder) {
           ensureOrderRecorded({
             firstname: finalFirst,
