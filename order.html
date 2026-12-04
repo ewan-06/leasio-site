@@ -1112,28 +1112,27 @@
       const imgUrl = getParam('image');
       const isReturningFromStripe = stripeStatus === 'success' || stripeStatus === 'cancelled';
 
-      // 3. Persist the active order to localStorage immediately on load
-      if (cap || rawMonthly) {
+      if (!isReturningFromStripe && (cap || rawMonthly || getParam('vehicle_name'))) {
         try {
           localStorage.setItem('leasio_last_order', JSON.stringify({
-            order_number: isReturningFromStripe ? (savedOrder.order_number || '') : '',
-            cap_code: cap,
-            vehicle_name: getParam('vehicle_name'),
-            type: vehicleType,
-            customer_type: customerType,
-            term: rawTerm,
-            mileage: rawMileage,
-            initial: rawInitial,
-            monthly: rawMonthly,
-            colour: getParam('colour') || 'Standard',
-            maintenance: getParam('maintenance') || 'Not included',
-            extras: getParam('extras') || 'None selected',
-            image: imgUrl,
-            firstname: getParam('firstname'),
-            lastname: getParam('lastname'),
-            email: getParam('email'),
-            phone: getParam('phone'),
-            address: getParam('address')
+            order_number: '',
+            cap_code: cap || savedOrder.cap_code || '',
+            vehicle_name: getParam('vehicle_name') || savedOrder.vehicle_name || '',
+            type: vehicleType || savedOrder.type || 'car',
+            customer_type: customerType || savedOrder.customer_type || 'Personal',
+            term: rawTerm || savedOrder.term || '',
+            mileage: rawMileage || savedOrder.mileage || '',
+            initial: rawInitial || savedOrder.initial || '',
+            monthly: rawMonthly || savedOrder.monthly || '',
+            colour: getParam('colour') || savedOrder.colour || 'Standard',
+            maintenance: getParam('maintenance') || savedOrder.maintenance || 'Not included',
+            extras: getParam('extras') || savedOrder.extras || 'None selected',
+            image: imgUrl || savedOrder.image || '',
+            firstname: getParam('firstname') || savedOrder.firstname || '',
+            lastname: getParam('lastname') || savedOrder.lastname || '',
+            email: getParam('email') || savedOrder.email || '',
+            phone: getParam('phone') || savedOrder.phone || '',
+            address: getParam('address') || savedOrder.address || ''
           }));
         } catch (_) { }
       }
@@ -1623,14 +1622,27 @@
           payBtn.textContent = 'Redirecting to Stripe...';
           if (errEl) errEl.style.display = 'none';
 
-          let orderNumber = '';
+          let currentOrder = {};
           try {
-            orderNumber = JSON.parse(localStorage.getItem('leasio_last_order') || '{}').order_number || '';
-          } catch (_) { }
-
-          if (!orderNumber && typeof window.ensureOrderRecorded === 'function') {
-            orderNumber = (await window.ensureOrderRecorded()) || '';
+            currentOrder = JSON.parse(localStorage.getItem('leasio_last_order') || '{}');
+          } catch (_) {
+            currentOrder = {};
           }
+
+          if (!currentOrder.order_number && typeof window.ensureOrderRecorded === 'function') {
+            const createdOrderNumber = await window.ensureOrderRecorded({
+              firstname: currentOrder.firstname || '',
+              lastname: currentOrder.lastname || '',
+              email: email || currentOrder.email || '',
+              phone: currentOrder.phone || '',
+              address: currentOrder.address || ''
+            });
+            if (createdOrderNumber) {
+              currentOrder.order_number = createdOrderNumber;
+            }
+          }
+
+          const orderNumber = currentOrder.order_number || '';
 
           try {
             const res = await fetch('https://leasio-api.onrender.com/api/create-checkout-session', {
@@ -1638,9 +1650,9 @@
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
                 order_number: orderNumber,
-                cap_code: capCode,
+                cap_code: capCode || currentOrder.cap_code || '',
                 vehicle_name: vehicleName,
-                email: email || '',
+                email: email || currentOrder.email || '',
                 amount_gbp: FIXED_FEE_GBP,
                 charged_fee_gbp: FIXED_FEE_GBP,
                 monthly_price_gbp: monthlyNum,
