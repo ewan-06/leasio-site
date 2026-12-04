@@ -1059,6 +1059,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       const p = new URLSearchParams(window.location.search);
       const stripeStatus = p.get('payment');
+      const isResumingOrder = p.get('resume') === 'true';
 
       // 1. Always load any saved order from localStorage
       let savedOrder = {};
@@ -1112,7 +1113,7 @@
       const imgUrl = getParam('image');
       const isReturningFromStripe = stripeStatus === 'success' || stripeStatus === 'cancelled';
 
-      if (!isReturningFromStripe && (cap || rawMonthly || getParam('vehicle_name'))) {
+      if (!isReturningFromStripe && !isResumingOrder && (cap || rawMonthly || getParam('vehicle_name'))) {
         try {
           localStorage.setItem('leasio_last_order', JSON.stringify({
             order_number: '',
@@ -1139,9 +1140,12 @@
 
       // 4. Clean the address bar (keeps ?payment=success / ?payment=cancelled if present)
       if (window.location.search) {
-        const cleanUrl = stripeStatus
-          ? `${window.location.pathname}?payment=${encodeURIComponent(stripeStatus)}`
-          : window.location.pathname;
+        let cleanUrl = window.location.pathname;
+        if (stripeStatus) {
+          cleanUrl = `${window.location.pathname}?payment=${encodeURIComponent(stripeStatus)}`;
+        } else if (isResumingOrder) {
+          cleanUrl = `${window.location.pathname}?resume=true`;
+        }
         window.history.replaceState({}, '', cleanUrl);
       }
 
@@ -1384,9 +1388,11 @@
         if (subtext) subtext.textContent = 'Your order details have been saved. Complete your initial rental payment below to finalise your lease order.';
 
         const custSummary = document.getElementById('payment-customer-summary');
-        if (custSummary && (finalFirst || finalEmail)) {
+        const activeOrderNumber = existingOrder.order_number || savedOrder.order_number || '';
+        if (custSummary && (finalFirst || finalEmail || activeOrderNumber)) {
           const fullName = [finalFirst, finalLast].filter(Boolean).join(' ') || 'Customer';
-          custSummary.textContent = `Order registered for ${fullName}${finalEmail ? ` (${finalEmail})` : ''}.`;
+          const orderPrefix = activeOrderNumber ? `Order ${activeOrderNumber} — ` : '';
+          custSummary.textContent = `${orderPrefix}registered for ${fullName}${finalEmail ? ` (${finalEmail})` : ''}.`;
         }
 
         const vLabel = document.getElementById('payment-vehicle-label');
@@ -1413,11 +1419,26 @@
           phone: finalPhone,
           address: finalAddress
         });
+        if (!isReturningFromStripe && !isResumingOrder) {
+          ensureOrderRecorded({
+            firstname: finalFirst,
+            lastname: finalLast,
+            email: finalEmail,
+            phone: finalPhone,
+            address: finalAddress
+          });
+        }
       }
 
-      // If returning from Stripe Checkout (?payment=success or ?payment=cancelled), show Step 2 immediately
-      if (stripeStatus === 'success' || stripeStatus === 'cancelled') {
-        revealPaymentStep(getParam('firstname'), getParam('email'));
+      // If returning from Stripe Checkout or resuming an unpaid order from Dashboard, show Step 2 immediately
+      if (stripeStatus === 'success' || stripeStatus === 'cancelled' || (isResumingOrder && savedOrder.order_number)) {
+        revealPaymentStep(
+          getParam('firstname'),
+          getParam('email'),
+          getParam('lastname'),
+          getParam('phone'),
+          getParam('address')
+        );
 
         if (stripeStatus === 'success') {
           let orderRef = '';

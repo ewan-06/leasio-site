@@ -1240,10 +1240,12 @@
             extras: order.Extras || 'None selected',
             firstname: order.FirstName || user.first_name || '',
             lastname: order.LastName || user.last_name || '',
-            email: user.email || ''
+            email: user.email || '',
+            phone: user.phone || '',
+            address: user.address || ''
           }));
         } catch (_) { }
-        window.location.href = 'order.html';
+        window.location.href = 'order.html?resume=true';
       };
 
       function loadCustomerContracts(email) {
