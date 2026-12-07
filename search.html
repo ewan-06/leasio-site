@@ -338,12 +338,6 @@
       border-radius: 12px;
     }
 
-    .vehicle-type-group--top {
-      display: inline-grid;
-      min-width: 170px;
-      background-color: #f4f6f8;
-    }
-
     .vehicle-type-btn {
       padding: 8px 14px;
       border-radius: 9px;
@@ -691,13 +685,9 @@
           </nav>
 
           <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div class="flex flex-wrap items-center gap-3">
-              <div class="vehicle-type-group vehicle-type-group--top" role="group" aria-label="Choose Cars or Vans">
-                <button type="button" class="vehicle-type-btn" data-vehicle-type="car"
-                  onclick="setVehicleType('car')">Cars</button>
-                <button type="button" class="vehicle-type-btn" data-vehicle-type="vans"
-                  onclick="setVehicleType('vans')">Vans</button>
-              </div>
+            <div class="flex items-center gap-3">
+              <span id="type-label"
+                class="font-mono text-xs tracking-widest text-blue-600 font-bold uppercase bg-blue-50 px-3 py-1 rounded-full">Cars</span>
               <p class="font-mono text-xs text-slate-500">
                 <span id="result-count" class="text-slate-900 font-bold">0</span>
                 <span id="result-type-noun">cars</span> available
@@ -1105,8 +1095,10 @@
     function setTypeUI() {
       const label = vehicleType === "vans" ? "Vans" : "Cars";
       const crumb = document.getElementById("crumb-type");
+      const heading = document.getElementById("type-label");
       const noun = document.getElementById("result-type-noun");
       if (crumb) crumb.textContent = label;
+      if (heading) heading.textContent = label.toUpperCase();
       if (noun) noun.textContent = label.toLowerCase();
       document.title = `${label} Leasing Search | Leasio`;
 
