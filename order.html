@@ -2374,6 +2374,10 @@
               monthly: rawMonthly,
               initialMonths: rawInitial,
               isBusiness: isBizOrder,
+              currentStep: details.currentStep || 2,
+            }).then((orderNum) => {
+              if (!orderNum) orderRequestPromise = null;
+              return orderNum;
             });
           }
           return orderRequestPromise;
@@ -2501,6 +2505,7 @@
                 JSON.stringify({
                   order_number:
                     existingOrder.order_number || savedOrder.order_number || "",
+                  current_step: TOTAL_ORDER_STEPS,
                   cap_code: cap,
                   vehicle_name: getParam("vehicle_name"),
                   type: vehicleType,
@@ -2607,6 +2612,7 @@
                 : TOTAL_ORDER_STEPS
             : 1;
 
+          // Show Step 4 (Stripe Payment) immediately only when returning from Stripe or resuming Step 4
           if (
             stripeStatus === "success" ||
             stripeStatus === "cancelled" ||
@@ -2614,13 +2620,22 @@
               savedOrder.order_number &&
               resumeStep >= TOTAL_ORDER_STEPS)
           ) {
-            let orderRef = "";
-            try {
-              orderRef =
-                JSON.parse(localStorage.getItem("leasio_last_order") || "{}")
-                  .order_number || "";
-            } catch (_) {}
+            revealPaymentStep(
+              getParam("firstname"),
+              getParam("email"),
+              getParam("lastname"),
+              getParam("phone"),
+              getParam("address"),
+            );
 
+            if (stripeStatus === "success") {
+              let orderRef = "";
+              try {
+                orderRef =
+                  JSON.parse(localStorage.getItem("leasio_last_order") || "{}")
+                    .order_number || "";
+              } catch (_) {}
+            }
             const successBadge = document.getElementById("order-step-badge");
             const successHeading =
               document.getElementById("order-step-heading");
