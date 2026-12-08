@@ -1,1221 +1,2074 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" class="scroll-smooth">
-
-<head>
-  <meta charset="UTF-8" />
-  <link rel="icon" type="image/x-icon" href="images/base_icon_transparent_background.ico">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Leasio | Find the best leasing deal for you.</title>
-  <script>
-    (function () {
-      const userJson = localStorage.getItem('leasio_user');
-      if (!userJson) {
-        window.location.replace('login.html');
-        return;
-      }
-
-      try {
-        const user = JSON.parse(userJson);
-        if (!user || !user.email) {
-          localStorage.removeItem('leasio_user');
-          window.location.replace('login.html');
+  <head>
+    <meta charset="UTF-8" />
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="images/base_icon_transparent_background.ico"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leasio | Find the best leasing deal for you.</title>
+    <script>
+      (function () {
+        const userJson = localStorage.getItem("leasio_user");
+        if (!userJson) {
+          window.location.replace("login.html");
           return;
         }
-        window.currentLeasioUser = user;
-      } catch (e) {
-        localStorage.removeItem('leasio_user');
-        window.location.replace('login.html');
+
+        try {
+          const user = JSON.parse(userJson);
+          if (!user || !user.email) {
+            localStorage.removeItem("leasio_user");
+            window.location.replace("login.html");
+            return;
+          }
+          window.currentLeasioUser = user;
+        } catch (e) {
+          localStorage.removeItem("leasio_user");
+          window.location.replace("login.html");
+        }
+      })();
+    </script>
+    <link href="output.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,600;9..40,700;9..40,800&family=Source+Sans+3:wght@400;500;600;700&display=block"
+      rel="stylesheet"
+    />
+    <style>
+      body,
+      main {
+        margin: 0;
+        font-family:
+          "Source Sans 3",
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif !important;
+        background-color: #f4f6f8 !important;
+        color: #363732 !important;
       }
-    })();
-  </script>
-  <link href="output.css" rel="stylesheet">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,600;9..40,700;9..40,800&family=Source+Sans+3:wght@400;500;600;700&display=block"
-    rel="stylesheet">
-  <style>
-    body,
-    main {
-      margin: 0;
-      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif !important;
-      background-color: #f4f6f8 !important;
-      color: #363732 !important;
-    }
 
-    h1,
-    h2,
-    h3,
-    h4,
-    h5,
-    h6 {
-      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
-      letter-spacing: -0.02em;
-      color: #363732 !important;
-    }
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family:
+          "DM Sans",
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif !important;
+        letter-spacing: -0.02em;
+        color: #363732 !important;
+      }
 
-    .l-wrap {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 32px;
-      box-sizing: border-box;
-    }
-
-    .l-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 48px;
-      padding: 0 26px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 16px;
-      border: 2px solid transparent;
-      cursor: pointer;
-      font-family: inherit;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-      text-decoration: none;
-    }
-
-    .l-btn-pri {
-      background: #00859b;
-      color: #ffffff;
-    }
-
-    .l-btn-pri:hover {
-      background: #006f82;
-    }
-
-    @media (max-width: 640px) {
       .l-wrap {
-        padding: 0 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 32px;
+        box-sizing: border-box;
       }
-    }
 
-    .leasio-nav-container>button {
-      border-radius: 10px;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    .leasio-nav-container>button:hover {
-      background-color: #00859b !important;
-      color: #ffffff !important;
-    }
-
-    header nav>a {
-      border-radius: 10px;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    header nav>a:hover {
-      background-color: #00859b !important;
-      color: #ffffff !important;
-    }
-
-    .leasio-mega-menu a {
-      display: inline-block;
-      padding: 6px 10px;
-      margin: -6px -10px;
-      border-radius: 8px;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    .leasio-mega-menu a:hover {
-      background-color: #00859b !important;
-      color: #ffffff !important;
-    }
-
-    @media (min-width: 768px) {
-
-      #mobile-menu-btn,
-      #mobile-nav-drawer {
-        display: none !important;
+      .l-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 48px;
+        padding: 0 26px;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 16px;
+        border: 2px solid transparent;
+        cursor: pointer;
+        font-family: inherit;
+        transition:
+          background-color 0.15s ease,
+          color 0.15s ease,
+          border-color 0.15s ease;
+        text-decoration: none;
       }
-    }
 
-    header,
-    header .leasio-mega-menu,
-    header #mobile-nav-drawer {
-      background-color: #ffffff !important;
-    }
+      .l-btn-pri {
+        background: #00859b;
+        color: #ffffff;
+      }
 
-    label:has(.vat-toggle-input)>div::after,
-    label:has(.vat-toggle-input)>div:checked::after {
-      background-color: #ffffff !important;
-    }
+      .l-btn-pri:hover {
+        background: #006f82;
+      }
 
-    /* Sidebar -> crisp white panel with Leasio border & #00859b active pill */
-    aside {
-      background-color: #ffffff !important;
-      border-right: 1.5px solid #cfd5df !important;
-    }
+      @media (max-width: 640px) {
+        .l-wrap {
+          padding: 0 20px;
+        }
+      }
 
-    aside nav a.bg-blue-50 {
-      background-color: #f0f9fa !important;
-      color: #00859b !important;
-      border: 1px solid #d4edf1 !important;
-    }
+      .leasio-nav-container > button {
+        border-radius: 10px;
+        transition:
+          background-color 0.2s ease,
+          color 0.2s ease;
+      }
 
-    aside nav a:not(.bg-blue-50):hover {
-      background-color: #f4f6f8 !important;
-      color: #363732 !important;
-    }
+      .leasio-nav-container > button:hover {
+        background-color: #00859b !important;
+        color: #ffffff !important;
+      }
 
-    #logout-btn {
-      border-radius: 999px !important;
-      cursor: pointer;
-    }
+      header nav > a {
+        border-radius: 10px;
+        transition:
+          background-color 0.2s ease,
+          color 0.2s ease;
+      }
 
-    /* Main cards, section dividers, badges, and saved quote cards */
-    main .bg-white {
-      background-color: #ffffff !important;
-      border: 1.5px solid #cfd5df !important;
-      border-radius: 20px !important;
-    }
+      header nav > a:hover {
+        background-color: #00859b !important;
+        color: #ffffff !important;
+      }
 
-    main section.border-t {
-      border-color: #dce1e9 !important;
-    }
+      .leasio-mega-menu a {
+        display: inline-block;
+        padding: 6px 10px;
+        margin: -6px -10px;
+        border-radius: 8px;
+        transition:
+          background-color 0.2s ease,
+          color 0.2s ease;
+      }
 
-    main .bg-blue-100,
-    main .bg-blue-50 {
-      background-color: #f0f9fa !important;
-      color: #00859b !important;
-      border: 1px solid #d4edf1 !important;
-    }
+      .leasio-mega-menu a:hover {
+        background-color: #00859b !important;
+        color: #ffffff !important;
+      }
 
-    main .text-blue-600,
-    main .text-blue-700 {
-      color: #00859b !important;
-    }
+      @media (min-width: 768px) {
+        #mobile-menu-btn,
+        #mobile-nav-drawer {
+          display: none !important;
+        }
+      }
 
-    main .bg-slate-100 {
-      background-color: #f4f6f8 !important;
-      border: 1px solid #dce1e9 !important;
-      color: #475569 !important;
-    }
+      header,
+      header .leasio-mega-menu,
+      header #mobile-nav-drawer {
+        background-color: #ffffff !important;
+      }
 
-    [id^="quote-card-"] {
-      background-color: #ffffff !important;
-      border: 1.5px solid #cfd5df !important;
-      border-radius: 16px !important;
-    }
+      label:has(.vat-toggle-input) > div::after,
+      label:has(.vat-toggle-input) > div:checked::after {
+        background-color: #ffffff !important;
+      }
 
-    [id^="quote-card-"]:hover {
-      border-color: #00859b !important;
-    }
+      /* Sidebar -> crisp white panel with Leasio border & #00859b active pill */
+      aside {
+        background-color: #ffffff !important;
+        border-right: 1.5px solid #cfd5df !important;
+      }
 
-    /* Account details inputs & pill buttons */
-    main input[type="email"],
-    main input[type="tel"],
-    main input[type="password"],
-    main textarea {
-      background-color: #ffffff !important;
-      border: 1.5px solid #cfd5df !important;
-      border-radius: 11px !important;
-      color: #363732 !important;
-      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif !important;
-      font-size: 15px !important;
-      font-weight: 500 !important;
-    }
+      aside nav a.bg-blue-50 {
+        background-color: #f0f9fa !important;
+        color: #00859b !important;
+        border: 1px solid #d4edf1 !important;
+      }
 
-    main input:focus,
-    main textarea:focus {
-      background-color: #ffffff !important;
-      border-color: #00859b !important;
-      box-shadow: 0 0 0 3px rgba(0, 133, 155, 0.14) !important;
-      outline: none !important;
-    }
+      aside nav a:not(.bg-blue-50):hover {
+        background-color: #f4f6f8 !important;
+        color: #363732 !important;
+      }
 
-    #toggle-edit-details-btn,
-    #save-profile-btn {
-      background-color: #00859b !important;
-      color: #ffffff !important;
-      border-radius: 999px !important;
-      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
-      font-size: 14px !important;
-      font-weight: 700 !important;
-      text-transform: none !important;
-      letter-spacing: normal !important;
-      padding: 10px 22px !important;
-      cursor: pointer;
-    }
+      #logout-btn {
+        border-radius: 999px !important;
+        cursor: pointer;
+      }
 
-    #toggle-edit-details-btn:hover,
-    #save-profile-btn:hover {
-      background-color: #006f82 !important;
-    }
+      /* Main cards, section dividers, badges, and saved quote cards */
+      main .bg-white {
+        background-color: #ffffff !important;
+        border: 1.5px solid #cfd5df !important;
+        border-radius: 20px !important;
+      }
 
-    #cancel-edit-details-btn {
-      background-color: #ffffff !important;
-      color: #00859b !important;
-      border: 1.5px solid #00859b !important;
-      border-radius: 999px !important;
-      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
-      font-size: 14px !important;
-      font-weight: 700 !important;
-      padding: 10px 22px !important;
-      cursor: pointer;
-    }
+      main section.border-t {
+        border-color: #dce1e9 !important;
+      }
 
-    #cancel-edit-details-btn:hover {
-      background-color: #00859b !important;
-      color: #ffffff !important;
-    }
+      main .bg-blue-100,
+      main .bg-blue-50 {
+        background-color: #f0f9fa !important;
+        color: #00859b !important;
+        border: 1px solid #d4edf1 !important;
+      }
 
-    /* Documents section inputs, selects, file picker & download pills */
-    #documents select,
-    #documents input[type="file"] {
-      width: 100%;
-      background-color: #ffffff !important;
-      border: 1.5px solid #cfd5df !important;
-      border-radius: 11px !important;
-      color: #363732 !important;
-      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif !important;
-      font-size: 15px !important;
-      font-weight: 500 !important;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
+      main .text-blue-600,
+      main .text-blue-700 {
+        color: #00859b !important;
+      }
 
-    #documents select {
-      padding: 11px 14px !important;
-      cursor: pointer;
-    }
+      main .bg-slate-100 {
+        background-color: #f4f6f8 !important;
+        border: 1px solid #dce1e9 !important;
+        color: #475569 !important;
+      }
 
-    #documents input[type="file"] {
-      padding: 9px 12px !important;
-      font-size: 14px !important;
-    }
+      [id^="quote-card-"] {
+        background-color: #ffffff !important;
+        border: 1.5px solid #cfd5df !important;
+        border-radius: 16px !important;
+      }
 
-    #documents input[type="file"]::file-selector-button {
-      background-color: #f0f9fa;
-      color: #00859b;
-      border: 1px solid #d4edf1;
-      border-radius: 999px;
-      padding: 6px 14px;
-      margin-right: 12px;
-      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
+      [id^="quote-card-"]:hover {
+        border-color: #00859b !important;
+      }
 
-    #documents input[type="file"]::file-selector-button:hover {
-      background-color: #00859b;
-      color: #ffffff;
-    }
+      /* Account details inputs & pill buttons */
+      main input[type="email"],
+      main input[type="tel"],
+      main input[type="password"],
+      main textarea {
+        background-color: #ffffff !important;
+        border: 1.5px solid #cfd5df !important;
+        border-radius: 11px !important;
+        color: #363732 !important;
+        font-family:
+          "Source Sans 3",
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif !important;
+        font-size: 15px !important;
+        font-weight: 500 !important;
+      }
 
-    #documents select:focus,
-    #documents input[type="file"]:focus {
-      border-color: #00859b !important;
-      box-shadow: 0 0 0 3px rgba(0, 133, 155, 0.14) !important;
-      outline: none !important;
-    }
+      main input:focus,
+      main textarea:focus {
+        background-color: #ffffff !important;
+        border-color: #00859b !important;
+        box-shadow: 0 0 0 3px rgba(0, 133, 155, 0.14) !important;
+        outline: none !important;
+      }
 
-    #doc-upload-btn {
-      background-color: #00859b !important;
-      color: #ffffff !important;
-      border-radius: 999px !important;
-      min-height: 48px !important;
-      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
-      font-size: 15.5px !important;
-      font-weight: 700 !important;
-      box-shadow: 0 6px 16px rgba(0, 133, 155, 0.2);
-      cursor: pointer;
-    }
+      #toggle-edit-details-btn,
+      #save-profile-btn {
+        background-color: #00859b !important;
+        color: #ffffff !important;
+        border-radius: 999px !important;
+        font-family:
+          "DM Sans",
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif !important;
+        font-size: 14px !important;
+        font-weight: 700 !important;
+        text-transform: none !important;
+        letter-spacing: normal !important;
+        padding: 10px 22px !important;
+        cursor: pointer;
+      }
 
-    #doc-upload-btn:hover {
-      background-color: #006f82 !important;
-    }
+      #toggle-edit-details-btn:hover,
+      #save-profile-btn:hover {
+        background-color: #006f82 !important;
+      }
 
-    .doc-download-btn {
-      background-color: #ffffff;
-      color: #00859b;
-      border: 1.5px solid #00859b;
-      border-radius: 999px;
-      padding: 6px 16px;
-      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 12.5px;
-      font-weight: 700;
-      white-space: nowrap;
-      text-decoration: none;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
+      #cancel-edit-details-btn {
+        background-color: #ffffff !important;
+        color: #00859b !important;
+        border: 1.5px solid #00859b !important;
+        border-radius: 999px !important;
+        font-family:
+          "DM Sans",
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif !important;
+        font-size: 14px !important;
+        font-weight: 700 !important;
+        padding: 10px 22px !important;
+        cursor: pointer;
+      }
 
-    /* Documents section layout and vertical spacing */
-    #documents .grid {
-      gap: 24px !important;
-    }
+      #cancel-edit-details-btn:hover {
+        background-color: #00859b !important;
+        color: #ffffff !important;
+      }
 
-    #documents-card-upload,
-    #documents-card-list {
-      padding: 28px !important;
-    }
+      /* Documents section inputs, selects, file picker & download pills */
+      #documents select,
+      #documents input[type="file"] {
+        width: 100%;
+        background-color: #ffffff !important;
+        border: 1.5px solid #cfd5df !important;
+        border-radius: 11px !important;
+        color: #363732 !important;
+        font-family:
+          "Source Sans 3",
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif !important;
+        font-size: 15px !important;
+        font-weight: 500 !important;
+        transition:
+          border-color 0.15s ease,
+          box-shadow 0.15s ease;
+      }
 
-    #doc-upload-form {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      margin-top: 20px;
-    }
+      #documents select {
+        padding: 11px 14px !important;
+        cursor: pointer;
+      }
 
-    #doc-upload-form label {
-      margin-bottom: 7px !important;
-    }
+      #documents input[type="file"] {
+        padding: 9px 12px !important;
+        font-size: 14px !important;
+      }
 
-    #doc-upload-btn {
-      margin-top: 6px !important;
-    }
+      #documents input[type="file"]::file-selector-button {
+        background-color: #f0f9fa;
+        color: #00859b;
+        border: 1px solid #d4edf1;
+        border-radius: 999px;
+        padding: 6px 14px;
+        margin-right: 12px;
+        font-family:
+          "DM Sans",
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        transition:
+          background-color 0.15s ease,
+          color 0.15s ease;
+      }
 
-    #documents-list-container {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-top: 20px;
-    }
+      #documents input[type="file"]::file-selector-button:hover {
+        background-color: #00859b;
+        color: #ffffff;
+      }
 
-    .doc-download-btn:hover {
-      background-color: #00859b;
-      color: #ffffff;
-    }
+      #documents select:focus,
+      #documents input[type="file"]:focus {
+        border-color: #00859b !important;
+        box-shadow: 0 0 0 3px rgba(0, 133, 155, 0.14) !important;
+        outline: none !important;
+      }
 
-    ::selection {
-      background-color: #00859b !important;
-      color: #ffffff !important;
-    }
+      #doc-upload-btn {
+        background-color: #00859b !important;
+        color: #ffffff !important;
+        border-radius: 999px !important;
+        min-height: 48px !important;
+        font-family:
+          "DM Sans",
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif !important;
+        font-size: 15.5px !important;
+        font-weight: 700 !important;
+        box-shadow: 0 6px 16px rgba(0, 133, 155, 0.2);
+        cursor: pointer;
+      }
 
-    .doc-remove-btn {
-      background-color: #ffffff;
-      color: #dc2626;
-      border: 1.5px solid #dc2626;
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 12.5px;
-      font-weight: 700;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
+      #doc-upload-btn:hover {
+        background-color: #006f82 !important;
+      }
 
-    .doc-remove-btn:hover:not(:disabled) {
-      background-color: #dc2626;
-      border-color: #dc2626;
-      color: #ffffff;
-    }
+      .doc-download-btn {
+        background-color: #ffffff;
+        color: #00859b;
+        border: 1.5px solid #00859b;
+        border-radius: 999px;
+        padding: 6px 16px;
+        font-family:
+          "DM Sans",
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        font-size: 12.5px;
+        font-weight: 700;
+        white-space: nowrap;
+        text-decoration: none;
+        transition:
+          background-color 0.15s ease,
+          color 0.15s ease;
+      }
 
-    .doc-remove-btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
+      /* Documents section layout and vertical spacing */
+      #documents .grid {
+        gap: 24px !important;
+      }
 
-    /* Contract progress bar & stage text transitions */
-    .contract-progress-fill {
-      height: 100%;
-      background: #00859b;
-      border-radius: 999px;
-      transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+      #documents-card-upload,
+      #documents-card-list {
+        padding: 28px !important;
+      }
 
-    .contract-status-badge,
-    .contract-stage-summary,
-    .contract-step-count {
-      transition: opacity 0.22s ease, background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
-    }
+      #doc-upload-form {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        margin-top: 20px;
+      }
 
-    .contract-text-fading {
-      opacity: 0;
-    }
+      #doc-upload-form label {
+        margin-bottom: 7px !important;
+      }
 
-    .contract-step-label {
-      font-size: 11px;
-      font-weight: 500;
-      color: #94a3b8;
-      transition: color 0.35s ease;
-    }
+      #doc-upload-btn {
+        margin-top: 6px !important;
+      }
 
-    .contract-step-label.is-done {
-      font-weight: 700;
-      color: #00859b;
-    }
+      #documents-list-container {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 20px;
+      }
 
-    .contract-steps-grid {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 6px;
-      align-items: end;
-      margin-bottom: 8px;
-    }
+      .doc-download-btn:hover {
+        background-color: #00859b;
+        color: #ffffff;
+      }
 
-    .contract-steps-grid .contract-step-label {
-      display: block;
-      text-align: center;
-      line-height: 1.3;
-      padding: 0 2px;
-    }
+      ::selection {
+        background-color: #00859b !important;
+        color: #ffffff !important;
+      }
 
-    @media (max-width: 640px) {
+      .doc-remove-btn {
+        background-color: #ffffff;
+        color: #dc2626;
+        border: 1.5px solid #dc2626;
+        border-radius: 999px;
+        padding: 6px 14px;
+        font-family:
+          "DM Sans",
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        font-size: 12.5px;
+        font-weight: 700;
+        white-space: nowrap;
+        cursor: pointer;
+        transition:
+          background-color 0.15s ease,
+          color 0.15s ease,
+          border-color 0.15s ease;
+      }
+
+      .doc-remove-btn:hover:not(:disabled) {
+        background-color: #dc2626;
+        border-color: #dc2626;
+        color: #ffffff;
+      }
+
+      .doc-remove-btn:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+
+      /* Contract progress bar & stage text transitions */
+      .contract-progress-fill {
+        height: 100%;
+        background: #00859b;
+        border-radius: 999px;
+        transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .contract-status-badge,
+      .contract-stage-summary,
+      .contract-step-count {
+        transition:
+          opacity 0.22s ease,
+          background-color 0.3s ease,
+          color 0.3s ease,
+          border-color 0.3s ease;
+      }
+
+      .contract-text-fading {
+        opacity: 0;
+      }
+
+      .contract-step-label {
+        font-size: 11px;
+        font-weight: 500;
+        color: #94a3b8;
+        transition: color 0.35s ease;
+      }
+
+      .contract-step-label.is-done {
+        font-weight: 700;
+        color: #00859b;
+      }
+
       .contract-steps-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        row-gap: 8px;
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 6px;
+        align-items: end;
+        margin-bottom: 8px;
       }
 
       .contract-steps-grid .contract-step-label {
-        font-size: 10px;
+        display: block;
+        text-align: center;
+        line-height: 1.3;
+        padding: 0 2px;
       }
-    }
-  </style>
-</head>
 
-<body class="antialiased selection:bg-blue-600 selection:text-white">
-
-  <!-- Header -->
-  <header class="relative z-50 sticky top-0 bg-white border-b border-slate-200/70">
-    <!-- Top Contact Bar -->
-    <div style="background-color: #f4f6f8; border-bottom: 1px solid #e2e8f0;">
-      <div class="l-wrap" style="height: 32px; display: flex; align-items: center; justify-content: flex-end;">
-        <a href="tel:+443701863553"
-          style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #363732; text-decoration: none; white-space: nowrap; transition: color 0.15s ease;"
-          onmouseover="this.style.color='#00859b'" onmouseout="this.style.color='#363732'">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00859b" stroke-width="2.2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-          </svg>
-          <span>Contact Us: +44 3701 863 553</span>
-        </a>
-      </div>
-    </div>
-
-    <div class="l-wrap flex items-center justify-between gap-4 relative" style="height: 78px;">
-      <!-- Left Side: Logo & Navigation Menu -->
-      <div class="flex items-center gap-4 lg:gap-8">
-        <!-- Mobile Menu Button (only shown below 768px) -->
-        <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle navigation menu"
-          class="md:hidden inline-flex items-center justify-center p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-blue-600 hover:text-white transition-colors">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M4 6h16M4 12h16M4 18h16"></path>
-          </svg>
-        </button>
-
-        <!-- Logo -->
-        <a aria-label="Leasio home" class="min-w-0 shrink-0 block" href="main.html">
-          <img src="images/base_logo_transparent_background.png" alt="Leasio Logo" width="260" height="80"
-            loading="eager" class="block w-auto object-contain" style="height: 66px; max-height: 66px; filter: none;">
-        </a>
-
-        <!-- Navigation Links -->
-        <nav aria-label="Main navigation"
-          class="hidden md:flex items-center gap-1 text-[15px] font-medium text-slate-700">
-          <!-- Cars Menu -->
-          <div class="relative inline-block leasio-nav-container">
-            <button type="button" onclick="toggleMegaMenu('cars-mega')"
-              class="flex items-center gap-1 px-3 py-2 text-[15px] font-medium text-slate-700 transition-colors hover:text-blue-600 focus:outline-none">
-              <span>Cars</span>
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                class="lucide lucide-chevron-down">
-                <path d="m6 9 6 6 6-6"></path>
-              </svg>
-            </button>
-            <div id="cars-mega"
-              class="leasio-mega-menu absolute top-full left-0 mt-2 bg-white border border-slate-200 p-8 hidden shadow-2xl rounded-2xl z-50"
-              style="width: 750px;">
-              <h3 class="text-[11px] tracking-[0.12em] text-blue-600 mb-6 font-bold">Cars
-                Manufacturers</h3>
-              <div class="grid text-slate-800"
-                style="grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px 24px; font-size: 14px;">
-                <a href="search.html?make=Abarth" class="hover:text-blue-600 transition-colors">Abarth</a>
-                <a href="search.html?make=Aion" class="hover:text-blue-600 transition-colors">Aion</a>
-                <a href="search.html?make=Alfa+Romeo" class="hover:text-blue-600 transition-colors">Alfa
-                  Romeo</a>
-                <a href="search.html?make=Alpine" class="hover:text-blue-600 transition-colors">Alpine</a>
-                <a href="search.html?make=Audi" class="hover:text-blue-600 transition-colors">Audi</a>
-                <a href="search.html?make=BMW" class="hover:text-blue-600 transition-colors">BMW</a>
-                <a href="search.html?make=BYD" class="hover:text-blue-600 transition-colors">BYD</a>
-                <a href="search.html?make=Cadillac" class="hover:text-blue-600 transition-colors">Cadillac</a>
-                <a href="search.html?make=Changen" class="hover:text-blue-600 transition-colors">Changen</a>
-                <a href="search.html?make=Chery" class="hover:text-blue-600 transition-colors">Chery</a>
-                <a href="search.html?make=Chevrolet" class="hover:text-blue-600 transition-colors">Chevrolet</a>
-                <a href="search.html?make=Citroen" class="hover:text-blue-600 transition-colors">Citroen</a>
-                <a href="search.html?make=Cupra" class="hover:text-blue-600 transition-colors">Cupra</a>
-                <a href="search.html?make=Dacia" class="hover:text-blue-600 transition-colors">Dacia</a>
-                <a href="search.html?make=Denza" class="hover:text-blue-600 transition-colors">Denza</a>
-                <a href="search.html?make=DS+Automobiles" class="hover:text-blue-600 transition-colors">DS
-                  Automobiles</a>
-                <a href="search.html?make=Fiat" class="hover:text-blue-600 transition-colors">Fiat</a>
-                <a href="search.html?make=Ford" class="hover:text-blue-600 transition-colors">Ford</a>
-                <a href="search.html?make=Geely" class="hover:text-blue-600 transition-colors">Geely</a>
-                <a href="search.html?make=Genesis" class="hover:text-blue-600 transition-colors">Genesis</a>
-                <a href="search.html?make=GWM+ORA" class="hover:text-blue-600 transition-colors">GWM
-                  ORA</a>
-                <a href="search.html?make=Honda" class="hover:text-blue-600 transition-colors">Honda</a>
-                <a href="search.html?make=Hyundai" class="hover:text-blue-600 transition-colors">Hyundai</a>
-                <a href="search.html?make=Ineos" class="hover:text-blue-600 transition-colors">Ineos</a>
-                <a href="search.html?make=Jaecoo" class="hover:text-blue-600 transition-colors">Jaecoo</a>
-                <a href="search.html?make=Jeep" class="hover:text-blue-600 transition-colors">Jeep</a>
-                <a href="search.html?make=KG+Mobility" class="hover:text-blue-600 transition-colors">KG
-                  Mobility</a>
-                <a href="search.html?make=Kia" class="hover:text-blue-600 transition-colors">Kia</a>
-                <a href="search.html?make=Land+Rover" class="hover:text-blue-600 transition-colors">Land
-                  Rover</a>
-                <a href="search.html?make=Leapmotor" class="hover:text-blue-600 transition-colors">Leapmotor</a>
-                <a href="search.html?make=Lepas" class="hover:text-blue-600 transition-colors">Lepas</a>
-                <a href="search.html?make=Lexus" class="hover:text-blue-600 transition-colors">Lexus</a>
-                <a href="search.html?make=Lotus" class="hover:text-blue-600 transition-colors">Lotus</a>
-                <a href="search.html?make=Maserati" class="hover:text-blue-600 transition-colors">Maserati</a>
-                <a href="search.html?make=Mazda" class="hover:text-blue-600 transition-colors">Mazda</a>
-                <a href="search.html?make=Mercedes" class="hover:text-blue-600 transition-colors">Mercedes</a>
-                <a href="search.html?make=MG+Motor+UK" class="hover:text-blue-600 transition-colors">MG
-                  Motor UK</a>
-                <a href="search.html?make=Mini" class="hover:text-blue-600 transition-colors">Mini</a>
-                <a href="search.html?make=Mitsubishi" class="hover:text-blue-600 transition-colors">Mitsubishi</a>
-                <a href="search.html?make=Nissan" class="hover:text-blue-600 transition-colors">Nissan</a>
-                <a href="search.html?make=Omoda" class="hover:text-blue-600 transition-colors">Omoda</a>
-                <a href="search.html?make=Peugeot" class="hover:text-blue-600 transition-colors">Peugeot</a>
-                <a href="search.html?make=Polestar" class="hover:text-blue-600 transition-colors">Polestar</a>
-                <a href="search.html?make=Porsche" class="hover:text-blue-600 transition-colors">Porsche</a>
-                <a href="search.html?make=Raipiar" class="hover:text-blue-600 transition-colors">Raipiar</a>
-                <a href="search.html?make=Renault" class="hover:text-blue-600 transition-colors">Renault</a>
-                <a href="search.html?make=Seat" class="hover:text-blue-600 transition-colors">SEAT</a>
-                <a href="search.html?make=Skoda" class="hover:text-blue-600 transition-colors">Skoda</a>
-                <a href="search.html?make=Smart" class="hover:text-blue-600 transition-colors">SMART</a>
-                <a href="search.html?make=Subaru" class="hover:text-blue-600 transition-colors">Subaru</a>
-                <a href="search.html?make=Suzuki" class="hover:text-blue-600 transition-colors">Suzuki</a>
-                <a href="search.html?make=Tesla" class="hover:text-blue-600 transition-colors">Tesla</a>
-                <a href="search.html?make=Toyota" class="hover:text-blue-600 transition-colors">Toyota</a>
-                <a href="search.html?make=Vauxhall" class="hover:text-blue-600 transition-colors">Vauxhall</a>
-                <a href="search.html?make=Volkswagen" class="hover:text-blue-600 transition-colors">Volkswagen</a>
-                <a href="search.html?make=Volvo" class="hover:text-blue-600 transition-colors">Volvo</a>
-                <a href="search.html?make=Xpeng" class="hover:text-blue-600 transition-colors">Xpeng</a>
-              </div>
-              <div class="mt-8 border-t border-slate-100 pt-4">
-                <a href="search.html"
-                  class="font-bold text-sm text-blue-600 hover:text-blue-700 transition-colors">Browse
-                  all cars &rarr;</a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Vans Menu -->
-          <div class="relative inline-block leasio-nav-container">
-            <button type="button" onclick="toggleMegaMenu('vans-mega')"
-              class="flex items-center gap-1 px-3 py-2 text-[15px] font-medium text-slate-700 transition-colors hover:text-blue-600 focus:outline-none">
-              <span>Vans</span>
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                class="lucide lucide-chevron-down">
-                <path d="m6 9 6 6 6-6"></path>
-              </svg>
-            </button>
-            <div id="vans-mega"
-              class="leasio-mega-menu absolute top-full left-0 mt-2 bg-white border border-slate-200 p-8 hidden shadow-2xl rounded-2xl z-50"
-              style="width: 400px;">
-              <h3 class="text-[11px] tracking-[0.12em] text-blue-600 mb-6 font-bold">Vans
-                Manufacturers</h3>
-              <div class="grid text-slate-800"
-                style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; font-size: 14px;">
-                <a href="search.html?make=BYD&type=vans" class="hover:text-blue-600 transition-colors">BYD</a>
-                <a href="search.html?make=Citroen&type=vans" class="hover:text-blue-600 transition-colors">Citroen</a>
-                <a href="search.html?make=Dacia&type=vans" class="hover:text-blue-600 transition-colors">Dacia</a>
-                <a href="search.html?make=Farizon&type=vans" class="hover:text-blue-600 transition-colors">Farizon</a>
-                <a href="search.html?make=Fiat&type=vans" class="hover:text-blue-600 transition-colors">Fiat</a>
-                <a href="search.html?make=Ford&type=vans" class="hover:text-blue-600 transition-colors">Ford</a>
-                <a href="search.html?make=GWM+ORA&type=vans" class="hover:text-blue-600 transition-colors">GWM ORA</a>
-                <a href="search.html?make=Ineos&type=vans" class="hover:text-blue-600 transition-colors">Ineos</a>
-                <a href="search.html?make=Isuzu&type=vans" class="hover:text-blue-600 transition-colors">Isuzu</a>
-                <a href="search.html?make=Isuzu+Trucks&type=vans" class="hover:text-blue-600 transition-colors">Isuzu
-                  Trucks</a>
-                <a href="search.html?make=Iveco&type=vans" class="hover:text-blue-600 transition-colors">Iveco</a>
-                <a href="search.html?make=KG+Mobility&type=vans" class="hover:text-blue-600 transition-colors">KG
-                  Mobility</a>
-                <a href="search.html?make=Kia&type=vans" class="hover:text-blue-600 transition-colors">KIA</a>
-                <a href="search.html?make=Land+Rover&type=vans" class="hover:text-blue-600 transition-colors">Land
-                  Rover</a>
-                <a href="search.html?make=MAN&type=vans" class="hover:text-blue-600 transition-colors">MAN</a>
-                <a href="search.html?make=Mercedes&type=vans" class="hover:text-blue-600 transition-colors">Mercedes</a>
-                <a href="search.html?make=Mitsubishi&type=vans"
-                  class="hover:text-blue-600 transition-colors">Mitsubishi</a>
-                <a href="search.html?make=Nissan&type=vans" class="hover:text-blue-600 transition-colors">Nissan</a>
-                <a href="search.html?make=Peugeot&type=vans" class="hover:text-blue-600 transition-colors">Peugeot</a>
-                <a href="search.html?make=Renault&type=vans" class="hover:text-blue-600 transition-colors">Renault</a>
-                <a href="search.html?make=Renault+Trucks&type=vans"
-                  class="hover:text-blue-600 transition-colors">Renault Trucks</a>
-                <a href="search.html?make=Skoda&type=vans" class="hover:text-blue-600 transition-colors">Skoda</a>
-                <a href="search.html?make=Toyota&type=vans" class="hover:text-blue-600 transition-colors">Toyota</a>
-                <a href="search.html?make=Vauxhall&type=vans" class="hover:text-blue-600 transition-colors">Vauxhall</a>
-                <a href="search.html?make=Volkswagen&type=vans"
-                  class="hover:text-blue-600 transition-colors">Volkswagen</a>
-                <a href="search.html?make=Volvo&type=vans" class="hover:text-blue-600 transition-colors">Volvo</a>
-              </div>
-              <div class="mt-8 border-t border-slate-100 pt-4">
-                <a href="search.html?type=vans"
-                  class="font-bold text-sm text-blue-600 hover:text-blue-700 transition-colors">Browse
-                  all vans &rarr;</a>
-              </div>
-            </div>
-          </div>
-
-          <a class="px-3 py-2 text-[15px] font-medium text-slate-700 transition-colors hover:text-blue-600"
-            href="main.html#best-offers-section">Offers</a>
-
-          <!-- Guides Dropdown -->
-          <div class="relative inline-block leasio-nav-container">
-            <button type="button" onclick="toggleMegaMenu('guides-mega')"
-              class="flex items-center gap-1 px-3 py-2 text-[15px] font-medium text-slate-700 transition-colors hover:text-blue-600 focus:outline-none">
-              <span>Guides</span>
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                class="lucide lucide-chevron-down">
-                <path d="m6 9 6 6 6-6"></path>
-              </svg>
-            </button>
-            <div id="guides-mega"
-              class="leasio-mega-menu absolute top-full left-0 mt-2 bg-white border border-slate-200 p-6 hidden shadow-2xl rounded-2xl z-50"
-              style="width: 280px;">
-              <h3 class="text-[11px] tracking-[0.12em] text-blue-600 mb-4 uppercase font-bold">Leasing
-                Guides</h3>
-              <div class="flex flex-col gap-3 text-sm text-slate-800">
-                <a href="/guides/personal-contract-hire" class="hover:text-blue-600 transition-colors">Personal
-                  Contract Hire</a>
-                <a href="/guides/business-contract-hire" class="hover:text-blue-600 transition-colors">Business
-                  Contract Hire</a>
-                <a href="/guides/car-leasing" class="hover:text-blue-600 transition-colors">Car
-                  Leasing</a>
-                <a href="/guides/van-leasing" class="hover:text-blue-600 transition-colors">Van
-                  Leasing</a>
-                <a href="/guides/hybrid-phev-vehicles" class="hover:text-blue-600 transition-colors">Hybrid/PHEV
-                  Vehicles</a>
-                <a href="/guides/electric-vehicles" class="hover:text-blue-600 transition-colors">Electric
-                  Vehicles</a>
-                <a href="/guides/leasing-faqs" class="hover:text-blue-600 transition-colors">Leasing
-                  FAQs</a>
-              </div>
-              <div class="mt-5 border-t border-slate-100 pt-3">
-                <a href="/guides.html" class="font-bold text-xs text-blue-600 hover:text-blue-700 transition-colors">
-                  View all guides &rarr;
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <a class="px-3 py-2 text-[15px] font-medium text-slate-700 transition-colors hover:text-blue-600"
-            href="about-us.html">About Us</a>
-          <a class="px-3 py-2 text-[15px] font-medium text-slate-700 transition-colors hover:text-blue-600"
-            href="login.html">Login</a>
-        </nav>
-      </div>
-
-      <!-- Right Side: Global VAT Toggle + Primary CTA -->
-      <div class="flex items-center gap-3 shrink-0">
-        <div class="flex items-center gap-2 shrink-0 whitespace-nowrap">
-          <span
-            class="text-[10px] font-mono tracking-widest uppercase font-bold leading-none transition-colors text-blue-600"
-            id="label-personal">Personal</span>
-
-          <label class="relative inline-flex items-center cursor-pointer shrink-0">
-            <input type="checkbox" class="sr-only peer vat-toggle-input">
-            <div
-              class="w-11 h-6 bg-blue-600 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-200 after:border after:rounded-full after:h-5 after:w-5 after:transition-all">
-            </div>
-          </label>
-
-          <span
-            class="text-[10px] font-mono tracking-widest uppercase font-bold leading-none transition-colors text-slate-400"
-            id="label-business">Business</span>
-        </div>
-
-        <a class="l-btn l-btn-pri shrink-0" style="min-height: 42px; height: 42px; padding: 0 22px; font-size: 14px;"
-          href="search.html">Search
-          deals</a>
-      </div>
-    </div>
-
-    <!-- Mobile Navigation Drawer -->
-    <div id="mobile-nav-drawer" class="hidden md:hidden border-t border-slate-200 bg-white px-5 py-4 space-y-3">
-      <div class="flex flex-col gap-1 text-base font-semibold text-slate-800">
-        <a href="search.html"
-          class="px-3 py-2.5 rounded-xl hover:bg-blue-600 hover:text-white transition-colors">Cars</a>
-        <a href="search.html?type=vans"
-          class="px-3 py-2.5 rounded-xl hover:bg-blue-600 hover:text-white transition-colors">Vans</a>
-        <a href="main.html#best-offers-section"
-          class="px-3 py-2.5 rounded-xl hover:bg-blue-600 hover:text-white transition-colors">Offers</a>
-        <a href="guides.html"
-          class="px-3 py-2.5 rounded-xl hover:bg-blue-600 hover:text-white transition-colors">Guides</a>
-        <a href="about-us.html"
-          class="px-3 py-2.5 rounded-xl hover:bg-blue-600 hover:text-white transition-colors">About
-          Us</a>
-        <a href="login.html"
-          class="px-3 py-2.5 rounded-xl hover:bg-blue-600 hover:text-white transition-colors">Login</a>
-      </div>
-    </div>
-    <script>
-      function toggleMegaMenu(id) {
-        const menus = document.querySelectorAll('.leasio-mega-menu');
-        const target = document.getElementById(id);
-        menus.forEach(menu => { if (menu !== target) menu.classList.add('hidden'); });
-        if (target) target.classList.toggle('hidden');
-      }
-      document.addEventListener('click', function (event) {
-        if (!event.target.closest('.leasio-nav-container')) {
-          document.querySelectorAll('.leasio-mega-menu').forEach(menu => menu.classList.add('hidden'));
+      @media (max-width: 640px) {
+        .contract-steps-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          row-gap: 8px;
         }
-      });
-      function toggleMobileMenu() {
-        const drawer = document.getElementById('mobile-nav-drawer');
-        if (drawer) drawer.classList.toggle('hidden');
+
+        .contract-steps-grid .contract-step-label {
+          font-size: 10px;
+        }
       }
-    </script>
-  </header>
+    </style>
+  </head>
 
-  <!-- Main Dashboard -->
-  <div class="flex-1 max-w-[1600px] mx-auto w-full flex flex-col md:flex-row items-start">
-
-    <!-- Sidebar -->
-    <aside
-      class="w-full md:w-72 bg-white border-r border-slate-200/80 p-6 flex flex-col justify-between shrink-0 sticky top-28 self-start h-[calc(100vh-112px)] overflow-y-auto">
-      <div class="space-y-6">
-        <!-- User Quick View -->
-        <div class="px-3 pb-6 border-b border-slate-100">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Signed in as</span>
-          <p id="sidebar-user-name" class="text-sm font-extrabold text-slate-900 truncate">Loading...</p>
-        </div>
-
-        <!-- Navigation Links -->
-        <nav class="space-y-1">
-          <a href="#dashboard"
-            class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold bg-blue-50 text-blue-600 transition">
-            <span>Dashboard</span>
-          </a>
-          <a href="#contracts"
-            class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">
-            <span>Contracts</span>
-          </a>
-          <a href="#documents"
-            class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">
-            <span>Documents</span>
-          </a>
-          <a href="#saved-quotes"
-            class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">
-            <span>Saved Quotes</span>
-          </a>
-          <a href="#benefits"
-            class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">
-            <span>Benefits</span>
-          </a>
-          <a href="#account-details"
-            class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">
-            <span>Account Details</span>
-          </a>
-        </nav>
-      </div>
-
-      <!-- Sign Out Button inside Sidebar -->
-      <div class="pt-6 border-t border-slate-100 mt-6 shrink-0">
-        <button id="logout-btn"
-          class="w-full border border-red-200 bg-red-50 hover:bg-red-100 text-red-600 font-bold text-xs uppercase tracking-wider px-4 py-3 rounded-xl transition text-center">
-          Sign Out
-        </button>
-      </div>
-    </aside>
-
-    <!-- Dashboard Content -->
-    <main class="flex-1 p-6 sm:p-10 lg:p-12">
-
-      <!-- Section 1: Dashboard -->
-      <section id="dashboard" class="scroll-mt-28 mb-20">
-        <div class="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <span
-              class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-blue-100 text-blue-700 mb-2">
-              Member Dashboard
-            </span>
-            <h1 id="welcome-heading" class="text-3xl font-extrabold text-slate-900">Welcome back</h1>
-            <p class="text-sm text-slate-500 mt-1">Manage your personal details and saved lease configurations.</p>
-          </div>
-        </div>
-
-        <!-- Account Info Grid Card -->
+  <body class="antialiased selection:bg-blue-600 selection:text-white">
+    <!-- Header -->
+    <header
+      class="relative z-50 sticky top-0 bg-white border-b border-slate-200/70"
+    >
+      <!-- Top Contact Bar -->
+      <div style="background-color: #f4f6f8; border-bottom: 1px solid #e2e8f0">
         <div
-          class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div>
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Full Name</h3>
-            <p id="user-name" class="text-base font-bold text-slate-900">-</p>
-          </div>
-          <div>
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Email Address</h3>
-            <p id="user-email" class="text-base font-bold text-slate-900">-</p>
-          </div>
+          class="l-wrap"
+          style="
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+          "
+        >
+          <a
+            href="tel:+443701863553"
+            style="
+              display: inline-flex;
+              align-items: center;
+              gap: 6px;
+              font-size: 13px;
+              font-weight: 700;
+              color: #363732;
+              text-decoration: none;
+              white-space: nowrap;
+              transition: color 0.15s ease;
+            "
+            onmouseover="this.style.color = '#00859b'"
+            onmouseout="this.style.color = '#363732'"
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#00859b"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+              ></path>
+            </svg>
+            <span>Contact Us: +44 3701 863 553</span>
+          </a>
         </div>
-      </section>
+      </div>
 
-      <!-- Section 2: Contracts -->
-      <section id="contracts" class="scroll-mt-28 mb-20 border-t border-slate-200 pt-10">
-        <h2 class="text-2xl font-bold text-slate-900 mb-4">Contracts</h2>
-        <div id="contracts-container" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-8 text-center">
-          <p class="text-slate-500 font-medium">Loading contracts...</p>
-        </div>
-      </section>
-
-      <!-- Section 3: Documents -->
-      <section id="documents" class="scroll-mt-28 mb-20 border-t border-slate-200 pt-10">
-        <h2 class="text-2xl font-bold text-slate-900 mb-6">Documents</h2>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <!-- Upload Finance Proof Documents -->
-          <div id="documents-card-upload"
-            style="background:#ffffff;border:1.5px solid #cfd5df;border-radius:20px;padding:28px;">
-            <h3 class="text-lg font-extrabold text-slate-900 mb-1.5">Upload Finance Application Proof</h3>
-            <p class="text-sm text-slate-500">
-              Upload supporting documents (such as proof of ID, proof of address, or bank statements) for your finance
-              application. Accepted formats: PDF, JPG, PNG, WEBP (max 10 MB).
-            </p>
-
-            <form id="doc-upload-form">
-              <div>
-                <label for="doc-type" style="color:#5c5d56;" class="block text-xs font-bold tracking-wider">
-                  Document Type
-                </label>
-                <select id="doc-type" name="doc_type">
-                  <option value="Proof of ID">Proof of ID (Passport / Driving Licence)</option>
-                  <option value="Proof of Address">Proof of Address (Utility Bill / Bank Statement)</option>
-                  <option value="Proof of Income / Bank Statements">Proof of Income / Bank Statements</option>
-                  <option value="Company / Business Proof">Company / Business Documentation</option>
-                  <option value="Other Finance Proof">Other Finance Proof</option>
-                </select>
-              </div>
-
-              <div>
-                <label for="doc-order-select" style="color:#5c5d56;" class="block text-xs font-bold tracking-wider">
-                  Related Order (Optional)
-                </label>
-                <select id="doc-order-select" name="order_number">
-                  <option value="">General / Not linked to a specific order</option>
-                </select>
-              </div>
-
-              <div>
-                <label for="doc-file-input" style="color:#5c5d56;" class="block text-xs font-bold tracking-wider">
-                  Select File
-                </label>
-                <input type="file" id="doc-file-input" name="file" accept=".pdf,.jpg,.jpeg,.png,.webp" required>
-              </div>
-
-              <p id="doc-upload-error"
-                class="hidden text-red-600 bg-red-50 border border-red-200 rounded-xl px-4 py-2.5 text-xs font-medium">
-              </p>
-              <p id="doc-upload-success"
-                class="hidden text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-2.5 text-xs font-semibold">
-              </p>
-
-              <button type="submit" id="doc-upload-btn" class="w-full px-6 py-3 transition">
-                Upload Document
-              </button>
-            </form>
-          </div>
-
-          <!-- Receipts, Invoices & Uploaded Files -->
-          <div id="documents-card-list"
-            style="background:#ffffff;border:1.5px solid #cfd5df;border-radius:20px;padding:28px;">
-            <h3 class="text-lg font-extrabold text-slate-900 mb-1.5">Receipts, Invoices &amp; Uploaded Files</h3>
-            <p class="text-sm text-slate-500">
-              Download your payment receipts and invoices anytime, or review files you have uploaded.
-            </p>
-            <div id="documents-list-container">
-              <p class="text-sm text-slate-500 font-medium">Loading documents...</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section 4: Saved Quotes -->
-      <section id="saved-quotes" class="scroll-mt-28 mb-20 border-t border-slate-200 pt-10">
-        <h2 class="text-2xl font-bold text-slate-900 mb-4">Saved Quotes</h2>
-        <div id="quotes-container" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-8 text-center">
-          <p class="text-slate-500 font-medium">Loading saved quotes...</p>
-        </div>
-      </section>
-
-      <!-- Section 5: Benefits -->
-      <section id="benefits" class="scroll-mt-28 mb-20 border-t border-slate-200 pt-10">
-        <h2 class="text-2xl font-bold text-slate-900 mb-4">Member Benefits</h2>
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-8 text-center">
-          <p class="text-slate-500 font-medium">Exclusive offers and benefits are coming soon.</p>
-        </div>
-      </section>
-
-      <!-- Section 6: Account Details -->
-      <section id="account-details" class="scroll-mt-28 mb-20 border-t border-slate-200 pt-10">
-        <div class="flex items-center justify-between gap-4 mb-4">
-          <h2 class="text-2xl font-bold text-slate-900">Account Details</h2>
-          <button type="button" id="toggle-edit-details-btn"
-            class="bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 px-5 rounded-xl transition text-xs tracking-wider shadow-sm">
-            Edit Details
+      <div
+        class="l-wrap flex items-center justify-between gap-4 relative"
+        style="height: 78px"
+      >
+        <!-- Left Side: Logo & Navigation Menu -->
+        <div class="flex items-center gap-4 lg:gap-8">
+          <!-- Mobile Menu Button (only shown below 768px) -->
+          <button
+            type="button"
+            id="mobile-menu-btn"
+            onclick="toggleMobileMenu()"
+            aria-label="Toggle navigation menu"
+            class="md:hidden inline-flex items-center justify-center p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-blue-600 hover:text-white transition-colors"
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
           </button>
+
+          <!-- Logo -->
+          <a
+            aria-label="Leasio home"
+            class="min-w-0 shrink-0 block"
+            href="main.html"
+          >
+            <img
+              src="images/base_logo_transparent_background.png"
+              alt="Leasio Logo"
+              width="260"
+              height="80"
+              loading="eager"
+              class="block w-auto object-contain"
+              style="height: 66px; max-height: 66px; filter: none"
+            />
+          </a>
+
+          <!-- Navigation Links -->
+          <nav
+            aria-label="Main navigation"
+            class="hidden md:flex items-center gap-1 text-[15px] font-medium text-slate-700"
+          >
+            <!-- Cars Menu -->
+            <div class="relative inline-block leasio-nav-container">
+              <button
+                type="button"
+                onclick="toggleMegaMenu('cars-mega')"
+                class="flex items-center gap-1 px-3 py-2 text-[15px] font-medium text-slate-700 transition-colors hover:text-blue-600 focus:outline-none"
+              >
+                <span>Cars</span>
+                <svg
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  class="lucide lucide-chevron-down"
+                >
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </button>
+              <div
+                id="cars-mega"
+                class="leasio-mega-menu absolute top-full left-0 mt-2 bg-white border border-slate-200 p-8 hidden shadow-2xl rounded-2xl z-50"
+                style="width: 750px"
+              >
+                <h3
+                  class="text-[11px] tracking-[0.12em] text-blue-600 mb-6 font-bold"
+                >
+                  Cars Manufacturers
+                </h3>
+                <div
+                  class="grid text-slate-800"
+                  style="
+                    grid-template-columns: repeat(5, minmax(0, 1fr));
+                    gap: 16px 24px;
+                    font-size: 14px;
+                  "
+                >
+                  <a
+                    href="search.html?make=Abarth"
+                    class="hover:text-blue-600 transition-colors"
+                    >Abarth</a
+                  >
+                  <a
+                    href="search.html?make=Aion"
+                    class="hover:text-blue-600 transition-colors"
+                    >Aion</a
+                  >
+                  <a
+                    href="search.html?make=Alfa+Romeo"
+                    class="hover:text-blue-600 transition-colors"
+                    >Alfa Romeo</a
+                  >
+                  <a
+                    href="search.html?make=Alpine"
+                    class="hover:text-blue-600 transition-colors"
+                    >Alpine</a
+                  >
+                  <a
+                    href="search.html?make=Audi"
+                    class="hover:text-blue-600 transition-colors"
+                    >Audi</a
+                  >
+                  <a
+                    href="search.html?make=BMW"
+                    class="hover:text-blue-600 transition-colors"
+                    >BMW</a
+                  >
+                  <a
+                    href="search.html?make=BYD"
+                    class="hover:text-blue-600 transition-colors"
+                    >BYD</a
+                  >
+                  <a
+                    href="search.html?make=Cadillac"
+                    class="hover:text-blue-600 transition-colors"
+                    >Cadillac</a
+                  >
+                  <a
+                    href="search.html?make=Changen"
+                    class="hover:text-blue-600 transition-colors"
+                    >Changen</a
+                  >
+                  <a
+                    href="search.html?make=Chery"
+                    class="hover:text-blue-600 transition-colors"
+                    >Chery</a
+                  >
+                  <a
+                    href="search.html?make=Chevrolet"
+                    class="hover:text-blue-600 transition-colors"
+                    >Chevrolet</a
+                  >
+                  <a
+                    href="search.html?make=Citroen"
+                    class="hover:text-blue-600 transition-colors"
+                    >Citroen</a
+                  >
+                  <a
+                    href="search.html?make=Cupra"
+                    class="hover:text-blue-600 transition-colors"
+                    >Cupra</a
+                  >
+                  <a
+                    href="search.html?make=Dacia"
+                    class="hover:text-blue-600 transition-colors"
+                    >Dacia</a
+                  >
+                  <a
+                    href="search.html?make=Denza"
+                    class="hover:text-blue-600 transition-colors"
+                    >Denza</a
+                  >
+                  <a
+                    href="search.html?make=DS+Automobiles"
+                    class="hover:text-blue-600 transition-colors"
+                    >DS Automobiles</a
+                  >
+                  <a
+                    href="search.html?make=Fiat"
+                    class="hover:text-blue-600 transition-colors"
+                    >Fiat</a
+                  >
+                  <a
+                    href="search.html?make=Ford"
+                    class="hover:text-blue-600 transition-colors"
+                    >Ford</a
+                  >
+                  <a
+                    href="search.html?make=Geely"
+                    class="hover:text-blue-600 transition-colors"
+                    >Geely</a
+                  >
+                  <a
+                    href="search.html?make=Genesis"
+                    class="hover:text-blue-600 transition-colors"
+                    >Genesis</a
+                  >
+                  <a
+                    href="search.html?make=GWM+ORA"
+                    class="hover:text-blue-600 transition-colors"
+                    >GWM ORA</a
+                  >
+                  <a
+                    href="search.html?make=Honda"
+                    class="hover:text-blue-600 transition-colors"
+                    >Honda</a
+                  >
+                  <a
+                    href="search.html?make=Hyundai"
+                    class="hover:text-blue-600 transition-colors"
+                    >Hyundai</a
+                  >
+                  <a
+                    href="search.html?make=Ineos"
+                    class="hover:text-blue-600 transition-colors"
+                    >Ineos</a
+                  >
+                  <a
+                    href="search.html?make=Jaecoo"
+                    class="hover:text-blue-600 transition-colors"
+                    >Jaecoo</a
+                  >
+                  <a
+                    href="search.html?make=Jeep"
+                    class="hover:text-blue-600 transition-colors"
+                    >Jeep</a
+                  >
+                  <a
+                    href="search.html?make=KG+Mobility"
+                    class="hover:text-blue-600 transition-colors"
+                    >KG Mobility</a
+                  >
+                  <a
+                    href="search.html?make=Kia"
+                    class="hover:text-blue-600 transition-colors"
+                    >Kia</a
+                  >
+                  <a
+                    href="search.html?make=Land+Rover"
+                    class="hover:text-blue-600 transition-colors"
+                    >Land Rover</a
+                  >
+                  <a
+                    href="search.html?make=Leapmotor"
+                    class="hover:text-blue-600 transition-colors"
+                    >Leapmotor</a
+                  >
+                  <a
+                    href="search.html?make=Lepas"
+                    class="hover:text-blue-600 transition-colors"
+                    >Lepas</a
+                  >
+                  <a
+                    href="search.html?make=Lexus"
+                    class="hover:text-blue-600 transition-colors"
+                    >Lexus</a
+                  >
+                  <a
+                    href="search.html?make=Lotus"
+                    class="hover:text-blue-600 transition-colors"
+                    >Lotus</a
+                  >
+                  <a
+                    href="search.html?make=Maserati"
+                    class="hover:text-blue-600 transition-colors"
+                    >Maserati</a
+                  >
+                  <a
+                    href="search.html?make=Mazda"
+                    class="hover:text-blue-600 transition-colors"
+                    >Mazda</a
+                  >
+                  <a
+                    href="search.html?make=Mercedes"
+                    class="hover:text-blue-600 transition-colors"
+                    >Mercedes</a
+                  >
+                  <a
+                    href="search.html?make=MG+Motor+UK"
+                    class="hover:text-blue-600 transition-colors"
+                    >MG Motor UK</a
+                  >
+                  <a
+                    href="search.html?make=Mini"
+                    class="hover:text-blue-600 transition-colors"
+                    >Mini</a
+                  >
+                  <a
+                    href="search.html?make=Mitsubishi"
+                    class="hover:text-blue-600 transition-colors"
+                    >Mitsubishi</a
+                  >
+                  <a
+                    href="search.html?make=Nissan"
+                    class="hover:text-blue-600 transition-colors"
+                    >Nissan</a
+                  >
+                  <a
+                    href="search.html?make=Omoda"
+                    class="hover:text-blue-600 transition-colors"
+                    >Omoda</a
+                  >
+                  <a
+                    href="search.html?make=Peugeot"
+                    class="hover:text-blue-600 transition-colors"
+                    >Peugeot</a
+                  >
+                  <a
+                    href="search.html?make=Polestar"
+                    class="hover:text-blue-600 transition-colors"
+                    >Polestar</a
+                  >
+                  <a
+                    href="search.html?make=Porsche"
+                    class="hover:text-blue-600 transition-colors"
+                    >Porsche</a
+                  >
+                  <a
+                    href="search.html?make=Raipiar"
+                    class="hover:text-blue-600 transition-colors"
+                    >Raipiar</a
+                  >
+                  <a
+                    href="search.html?make=Renault"
+                    class="hover:text-blue-600 transition-colors"
+                    >Renault</a
+                  >
+                  <a
+                    href="search.html?make=Seat"
+                    class="hover:text-blue-600 transition-colors"
+                    >SEAT</a
+                  >
+                  <a
+                    href="search.html?make=Skoda"
+                    class="hover:text-blue-600 transition-colors"
+                    >Skoda</a
+                  >
+                  <a
+                    href="search.html?make=Smart"
+                    class="hover:text-blue-600 transition-colors"
+                    >SMART</a
+                  >
+                  <a
+                    href="search.html?make=Subaru"
+                    class="hover:text-blue-600 transition-colors"
+                    >Subaru</a
+                  >
+                  <a
+                    href="search.html?make=Suzuki"
+                    class="hover:text-blue-600 transition-colors"
+                    >Suzuki</a
+                  >
+                  <a
+                    href="search.html?make=Tesla"
+                    class="hover:text-blue-600 transition-colors"
+                    >Tesla</a
+                  >
+                  <a
+                    href="search.html?make=Toyota"
+                    class="hover:text-blue-600 transition-colors"
+                    >Toyota</a
+                  >
+                  <a
+                    href="search.html?make=Vauxhall"
+                    class="hover:text-blue-600 transition-colors"
+                    >Vauxhall</a
+                  >
+                  <a
+                    href="search.html?make=Volkswagen"
+                    class="hover:text-blue-600 transition-colors"
+                    >Volkswagen</a
+                  >
+                  <a
+                    href="search.html?make=Volvo"
+                    class="hover:text-blue-600 transition-colors"
+                    >Volvo</a
+                  >
+                  <a
+                    href="search.html?make=Xpeng"
+                    class="hover:text-blue-600 transition-colors"
+                    >Xpeng</a
+                  >
+                </div>
+                <div class="mt-8 border-t border-slate-100 pt-4">
+                  <a
+                    href="search.html"
+                    class="font-bold text-sm text-blue-600 hover:text-blue-700 transition-colors"
+                    >Browse all cars &rarr;</a
+                  >
+                </div>
+              </div>
+            </div>
+
+            <!-- Vans Menu -->
+            <div class="relative inline-block leasio-nav-container">
+              <button
+                type="button"
+                onclick="toggleMegaMenu('vans-mega')"
+                class="flex items-center gap-1 px-3 py-2 text-[15px] font-medium text-slate-700 transition-colors hover:text-blue-600 focus:outline-none"
+              >
+                <span>Vans</span>
+                <svg
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  class="lucide lucide-chevron-down"
+                >
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </button>
+              <div
+                id="vans-mega"
+                class="leasio-mega-menu absolute top-full left-0 mt-2 bg-white border border-slate-200 p-8 hidden shadow-2xl rounded-2xl z-50"
+                style="width: 400px"
+              >
+                <h3
+                  class="text-[11px] tracking-[0.12em] text-blue-600 mb-6 font-bold"
+                >
+                  Vans Manufacturers
+                </h3>
+                <div
+                  class="grid text-slate-800"
+                  style="
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                    gap: 16px 24px;
+                    font-size: 14px;
+                  "
+                >
+                  <a
+                    href="search.html?make=BYD&type=vans"
+                    class="hover:text-blue-600 transition-colors"
+                    >BYD</a
+                  >
+                  <a
+                    href="search.html?make=Citroen&type=vans"
+                    class="hover:text-blue-600 transition-colors"
+                    >Citroen</a
+                  >
+                  <a
+                    href="search.html?make=Dacia&type=vans"
+                    class="hover:text-blue-600 transition-colors"
+                    >Dacia</a
+                  >
+                  <a
+                    href="search.html?make=Farizon&type=vans"
+                    class="hover:text-blue-600 transition-colors"
+                    >Farizon</a
+                  >
+                  <a
+                    href="search.html?make=Fiat&type=vans"
+                    class="hover:text-blue-600 transition-colors"
+                    >Fiat</a
+                  >
+                  <a
+                    href="search.html?make=Ford&type=vans"
+                    class="hover:text-blue-600 transition-colors"
+                    >Ford</a
+                  >
+                  <a
+                    href="search.html?make=GWM+ORA&type=vans"
+                    class="hover:text-blue-600 transition-colors"
+                    >GWM ORA</a
+                  >
+                  <a
+                    href="search.html?make=Ineos&type=vans"
+                    class="hover:text-blue-600 transition-colors"
+                    >Ineos</a
+                  >
+                  <a
+                    href="search.html?make=Isuzu&type=vans"
+                    class="hover:text-blue-600 transition-colors"
+                    >Isuzu</a
+                  >
+                  <a
+                    href="search.html?make=Isuzu+Trucks&type=vans"
+                    class="hover:text-blue-600 transition-colors"
+                    >Isuzu Trucks</a
+                  >
+                  <a
+                    href="search.html?make=Iveco&type=vans"
+                    class="hover:text-blue-600 transition-colors"
+                    >Iveco</a
+                  >
+                  <a
+                    href="search.html?make=KG+Mobility&type=vans"
+                    class="hover:text-blue-600 transition-colors"
+                    >KG Mobility</a
+                  >
+                  <a
+                    href="search.html?make=Kia&type=vans"
+                    class="hover:text-blue-600 transition-colors"
+                    >KIA</a
+                  >
+                  <a
+                    href="search.html?make=Land+Rover&type=vans"
+                    class="hover:text-blue-600 transition-colors"
+                    >Land Rover</a
+                  >
+                  <a
+                    href="search.html?make=MAN&type=vans"
+                    class="hover:text-blue-600 transition-colors"
+                    >MAN</a
+                  >
+                  <a
+                    href="search.html?make=Mercedes&type=vans"
+                    class="hover:text-blue-600 transition-colors"
+                    >Mercedes</a
+                  >
+                  <a
+                    href="search.html?make=Mitsubishi&type=vans"
+                    class="hover:text-blue-600 transition-colors"
+                    >Mitsubishi</a
+                  >
+                  <a
+                    href="search.html?make=Nissan&type=vans"
+                    class="hover:text-blue-600 transition-colors"
+                    >Nissan</a
+                  >
+                  <a
+                    href="search.html?make=Peugeot&type=vans"
+                    class="hover:text-blue-600 transition-colors"
+                    >Peugeot</a
+                  >
+                  <a
+                    href="search.html?make=Renault&type=vans"
+                    class="hover:text-blue-600 transition-colors"
+                    >Renault</a
+                  >
+                  <a
+                    href="search.html?make=Renault+Trucks&type=vans"
+                    class="hover:text-blue-600 transition-colors"
+                    >Renault Trucks</a
+                  >
+                  <a
+                    href="search.html?make=Skoda&type=vans"
+                    class="hover:text-blue-600 transition-colors"
+                    >Skoda</a
+                  >
+                  <a
+                    href="search.html?make=Toyota&type=vans"
+                    class="hover:text-blue-600 transition-colors"
+                    >Toyota</a
+                  >
+                  <a
+                    href="search.html?make=Vauxhall&type=vans"
+                    class="hover:text-blue-600 transition-colors"
+                    >Vauxhall</a
+                  >
+                  <a
+                    href="search.html?make=Volkswagen&type=vans"
+                    class="hover:text-blue-600 transition-colors"
+                    >Volkswagen</a
+                  >
+                  <a
+                    href="search.html?make=Volvo&type=vans"
+                    class="hover:text-blue-600 transition-colors"
+                    >Volvo</a
+                  >
+                </div>
+                <div class="mt-8 border-t border-slate-100 pt-4">
+                  <a
+                    href="search.html?type=vans"
+                    class="font-bold text-sm text-blue-600 hover:text-blue-700 transition-colors"
+                    >Browse all vans &rarr;</a
+                  >
+                </div>
+              </div>
+            </div>
+
+            <a
+              class="px-3 py-2 text-[15px] font-medium text-slate-700 transition-colors hover:text-blue-600"
+              href="main.html#best-offers-section"
+              >Offers</a
+            >
+
+            <!-- Guides Dropdown -->
+            <div class="relative inline-block leasio-nav-container">
+              <button
+                type="button"
+                onclick="toggleMegaMenu('guides-mega')"
+                class="flex items-center gap-1 px-3 py-2 text-[15px] font-medium text-slate-700 transition-colors hover:text-blue-600 focus:outline-none"
+              >
+                <span>Guides</span>
+                <svg
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  class="lucide lucide-chevron-down"
+                >
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </button>
+              <div
+                id="guides-mega"
+                class="leasio-mega-menu absolute top-full left-0 mt-2 bg-white border border-slate-200 p-6 hidden shadow-2xl rounded-2xl z-50"
+                style="width: 280px"
+              >
+                <h3
+                  class="text-[11px] tracking-[0.12em] text-blue-600 mb-4 uppercase font-bold"
+                >
+                  Leasing Guides
+                </h3>
+                <div class="flex flex-col gap-3 text-sm text-slate-800">
+                  <a
+                    href="/guides/personal-contract-hire"
+                    class="hover:text-blue-600 transition-colors"
+                    >Personal Contract Hire</a
+                  >
+                  <a
+                    href="/guides/business-contract-hire"
+                    class="hover:text-blue-600 transition-colors"
+                    >Business Contract Hire</a
+                  >
+                  <a
+                    href="/guides/car-leasing"
+                    class="hover:text-blue-600 transition-colors"
+                    >Car Leasing</a
+                  >
+                  <a
+                    href="/guides/van-leasing"
+                    class="hover:text-blue-600 transition-colors"
+                    >Van Leasing</a
+                  >
+                  <a
+                    href="/guides/hybrid-phev-vehicles"
+                    class="hover:text-blue-600 transition-colors"
+                    >Hybrid/PHEV Vehicles</a
+                  >
+                  <a
+                    href="/guides/electric-vehicles"
+                    class="hover:text-blue-600 transition-colors"
+                    >Electric Vehicles</a
+                  >
+                  <a
+                    href="/guides/leasing-faqs"
+                    class="hover:text-blue-600 transition-colors"
+                    >Leasing FAQs</a
+                  >
+                </div>
+                <div class="mt-5 border-t border-slate-100 pt-3">
+                  <a
+                    href="/guides.html"
+                    class="font-bold text-xs text-blue-600 hover:text-blue-700 transition-colors"
+                  >
+                    View all guides &rarr;
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <a
+              class="px-3 py-2 text-[15px] font-medium text-slate-700 transition-colors hover:text-blue-600"
+              href="about-us.html"
+              >About Us</a
+            >
+            <a
+              class="px-3 py-2 text-[15px] font-medium text-slate-700 transition-colors hover:text-blue-600"
+              href="login.html"
+              >Login</a
+            >
+          </nav>
         </div>
 
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-6 sm:p-8">
-          <div id="account-details-summary" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div>
-              <h3 class="text-xs font-bold tracking-wider text-slate-400 mb-1">Email Address</h3>
-              <p id="summary-email" class="text-sm font-bold text-slate-900 break-all">-</p>
-            </div>
-            <div>
-              <h3 class="text-xs font-bold tracking-wider text-slate-400 mb-1">Phone Number</h3>
-              <p id="summary-phone" class="text-sm font-bold text-slate-900">-</p>
-            </div>
-            <div>
-              <h3 class="text-xs font-bold tracking-wider text-slate-400 mb-1">Address</h3>
-              <p id="summary-address" class="text-sm font-bold text-slate-900">-</p>
-            </div>
+        <!-- Right Side: Global VAT Toggle + Primary CTA -->
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="flex items-center gap-2 shrink-0 whitespace-nowrap">
+            <span
+              class="text-[10px] font-mono tracking-widest uppercase font-bold leading-none transition-colors text-blue-600"
+              id="label-personal"
+              >Personal</span
+            >
+
+            <label
+              class="relative inline-flex items-center cursor-pointer shrink-0"
+            >
+              <input type="checkbox" class="sr-only peer vat-toggle-input" />
+              <div
+                class="w-11 h-6 bg-blue-600 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-200 after:border after:rounded-full after:h-5 after:w-5 after:transition-all"
+              ></div>
+            </label>
+
+            <span
+              class="text-[10px] font-mono tracking-widest uppercase font-bold leading-none transition-colors text-slate-400"
+              id="label-business"
+              >Business</span
+            >
           </div>
 
-          <!-- Editable form (hidden until Edit Details is clicked) -->
-          <form id="account-details-form" class="hidden mt-6 pt-6 border-t border-slate-100 space-y-5" novalidate>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <div>
-                <label for="edit-email" class="block text-xs font-bold tracking-wider text-slate-500 mb-1.5">Email
-                  Address</label>
-                <input type="email" id="edit-email" name="email"
-                  class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-semibold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600">
-              </div>
-
-              <div>
-                <label for="edit-phone" class="block text-xs font-bold tracking-wider text-slate-500 mb-1.5">Phone
-                  Number</label>
-                <input type="tel" id="edit-phone" name="phone"
-                  class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-semibold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600">
-              </div>
-            </div>
-
-            <div>
-              <label for="edit-address"
-                class="block text-xs font-bold tracking-wider text-slate-500 mb-1.5">Address</label>
-              <textarea id="edit-address" name="address" rows="2"
-                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-semibold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"></textarea>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2 border-t border-slate-100">
-              <div>
-                <label for="edit-current-password"
-                  class="block text-xs font-bold tracking-wider text-slate-500 mb-1.5">Current Password
-                  (Required)</label>
-                <input type="password" id="edit-current-password" name="current_password"
-                  placeholder="Enter current password"
-                  class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-semibold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600">
-              </div>
-
-              <div>
-                <label for="edit-new-password" class="block text-xs font-bold tracking-wider text-slate-500 mb-1.5">New
-                  Password
-                  (Optional)</label>
-                <input type="password" id="edit-new-password" name="new_password"
-                  placeholder="Leave blank to keep current password"
-                  class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-semibold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600">
-              </div>
-            </div>
-
-            <p id="profile-error"
-              class="hidden text-red-600 bg-red-50 border border-red-200 rounded-xl px-4 py-2.5 text-xs font-medium">
-            </p>
-            <p id="profile-success"
-              class="hidden text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-2.5 text-xs font-semibold">
-            </p>
-
-            <div class="flex items-center gap-3">
-              <button type="submit" id="save-profile-btn"
-                class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-6 rounded-xl transition text-sm shadow-sm">
-                Save Changes
-              </button>
-              <button type="button" id="cancel-edit-details-btn"
-                class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 px-5 rounded-xl transition text-sm">
-                Cancel
-              </button>
-            </div>
-          </form>
+          <a
+            class="l-btn l-btn-pri shrink-0"
+            style="
+              min-height: 42px;
+              height: 42px;
+              padding: 0 22px;
+              font-size: 14px;
+            "
+            href="search.html"
+            >Search deals</a
+          >
         </div>
-      </section>
+      </div>
 
-    </main>
-  </div>
-
-  <!-- Footer -->
-  <footer style="background: #363732; color: #ffffff; margin-top: auto;">
-    <div class="l-wrap"
-      style="padding-top: 28px; padding-bottom: 28px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-size: 14px;">
-      <span class="text-slate-300">© 2026 Leasio. Car &amp; van leasing made simple.</span>
-      <span style="display: flex; gap: 24px; flex-wrap: wrap;" class="text-slate-300">
-        <a href="/about-us.html" class="hover:text-white transition-colors">About Us</a>
-        <a href="/guides.html" class="hover:text-white transition-colors">Guides</a>
-        <a href="/terms.html" class="hover:text-white transition-colors">Terms &amp; Conditions</a>
-        <a href="/privacy.html" class="hover:text-white transition-colors">Privacy Notice</a>
-        <a href="/login.html" class="hover:text-white transition-colors">Login</a>
-        <a href="/contact-us.html" class="hover:text-white transition-colors">Contact Us</a>
-      </span>
-    </div>
-  </footer>
-
-  <script>
-    const user = (function () {
-      const userJson = localStorage.getItem('leasio_user');
-      if (!userJson) {
-        window.location.replace('login.html');
-        return null;
-      }
-      try {
-        const parsed = JSON.parse(userJson);
-        if (!parsed || !parsed.email) {
-          localStorage.removeItem('leasio_user');
-          window.location.replace('login.html');
-          return null;
+      <!-- Mobile Navigation Drawer -->
+      <div
+        id="mobile-nav-drawer"
+        class="hidden md:hidden border-t border-slate-200 bg-white px-5 py-4 space-y-3"
+      >
+        <div class="flex flex-col gap-1 text-base font-semibold text-slate-800">
+          <a
+            href="search.html"
+            class="px-3 py-2.5 rounded-xl hover:bg-blue-600 hover:text-white transition-colors"
+            >Cars</a
+          >
+          <a
+            href="search.html?type=vans"
+            class="px-3 py-2.5 rounded-xl hover:bg-blue-600 hover:text-white transition-colors"
+            >Vans</a
+          >
+          <a
+            href="main.html#best-offers-section"
+            class="px-3 py-2.5 rounded-xl hover:bg-blue-600 hover:text-white transition-colors"
+            >Offers</a
+          >
+          <a
+            href="guides.html"
+            class="px-3 py-2.5 rounded-xl hover:bg-blue-600 hover:text-white transition-colors"
+            >Guides</a
+          >
+          <a
+            href="about-us.html"
+            class="px-3 py-2.5 rounded-xl hover:bg-blue-600 hover:text-white transition-colors"
+            >About Us</a
+          >
+          <a
+            href="login.html"
+            class="px-3 py-2.5 rounded-xl hover:bg-blue-600 hover:text-white transition-colors"
+            >Login</a
+          >
+        </div>
+      </div>
+      <script>
+        function toggleMegaMenu(id) {
+          const menus = document.querySelectorAll(".leasio-mega-menu");
+          const target = document.getElementById(id);
+          menus.forEach((menu) => {
+            if (menu !== target) menu.classList.add("hidden");
+          });
+          if (target) target.classList.toggle("hidden");
         }
-        document.querySelectorAll('header a[href="login.html"], header a[href="register.html"]').forEach(link => {
-          if (link.textContent.includes("Login") || link.getAttribute("href") === "login.html") {
-            link.textContent = "Account";
-            link.setAttribute("href", "dashboard.html");
-            link.className = "px-3 py-2 text-[15px] font-semibold text-slate-700 transition-colors";
+        document.addEventListener("click", function (event) {
+          if (!event.target.closest(".leasio-nav-container")) {
+            document
+              .querySelectorAll(".leasio-mega-menu")
+              .forEach((menu) => menu.classList.add("hidden"));
           }
         });
-        return parsed;
-      } catch (e) {
-        console.error("Failed to parse user session", e);
-        localStorage.removeItem('leasio_user');
-        window.location.replace('login.html');
-        return null;
-      }
-    })();
+        function toggleMobileMenu() {
+          const drawer = document.getElementById("mobile-nav-drawer");
+          if (drawer) drawer.classList.toggle("hidden");
+        }
+      </script>
+    </header>
 
-    if (user) {
-      document.getElementById('sidebar-user-name').textContent = `${user.first_name} ${user.last_name}`;
-      document.getElementById('welcome-heading').textContent = `Welcome back, ${user.first_name}`;
-      document.getElementById('user-name').textContent = `${user.first_name} ${user.last_name}`;
-      document.getElementById('user-email').textContent = user.email;
+    <!-- Main Dashboard -->
+    <div
+      class="flex-1 max-w-[1600px] mx-auto w-full flex flex-col md:flex-row items-start"
+    >
+      <!-- Sidebar -->
+      <aside
+        class="w-full md:w-72 bg-white border-r border-slate-200/80 p-6 flex flex-col justify-between shrink-0 sticky top-28 self-start h-[calc(100vh-112px)] overflow-y-auto"
+      >
+        <div class="space-y-6">
+          <!-- User Quick View -->
+          <div class="px-3 pb-6 border-b border-slate-100">
+            <span
+              class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1"
+              >Signed in as</span
+            >
+            <p
+              id="sidebar-user-name"
+              class="text-sm font-extrabold text-slate-900 truncate"
+            >
+              Loading...
+            </p>
+          </div>
 
-      const CONTRACT_STAGES = [
-        'Processing Fee Paid (£350)',
-        'Finance Application',
-        'Credit & Underwriting',
-        'Agreement Issued',
-        'Vehicle Delivery',
-        'Contract Live'
-      ];
+          <!-- Navigation Links -->
+          <nav class="space-y-1">
+            <a
+              href="#dashboard"
+              class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold bg-blue-50 text-blue-600 transition"
+            >
+              <span>Dashboard</span>
+            </a>
+            <a
+              href="#contracts"
+              class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition"
+            >
+              <span>Contracts</span>
+            </a>
+            <a
+              href="#documents"
+              class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition"
+            >
+              <span>Documents</span>
+            </a>
+            <a
+              href="#saved-quotes"
+              class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition"
+            >
+              <span>Saved Quotes</span>
+            </a>
+            <a
+              href="#benefits"
+              class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition"
+            >
+              <span>Benefits</span>
+            </a>
+            <a
+              href="#account-details"
+              class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition"
+            >
+              <span>Account Details</span>
+            </a>
+          </nav>
+        </div>
 
-      function populateOrderSelect(orders) {
-        const selectEl = document.getElementById('doc-order-select');
-        if (!selectEl) return;
+        <!-- Sign Out Button inside Sidebar -->
+        <div class="pt-6 border-t border-slate-100 mt-6 shrink-0">
+          <button
+            id="logout-btn"
+            class="w-full border border-red-200 bg-red-50 hover:bg-red-100 text-red-600 font-bold text-xs uppercase tracking-wider px-4 py-3 rounded-xl transition text-center"
+          >
+            Sign Out
+          </button>
+        </div>
+      </aside>
 
-        const currentVal = selectEl.value;
-        const list = Array.isArray(orders) ? [...orders] : [];
+      <!-- Dashboard Content -->
+      <main class="flex-1 p-6 sm:p-10 lg:p-12">
+        <!-- Section 1: Dashboard -->
+        <section id="dashboard" class="scroll-mt-28 mb-20">
+          <div
+            class="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          >
+            <div>
+              <span
+                class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-blue-100 text-blue-700 mb-2"
+              >
+                Member Dashboard
+              </span>
+              <h1
+                id="welcome-heading"
+                class="text-3xl font-extrabold text-slate-900"
+              >
+                Welcome back
+              </h1>
+              <p class="text-sm text-slate-500 mt-1">
+                Manage your personal details and saved lease configurations.
+              </p>
+            </div>
+          </div>
 
+          <!-- Account Info Grid Card -->
+          <div
+            class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-6"
+          >
+            <div>
+              <h3
+                class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1"
+              >
+                Full Name
+              </h3>
+              <p id="user-name" class="text-base font-bold text-slate-900">-</p>
+            </div>
+            <div>
+              <h3
+                class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1"
+              >
+                Email Address
+              </h3>
+              <p id="user-email" class="text-base font-bold text-slate-900">
+                -
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2: Contracts -->
+        <section
+          id="contracts"
+          class="scroll-mt-28 mb-20 border-t border-slate-200 pt-10"
+        >
+          <h2 class="text-2xl font-bold text-slate-900 mb-4">Contracts</h2>
+          <div
+            id="contracts-container"
+            class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-8 text-center"
+          >
+            <p class="text-slate-500 font-medium">Loading contracts...</p>
+          </div>
+        </section>
+
+        <!-- Section 3: Documents -->
+        <section
+          id="documents"
+          class="scroll-mt-28 mb-20 border-t border-slate-200 pt-10"
+        >
+          <h2 class="text-2xl font-bold text-slate-900 mb-6">Documents</h2>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Upload Finance Proof Documents -->
+            <div
+              id="documents-card-upload"
+              style="
+                background: #ffffff;
+                border: 1.5px solid #cfd5df;
+                border-radius: 20px;
+                padding: 28px;
+              "
+            >
+              <h3 class="text-lg font-extrabold text-slate-900 mb-1.5">
+                Upload Finance Application Proof
+              </h3>
+              <p class="text-sm text-slate-500">
+                Upload supporting documents (such as proof of ID, proof of
+                address, or bank statements) for your finance application.
+                Accepted formats: PDF, JPG, PNG, WEBP (max 10 MB).
+              </p>
+
+              <form id="doc-upload-form">
+                <div>
+                  <label
+                    for="doc-type"
+                    style="color: #5c5d56"
+                    class="block text-xs font-bold tracking-wider"
+                  >
+                    Document Type
+                  </label>
+                  <select id="doc-type" name="doc_type">
+                    <option value="Proof of ID">
+                      Proof of ID (Passport / Driving Licence)
+                    </option>
+                    <option value="Proof of Address">
+                      Proof of Address (Utility Bill / Bank Statement)
+                    </option>
+                    <option value="Proof of Income / Bank Statements">
+                      Proof of Income / Bank Statements
+                    </option>
+                    <option value="Company / Business Proof">
+                      Company / Business Documentation
+                    </option>
+                    <option value="Other Finance Proof">
+                      Other Finance Proof
+                    </option>
+                  </select>
+                </div>
+
+                <div>
+                  <label
+                    for="doc-order-select"
+                    style="color: #5c5d56"
+                    class="block text-xs font-bold tracking-wider"
+                  >
+                    Related Order (Optional)
+                  </label>
+                  <select id="doc-order-select" name="order_number">
+                    <option value="">
+                      General / Not linked to a specific order
+                    </option>
+                  </select>
+                </div>
+
+                <div>
+                  <label
+                    for="doc-file-input"
+                    style="color: #5c5d56"
+                    class="block text-xs font-bold tracking-wider"
+                  >
+                    Select File
+                  </label>
+                  <input
+                    type="file"
+                    id="doc-file-input"
+                    name="file"
+                    accept=".pdf,.jpg,.jpeg,.png,.webp"
+                    required
+                  />
+                </div>
+
+                <p
+                  id="doc-upload-error"
+                  class="hidden text-red-600 bg-red-50 border border-red-200 rounded-xl px-4 py-2.5 text-xs font-medium"
+                ></p>
+                <p
+                  id="doc-upload-success"
+                  class="hidden text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-2.5 text-xs font-semibold"
+                ></p>
+
+                <button
+                  type="submit"
+                  id="doc-upload-btn"
+                  class="w-full px-6 py-3 transition"
+                >
+                  Upload Document
+                </button>
+              </form>
+            </div>
+
+            <!-- Receipts, Invoices & Uploaded Files -->
+            <div
+              id="documents-card-list"
+              style="
+                background: #ffffff;
+                border: 1.5px solid #cfd5df;
+                border-radius: 20px;
+                padding: 28px;
+              "
+            >
+              <h3 class="text-lg font-extrabold text-slate-900 mb-1.5">
+                Receipts, Invoices &amp; Uploaded Files
+              </h3>
+              <p class="text-sm text-slate-500">
+                Download your payment receipts and invoices anytime, or review
+                files you have uploaded.
+              </p>
+              <div id="documents-list-container">
+                <p class="text-sm text-slate-500 font-medium">
+                  Loading documents...
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 4: Saved Quotes -->
+        <section
+          id="saved-quotes"
+          class="scroll-mt-28 mb-20 border-t border-slate-200 pt-10"
+        >
+          <h2 class="text-2xl font-bold text-slate-900 mb-4">Saved Quotes</h2>
+          <div
+            id="quotes-container"
+            class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-8 text-center"
+          >
+            <p class="text-slate-500 font-medium">Loading saved quotes...</p>
+          </div>
+        </section>
+
+        <!-- Section 5: Benefits -->
+        <section
+          id="benefits"
+          class="scroll-mt-28 mb-20 border-t border-slate-200 pt-10"
+        >
+          <h2 class="text-2xl font-bold text-slate-900 mb-4">
+            Member Benefits
+          </h2>
+          <div
+            class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-8 text-center"
+          >
+            <p class="text-slate-500 font-medium">
+              Exclusive offers and benefits are coming soon.
+            </p>
+          </div>
+        </section>
+
+        <!-- Section 6: Account Details -->
+        <section
+          id="account-details"
+          class="scroll-mt-28 mb-20 border-t border-slate-200 pt-10"
+        >
+          <div class="flex items-center justify-between gap-4 mb-4">
+            <h2 class="text-2xl font-bold text-slate-900">Account Details</h2>
+            <button
+              type="button"
+              id="toggle-edit-details-btn"
+              class="bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 px-5 rounded-xl transition text-xs tracking-wider shadow-sm"
+            >
+              Edit Details
+            </button>
+          </div>
+
+          <div
+            class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-6 sm:p-8"
+          >
+            <div
+              id="account-details-summary"
+              class="grid grid-cols-1 md:grid-cols-3 gap-6"
+            >
+              <div>
+                <h3
+                  class="text-xs font-bold tracking-wider text-slate-400 mb-1"
+                >
+                  Email Address
+                </h3>
+                <p
+                  id="summary-email"
+                  class="text-sm font-bold text-slate-900 break-all"
+                >
+                  -
+                </p>
+              </div>
+              <div>
+                <h3
+                  class="text-xs font-bold tracking-wider text-slate-400 mb-1"
+                >
+                  Phone Number
+                </h3>
+                <p id="summary-phone" class="text-sm font-bold text-slate-900">
+                  -
+                </p>
+              </div>
+              <div>
+                <h3
+                  class="text-xs font-bold tracking-wider text-slate-400 mb-1"
+                >
+                  Address
+                </h3>
+                <p
+                  id="summary-address"
+                  class="text-sm font-bold text-slate-900"
+                >
+                  -
+                </p>
+              </div>
+            </div>
+
+            <!-- Editable form (hidden until Edit Details is clicked) -->
+            <form
+              id="account-details-form"
+              class="hidden mt-6 pt-6 border-t border-slate-100 space-y-5"
+              novalidate
+            >
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div>
+                  <label
+                    for="edit-email"
+                    class="block text-xs font-bold tracking-wider text-slate-500 mb-1.5"
+                    >Email Address</label
+                  >
+                  <input
+                    type="email"
+                    id="edit-email"
+                    name="email"
+                    class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-semibold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    for="edit-phone"
+                    class="block text-xs font-bold tracking-wider text-slate-500 mb-1.5"
+                    >Phone Number</label
+                  >
+                  <input
+                    type="tel"
+                    id="edit-phone"
+                    name="phone"
+                    class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-semibold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label
+                  for="edit-address"
+                  class="block text-xs font-bold tracking-wider text-slate-500 mb-1.5"
+                  >Address</label
+                >
+                <textarea
+                  id="edit-address"
+                  name="address"
+                  rows="2"
+                  class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-semibold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
+                ></textarea>
+              </div>
+
+              <div
+                class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2 border-t border-slate-100"
+              >
+                <div>
+                  <label
+                    for="edit-current-password"
+                    class="block text-xs font-bold tracking-wider text-slate-500 mb-1.5"
+                    >Current Password (Required)</label
+                  >
+                  <input
+                    type="password"
+                    id="edit-current-password"
+                    name="current_password"
+                    placeholder="Enter current password"
+                    class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-semibold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    for="edit-new-password"
+                    class="block text-xs font-bold tracking-wider text-slate-500 mb-1.5"
+                    >New Password (Optional)</label
+                  >
+                  <input
+                    type="password"
+                    id="edit-new-password"
+                    name="new_password"
+                    placeholder="Leave blank to keep current password"
+                    class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-semibold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
+                  />
+                </div>
+              </div>
+
+              <p
+                id="profile-error"
+                class="hidden text-red-600 bg-red-50 border border-red-200 rounded-xl px-4 py-2.5 text-xs font-medium"
+              ></p>
+              <p
+                id="profile-success"
+                class="hidden text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-2.5 text-xs font-semibold"
+              ></p>
+
+              <div class="flex items-center gap-3">
+                <button
+                  type="submit"
+                  id="save-profile-btn"
+                  class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-6 rounded-xl transition text-sm shadow-sm"
+                >
+                  Save Changes
+                </button>
+                <button
+                  type="button"
+                  id="cancel-edit-details-btn"
+                  class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 px-5 rounded-xl transition text-sm"
+                >
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Footer -->
+    <footer style="background: #363732; color: #ffffff; margin-top: auto">
+      <div
+        class="l-wrap"
+        style="
+          padding-top: 28px;
+          padding-bottom: 28px;
+          display: flex;
+          justify-content: space-between;
+          flex-wrap: wrap;
+          gap: 16px;
+          font-size: 14px;
+        "
+      >
+        <span class="text-slate-300"
+          >© 2026 Leasio. Car &amp; van leasing made simple.</span
+        >
+        <span
+          style="display: flex; gap: 24px; flex-wrap: wrap"
+          class="text-slate-300"
+        >
+          <a href="/about-us.html" class="hover:text-white transition-colors"
+            >About Us</a
+          >
+          <a href="/guides.html" class="hover:text-white transition-colors"
+            >Guides</a
+          >
+          <a href="/terms.html" class="hover:text-white transition-colors"
+            >Terms &amp; Conditions</a
+          >
+          <a href="/privacy.html" class="hover:text-white transition-colors"
+            >Privacy Notice</a
+          >
+          <a href="/login.html" class="hover:text-white transition-colors"
+            >Login</a
+          >
+          <a href="/contact-us.html" class="hover:text-white transition-colors"
+            >Contact Us</a
+          >
+        </span>
+      </div>
+    </footer>
+
+    <script>
+      const user = (function () {
+        const userJson = localStorage.getItem("leasio_user");
+        if (!userJson) {
+          window.location.replace("login.html");
+          return null;
+        }
         try {
-          const lastOrder = JSON.parse(localStorage.getItem('leasio_last_order') || '{}');
-          if (lastOrder.order_number && !list.some(o => (o.OrderNumber || '').trim() === lastOrder.order_number.trim())) {
-            list.unshift({
-              OrderNumber: lastOrder.order_number.trim(),
-              VehicleName: lastOrder.vehicle_name || 'Saved Order'
+          const parsed = JSON.parse(userJson);
+          if (!parsed || !parsed.email) {
+            localStorage.removeItem("leasio_user");
+            window.location.replace("login.html");
+            return null;
+          }
+          document
+            .querySelectorAll(
+              'header a[href="login.html"], header a[href="register.html"]',
+            )
+            .forEach((link) => {
+              if (
+                link.textContent.includes("Login") ||
+                link.getAttribute("href") === "login.html"
+              ) {
+                link.textContent = "Account";
+                link.setAttribute("href", "dashboard.html");
+                link.className =
+                  "px-3 py-2 text-[15px] font-semibold text-slate-700 transition-colors";
+              }
             });
-          }
-        } catch (_) { }
-
-        selectEl.innerHTML =
-          `<option value="">General / Not linked to a specific order</option>` +
-          list
-            .filter(o => o && o.OrderNumber)
-            .map(o => {
-              const num = escapeHtml(String(o.OrderNumber).trim());
-              const veh = escapeHtml(String(o.VehicleName || '').trim());
-              return `<option value="${num}">${num}${veh ? ` — ${veh}` : ''}</option>`;
-            })
-            .join('');
-
-        if (currentVal && Array.from(selectEl.options).some(opt => opt.value === currentVal)) {
-          selectEl.value = currentVal;
+          return parsed;
+        } catch (e) {
+          console.error("Failed to parse user session", e);
+          localStorage.removeItem("leasio_user");
+          window.location.replace("login.html");
+          return null;
         }
-      }
+      })();
 
-      function formatBytes(bytes) {
-        if (!bytes || bytes <= 0) return '';
-        if (bytes < 1024) return `${bytes} B`;
-        if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-        return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-      }
+      if (user) {
+        document.getElementById("sidebar-user-name").textContent =
+          `${user.first_name} ${user.last_name}`;
+        document.getElementById("welcome-heading").textContent =
+          `Welcome back, ${user.first_name}`;
+        document.getElementById("user-name").textContent =
+          `${user.first_name} ${user.last_name}`;
+        document.getElementById("user-email").textContent = user.email;
 
-      window.removeCustomerDocument = async function (docId, btnEl) {
-        if (!user || !user.email || !docId) return;
-        const errEl = document.getElementById('doc-upload-error');
-        const okEl = document.getElementById('doc-upload-success');
-        if (errEl) errEl.classList.add('hidden');
-        if (okEl) okEl.classList.add('hidden');
+        const CONTRACT_STAGES = [
+          "Processing Fee Paid (£350)",
+          "Finance Application",
+          "Credit & Underwriting",
+          "Agreement Issued",
+          "Vehicle Delivery",
+          "Contract Live",
+        ];
 
-        const originalText = btnEl ? btnEl.textContent : 'Remove';
-        if (btnEl) {
-          btnEl.disabled = true;
-          btnEl.textContent = 'Removing...';
+        function populateOrderSelect(orders) {
+          const selectEl = document.getElementById("doc-order-select");
+          if (!selectEl) return;
+
+          const currentVal = selectEl.value;
+          const list = Array.isArray(orders) ? [...orders] : [];
+
+          try {
+            const lastOrder = JSON.parse(
+              localStorage.getItem("leasio_last_order") || "{}",
+            );
+            if (
+              lastOrder.order_number &&
+              !list.some(
+                (o) =>
+                  (o.OrderNumber || "").trim() ===
+                  lastOrder.order_number.trim(),
+              )
+            ) {
+              list.unshift({
+                OrderNumber: lastOrder.order_number.trim(),
+                VehicleName: lastOrder.vehicle_name || "Saved Order",
+              });
+            }
+          } catch (_) {}
+
+          selectEl.innerHTML =
+            `<option value="">General / Not linked to a specific order</option>` +
+            list
+              .filter((o) => o && o.OrderNumber)
+              .map((o) => {
+                const num = escapeHtml(String(o.OrderNumber).trim());
+                const veh = escapeHtml(String(o.VehicleName || "").trim());
+                return `<option value="${num}">${num}${veh ? ` — ${veh}` : ""}</option>`;
+              })
+              .join("");
+
+          if (
+            currentVal &&
+            Array.from(selectEl.options).some((opt) => opt.value === currentVal)
+          ) {
+            selectEl.value = currentVal;
+          }
         }
 
-        try {
-          const res = await fetch('https://leasio-api.onrender.com/api/delete_document', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              email: user.email,
-              document_id: Number(docId)
-            })
-          });
+        function formatBytes(bytes) {
+          if (!bytes || bytes <= 0) return "";
+          if (bytes < 1024) return `${bytes} B`;
+          if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+          return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+        }
 
-          const data = await res.json().catch(() => ({}));
-          if (!res.ok) {
-            throw new Error(data.detail || `Could not remove document (HTTP ${res.status}).`);
-          }
+        window.removeCustomerDocument = async function (docId, btnEl) {
+          if (!user || !user.email || !docId) return;
+          const errEl = document.getElementById("doc-upload-error");
+          const okEl = document.getElementById("doc-upload-success");
+          if (errEl) errEl.classList.add("hidden");
+          if (okEl) okEl.classList.add("hidden");
 
-          if (okEl) {
-            okEl.textContent = 'Document removed.';
-            okEl.classList.remove('hidden');
-          }
-          loadCustomerDocuments(user.email);
-        } catch (err) {
-          console.error('Failed to remove document:', err);
-          if (errEl) {
-            errEl.textContent = err.message || 'Could not remove document. Please try again.';
-            errEl.classList.remove('hidden');
-          }
+          const originalText = btnEl ? btnEl.textContent : "Remove";
           if (btnEl) {
-            btnEl.disabled = false;
-            btnEl.textContent = originalText;
+            btnEl.disabled = true;
+            btnEl.textContent = "Removing...";
           }
-        }
-      };
 
-      function loadCustomerDocuments(email) {
-        const listEl = document.getElementById('documents-list-container');
-        if (!listEl || !email) return;
+          try {
+            const res = await fetch(
+              "https://leasio-api.onrender.com/api/delete_document",
+              {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  email: user.email,
+                  document_id: Number(docId),
+                }),
+              },
+            );
 
-        fetch(`https://leasio-api.onrender.com/api/get_documents?email=${encodeURIComponent(email)}`)
-          .then(res => {
-            if (!res.ok) throw new Error(`HTTP Error: ${res.status}`);
-            return res.json();
-          })
-          .then(docs => {
-            if (!Array.isArray(docs) || docs.length === 0) {
-              listEl.innerHTML = `<p class="text-sm text-slate-500 font-medium">No documents or payment receipts available yet.</p>`;
-              return;
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+              throw new Error(
+                data.detail ||
+                  `Could not remove document (HTTP ${res.status}).`,
+              );
             }
 
-            listEl.innerHTML = docs.map(doc => {
-              const cat = (doc.Category || '').toLowerCase();
-              const isReceipt = cat === 'receipt' || cat === 'invoice';
-              const badgeHtml = isReceipt
-                ? `<span style="background:#ecfdf5;color:#059669;border:1px solid #a7f3d0;" class="px-2 py-0.5 rounded-full text-[10px] font-bold">Receipt / Invoice</span>`
-                : `<span style="background:#f0f9fa;color:#00859b;border:1px solid #d4edf1;" class="px-2 py-0.5 rounded-full text-[10px] font-bold">Finance Proof</span>`;
+            if (okEl) {
+              okEl.textContent = "Document removed.";
+              okEl.classList.remove("hidden");
+            }
+            loadCustomerDocuments(user.email);
+          } catch (err) {
+            console.error("Failed to remove document:", err);
+            if (errEl) {
+              errEl.textContent =
+                err.message || "Could not remove document. Please try again.";
+              errEl.classList.remove("hidden");
+            }
+            if (btnEl) {
+              btnEl.disabled = false;
+              btnEl.textContent = originalText;
+            }
+          }
+        };
 
-              const downloadUrl = `https://leasio-api.onrender.com/api/download_document/${encodeURIComponent(doc.DocumentID)}?email=${encodeURIComponent(email)}`;
-              const dateText = doc.UploadedAt ? new Date(doc.UploadedAt).toLocaleDateString('en-GB') : '';
-              const sizeText = formatBytes(doc.FileSizeBytes);
-              const metaParts = [doc.OrderNumber ? `Order ${doc.OrderNumber}` : '', dateText, sizeText].filter(Boolean).join(' • ');
+        function loadCustomerDocuments(email) {
+          const listEl = document.getElementById("documents-list-container");
+          if (!listEl || !email) return;
 
-              const removeBtnHtml = isReceipt
-                ? ''
-                : `<button type="button" onclick="removeCustomerDocument(${Number(doc.DocumentID)}, this)" class="doc-remove-btn">Remove</button>`;
+          fetch(
+            `https://leasio-api.onrender.com/api/get_documents?email=${encodeURIComponent(email)}`,
+          )
+            .then((res) => {
+              if (!res.ok) throw new Error(`HTTP Error: ${res.status}`);
+              return res.json();
+            })
+            .then((docs) => {
+              if (!Array.isArray(docs) || docs.length === 0) {
+                listEl.innerHTML = `<p class="text-sm text-slate-500 font-medium">No documents or payment receipts available yet.</p>`;
+                return;
+              }
 
-              return `
+              listEl.innerHTML = docs
+                .map((doc) => {
+                  const cat = (doc.Category || "").toLowerCase();
+                  const isReceipt = cat === "receipt" || cat === "invoice";
+                  const badgeHtml = isReceipt
+                    ? `<span style="background:#ecfdf5;color:#059669;border:1px solid #a7f3d0;" class="px-2 py-0.5 rounded-full text-[10px] font-bold">Receipt / Invoice</span>`
+                    : `<span style="background:#f0f9fa;color:#00859b;border:1px solid #d4edf1;" class="px-2 py-0.5 rounded-full text-[10px] font-bold">Finance Proof</span>`;
+
+                  const downloadUrl = `https://leasio-api.onrender.com/api/download_document/${encodeURIComponent(doc.DocumentID)}?email=${encodeURIComponent(email)}`;
+                  const dateText = doc.UploadedAt
+                    ? new Date(doc.UploadedAt).toLocaleDateString("en-GB")
+                    : "";
+                  const sizeText = formatBytes(doc.FileSizeBytes);
+                  const metaParts = [
+                    doc.OrderNumber ? `Order ${doc.OrderNumber}` : "",
+                    dateText,
+                    sizeText,
+                  ]
+                    .filter(Boolean)
+                    .join(" • ");
+
+                  const removeBtnHtml = isReceipt
+                    ? ""
+                    : `<button type="button" onclick="removeCustomerDocument(${Number(doc.DocumentID)}, this)" class="doc-remove-btn">Remove</button>`;
+
+                  return `
               <div style="background:#f4f6f8;border:1.5px solid #cfd5df;border-radius:14px;padding:14px 16px;" class="flex items-center justify-between gap-3">
                 <div class="min-w-0">
                   <div class="flex flex-wrap items-center gap-2 mb-1">
@@ -1223,7 +2076,7 @@
                     <span class="text-xs font-bold text-slate-900">${escapeHtml(doc.DocumentType)}</span>
                   </div>
                   <p class="text-sm font-semibold text-slate-700 truncate">${escapeHtml(doc.FileName)}</p>
-                  ${metaParts ? `<p class="text-xs text-slate-500 mt-0.5">${escapeHtml(metaParts)}</p>` : ''}
+                  ${metaParts ? `<p class="text-xs text-slate-500 mt-0.5">${escapeHtml(metaParts)}</p>` : ""}
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <a href="${downloadUrl}" target="_blank" rel="noopener" class="doc-download-btn">
@@ -1233,249 +2086,319 @@
                 </div>
               </div>
               `;
-            }).join('');
-          })
-          .catch(err => {
-            console.error('Failed to load documents:', err);
-            listEl.innerHTML = `<p class="text-sm text-red-500 font-medium">Could not load documents. Please refresh.</p>`;
-          });
-      }
-
-      document.getElementById('doc-upload-form')?.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const errEl = document.getElementById('doc-upload-error');
-        const okEl = document.getElementById('doc-upload-success');
-        const btnEl = document.getElementById('doc-upload-btn');
-        const fileInput = document.getElementById('doc-file-input');
-        const typeSelect = document.getElementById('doc-type');
-        const orderSelect = document.getElementById('doc-order-select');
-
-        errEl.classList.add('hidden');
-        okEl.classList.add('hidden');
-
-        if (!fileInput?.files || !fileInput.files[0]) {
-          errEl.textContent = 'Please choose a file to upload.';
-          errEl.classList.remove('hidden');
-          return;
-        }
-
-        const formData = new FormData();
-        formData.append('email', user.email);
-        formData.append('doc_type', typeSelect?.value || 'Finance Proof');
-        formData.append('order_number', orderSelect?.value || '');
-        formData.append('file', fileInput.files[0]);
-
-        btnEl.disabled = true;
-        btnEl.textContent = 'Uploading...';
-
-        try {
-          const res = await fetch('https://leasio-api.onrender.com/api/upload_document', {
-            method: 'POST',
-            body: formData
-          });
-          const data = await res.json().catch(() => ({}));
-          if (!res.ok) {
-            errEl.textContent = data.detail || 'Upload failed.';
-            errEl.classList.remove('hidden');
-            return;
-          }
-
-          okEl.textContent = `Uploaded "${data.file_name}" successfully.`;
-          okEl.classList.remove('hidden');
-          fileInput.value = '';
-          loadCustomerDocuments(user.email);
-        } catch (_) {
-          errEl.textContent = 'Could not connect to the server.';
-          errEl.classList.remove('hidden');
-        } finally {
-          btnEl.disabled = false;
-          btnEl.textContent = 'Upload Document';
-        }
-      });
-
-      loadCustomerDocuments(user.email);
-
-      function escapeHtml(str) {
-        return String(str ?? '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
-
-      window.resumeOrderPayment = function (encodedOrder) {
-        try {
-          const order = JSON.parse(decodeURIComponent(encodedOrder));
-          localStorage.setItem('leasio_last_order', JSON.stringify({
-            order_number: order.OrderNumber || '',
-            cap_code: order.CAP_Code || '',
-            vehicle_name: order.VehicleName || '',
-            type: order.VehicleType || 'car',
-            customer_type: order.CustomerType || 'Personal',
-            term: order.LeaseTerm ? String(order.LeaseTerm) : '',
-            mileage: order.AnnualMileage ? String(order.AnnualMileage) : '',
-            initial: order.InitialMonths ? String(order.InitialMonths) : '',
-            monthly: order.MonthlyPriceGBP ? String(order.MonthlyPriceGBP) : '',
-            colour: order.Colour || 'Standard',
-            maintenance: order.Maintenance || 'Not included',
-            extras: order.Extras || 'None selected',
-            firstname: order.FirstName || user.first_name || '',
-            lastname: order.LastName || user.last_name || '',
-            email: user.email || '',
-            phone: user.phone || '',
-            address: user.address || ''
-          }));
-        } catch (_) { }
-        window.location.href = 'order.html?resume=true';
-      };
-
-      function swapContractText(el, nextText, applyStyles) {
-        if (!el) return;
-        el.classList.add('contract-text-fading');
-        setTimeout(() => {
-          el.textContent = nextText;
-          if (typeof applyStyles === 'function') applyStyles(el);
-          el.classList.remove('contract-text-fading');
-        }, 180);
-      }
-
-      function animateContractCard(card) {
-        if (!card || card.dataset.animated === 'true') return;
-        card.dataset.animated = 'true';
-
-        const targetSteps = Number(card.dataset.targetSteps) || 0;
-        const totalSteps = Number(card.dataset.totalSteps) || 6;
-        if (targetSteps <= 0) return;
-
-        const fillEl = card.querySelector('.contract-progress-fill');
-        const badgeEl = card.querySelector('.contract-status-badge');
-        const summaryEl = card.querySelector('.contract-stage-summary');
-        const countEl = card.querySelector('.contract-step-count');
-        const stepLabels = card.querySelectorAll('.contract-step-label');
-        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        function applyStep(step, instant = false) {
-          const pct = (step / totalSteps) * 100;
-          const summaryText = `Stage ${step} of ${totalSteps}: ${CONTRACT_STAGES[step - 1] || 'In Progress'}`;
-
-          if (fillEl) fillEl.style.width = `${pct}%`;
-
-          if (instant) {
-            if (badgeEl) {
-              badgeEl.textContent = 'Fee Paid (£350)';
-              badgeEl.style.background = '#ecfdf5';
-              badgeEl.style.color = '#059669';
-              badgeEl.style.borderColor = '#a7f3d0';
-            }
-            if (summaryEl) summaryEl.textContent = summaryText;
-            if (countEl) countEl.textContent = `${step}/${totalSteps}`;
-          } else {
-            if (step === 1 && badgeEl) {
-              swapContractText(badgeEl, 'Fee Paid (£350)', (el) => {
-                el.style.background = '#ecfdf5';
-                el.style.color = '#059669';
-                el.style.borderColor = '#a7f3d0';
-              });
-            }
-            swapContractText(summaryEl, summaryText);
-            swapContractText(countEl, `${step}/${totalSteps}`);
-          }
-
-          stepLabels.forEach((lbl, idx) => {
-            lbl.classList.toggle('is-done', idx < step);
-          });
-        }
-
-        if (reduceMotion) {
-          applyStep(targetSteps, true);
-          return;
-        }
-
-        // Brief pause so the user registers 0/6 & "Awaiting £350 Fee" before it fills
-        let currentStep = 0;
-        function advance() {
-          currentStep += 1;
-          applyStep(currentStep, false);
-          if (currentStep < targetSteps) {
-            setTimeout(advance, 550);
-          }
-        }
-
-        setTimeout(() => {
-          window.requestAnimationFrame(advance);
-        }, 350);
-      }
-
-      function observeContractAnimations(container) {
-        const cards = container.querySelectorAll('.contract-card[data-target-steps]');
-        if (!cards.length) return;
-
-        if ('IntersectionObserver' in window) {
-          const observer = new IntersectionObserver((entries, obs) => {
-            entries.forEach(entry => {
-              if (entry.isIntersecting) {
-                animateContractCard(entry.target);
-                obs.unobserve(entry.target);
-              }
+                })
+                .join("");
+            })
+            .catch((err) => {
+              console.error("Failed to load documents:", err);
+              listEl.innerHTML = `<p class="text-sm text-red-500 font-medium">Could not load documents. Please refresh.</p>`;
             });
-          }, { threshold: 0.25 });
-
-          cards.forEach(card => {
-            if (Number(card.dataset.targetSteps) > 0) {
-              observer.observe(card);
-            }
-          });
-        } else {
-          cards.forEach(card => {
-            if (Number(card.dataset.targetSteps) > 0) {
-              animateContractCard(card);
-            }
-          });
         }
-      }
 
-      function loadCustomerContracts(email) {
-        const container = document.getElementById('contracts-container');
-        if (!container || !email) return;
+        document
+          .getElementById("doc-upload-form")
+          ?.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const errEl = document.getElementById("doc-upload-error");
+            const okEl = document.getElementById("doc-upload-success");
+            const btnEl = document.getElementById("doc-upload-btn");
+            const fileInput = document.getElementById("doc-file-input");
+            const typeSelect = document.getElementById("doc-type");
+            const orderSelect = document.getElementById("doc-order-select");
 
-        fetch(`https://leasio-api.onrender.com/api/get_orders?email=${encodeURIComponent(email)}`)
-          .then(res => {
-            if (!res.ok) throw new Error(`HTTP Error: ${res.status}`);
-            return res.json();
-          })
-          .then(orders => {
-            populateOrderSelect(orders);
-            if (!Array.isArray(orders) || orders.length === 0) {
-              container.classList.remove('grid', 'grid-cols-1', 'gap-5', 'p-6', 'text-left');
-              container.classList.add('p-8', 'text-center');
-              container.innerHTML = `<p class="text-slate-500 font-medium">You have no active contracts at this time.</p>`;
+            errEl.classList.add("hidden");
+            okEl.classList.add("hidden");
+
+            if (!fileInput?.files || !fileInput.files[0]) {
+              errEl.textContent = "Please choose a file to upload.";
+              errEl.classList.remove("hidden");
               return;
             }
 
-            container.classList.remove('p-8', 'text-center');
-            container.classList.add('grid', 'grid-cols-1', 'gap-5', 'p-6', 'text-left');
+            const formData = new FormData();
+            formData.append("email", user.email);
+            formData.append("doc_type", typeSelect?.value || "Finance Proof");
+            formData.append("order_number", orderSelect?.value || "");
+            formData.append("file", fileInput.files[0]);
 
-            container.innerHTML = orders.map(order => {
-              const isPaid = (order.PaymentStatus || '').toLowerCase() === 'paid';
-              const totalSteps = Number(order.TotalSteps) || 6;
-              const completedSteps = Math.max(0, Math.min(totalSteps, Number(order.ProgressStep ?? (isPaid ? 1 : 0))));
+            btnEl.disabled = true;
+            btnEl.textContent = "Uploading...";
 
-              // Start at 0/6 and "Awaiting £350 Fee" so cards with progress animate into their current stage
-              const segmentDividers = Array.from({ length: totalSteps - 1 }, (_, i) => {
-                const leftPct = ((i + 1) / totalSteps) * 100;
-                return `<span style="position:absolute;top:0;bottom:0;left:${leftPct}%;width:2px;background:#ffffff;z-index:2;"></span>`;
-              }).join('');
+            try {
+              const res = await fetch(
+                "https://leasio-api.onrender.com/api/upload_document",
+                {
+                  method: "POST",
+                  body: formData,
+                },
+              );
+              const data = await res.json().catch(() => ({}));
+              if (!res.ok) {
+                errEl.textContent = data.detail || "Upload failed.";
+                errEl.classList.remove("hidden");
+                return;
+              }
 
-              const stepLabels = CONTRACT_STAGES.map((label, idx) => {
-                return `<span class="contract-step-label">${idx + 1}. ${escapeHtml(label)}</span>`;
-              }).join('');
+              okEl.textContent = `Uploaded "${data.file_name}" successfully.`;
+              okEl.classList.remove("hidden");
+              fileInput.value = "";
+              loadCustomerDocuments(user.email);
+            } catch (_) {
+              errEl.textContent = "Could not connect to the server.";
+              errEl.classList.remove("hidden");
+            } finally {
+              btnEl.disabled = false;
+              btnEl.textContent = "Upload Document";
+            }
+          });
 
-              const actionHtml = isPaid
-                ? `<a href="vehicles.html?cap=${encodeURIComponent(order.CAP_Code || '')}&type=${encodeURIComponent(order.VehicleType || 'car')}" style="color:#00859b;" class="text-xs font-bold hover:underline">View Vehicle &rarr;</a>`
-                : `<button type="button" onclick="resumeOrderPayment('${encodeURIComponent(JSON.stringify(order))}')" style="background:#00859b;color:#ffffff;border-radius:999px;padding:7px 16px;font-size:12px;font-weight:700;cursor:pointer;">Complete £350 Payment &rarr;</button>`;
+        loadCustomerDocuments(user.email);
 
-              return `
+        function escapeHtml(str) {
+          return String(str ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+        }
+
+        window.resumeOrderPayment = function (encodedOrder) {
+          let nextStep = 4;
+          try {
+            const order = JSON.parse(decodeURIComponent(encodedOrder));
+            nextStep = Math.max(2, Math.min(4, Number(order.CurrentStep) || 4));
+            localStorage.setItem(
+              "leasio_last_order",
+              JSON.stringify({
+                order_number: order.OrderNumber || "",
+                current_step: nextStep,
+                cap_code: order.CAP_Code || "",
+                vehicle_name: order.VehicleName || "",
+                type: order.VehicleType || "car",
+                customer_type: order.CustomerType || "Personal",
+                term: order.LeaseTerm ? String(order.LeaseTerm) : "",
+                mileage: order.AnnualMileage ? String(order.AnnualMileage) : "",
+                initial: order.InitialMonths ? String(order.InitialMonths) : "",
+                monthly: order.MonthlyPriceGBP
+                  ? String(order.MonthlyPriceGBP)
+                  : "",
+                colour: order.Colour || "Standard",
+                maintenance: order.Maintenance || "Not included",
+                extras: order.Extras || "None selected",
+                firstname: order.FirstName || user.first_name || "",
+                lastname: order.LastName || user.last_name || "",
+                email: user.email || "",
+                phone: user.phone || "",
+                address: user.address || "",
+              }),
+            );
+          } catch (_) {}
+          window.location.href = `order.html?resume=true&step=${nextStep}`;
+        };
+
+        function swapContractText(el, nextText, applyStyles) {
+          if (!el) return;
+          el.classList.add("contract-text-fading");
+          setTimeout(() => {
+            el.textContent = nextText;
+            if (typeof applyStyles === "function") applyStyles(el);
+            el.classList.remove("contract-text-fading");
+          }, 180);
+        }
+
+        function animateContractCard(card) {
+          if (!card || card.dataset.animated === "true") return;
+          card.dataset.animated = "true";
+
+          const targetSteps = Number(card.dataset.targetSteps) || 0;
+          const totalSteps = Number(card.dataset.totalSteps) || 6;
+          if (targetSteps <= 0) return;
+
+          const fillEl = card.querySelector(".contract-progress-fill");
+          const badgeEl = card.querySelector(".contract-status-badge");
+          const summaryEl = card.querySelector(".contract-stage-summary");
+          const countEl = card.querySelector(".contract-step-count");
+          const stepLabels = card.querySelectorAll(".contract-step-label");
+          const reduceMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)",
+          ).matches;
+
+          function applyStep(step, instant = false) {
+            const pct = (step / totalSteps) * 100;
+            const summaryText = `Stage ${step} of ${totalSteps}: ${CONTRACT_STAGES[step - 1] || "In Progress"}`;
+
+            if (fillEl) fillEl.style.width = `${pct}%`;
+
+            if (instant) {
+              if (badgeEl) {
+                badgeEl.textContent = "Fee Paid (£350)";
+                badgeEl.style.background = "#ecfdf5";
+                badgeEl.style.color = "#059669";
+                badgeEl.style.borderColor = "#a7f3d0";
+              }
+              if (summaryEl) summaryEl.textContent = summaryText;
+              if (countEl) countEl.textContent = `${step}/${totalSteps}`;
+            } else {
+              if (step === 1 && badgeEl) {
+                swapContractText(badgeEl, "Fee Paid (£350)", (el) => {
+                  el.style.background = "#ecfdf5";
+                  el.style.color = "#059669";
+                  el.style.borderColor = "#a7f3d0";
+                });
+              }
+              swapContractText(summaryEl, summaryText);
+              swapContractText(countEl, `${step}/${totalSteps}`);
+            }
+
+            stepLabels.forEach((lbl, idx) => {
+              lbl.classList.toggle("is-done", idx < step);
+            });
+          }
+
+          if (reduceMotion) {
+            applyStep(targetSteps, true);
+            return;
+          }
+
+          // Brief pause so the user registers 0/6 & "Awaiting £350 Fee" before it fills
+          let currentStep = 0;
+          function advance() {
+            currentStep += 1;
+            applyStep(currentStep, false);
+            if (currentStep < targetSteps) {
+              setTimeout(advance, 550);
+            }
+          }
+
+          setTimeout(() => {
+            window.requestAnimationFrame(advance);
+          }, 350);
+        }
+
+        function observeContractAnimations(container) {
+          const cards = container.querySelectorAll(
+            ".contract-card[data-target-steps]",
+          );
+          if (!cards.length) return;
+
+          if ("IntersectionObserver" in window) {
+            const observer = new IntersectionObserver(
+              (entries, obs) => {
+                entries.forEach((entry) => {
+                  if (entry.isIntersecting) {
+                    animateContractCard(entry.target);
+                    obs.unobserve(entry.target);
+                  }
+                });
+              },
+              { threshold: 0.25 },
+            );
+
+            cards.forEach((card) => {
+              if (Number(card.dataset.targetSteps) > 0) {
+                observer.observe(card);
+              }
+            });
+          } else {
+            cards.forEach((card) => {
+              if (Number(card.dataset.targetSteps) > 0) {
+                animateContractCard(card);
+              }
+            });
+          }
+        }
+
+        function loadCustomerContracts(email) {
+          const container = document.getElementById("contracts-container");
+          if (!container || !email) return;
+
+          fetch(
+            `https://leasio-api.onrender.com/api/get_orders?email=${encodeURIComponent(email)}`,
+          )
+            .then((res) => {
+              if (!res.ok) throw new Error(`HTTP Error: ${res.status}`);
+              return res.json();
+            })
+            .then((orders) => {
+              populateOrderSelect(orders);
+              if (!Array.isArray(orders) || orders.length === 0) {
+                container.classList.remove(
+                  "grid",
+                  "grid-cols-1",
+                  "gap-5",
+                  "p-6",
+                  "text-left",
+                );
+                container.classList.add("p-8", "text-center");
+                container.innerHTML = `<p class="text-slate-500 font-medium">You have no active contracts at this time.</p>`;
+                return;
+              }
+
+              container.classList.remove("p-8", "text-center");
+              container.classList.add(
+                "grid",
+                "grid-cols-1",
+                "gap-5",
+                "p-6",
+                "text-left",
+              );
+
+              container.innerHTML = orders
+                .map((order) => {
+                  const isPaid =
+                    (order.PaymentStatus || "").toLowerCase() === "paid";
+                  const totalSteps = Number(order.TotalSteps) || 6;
+                  const completedSteps = Math.max(
+                    0,
+                    Math.min(
+                      totalSteps,
+                      Number(order.ProgressStep ?? (isPaid ? 1 : 0)),
+                    ),
+                  );
+
+                  // Start at 0/6 and "Awaiting £350 Fee" so cards with progress animate into their current stage
+                  const segmentDividers = Array.from(
+                    { length: totalSteps - 1 },
+                    (_, i) => {
+                      const leftPct = ((i + 1) / totalSteps) * 100;
+                      return `<span style="position:absolute;top:0;bottom:0;left:${leftPct}%;width:2px;background:#ffffff;z-index:2;"></span>`;
+                    },
+                  ).join("");
+
+                  const stepLabels = CONTRACT_STAGES.map((label, idx) => {
+                    return `<span class="contract-step-label">${idx + 1}. ${escapeHtml(label)}</span>`;
+                  }).join("");
+
+                  const currentStep = Math.max(
+                    2,
+                    Math.min(4, Number(order.CurrentStep) || 4),
+                  );
+                  const stepMeta = {
+                    2: {
+                      badge: "Step 2: Employment Details",
+                      summary:
+                        "Order started — continue to Step 2 (Employment Details)",
+                      btn: "Continue Step 2: Employment Details &rarr;",
+                    },
+                    3: {
+                      badge: "Step 3: Bank Details",
+                      summary:
+                        "Employment details saved — continue to Step 3 (Bank Details)",
+                      btn: "Continue Step 3: Bank Details &rarr;",
+                    },
+                    4: {
+                      badge: "Awaiting £350 Fee",
+                      summary: "Order placed — awaiting £350 processing fee",
+                      btn: "Complete £350 Payment &rarr;",
+                    },
+                  }[currentStep];
+
+                  const actionHtml = isPaid
+                    ? `<a href="vehicles.html?cap=${encodeURIComponent(order.CAP_Code || "")}&type=${encodeURIComponent(order.VehicleType || "car")}" style="color:#00859b;" class="text-xs font-bold hover:underline">View Vehicle &rarr;</a>`
+                    : `<button type="button" onclick="resumeOrderPayment('${encodeURIComponent(JSON.stringify(order))}')" style="background:#00859b;color:#ffffff;border-radius:999px;padding:7px 16px;font-size:12px;font-weight:700;cursor:pointer;">${stepMeta.btn}</button>`;
+
+                  return `
               <div class="contract-card" data-target-steps="${completedSteps}" data-total-steps="${totalSteps}" style="background:#ffffff;border:1.5px solid #cfd5df;border-radius:16px;padding:22px;">
                 <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                   <div>
@@ -1485,15 +2408,15 @@
                       </span>
                       <span class="contract-status-badge px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wider"
                         style="background:#fef3c7;color:#b45309;border:1px solid #fde68a;">
-                        Awaiting £350 Fee
+                        ${isPaid ? 'Awaiting £350 Fee' : stepMeta.badge}
                       </span>
                     </div>
                     <h3 class="text-lg font-extrabold text-slate-900">${escapeHtml(order.VehicleName)}</h3>
                     <div class="flex flex-wrap items-center gap-2 mt-2 text-xs text-slate-600">
                       <span class="bg-slate-100 px-2.5 py-1 rounded-md font-semibold">${escapeHtml(order.CustomerType)}</span>
-                      ${order.LeaseTerm ? `<span class="bg-slate-100 px-2.5 py-1 rounded-md font-semibold">${escapeHtml(order.LeaseTerm)} mo term</span>` : ''}
-                      ${order.AnnualMileage ? `<span class="bg-slate-100 px-2.5 py-1 rounded-md font-semibold">${Number(order.AnnualMileage).toLocaleString('en-GB')} mi/yr</span>` : ''}
-                      ${order.InitialMonths ? `<span class="bg-slate-100 px-2.5 py-1 rounded-md font-semibold">${escapeHtml(order.InitialMonths)} mo initial</span>` : ''}
+                      ${order.LeaseTerm ? `<span class="bg-slate-100 px-2.5 py-1 rounded-md font-semibold">${escapeHtml(order.LeaseTerm)} mo term</span>` : ""}
+                      ${order.AnnualMileage ? `<span class="bg-slate-100 px-2.5 py-1 rounded-md font-semibold">${Number(order.AnnualMileage).toLocaleString("en-GB")} mi/yr</span>` : ""}
+                      ${order.InitialMonths ? `<span class="bg-slate-100 px-2.5 py-1 rounded-md font-semibold">${escapeHtml(order.InitialMonths)} mo initial</span>` : ""}
                     </div>
                   </div>
 
@@ -1507,7 +2430,7 @@
                 <!-- 6-Stage Order & Contract Progress Bar -->
                 <div style="margin-top:18px;padding-top:16px;border-top:1px solid #eef2f6;">
                   <div class="flex items-center justify-between gap-2 mb-3">
-                    <span class="contract-stage-summary text-xs font-bold text-slate-700">Order placed — awaiting £350 processing fee</span>
+                    <span class="contract-stage-summary text-xs font-bold text-slate-700">${isPaid ? 'Order placed — awaiting £350 processing fee' : stepMeta.summary}</span>
                     <span class="contract-step-count text-xs font-mono font-bold" style="color:#00859b;">0/${totalSteps}</span>
                   </div>
 
@@ -1522,113 +2445,130 @@
                 </div>
               </div>
               `;
-            }).join('');
+                })
+                .join("");
 
-            observeContractAnimations(container);
+              observeContractAnimations(container);
+            })
+            .catch((err) => {
+              console.error("Failed to load contracts:", err);
+              container.innerHTML = `<p class="text-red-500 font-medium">Error loading contracts. Please refresh the page.</p>`;
+            });
+        }
+
+        loadCustomerContracts(user.email);
+        populateOrderSelect([]);
+
+        function getExpiryBadge(savedAtIso) {
+          if (!savedAtIso) {
+            return `<span class="bg-blue-50 text-blue-700 border border-blue-200 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase">30 days left</span>`;
+          }
+
+          const savedDate = new Date(savedAtIso);
+          const expiryDate = new Date(
+            savedDate.getTime() + 30 * 24 * 60 * 60 * 1000,
+          );
+          const diffMs = expiryDate - new Date();
+
+          if (diffMs <= 0) {
+            return `<span class="bg-red-50 text-red-600 border border-red-200 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase">Expired</span>`;
+          }
+
+          const daysLeft = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+          const hoursLeft = Math.floor(
+            (diffMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+          );
+
+          if (daysLeft === 0) {
+            return `<span class="bg-red-50 text-red-600 border border-red-200 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase">Expires in ${hoursLeft}h</span>`;
+          } else if (daysLeft <= 5) {
+            return `<span class="bg-slate-100 text-slate-700 border border-slate-200 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase">Expires in ${daysLeft}d ${hoursLeft}h</span>`;
+          }
+          return `<span class="bg-blue-50 text-blue-700 border border-blue-200 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase">${daysLeft} days left</span>`;
+        }
+
+        window.removeSavedQuote = async function (quoteId, btnEl) {
+          const userJson = localStorage.getItem("leasio_user");
+          if (!userJson) return;
+          const user = JSON.parse(userJson);
+
+          const originalText = btnEl.innerText;
+          btnEl.innerText = "Removing...";
+          btnEl.disabled = true;
+
+          try {
+            const res = await fetch(
+              "https://leasio-api.onrender.com/api/delete_quote",
+              {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  email: user.email,
+                  quote_id: Number(quoteId),
+                }),
+              },
+            );
+
+            if (!res.ok) throw new Error(`HTTP Error: ${res.status}`);
+
+            const card = document.getElementById(`quote-card-${quoteId}`);
+            if (card) card.remove();
+
+            const container = document.getElementById("quotes-container");
+            if (container && container.children.length === 0) {
+              container.classList.remove("grid", "grid-cols-1", "gap-4", "p-6");
+              container.classList.add("p-8", "text-center");
+              container.innerHTML = `<p class="text-slate-500 font-medium">You have no saved quotes.</p>`;
+            }
+          } catch (err) {
+            console.error("Error removing quote:", err);
+            btnEl.innerText = originalText;
+            btnEl.disabled = false;
+          }
+        };
+
+        fetch(
+          `https://leasio-api.onrender.com/api/get_quotes?email=${encodeURIComponent(user.email)}`,
+        )
+          .then((res) => {
+            if (!res.ok) throw new Error(`HTTP Error: ${res.status}`);
+            return res.json();
           })
-          .catch(err => {
-            console.error('Failed to load contracts:', err);
-            container.innerHTML = `<p class="text-red-500 font-medium">Error loading contracts. Please refresh the page.</p>`;
-          });
-      }
+          .then((quotes) => {
+            const container = document.getElementById("quotes-container");
 
-      loadCustomerContracts(user.email);
-      populateOrderSelect([]);
+            if (quotes.error) {
+              console.error("Backend SQL Error:", quotes.error);
+              container.innerHTML = `<p class="text-red-500 font-medium">Database connection failed. Check console.</p>`;
+              return;
+            }
 
-      function getExpiryBadge(savedAtIso) {
-        if (!savedAtIso) {
-          return `<span class="bg-blue-50 text-blue-700 border border-blue-200 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase">30 days left</span>`;
-        }
+            if (!Array.isArray(quotes) || quotes.length === 0) {
+              container.innerHTML = `<p class="text-slate-500 font-medium">You have no saved quotes.</p>`;
+              return;
+            }
 
-        const savedDate = new Date(savedAtIso);
-        const expiryDate = new Date(savedDate.getTime() + 30 * 24 * 60 * 60 * 1000);
-        const diffMs = expiryDate - new Date();
+            container.classList.remove("p-8", "text-center");
+            container.classList.add("grid", "grid-cols-1", "gap-4", "p-6");
 
-        if (diffMs <= 0) {
-          return `<span class="bg-red-50 text-red-600 border border-red-200 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase">Expired</span>`;
-        }
+            container.innerHTML = quotes
+              .map((q) => {
+                const quoteId = q.QuoteID || q.quote_id;
+                const make = q.Make || q.make;
+                const model = q.Model || q.model;
+                const derivative = q.Derivative || q.derivative || "";
+                const initial = q.Initial || q.initial;
+                const term = q.Term || q.term;
+                const mileage = q.Mileage || q.mileage;
+                const price = Number(
+                  q.MonthlyRental !== undefined ? q.MonthlyRental : q.price,
+                );
+                const isBiz =
+                  q.IsBusiness !== undefined ? q.IsBusiness : q.is_business;
+                const capCode = (q.CAP_Code || q.cap_code || "").trim();
+                const savedAt = q.SavedAt || q.saved_at;
 
-        const daysLeft = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-        const hoursLeft = Math.floor((diffMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-
-        if (daysLeft === 0) {
-          return `<span class="bg-red-50 text-red-600 border border-red-200 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase">Expires in ${hoursLeft}h</span>`;
-        } else if (daysLeft <= 5) {
-          return `<span class="bg-slate-100 text-slate-700 border border-slate-200 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase">Expires in ${daysLeft}d ${hoursLeft}h</span>`;
-        }
-        return `<span class="bg-blue-50 text-blue-700 border border-blue-200 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase">${daysLeft} days left</span>`;
-      }
-
-      window.removeSavedQuote = async function (quoteId, btnEl) {
-        const userJson = localStorage.getItem('leasio_user');
-        if (!userJson) return;
-        const user = JSON.parse(userJson);
-
-        const originalText = btnEl.innerText;
-        btnEl.innerText = "Removing...";
-        btnEl.disabled = true;
-
-        try {
-          const res = await fetch('https://leasio-api.onrender.com/api/delete_quote', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email: user.email, quote_id: Number(quoteId) })
-          });
-
-          if (!res.ok) throw new Error(`HTTP Error: ${res.status}`);
-
-          const card = document.getElementById(`quote-card-${quoteId}`);
-          if (card) card.remove();
-
-          const container = document.getElementById('quotes-container');
-          if (container && container.children.length === 0) {
-            container.classList.remove('grid', 'grid-cols-1', 'gap-4', 'p-6');
-            container.classList.add('p-8', 'text-center');
-            container.innerHTML = `<p class="text-slate-500 font-medium">You have no saved quotes.</p>`;
-          }
-        } catch (err) {
-          console.error("Error removing quote:", err);
-          btnEl.innerText = originalText;
-          btnEl.disabled = false;
-        }
-      };
-
-      fetch(`https://leasio-api.onrender.com/api/get_quotes?email=${encodeURIComponent(user.email)}`)
-        .then(res => {
-          if (!res.ok) throw new Error(`HTTP Error: ${res.status}`);
-          return res.json();
-        })
-        .then(quotes => {
-          const container = document.getElementById('quotes-container');
-
-          if (quotes.error) {
-            console.error("Backend SQL Error:", quotes.error);
-            container.innerHTML = `<p class="text-red-500 font-medium">Database connection failed. Check console.</p>`;
-            return;
-          }
-
-          if (!Array.isArray(quotes) || quotes.length === 0) {
-            container.innerHTML = `<p class="text-slate-500 font-medium">You have no saved quotes.</p>`;
-            return;
-          }
-
-          container.classList.remove('p-8', 'text-center');
-          container.classList.add('grid', 'grid-cols-1', 'gap-4', 'p-6');
-
-          container.innerHTML = quotes.map(q => {
-            const quoteId = q.QuoteID || q.quote_id;
-            const make = q.Make || q.make;
-            const model = q.Model || q.model;
-            const derivative = q.Derivative || q.derivative || '';
-            const initial = q.Initial || q.initial;
-            const term = q.Term || q.term;
-            const mileage = q.Mileage || q.mileage;
-            const price = Number(q.MonthlyRental !== undefined ? q.MonthlyRental : q.price);
-            const isBiz = q.IsBusiness !== undefined ? q.IsBusiness : q.is_business;
-            const capCode = (q.CAP_Code || q.cap_code || '').trim();
-            const savedAt = q.SavedAt || q.saved_at;
-
-            return `
+                return `
             <div id="quote-card-${quoteId}" class="border border-slate-200 rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-blue-300 transition">
               <div>
                 <div class="flex items-center gap-2 mb-1.5">
@@ -1645,7 +2585,7 @@
               <div class="text-left sm:text-right shrink-0 flex flex-col sm:items-end justify-between">
                 <div>
                   <p class="text-2xl font-bold text-blue-600">£${price.toFixed(2)}</p>
-                  <p class="text-[10px] font-mono text-slate-400 uppercase">${isBiz ? '+VAT' : 'inc VAT'}</p>
+                  <p class="text-[10px] font-mono text-slate-400 uppercase">${isBiz ? "+VAT" : "inc VAT"}</p>
                 </div>
                 <div class="flex items-center gap-4 mt-3">
                   <button type="button" onclick="removeSavedQuote(${quoteId}, this)" class="text-xs font-bold text-red-600 hover:underline transition">
@@ -1658,278 +2598,322 @@
               </div>
             </div>
             `;
-          }).join('');
-        })
-        .catch(err => {
-          console.error("Fetch failed:", err);
-          document.getElementById('quotes-container').innerHTML = `<p class="text-red-500 font-medium">Error loading quotes. Are you sure main.py finished deploying?</p>`;
-        });
-    }
-
-    const summaryEmailEl = document.getElementById('summary-email');
-    const summaryPhoneEl = document.getElementById('summary-phone');
-    const summaryAddressEl = document.getElementById('summary-address');
-    const editEmailInput = document.getElementById('edit-email');
-    const editPhoneInput = document.getElementById('edit-phone');
-    const editAddressInput = document.getElementById('edit-address');
-    const currentPasswordInput = document.getElementById('edit-current-password');
-    const newPasswordInput = document.getElementById('edit-new-password');
-    const detailsForm = document.getElementById('account-details-form');
-    const toggleEditBtn = document.getElementById('toggle-edit-details-btn');
-    const cancelEditBtn = document.getElementById('cancel-edit-details-btn');
-    const saveProfileBtn = document.getElementById('save-profile-btn');
-    const profileErrorEl = document.getElementById('profile-error');
-    const profileSuccessEl = document.getElementById('profile-success');
-
-    function applyProfileToUI(profile) {
-      if (profile.email) {
-        user.email = profile.email;
-        document.getElementById('user-email').textContent = profile.email;
-        summaryEmailEl.textContent = profile.email;
-        editEmailInput.value = profile.email;
-      }
-      const phoneVal = profile.phone || '';
-      const addressVal = profile.address || '';
-      summaryPhoneEl.textContent = phoneVal || '-';
-      summaryAddressEl.textContent = addressVal || '-';
-      editPhoneInput.value = phoneVal;
-      editAddressInput.value = addressVal;
-    }
-
-    applyProfileToUI(user);
-
-    fetch(`https://leasio-api.onrender.com/api/customer_profile?email=${encodeURIComponent(user.email)}`)
-      .then(res => res.ok ? res.json() : null)
-      .then(profile => {
-        if (!profile || profile.error) return;
-        applyProfileToUI(profile);
-        localStorage.setItem('leasio_user', JSON.stringify({
-          ...user,
-          first_name: profile.first_name || user.first_name,
-          last_name: profile.last_name || user.last_name,
-          email: profile.email || user.email,
-          phone: profile.phone ?? user.phone ?? '',
-          address: profile.address ?? user.address ?? ''
-        }));
-      })
-      .catch(err => console.error('Failed to load customer profile:', err));
-
-    toggleEditBtn?.addEventListener('click', () => {
-      profileErrorEl.classList.add('hidden');
-      profileSuccessEl.classList.add('hidden');
-      detailsForm.classList.toggle('hidden');
-    });
-
-    cancelEditBtn?.addEventListener('click', () => {
-      editEmailInput.value = user.email || '';
-      editPhoneInput.value = summaryPhoneEl.textContent === '-' ? '' : summaryPhoneEl.textContent;
-      editAddressInput.value = summaryAddressEl.textContent === '-' ? '' : summaryAddressEl.textContent;
-      currentPasswordInput.value = '';
-      newPasswordInput.value = '';
-      profileErrorEl.classList.add('hidden');
-      detailsForm.classList.add('hidden');
-    });
-
-    detailsForm?.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      profileErrorEl.classList.add('hidden');
-      profileSuccessEl.classList.add('hidden');
-
-      const payload = {
-        current_email: user.email,
-        current_password: currentPasswordInput.value,
-        email: editEmailInput.value.trim(),
-        phone: editPhoneInput.value.trim(),
-        address: editAddressInput.value.trim(),
-        new_password: newPasswordInput.value || null
-      };
-
-      saveProfileBtn.disabled = true;
-      saveProfileBtn.textContent = 'Saving...';
-
-      try {
-        const res = await fetch('https://leasio-api.onrender.com/api/update_profile', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        const data = await res.json().catch(() => ({}));
-
-        if (!res.ok) {
-          profileErrorEl.textContent = data.detail || 'Could not update account details.';
-          profileErrorEl.classList.remove('hidden');
-          return;
-        }
-
-        const updatedUser = {
-          ...user,
-          ...(data.user || {}),
-          email: payload.email,
-          phone: payload.phone,
-          address: payload.address
-        };
-        user.email = updatedUser.email;
-        localStorage.setItem('leasio_user', JSON.stringify(updatedUser));
-        applyProfileToUI(updatedUser);
-
-        currentPasswordInput.value = '';
-        newPasswordInput.value = '';
-        profileSuccessEl.textContent = data.message || 'Account details updated.';
-        profileSuccessEl.classList.remove('hidden');
-      } catch (_) {
-        profileErrorEl.textContent = 'Could not connect to the server. Please try again.';
-        profileErrorEl.classList.remove('hidden');
-      } finally {
-        saveProfileBtn.disabled = false;
-        saveProfileBtn.textContent = 'Save Changes';
-      }
-    });
-
-    // 4. Handle Logout
-    document.getElementById('logout-btn').addEventListener('click', () => {
-      localStorage.removeItem('leasio_user');
-      window.location.href = 'main.html';
-    });
-  </script>
-
-  <!-- VAT TOGGLE SYNC SCRIPT -->
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const vatInputs = document.querySelectorAll('.vat-toggle-input');
-      const isBusiness = localStorage.getItem('leasio_vat_mode') === 'business';
-
-      function syncVisuals(businessMode) {
-        vatInputs.forEach(input => input.checked = businessMode);
-        const lblPersonal = document.getElementById('label-personal');
-        const lblBusiness = document.getElementById('label-business');
-
-        if (lblPersonal && lblBusiness) {
-          lblPersonal.style.color = businessMode ? '#989990' : '#00859b';
-          lblBusiness.style.color = businessMode ? '#00859b' : '#989990';
-        }
-
-        document.querySelectorAll('.vat-status-text').forEach(el => {
-          el.innerText = businessMode ? 'Business' : 'Personal';
-          el.style.color = '#00859b';
-        });
-      }
-
-      syncVisuals(isBusiness);
-
-      vatInputs.forEach(input => {
-        input.addEventListener('change', (e) => {
-          const newMode = e.target.checked ? 'business' : 'personal';
-          localStorage.setItem('leasio_vat_mode', newMode);
-          syncVisuals(e.target.checked);
-          if (typeof window.fetchValuation === 'function') {
-            window.fetchValuation();
-          }
-        });
-      });
-    });
-  </script>
-
-  <!-- SCROLL SPY & JUMP LINK SCRIPT FOR SIDEBAR -->
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const sections = Array.from(document.querySelectorAll("main section[id]"));
-      const navLinks = Array.from(document.querySelectorAll("aside nav a[href^='#']"));
-      if (!sections.length || !navLinks.length) return;
-
-      let clickLockId = null;
-      let clickLockTimer = null;
-
-      function setActiveLink(targetId) {
-        navLinks.forEach(link => {
-          const isActive = link.getAttribute("href") === `#${targetId}`;
-          if (isActive) {
-            link.classList.add("bg-blue-50", "text-blue-600", "font-bold");
-            link.classList.remove("text-slate-600", "hover:bg-slate-50", "hover:text-slate-900", "font-medium");
-          } else {
-            link.classList.add("text-slate-600", "hover:bg-slate-50", "hover:text-slate-900", "font-medium");
-            link.classList.remove("bg-blue-50", "text-blue-600", "font-bold");
-          }
-        });
-      }
-
-      function updateActiveFromScroll() {
-        if (clickLockId) return;
-
-        // Account for sticky header (~78px) + comfortable top offset
-        const headerOffset = 130;
-        const scrollPos = window.scrollY + headerOffset;
-
-        // If scrolled near the bottom of the page, highlight the last section
-        const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
-        if (nearBottom) {
-          setActiveLink(sections[sections.length - 1].id);
-          return;
-        }
-
-        // Find the last section whose top has passed the header offset
-        let currentSection = sections[0];
-        for (const section of sections) {
-          if (section.offsetTop <= scrollPos) {
-            currentSection = section;
-          } else {
-            break;
-          }
-        }
-
-        if (currentSection) {
-          setActiveLink(currentSection.id);
-        }
-      }
-
-      navLinks.forEach(link => {
-        link.addEventListener("click", (e) => {
-          const href = link.getAttribute("href");
-          if (!href || !href.startsWith("#")) return;
-
-          const targetId = href.slice(1);
-          const targetEl = document.getElementById(targetId);
-          if (!targetEl) return;
-
-          e.preventDefault();
-          setActiveLink(targetId);
-
-          // Temporarily lock active state while smooth-scrolling to target
-          clickLockId = targetId;
-          clearTimeout(clickLockTimer);
-
-          const headerOffset = 104;
-          const top = targetEl.getBoundingClientRect().top + window.scrollY - headerOffset;
-          window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
-
-          history.replaceState(null, "", `#${targetId}`);
-
-          clickLockTimer = setTimeout(() => {
-            clickLockId = null;
-            updateActiveFromScroll();
-          }, 750);
-        });
-      });
-
-      let scrollTicking = false;
-      window.addEventListener("scroll", () => {
-        if (!scrollTicking) {
-          window.requestAnimationFrame(() => {
-            updateActiveFromScroll();
-            scrollTicking = false;
+              })
+              .join("");
+          })
+          .catch((err) => {
+            console.error("Fetch failed:", err);
+            document.getElementById("quotes-container").innerHTML =
+              `<p class="text-red-500 font-medium">Error loading quotes. Are you sure main.py finished deploying?</p>`;
           });
-          scrollTicking = true;
-        }
-      }, { passive: true });
-
-      // Sync on initial load (and if page opened with a #hash)
-      const initialHash = window.location.hash ? window.location.hash.slice(1) : "";
-      if (initialHash && document.getElementById(initialHash)) {
-        setActiveLink(initialHash);
-      } else {
-        updateActiveFromScroll();
       }
-    });
-  </script>
-</body>
 
+      const summaryEmailEl = document.getElementById("summary-email");
+      const summaryPhoneEl = document.getElementById("summary-phone");
+      const summaryAddressEl = document.getElementById("summary-address");
+      const editEmailInput = document.getElementById("edit-email");
+      const editPhoneInput = document.getElementById("edit-phone");
+      const editAddressInput = document.getElementById("edit-address");
+      const currentPasswordInput = document.getElementById(
+        "edit-current-password",
+      );
+      const newPasswordInput = document.getElementById("edit-new-password");
+      const detailsForm = document.getElementById("account-details-form");
+      const toggleEditBtn = document.getElementById("toggle-edit-details-btn");
+      const cancelEditBtn = document.getElementById("cancel-edit-details-btn");
+      const saveProfileBtn = document.getElementById("save-profile-btn");
+      const profileErrorEl = document.getElementById("profile-error");
+      const profileSuccessEl = document.getElementById("profile-success");
+
+      function applyProfileToUI(profile) {
+        if (profile.email) {
+          user.email = profile.email;
+          document.getElementById("user-email").textContent = profile.email;
+          summaryEmailEl.textContent = profile.email;
+          editEmailInput.value = profile.email;
+        }
+        const phoneVal = profile.phone || "";
+        const addressVal = profile.address || "";
+        summaryPhoneEl.textContent = phoneVal || "-";
+        summaryAddressEl.textContent = addressVal || "-";
+        editPhoneInput.value = phoneVal;
+        editAddressInput.value = addressVal;
+      }
+
+      applyProfileToUI(user);
+
+      fetch(
+        `https://leasio-api.onrender.com/api/customer_profile?email=${encodeURIComponent(user.email)}`,
+      )
+        .then((res) => (res.ok ? res.json() : null))
+        .then((profile) => {
+          if (!profile || profile.error) return;
+          applyProfileToUI(profile);
+          localStorage.setItem(
+            "leasio_user",
+            JSON.stringify({
+              ...user,
+              first_name: profile.first_name || user.first_name,
+              last_name: profile.last_name || user.last_name,
+              email: profile.email || user.email,
+              phone: profile.phone ?? user.phone ?? "",
+              address: profile.address ?? user.address ?? "",
+            }),
+          );
+        })
+        .catch((err) => console.error("Failed to load customer profile:", err));
+
+      toggleEditBtn?.addEventListener("click", () => {
+        profileErrorEl.classList.add("hidden");
+        profileSuccessEl.classList.add("hidden");
+        detailsForm.classList.toggle("hidden");
+      });
+
+      cancelEditBtn?.addEventListener("click", () => {
+        editEmailInput.value = user.email || "";
+        editPhoneInput.value =
+          summaryPhoneEl.textContent === "-" ? "" : summaryPhoneEl.textContent;
+        editAddressInput.value =
+          summaryAddressEl.textContent === "-"
+            ? ""
+            : summaryAddressEl.textContent;
+        currentPasswordInput.value = "";
+        newPasswordInput.value = "";
+        profileErrorEl.classList.add("hidden");
+        detailsForm.classList.add("hidden");
+      });
+
+      detailsForm?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        profileErrorEl.classList.add("hidden");
+        profileSuccessEl.classList.add("hidden");
+
+        const payload = {
+          current_email: user.email,
+          current_password: currentPasswordInput.value,
+          email: editEmailInput.value.trim(),
+          phone: editPhoneInput.value.trim(),
+          address: editAddressInput.value.trim(),
+          new_password: newPasswordInput.value || null,
+        };
+
+        saveProfileBtn.disabled = true;
+        saveProfileBtn.textContent = "Saving...";
+
+        try {
+          const res = await fetch(
+            "https://leasio-api.onrender.com/api/update_profile",
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload),
+            },
+          );
+          const data = await res.json().catch(() => ({}));
+
+          if (!res.ok) {
+            profileErrorEl.textContent =
+              data.detail || "Could not update account details.";
+            profileErrorEl.classList.remove("hidden");
+            return;
+          }
+
+          const updatedUser = {
+            ...user,
+            ...(data.user || {}),
+            email: payload.email,
+            phone: payload.phone,
+            address: payload.address,
+          };
+          user.email = updatedUser.email;
+          localStorage.setItem("leasio_user", JSON.stringify(updatedUser));
+          applyProfileToUI(updatedUser);
+
+          currentPasswordInput.value = "";
+          newPasswordInput.value = "";
+          profileSuccessEl.textContent =
+            data.message || "Account details updated.";
+          profileSuccessEl.classList.remove("hidden");
+        } catch (_) {
+          profileErrorEl.textContent =
+            "Could not connect to the server. Please try again.";
+          profileErrorEl.classList.remove("hidden");
+        } finally {
+          saveProfileBtn.disabled = false;
+          saveProfileBtn.textContent = "Save Changes";
+        }
+      });
+
+      // 4. Handle Logout
+      document.getElementById("logout-btn").addEventListener("click", () => {
+        localStorage.removeItem("leasio_user");
+        window.location.href = "main.html";
+      });
+    </script>
+
+    <!-- VAT TOGGLE SYNC SCRIPT -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const vatInputs = document.querySelectorAll(".vat-toggle-input");
+        const isBusiness =
+          localStorage.getItem("leasio_vat_mode") === "business";
+
+        function syncVisuals(businessMode) {
+          vatInputs.forEach((input) => (input.checked = businessMode));
+          const lblPersonal = document.getElementById("label-personal");
+          const lblBusiness = document.getElementById("label-business");
+
+          if (lblPersonal && lblBusiness) {
+            lblPersonal.style.color = businessMode ? "#989990" : "#00859b";
+            lblBusiness.style.color = businessMode ? "#00859b" : "#989990";
+          }
+
+          document.querySelectorAll(".vat-status-text").forEach((el) => {
+            el.innerText = businessMode ? "Business" : "Personal";
+            el.style.color = "#00859b";
+          });
+        }
+
+        syncVisuals(isBusiness);
+
+        vatInputs.forEach((input) => {
+          input.addEventListener("change", (e) => {
+            const newMode = e.target.checked ? "business" : "personal";
+            localStorage.setItem("leasio_vat_mode", newMode);
+            syncVisuals(e.target.checked);
+            if (typeof window.fetchValuation === "function") {
+              window.fetchValuation();
+            }
+          });
+        });
+      });
+    </script>
+
+    <!-- SCROLL SPY & JUMP LINK SCRIPT FOR SIDEBAR -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const sections = Array.from(
+          document.querySelectorAll("main section[id]"),
+        );
+        const navLinks = Array.from(
+          document.querySelectorAll("aside nav a[href^='#']"),
+        );
+        if (!sections.length || !navLinks.length) return;
+
+        let clickLockId = null;
+        let clickLockTimer = null;
+
+        function setActiveLink(targetId) {
+          navLinks.forEach((link) => {
+            const isActive = link.getAttribute("href") === `#${targetId}`;
+            if (isActive) {
+              link.classList.add("bg-blue-50", "text-blue-600", "font-bold");
+              link.classList.remove(
+                "text-slate-600",
+                "hover:bg-slate-50",
+                "hover:text-slate-900",
+                "font-medium",
+              );
+            } else {
+              link.classList.add(
+                "text-slate-600",
+                "hover:bg-slate-50",
+                "hover:text-slate-900",
+                "font-medium",
+              );
+              link.classList.remove("bg-blue-50", "text-blue-600", "font-bold");
+            }
+          });
+        }
+
+        function updateActiveFromScroll() {
+          if (clickLockId) return;
+
+          // Account for sticky header (~78px) + comfortable top offset
+          const headerOffset = 130;
+          const scrollPos = window.scrollY + headerOffset;
+
+          // If scrolled near the bottom of the page, highlight the last section
+          const nearBottom =
+            window.innerHeight + window.scrollY >=
+            document.documentElement.scrollHeight - 40;
+          if (nearBottom) {
+            setActiveLink(sections[sections.length - 1].id);
+            return;
+          }
+
+          // Find the last section whose top has passed the header offset
+          let currentSection = sections[0];
+          for (const section of sections) {
+            if (section.offsetTop <= scrollPos) {
+              currentSection = section;
+            } else {
+              break;
+            }
+          }
+
+          if (currentSection) {
+            setActiveLink(currentSection.id);
+          }
+        }
+
+        navLinks.forEach((link) => {
+          link.addEventListener("click", (e) => {
+            const href = link.getAttribute("href");
+            if (!href || !href.startsWith("#")) return;
+
+            const targetId = href.slice(1);
+            const targetEl = document.getElementById(targetId);
+            if (!targetEl) return;
+
+            e.preventDefault();
+            setActiveLink(targetId);
+
+            // Temporarily lock active state while smooth-scrolling to target
+            clickLockId = targetId;
+            clearTimeout(clickLockTimer);
+
+            const headerOffset = 104;
+            const top =
+              targetEl.getBoundingClientRect().top +
+              window.scrollY -
+              headerOffset;
+            window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+
+            history.replaceState(null, "", `#${targetId}`);
+
+            clickLockTimer = setTimeout(() => {
+              clickLockId = null;
+              updateActiveFromScroll();
+            }, 750);
+          });
+        });
+
+        let scrollTicking = false;
+        window.addEventListener(
+          "scroll",
+          () => {
+            if (!scrollTicking) {
+              window.requestAnimationFrame(() => {
+                updateActiveFromScroll();
+                scrollTicking = false;
+              });
+              scrollTicking = true;
+            }
+          },
+          { passive: true },
+        );
+
+        // Sync on initial load (and if page opened with a #hash)
+        const initialHash = window.location.hash
+          ? window.location.hash.slice(1)
+          : "";
+        if (initialHash && document.getElementById(initialHash)) {
+          setActiveLink(initialHash);
+        } else {
+          updateActiveFromScroll();
+        }
+      });
+    </script>
+  </body>
 </html>
