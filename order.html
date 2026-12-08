@@ -572,9 +572,20 @@
       color: #ffffff !important;
     }
 
+    /* Visually hide the Email row on Steps 2+ while keeping it active for HubSpot validation */
     #hubspot-order-form-container .hs-step-panel.has-prefilled-email .hs_email,
     #hubspot-order-form-container .hs-step-panel.has-prefilled-email fieldset:has(.hs_email):not(:has(.hs-form-field:not(.hs_email))) {
-      display: none !important;
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
     }
   </style>
 </head>
@@ -1599,14 +1610,20 @@
           Object.entries(values).forEach(([name, val]) => {
             if (!val) return;
             const field = name === 'email'
-              ? formEl.querySelector('[name="email"], input[type="email"]')
+              ? formEl.querySelector('input[name="email"], input[type="email"]')
               : formEl.querySelector(`[name="${name}"]`);
             if (!field) return;
             if (onlyIfEmpty && field.value && field.value.trim()) return;
 
+            const prevValue = field.value;
             const setter = field.tagName === 'TEXTAREA' ? textareaSetter : inputSetter;
             if (setter) setter.call(field, val);
             else field.value = val;
+
+            // Force React/HubSpot's internal value tracker to recognize the programmatic change
+            if (field._valueTracker) {
+              field._valueTracker.setValue(prevValue === val ? '' : prevValue);
+            }
 
             field.dispatchEvent(new Event('input', { bubbles: true }));
             field.dispatchEvent(new Event('change', { bubbles: true }));
