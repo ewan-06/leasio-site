@@ -1522,6 +1522,8 @@
           }
         }
       } else {
+        const FORM_1_ID = "dd69ffa0-23f8-49a5-bfb2-031c6ccde66b";
+        const FORM_2_ID = "75ea36ba-96ea-4da0-bac9-e1dd0729c6a6";
         let mountedHsFormEl = null;
         let carriedHsValues = {};
         let form2Mounted = false;
@@ -1581,7 +1583,7 @@
 
           window.hbspt.forms.create({
             portalId: "149894181",
-            formId: "75ea36ba-96ea-4da0-bac9-e1dd0729c6a6",
+            formId: "FORM_2_ID",
             region: "eu1",
             target: "#hs-form-step-2",
             onFormReady: function ($form2) {
@@ -1622,12 +1624,14 @@
           });
         }
 
-        // Backup global listener for HubSpot form submission
+        // Backup global listener for HubSpot form submission (matched strictly by form ID)
         window.addEventListener('message', function (event) {
           if (event.data && event.data.type === 'hsFormCallback' && event.data.eventName === 'onFormSubmitted') {
-            if (!form2Mounted) {
+            const submittedFormId = event.data.id;
+
+            if (submittedFormId === FORM_1_ID) {
               mountSecondHubSpotForm();
-            } else {
+            } else if (submittedFormId === FORM_2_ID) {
               const vals = {
                 ...carriedHsValues,
                 ...readHubSpotFormValues(event.data)
@@ -1684,7 +1688,7 @@
 
           window.hbspt.forms.create({
             portalId: "149894181",
-            formId: "dd69ffa0-23f8-49a5-bfb2-031c6ccde66b",
+            formId: "FORM_1_ID",
             region: "eu1",
             target: "#hs-form-step-1",
             onFormReady: function ($form) {
