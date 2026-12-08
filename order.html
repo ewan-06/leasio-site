@@ -563,7 +563,9 @@
           onmouseover="this.style.color='#00859b'" onmouseout="this.style.color='#363732'">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00859b" stroke-width="2.2"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            <path
+              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+            </path>
           </svg>
           <span>Contact Us: +44 3701 863 553</span>
         </a>
@@ -903,11 +905,14 @@
 
           <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 0 0 24px;">
 
-          <!-- STEP 1: HubSpot Form Mount Target -->
+          <!-- STEP 1: HubSpot Two-Part Form Mount Target -->
           <div id="hubspot-order-form-container">
-            <p id="hs-form-loading" style="font-size: 14px; color: #64748b; text-align: center; padding: 24px 0;">
-              Loading order form...
-            </p>
+            <div id="hs-form-step-1">
+              <p id="hs-form-loading" style="font-size: 14px; color: #64748b; text-align: center; padding: 24px 0;">
+                Loading order form...
+              </p>
+            </div>
+            <div id="hs-form-step-2" style="display: none;"></div>
           </div>
 
           <!-- STEP 2: Payment Section (Hidden until Step 1 submits) -->
@@ -1517,16 +1522,11 @@
           }
         }
       } else {
-        // Backup global listener for HubSpot form submission
-        window.addEventListener('message', function (event) {
-          if (event.data && event.data.type === 'hsFormCallback' && event.data.eventName === 'onFormSubmitted') {
-            const vals = readHubSpotFormValues(event.data);
-            ensureOrderRecorded(vals);
-            revealPaymentStep(vals.firstname, vals.email, vals.lastname, vals.phone, vals.address);
-          }
-        });
-
         let mountedHsFormEl = null;
+        let carriedHsValues = {};
+        let form2Mounted = false;
+        const step1Container = document.getElementById("hs-form-step-1");
+        const step2Container = document.getElementById("hs-form-step-2");
 
         function applyHubSpotValues(formEl, values, onlyIfEmpty = false) {
           if (!formEl || !formEl.querySelector) return;
@@ -1549,6 +1549,95 @@
             field.dispatchEvent(new Event('change', { bubbles: true }));
           });
         }
+
+        function captureFormValues(formEl) {
+          if (!formEl || !formEl.querySelector) return;
+          ["firstname", "lastname", "email", "phone", "address"].forEach((key) => {
+            const field = formEl.querySelector(`[name="${key}"]`);
+            const val = (liveFormValues[key] || (field ? field.value : "") || "").trim();
+            if (val) carriedHsValues[key] = val;
+          });
+        }
+
+        function getResolvedEmail() {
+          return (
+            carriedHsValues.email ||
+            liveFormValues.email ||
+            getParam('email') ||
+            signedInUser.email ||
+            savedOrder.email ||
+            ''
+          ).trim();
+        }
+
+        function mountSecondHubSpotForm() {
+          if (form2Mounted || !window.hbspt || !window.hbspt.forms || !step2Container) return;
+          form2Mounted = true;
+
+          if (step1Container) step1Container.style.display = "none";
+          step2Container.style.display = "block";
+
+          const resolvedEmail = getResolvedEmail();
+
+          window.hbspt.forms.create({
+            portalId: "149894181",
+            formId: "75ea36ba-96ea-4da0-bac9-e1dd0729c6a6",
+            region: "eu1",
+            target: "#hs-form-step-2",
+            onFormReady: function ($form2) {
+              const form2El = $form2 && $form2[0] ? $form2[0] : $form2;
+              if (!form2El || !form2El.querySelector) return;
+              mountedHsFormEl = form2El;
+
+              const phoneVal = carriedHsValues.phone || getParam('phone');
+              applyHubSpotValues(form2El, {
+                cap_code: cap,
+                vehicle_name: getParam('vehicle_name'),
+                customer_type: customerType,
+                term: rawTerm,
+                mileage: rawMileage,
+                initial: rawInitial,
+                monthly: rawMonthly,
+                colour: getParam('colour'),
+                maintenance: getParam('maintenance'),
+                extras: getParam('extras'),
+                firstname: carriedHsValues.firstname || getParam('firstname'),
+                lastname: carriedHsValues.lastname || getParam('lastname'),
+                email: resolvedEmail,
+                phone: phoneVal,
+                mobilephone: phoneVal,
+                address: carriedHsValues.address || getParam('address')
+              }, false);
+              step2Container.scrollIntoView({ behavior: "smooth", block: "start" });
+            },
+            onFormSubmitted: function ($form2) {
+              const vals = {
+                ...carriedHsValues,
+                ...readHubSpotFormValues($form2)
+              };
+              const finalEmail = (vals.email || resolvedEmail || '').trim();
+              ensureOrderRecorded({ ...vals, email: finalEmail });
+              revealPaymentStep(vals.firstname, finalEmail, vals.lastname, vals.phone, vals.address);
+            }
+          });
+        }
+
+        // Backup global listener for HubSpot form submission
+        window.addEventListener('message', function (event) {
+          if (event.data && event.data.type === 'hsFormCallback' && event.data.eventName === 'onFormSubmitted') {
+            if (!form2Mounted) {
+              mountSecondHubSpotForm();
+            } else {
+              const vals = {
+                ...carriedHsValues,
+                ...readHubSpotFormValues(event.data)
+              };
+              const finalEmail = (vals.email || getResolvedEmail()).trim();
+              ensureOrderRecorded({ ...vals, email: finalEmail });
+              revealPaymentStep(vals.firstname, finalEmail, vals.lastname, vals.phone, vals.address);
+            }
+          }
+        });
 
         // If signed in and phone/address/name aren't cached yet, fetch full profile from the API
         if (signedInUser.email && (!accountFallbacks.phone || !accountFallbacks.address || !accountFallbacks.firstname || !accountFallbacks.lastname)) {
@@ -1588,8 +1677,8 @@
             .catch(err => console.error('Failed to hydrate customer profile:', err));
         }
 
-        // Mount HubSpot embedded form inside #hubspot-order-form-container
-        if (window.hbspt && window.hbspt.forms && hsContainer) {
+        // Mount first HubSpot embedded form inside #hs-form-step-1
+        if (window.hbspt && window.hbspt.forms && step1Container) {
           const loadingEl = document.getElementById('hs-form-loading');
           if (loadingEl) loadingEl.remove();
 
@@ -1597,7 +1686,7 @@
             portalId: "149894181",
             formId: "dd69ffa0-23f8-49a5-bfb2-031c6ccde66b",
             region: "eu1",
-            target: "#hubspot-order-form-container",
+            target: "#hs-form-step-1",
             onFormReady: function ($form) {
               const formEl = $form && $form[0] ? $form[0] : $form;
               if (!formEl || !formEl.querySelector) return;
@@ -1623,10 +1712,14 @@
                 address: getParam('address')
               }, false);
             },
+            onFormSubmit: function ($form) {
+              const formEl = $form && $form[0] ? $form[0] : $form;
+              captureFormValues(formEl);
+            },
             onFormSubmitted: function ($form) {
-              const vals = readHubSpotFormValues($form);
-              ensureOrderRecorded(vals);
-              revealPaymentStep(vals.firstname, vals.email, vals.lastname, vals.phone, vals.address);
+              const formEl = $form && $form[0] ? $form[0] : $form;
+              captureFormValues(formEl);
+              mountSecondHubSpotForm();
             }
           });
         } else if (hsContainer) {
