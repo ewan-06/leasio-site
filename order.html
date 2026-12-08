@@ -2590,10 +2590,22 @@
         }
 
         // If returning from Stripe Checkout or resuming an unpaid order from Dashboard, show Step 2 immediately
+        const savedResumeStep = parseInt(savedOrder.current_step, 10);
+        const resumeStep = isResumingOrder
+          ? !isNaN(requestedResumeStep)
+            ? requestedResumeStep
+            : !isNaN(savedResumeStep)
+              ? savedResumeStep
+              : TOTAL_ORDER_STEPS
+          : 1;
+
+        // Only jump straight to the £350 Stripe Payment stage when returning from Stripe or resuming Step 4
         if (
           stripeStatus === "success" ||
           stripeStatus === "cancelled" ||
-          (isResumingOrder && savedOrder.order_number)
+          (isResumingOrder &&
+            savedOrder.order_number &&
+            resumeStep >= TOTAL_ORDER_STEPS)
         ) {
           revealPaymentStep(
             getParam("firstname"),
@@ -2603,39 +2615,14 @@
             getParam("address"),
           );
 
-          const savedResumeStep = parseInt(savedOrder.current_step, 10);
-          const resumeStep = isResumingOrder
-            ? !isNaN(requestedResumeStep)
-              ? requestedResumeStep
-              : !isNaN(savedResumeStep)
-                ? savedResumeStep
-                : TOTAL_ORDER_STEPS
-            : 1;
+          if (stripeStatus === "success") {
+            let orderRef = "";
+            try {
+              orderRef =
+                JSON.parse(localStorage.getItem("leasio_last_order") || "{}")
+                  .order_number || "";
+            } catch (_) {}
 
-          // Show Step 4 (Stripe Payment) immediately only when returning from Stripe or resuming Step 4
-          if (
-            stripeStatus === "success" ||
-            stripeStatus === "cancelled" ||
-            (isResumingOrder &&
-              savedOrder.order_number &&
-              resumeStep >= TOTAL_ORDER_STEPS)
-          ) {
-            revealPaymentStep(
-              getParam("firstname"),
-              getParam("email"),
-              getParam("lastname"),
-              getParam("phone"),
-              getParam("address"),
-            );
-
-            if (stripeStatus === "success") {
-              let orderRef = "";
-              try {
-                orderRef =
-                  JSON.parse(localStorage.getItem("leasio_last_order") || "{}")
-                    .order_number || "";
-              } catch (_) {}
-            }
             const successBadge = document.getElementById("order-step-badge");
             const successHeading =
               document.getElementById("order-step-heading");
