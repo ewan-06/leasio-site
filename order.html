@@ -1393,23 +1393,22 @@
       const ORDER_FORM_STEPS = [
         {
           id: "dd69ffa0-23f8-49a5-bfb2-031c6ccde66b",
-          label: "Your Details",
+          label: "Order Form",
           heading: "Complete Your Order",
           subtext: "Fill in your details below to start your lease order. Your selected vehicle and quote options are attached automatically."
         },
         {
           id: "75ea36ba-96ea-4da0-bac9-e1dd0729c6a6",
-          label: "Employment & Income",
-          heading: "Complete Your Order",
-          subtext: "Please provide your employment and income details to continue your lease application."
+          label: "Employment Details",
+          heading: "Fill out your employment details",
+          subtext: "Please provide your employment and income details so we can find the best finance provider for your lease."
+        },
+        {
+          id: "795366a9-031c-4f8e-b6d1-84bcacaef91b",
+          label: "Payment Details",
+          heading: "Submit your bank details",
+          subtext: "Complete your payment information in order for us to collect monthly payments. Your account will not be charged at this time."
         }
-        // To add Step 3 (making 4 steps total with Payment), uncomment and add your HubSpot Form ID:
-        // ,{
-        //   id: "YOUR_STEP_3_FORM_ID",
-        //   label: "Bank Details",
-        //   heading: "Complete Your Order",
-        //   subtext: "Enter your banking details to set up your lease agreement."
-        // }
       ];
 
       // Total steps = all HubSpot forms + the final Stripe Payment step
