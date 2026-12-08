@@ -571,6 +571,11 @@
       background-color: #00859b !important;
       color: #ffffff !important;
     }
+
+    #hubspot-order-form-container .hs-step-panel.has-prefilled-email .hs_email,
+    #hubspot-order-form-container .hs-step-panel.has-prefilled-email fieldset:has(.hs_email):not(:has(.hs-form-field:not(.hs_email))) {
+      display: none !important;
+    }
   </style>
 </head>
 
@@ -1132,14 +1137,20 @@
         address: ''
       };
 
+      let step1SubmittedEmail = '';
+
       const hsFormContainerEl = document.getElementById('hubspot-order-form-container');
       if (hsFormContainerEl) {
         const syncLiveField = (e) => {
           const target = e.target;
           if (!target || !target.name) return;
           const key = target.name.toLowerCase();
-          if (key in liveFormValues) {
-            liveFormValues[key] = (target.value || '').trim();
+          const val = (target.value || '').trim();
+          if (key in liveFormValues && val) {
+            liveFormValues[key] = val;
+          }
+          if (key === 'email' && val && target.closest('#hs-form-step-1')) {
+            step1SubmittedEmail = val;
           }
         };
         hsFormContainerEl.addEventListener('input', syncLiveField, true);
@@ -1587,7 +1598,9 @@
 
           Object.entries(values).forEach(([name, val]) => {
             if (!val) return;
-            const field = formEl.querySelector(`[name="${name}"]`);
+            const field = name === 'email'
+              ? formEl.querySelector('[name="email"], input[type="email"]')
+              : formEl.querySelector(`[name="${name}"]`);
             if (!field) return;
             if (onlyIfEmpty && field.value && field.value.trim()) return;
 
@@ -1597,20 +1610,30 @@
 
             field.dispatchEvent(new Event('input', { bubbles: true }));
             field.dispatchEvent(new Event('change', { bubbles: true }));
+            field.dispatchEvent(new Event('blur', { bubbles: true }));
           });
         }
 
-        function captureFormValues(formEl) {
+        function captureFormValues(formEl, stepIndex) {
           if (!formEl || !formEl.querySelector) return;
           ["firstname", "lastname", "email", "phone", "address"].forEach((key) => {
-            const field = formEl.querySelector(`[name="${key}"]`);
-            const val = (liveFormValues[key] || (field ? field.value : "") || "").trim();
-            if (val) carriedHsValues[key] = val;
+            const field = key === 'email'
+              ? formEl.querySelector('[name="email"], input[type="email"]')
+              : formEl.querySelector(`[name="${key}"]`);
+            const domVal = (field ? field.value : "").trim();
+            const val = domVal || (liveFormValues[key] || "").trim();
+            if (val) {
+              carriedHsValues[key] = val;
+              if (key === 'email' && stepIndex === 0) {
+                step1SubmittedEmail = val;
+              }
+            }
           });
         }
 
         function getResolvedEmail() {
           return (
+            step1SubmittedEmail ||
             carriedHsValues.email ||
             liveFormValues.email ||
             getParam('email') ||
@@ -1625,21 +1648,30 @@
           if (!step || completedFormIds.has(step.id)) return;
           completedFormIds.add(step.id);
 
-          const vals = {
-            ...carriedHsValues,
-            ...readHubSpotFormValues(formOrPayload)
-          };
-          Object.entries(vals).forEach(([k, v]) => {
-            if (v) carriedHsValues[k] = v;
+          // Only merge non-empty values so Step 2/3 can never overwrite Step 1's email with ""
+          const freshVals = readHubSpotFormValues(formOrPayload);
+          Object.entries(freshVals).forEach(([k, v]) => {
+            if (v && String(v).trim()) {
+              carriedHsValues[k] = String(v).trim();
+              if (k === 'email' && stepIndex === 0) {
+                step1SubmittedEmail = String(v).trim();
+              }
+            }
           });
 
           const nextIndex = stepIndex + 1;
           if (nextIndex < ORDER_FORM_STEPS.length) {
             mountHubSpotStep(nextIndex);
           } else {
-            const finalEmail = (vals.email || getResolvedEmail()).trim();
-            ensureOrderRecorded({ ...vals, email: finalEmail });
-            revealPaymentStep(vals.firstname, finalEmail, vals.lastname, vals.phone, vals.address);
+            const finalEmail = getResolvedEmail();
+            ensureOrderRecorded({ ...carriedHsValues, email: finalEmail });
+            revealPaymentStep(
+              carriedHsValues.firstname,
+              finalEmail,
+              carriedHsValues.lastname,
+              carriedHsValues.phone,
+              carriedHsValues.address
+            );
           }
         }
 
@@ -1676,8 +1708,9 @@
               if (!formEl || !formEl.querySelector) return;
               mountedHsFormEl = formEl;
 
+              const resolvedEmail = getResolvedEmail();
               const phoneVal = carriedHsValues.phone || getParam('phone');
-              applyHubSpotValues(formEl, {
+              const payload = {
                 cap_code: cap,
                 vehicle_name: getParam('vehicle_name'),
                 customer_type: customerType,
@@ -1690,11 +1723,23 @@
                 extras: getParam('extras'),
                 firstname: carriedHsValues.firstname || getParam('firstname'),
                 lastname: carriedHsValues.lastname || getParam('lastname'),
-                email: getResolvedEmail(),
+                email: resolvedEmail,
                 phone: phoneVal,
                 mobilephone: phoneVal,
                 address: carriedHsValues.address || getParam('address')
-              }, false);
+              };
+
+              applyHubSpotValues(formEl, payload, false);
+
+              // Re-apply email after HubSpot finishes binding its field handlers
+              if (stepIndex > 0 && resolvedEmail) {
+                panel.classList.add('has-prefilled-email');
+                setTimeout(() => {
+                  applyHubSpotValues(formEl, { email: resolvedEmail }, false);
+                }, 150);
+              } else {
+                panel.classList.remove('has-prefilled-email');
+              }
 
               if (stepIndex > 0) {
                 hsContainer.closest('section')?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1702,11 +1747,15 @@
             },
             onFormSubmit: function ($form) {
               const formEl = $form && $form[0] ? $form[0] : $form;
-              captureFormValues(formEl);
+              if (stepIndex > 0) {
+                const resolvedEmail = getResolvedEmail();
+                if (resolvedEmail) applyHubSpotValues(formEl, { email: resolvedEmail }, true);
+              }
+              captureFormValues(formEl, stepIndex);
             },
             onFormSubmitted: function ($form) {
               const formEl = $form && $form[0] ? $form[0] : $form;
-              captureFormValues(formEl);
+              captureFormValues(formEl, stepIndex);
               handleStepCompleted(stepIndex, $form);
             }
           });
