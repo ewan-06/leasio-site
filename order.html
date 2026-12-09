@@ -2758,6 +2758,168 @@
             ).trim();
           }
 
+          const stepCapturedPayloads = {};
+
+          const HUBSPOT_STEP_FIELD_MAPS = [
+            // Step 1 (index 0): dbo.Customers + Personal/Address
+            {
+              title: ["title"],
+              first_name: ["firstname"],
+              last_name: ["lastname"],
+              email: ["email"],
+              phone: ["phone", "mobilephone"],
+              date_of_birth: ["date_of_birth", "dob"],
+              house_name: ["house_name", "house_namenumber", "housename"],
+              street_address: ["address", "street_address", "streetaddress"],
+              city: ["city"],
+              county: ["state", "uk_county"],
+              post_code: ["zip", "postcode", "post_code"],
+              years_at_add: ["years_at_address", "year_at_add", "yearatadd"],
+              months_at_add: ["months_at_address"],
+            },
+            // Step 2 (index 1): Employment & Income
+            {
+              employment_type: [
+                "employment_contract",
+                "employment_type",
+                "employmenttype",
+              ],
+              emp_role: ["employment_role", "emp_role", "jobtitle", "hs_role"],
+              emp_sub_role: [
+                "employment_sub_role",
+                "emp_sub_role",
+                "hs_sub_role",
+              ],
+              degree: ["university_degree"],
+              graduation_date: [
+                "graduation_date",
+                "graduation_year",
+                "graduationdate",
+              ],
+              annual_income: ["annual_income", "annualincome"],
+            },
+            // Step 3 (index 2): Bank & Billing (isolated so it never overwrites Step 1 home address)
+            {
+              account_name: [
+                "account_holder_name",
+                "account_name",
+                "accountname",
+              ],
+              account_num: ["account_number", "account_num", "accountnum"],
+              sort_code: ["sort_code", "sortcode"],
+              billing_house_name: ["house_namenumber", "billinghousename"],
+              billing_street_address: [
+                "billing_street_address",
+                "billing_address",
+                "address",
+              ],
+              billing_city: ["billing_city", "city"],
+              billing_county: ["uk_county", "billing_state", "billingcounty"],
+              billing_post_code: [
+                "post_code",
+                "billing_postcode",
+                "billing_zip",
+              ],
+            },
+          ];
+
+          function collectStepFields(formEl, stepIndex) {
+            if (!formEl || !formEl.querySelectorAll) return {};
+
+            const raw = {};
+            formEl.querySelectorAll("input, select, textarea").forEach((el) => {
+              if (!el.name) return;
+              const key = el.name.toLowerCase();
+              if (el.type === "radio") {
+                if (el.checked) raw[key] = el.value.trim();
+              } else if (el.type === "checkbox") {
+                raw[key] = el.checked;
+              } else {
+                const v = (el.value || "").trim();
+                if (v !== "") raw[key] = v;
+              }
+            });
+
+            const stepMap = HUBSPOT_STEP_FIELD_MAPS[stepIndex] || {};
+            const mapped = {};
+            Object.entries(stepMap).forEach(([apiKey, hsNames]) => {
+              for (const hsName of hsNames) {
+                const val = raw[hsName.toLowerCase()];
+                if (val !== undefined && val !== "") {
+                  mapped[apiKey] = val;
+                  break;
+                }
+              }
+            });
+
+            // Only read HubSpot's Marketing Email checkbox on Step 1
+            if (stepIndex === 0) {
+              const marketingBox =
+                formEl.querySelector(
+                  'input[type="checkbox"][name="LEGAL_CONSENT.subscription_type_4322019656"]',
+                ) ||
+                Array.from(
+                  formEl.querySelectorAll(
+                    'input[type="checkbox"][name^="LEGAL_CONSENT.subscription_type"]',
+                  ),
+                ).find((box) =>
+                  (box.closest("label")?.textContent || "")
+                    .toLowerCase()
+                    .includes("marketing"),
+                );
+
+              if (marketingBox) {
+                mapped.marketing = Boolean(marketingBox.checked);
+              }
+            }
+
+            stepCapturedPayloads[stepIndex] = mapped;
+            return mapped;
+          }
+
+
+          async function syncCustomerStepToBackend(stepIndex, finalEmail) {
+            const payload = {
+              ...(stepCapturedPayloads[stepIndex] || {}),
+              email: finalEmail,
+            };
+
+            let currentOrder = {};
+            try {
+              currentOrder = JSON.parse(
+                localStorage.getItem("leasio_last_order") || "{}",
+              );
+            } catch (_) {}
+            if (currentOrder.customer_id) {
+              payload.customer_id = currentOrder.customer_id;
+            }
+
+            if (!payload.email) return;
+
+            try {
+              const res = await fetch(
+                "https://leasio-api.onrender.com/api/sync_customer_order_step",
+                {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify(payload),
+                },
+              );
+              const data = await res.json().catch(() => ({}));
+              if (res.ok && data.customer_id) {
+                currentOrder.customer_id = data.customer_id;
+                try {
+                  localStorage.setItem(
+                    "leasio_last_order",
+                    JSON.stringify(currentOrder),
+                  );
+                } catch (_) {}
+              }
+            } catch (err) {
+              console.error("Failed to sync customer details:", err);
+            }
+          }
+
           function handleStepCompleted(stepIndex, formOrPayload) {
             const step = ORDER_FORM_STEPS[stepIndex];
             if (!step || completedFormIds.has(step.id)) return;
@@ -2774,6 +2936,7 @@
             });
 
             const finalEmail = getResolvedEmail();
+            syncCustomerStepToBackend(stepIndex, finalEmail);
             const nextIndex = stepIndex + 1;
             const nextStepNumber = nextIndex + 1; // 1-based: 2, 3, or 4 (Payment)
 
@@ -2888,6 +3051,7 @@
                     applyHubSpotValues(formEl, { email: resolvedEmail }, true);
                 }
                 captureFormValues(formEl, stepIndex);
+                collectStepFields(formEl, stepIndex);
               },
               onFormSubmitted: function ($form) {
                 const formEl = $form && $form[0] ? $form[0] : $form;
