@@ -2873,6 +2873,29 @@
                 });
             }
 
+            const activePanel = document.getElementById(
+              `hs-form-step-${stepIndex + 1}`,
+            );
+            const scanRoot =
+              formEl && formEl.querySelectorAll ? formEl : activePanel;
+
+            if (scanRoot && scanRoot.querySelectorAll) {
+              scanRoot
+                .querySelectorAll("input, select, textarea")
+                .forEach((el) => {
+                  if (!el.name) return;
+                  const key = el.name.toLowerCase();
+                  if (el.type === "radio") {
+                    if (el.checked) raw[key] = el.value.trim();
+                  } else if (el.type === "checkbox") {
+                    raw[key] = Boolean(el.checked);
+                  } else {
+                    const v = (el.value || "").trim();
+                    if (v !== "") raw[key] = v;
+                  }
+                });
+            }
+
             const subVals =
               (hsEventOrForm && hsEventOrForm.submissionValues) ||
               (hsEventOrForm &&
@@ -2917,8 +2940,11 @@
               }
             }
 
-            stepCapturedPayloads[stepIndex] = mapped;
-            return mapped;
+            stepCapturedPayloads[stepIndex] = {
+              ...(stepCapturedPayloads[stepIndex] || {}),
+              ...mapped,
+            };
+            return stepCapturedPayloads[stepIndex];
           }
 
           async function syncCustomerStepToBackend(stepIndex, finalEmail) {
@@ -2936,6 +2962,8 @@
             if (currentOrder.customer_id) {
               payload.customer_id = currentOrder.customer_id;
             }
+
+            console.log("Syncing step payload:", stepIndex, payload);
 
             if (!payload.email) return;
 
@@ -3127,24 +3155,34 @@
                     }, 100);
                   }
 
-                  const submitBtn = formEl.querySelector(
-                    'input[type="submit"], button[type="submit"]',
-                  );
-                  if (submitBtn && !submitBtn.dataset.emailSyncBound) {
-                    submitBtn.dataset.emailSyncBound = "true";
-                    submitBtn.addEventListener(
-                      "pointerdown",
-                      fillEmailInPanel,
-                      true,
-                    );
-                    submitBtn.addEventListener("click", fillEmailInPanel, true);
-                  }
-
                   hsContainer
                     .closest("section")
                     ?.scrollIntoView({ behavior: "smooth", block: "start" });
                 } else {
                   panel.classList.remove("has-prefilled-email");
+                }
+
+                // Runs for ALL steps (Step 1, Step 2, and Step 3) before HubSpot unmounts the form
+                const submitBtn = formEl.querySelector(
+                  'input[type="submit"], button[type="submit"]',
+                );
+                if (submitBtn && !submitBtn.dataset.stepCaptureBound) {
+                  submitBtn.dataset.stepCaptureBound = "true";
+                  const snapshotBeforeSubmit = () => {
+                    if (stepIndex > 0) fillEmailInPanel();
+                    captureFormValues(formEl, stepIndex);
+                    collectStepFields(formEl, stepIndex);
+                  };
+                  submitBtn.addEventListener(
+                    "pointerdown",
+                    snapshotBeforeSubmit,
+                    true,
+                  );
+                  submitBtn.addEventListener(
+                    "click",
+                    snapshotBeforeSubmit,
+                    true,
+                  );
                 }
               },
 
