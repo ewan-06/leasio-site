@@ -2877,7 +2877,6 @@
             return mapped;
           }
 
-
           async function syncCustomerStepToBackend(stepIndex, finalEmail) {
             const payload = {
               ...(stepCapturedPayloads[stepIndex] || {}),
@@ -3027,22 +3026,83 @@
 
                 applyHubSpotValues(formEl, payload, false);
 
-                // Re-apply email after HubSpot finishes binding its field handlers
-                if (stepIndex > 0 && resolvedEmail) {
-                  panel.classList.add("has-prefilled-email");
-                  setTimeout(() => {
-                    applyHubSpotValues(formEl, { email: resolvedEmail }, false);
-                  }, 150);
-                } else {
-                  panel.classList.remove("has-prefilled-email");
-                }
+                const fillEmailInPanel = () => {
+                  const emailVal = getResolvedEmail();
+                  if (!emailVal) return false;
+
+                  const emailInput =
+                    (panel &&
+                      panel.querySelector(
+                        'input[name="email"], input[type="email"]',
+                      )) ||
+                    formEl.querySelector(
+                      'input[name="email"], input[type="email"]',
+                    );
+                  if (!emailInput) return false;
+
+                  const prevValue = emailInput.value;
+                  const inputSetter = Object.getOwnPropertyDescriptor(
+                    window.HTMLInputElement.prototype,
+                    "value",
+                  )?.set;
+                  if (inputSetter) inputSetter.call(emailInput, emailVal);
+                  else emailInput.value = emailVal;
+
+                  if (emailInput._valueTracker) {
+                    emailInput._valueTracker.setValue(
+                      prevValue === emailVal ? "" : prevValue,
+                    );
+                  }
+
+                  emailInput.dispatchEvent(
+                    new Event("input", { bubbles: true }),
+                  );
+                  emailInput.dispatchEvent(
+                    new Event("change", { bubbles: true }),
+                  );
+                  emailInput.dispatchEvent(
+                    new Event("blur", { bubbles: true }),
+                  );
+
+                  return emailInput.value.trim() === emailVal;
+                };
 
                 if (stepIndex > 0) {
+                  let ok = fillEmailInPanel();
+                  panel.classList.toggle("has-prefilled-email", ok);
+
+                  if (!ok) {
+                    const start = Date.now();
+                    const timer = setInterval(() => {
+                      ok = fillEmailInPanel();
+                      if (ok || Date.now() - start > 3000) {
+                        clearInterval(timer);
+                        panel.classList.toggle("has-prefilled-email", ok);
+                      }
+                    }, 100);
+                  }
+
+                  const submitBtn = formEl.querySelector(
+                    'input[type="submit"], button[type="submit"]',
+                  );
+                  if (submitBtn && !submitBtn.dataset.emailSyncBound) {
+                    submitBtn.dataset.emailSyncBound = "true";
+                    submitBtn.addEventListener(
+                      "pointerdown",
+                      fillEmailInPanel,
+                      true,
+                    );
+                    submitBtn.addEventListener("click", fillEmailInPanel, true);
+                  }
+
                   hsContainer
                     .closest("section")
                     ?.scrollIntoView({ behavior: "smooth", block: "start" });
+                } else {
+                  panel.classList.remove("has-prefilled-email");
                 }
               },
+
               onFormSubmit: function ($form) {
                 const formEl = $form && $form[0] ? $form[0] : $form;
                 if (stepIndex > 0) {
