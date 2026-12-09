@@ -2760,6 +2760,36 @@
 
           const stepCapturedPayloads = {};
 
+          const liveStepRawValues = [{}, {}, {}];
+
+          if (hsContainer && !hsContainer.dataset.liveStepCaptureBound) {
+            hsContainer.dataset.liveStepCaptureBound = "true";
+            const recordFieldEvent = (e) => {
+              const el = e.target;
+              if (!el || !el.name) return;
+              const panel = el.closest(".hs-step-panel");
+              const stepIdx = panel
+                ? Math.max(
+                    0,
+                    parseInt(panel.id.replace("hs-form-step-", ""), 10) - 1,
+                  )
+                : currentStepIndex;
+              const store =
+                liveStepRawValues[stepIdx] || (liveStepRawValues[stepIdx] = {});
+              const key = el.name.toLowerCase();
+
+              if (el.type === "radio") {
+                if (el.checked) store[key] = el.value.trim();
+              } else if (el.type === "checkbox") {
+                store[key] = Boolean(el.checked);
+              } else {
+                store[key] = (el.value || "").trim();
+              }
+            };
+            hsContainer.addEventListener("input", recordFieldEvent, true);
+            hsContainer.addEventListener("change", recordFieldEvent, true);
+          }
+
           const HUBSPOT_STEP_FIELD_MAPS = [
             // Step 1 (index 0): dbo.Customers + Personal/Address
             {
@@ -2823,22 +2853,49 @@
             },
           ];
 
-          function collectStepFields(formEl, stepIndex) {
-            if (!formEl || !formEl.querySelectorAll) return {};
+          function collectStepFields(formEl, stepIndex, hsEventOrForm = null) {
+            const raw = { ...(liveStepRawValues[stepIndex] || {}) };
 
-            const raw = {};
-            formEl.querySelectorAll("input, select, textarea").forEach((el) => {
-              if (!el.name) return;
-              const key = el.name.toLowerCase();
-              if (el.type === "radio") {
-                if (el.checked) raw[key] = el.value.trim();
-              } else if (el.type === "checkbox") {
-                raw[key] = el.checked;
-              } else {
-                const v = (el.value || "").trim();
-                if (v !== "") raw[key] = v;
-              }
-            });
+            if (formEl && formEl.querySelectorAll) {
+              formEl
+                .querySelectorAll("input, select, textarea")
+                .forEach((el) => {
+                  if (!el.name) return;
+                  const key = el.name.toLowerCase();
+                  if (el.type === "radio") {
+                    if (el.checked) raw[key] = el.value.trim();
+                  } else if (el.type === "checkbox") {
+                    raw[key] = Boolean(el.checked);
+                  } else {
+                    const v = (el.value || "").trim();
+                    if (v !== "") raw[key] = v;
+                  }
+                });
+            }
+
+            const subVals =
+              (hsEventOrForm && hsEventOrForm.submissionValues) ||
+              (hsEventOrForm &&
+                hsEventOrForm.data &&
+                hsEventOrForm.data.submissionValues) ||
+              null;
+
+            if (Array.isArray(subVals)) {
+              subVals.forEach((item) => {
+                if (
+                  item &&
+                  item.name &&
+                  item.value !== undefined &&
+                  item.value !== ""
+                ) {
+                  raw[String(item.name).toLowerCase()] = item.value;
+                }
+              });
+            } else if (subVals && typeof subVals === "object") {
+              Object.entries(subVals).forEach(([k, v]) => {
+                if (v !== undefined && v !== "") raw[k.toLowerCase()] = v;
+              });
+            }
 
             const stepMap = HUBSPOT_STEP_FIELD_MAPS[stepIndex] || {};
             const mapped = {};
@@ -2852,24 +2909,11 @@
               }
             });
 
-            // Only read HubSpot's Marketing Email checkbox on Step 1
             if (stepIndex === 0) {
-              const marketingBox =
-                formEl.querySelector(
-                  'input[type="checkbox"][name="LEGAL_CONSENT.subscription_type_4322019656"]',
-                ) ||
-                Array.from(
-                  formEl.querySelectorAll(
-                    'input[type="checkbox"][name^="LEGAL_CONSENT.subscription_type"]',
-                  ),
-                ).find((box) =>
-                  (box.closest("label")?.textContent || "")
-                    .toLowerCase()
-                    .includes("marketing"),
-                );
-
-              if (marketingBox) {
-                mapped.marketing = Boolean(marketingBox.checked);
+              const mVal = raw["legal_consent.subscription_type_4322019656"];
+              if (mVal !== undefined) {
+                mapped.marketing =
+                  mVal === true || String(mVal).toLowerCase() === "true";
               }
             }
 
@@ -2935,6 +2979,7 @@
             });
 
             const finalEmail = getResolvedEmail();
+            collectStepFields(null, stepIndex, formOrPayload);
             syncCustomerStepToBackend(stepIndex, finalEmail);
             const nextIndex = stepIndex + 1;
             const nextStepNumber = nextIndex + 1; // 1-based: 2, 3, or 4 (Payment)
