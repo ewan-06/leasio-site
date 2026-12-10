@@ -1700,9 +1700,11 @@
                       </select>
                       <input
                         type="tel"
+                        id="phone-local-input"
                         name="phone_local"
                         class="hs-input"
                         inputmode="tel"
+                        maxlength="12"
                         placeholder="7700 900123"
                         autocomplete="tel-national"
                         required
@@ -3191,33 +3193,117 @@
           }
         } else {
           const UK_COUNTIES = [
-            "Bedfordshire", "Berkshire", "Bristol", "Buckinghamshire", "Cambridgeshire",
-            "Cheshire", "City of London", "Cornwall", "Cumbria", "Derbyshire", "Devon",
-            "Dorset", "County Durham", "East Riding of Yorkshire", "East Sussex", "Essex",
-            "Gloucestershire", "Greater London", "Greater Manchester", "Hampshire",
-            "Herefordshire", "Hertfordshire", "Isle of Wight", "Kent", "Lancashire",
-            "Leicestershire", "Lincolnshire", "Merseyside", "Norfolk", "North Yorkshire",
-            "Northamptonshire", "Northumberland", "Nottinghamshire", "Oxfordshire",
-            "Rutland", "Shropshire", "Somerset", "South Yorkshire", "Staffordshire",
-            "Suffolk", "Surrey", "Tyne and Wear", "Warwickshire", "West Midlands",
-            "West Sussex", "West Yorkshire", "Wiltshire", "Worcestershire",
+            "Bedfordshire",
+            "Berkshire",
+            "Bristol",
+            "Buckinghamshire",
+            "Cambridgeshire",
+            "Cheshire",
+            "City of London",
+            "Cornwall",
+            "Cumbria",
+            "Derbyshire",
+            "Devon",
+            "Dorset",
+            "County Durham",
+            "East Riding of Yorkshire",
+            "East Sussex",
+            "Essex",
+            "Gloucestershire",
+            "Greater London",
+            "Greater Manchester",
+            "Hampshire",
+            "Herefordshire",
+            "Hertfordshire",
+            "Isle of Wight",
+            "Kent",
+            "Lancashire",
+            "Leicestershire",
+            "Lincolnshire",
+            "Merseyside",
+            "Norfolk",
+            "North Yorkshire",
+            "Northamptonshire",
+            "Northumberland",
+            "Nottinghamshire",
+            "Oxfordshire",
+            "Rutland",
+            "Shropshire",
+            "Somerset",
+            "South Yorkshire",
+            "Staffordshire",
+            "Suffolk",
+            "Surrey",
+            "Tyne and Wear",
+            "Warwickshire",
+            "West Midlands",
+            "West Sussex",
+            "West Yorkshire",
+            "Wiltshire",
+            "Worcestershire",
             // Wales
-            "Blaenau Gwent", "Bridgend", "Caerphilly", "Cardiff", "Carmarthenshire",
-            "Ceredigion", "Conwy", "Denbighshire", "Flintshire", "Gwynedd",
-            "Isle of Anglesey", "Merthyr Tydfil", "Monmouthshire", "Neath Port Talbot",
-            "Newport", "Pembrokeshire", "Powys", "Rhondda Cynon Taf", "Swansea",
-            "Torfaen", "Vale of Glamorgan", "Wrexham",
+            "Blaenau Gwent",
+            "Bridgend",
+            "Caerphilly",
+            "Cardiff",
+            "Carmarthenshire",
+            "Ceredigion",
+            "Conwy",
+            "Denbighshire",
+            "Flintshire",
+            "Gwynedd",
+            "Isle of Anglesey",
+            "Merthyr Tydfil",
+            "Monmouthshire",
+            "Neath Port Talbot",
+            "Newport",
+            "Pembrokeshire",
+            "Powys",
+            "Rhondda Cynon Taf",
+            "Swansea",
+            "Torfaen",
+            "Vale of Glamorgan",
+            "Wrexham",
             // Scotland
-            "Aberdeen City", "Aberdeenshire", "Angus", "Argyll and Bute",
-            "City of Edinburgh", "Clackmannanshire", "Dumfries and Galloway",
-            "Dundee City", "East Ayrshire", "East Dunbartonshire", "East Lothian",
-            "East Renfrewshire", "Falkirk", "Fife", "Glasgow City", "Highland",
-            "Inverclyde", "Midlothian", "Moray", "Na h-Eileanan Siar", "North Ayrshire",
-            "North Lanarkshire", "Orkney Islands", "Perth and Kinross", "Renfrewshire",
-            "Scottish Borders", "Shetland Islands", "South Ayrshire", "South Lanarkshire",
-            "Stirling", "West Dunbartonshire", "West Lothian",
+            "Aberdeen City",
+            "Aberdeenshire",
+            "Angus",
+            "Argyll and Bute",
+            "City of Edinburgh",
+            "Clackmannanshire",
+            "Dumfries and Galloway",
+            "Dundee City",
+            "East Ayrshire",
+            "East Dunbartonshire",
+            "East Lothian",
+            "East Renfrewshire",
+            "Falkirk",
+            "Fife",
+            "Glasgow City",
+            "Highland",
+            "Inverclyde",
+            "Midlothian",
+            "Moray",
+            "Na h-Eileanan Siar",
+            "North Ayrshire",
+            "North Lanarkshire",
+            "Orkney Islands",
+            "Perth and Kinross",
+            "Renfrewshire",
+            "Scottish Borders",
+            "Shetland Islands",
+            "South Ayrshire",
+            "South Lanarkshire",
+            "Stirling",
+            "West Dunbartonshire",
+            "West Lothian",
             // Northern Ireland
-            "Antrim", "Armagh", "Down", "Fermanagh", "Londonderry", "Tyrone"
+            "Antrim",
+            "Armagh",
+            "Down",
+            "Fermanagh",
+            "Londonderry",
+            "Tyrone",
           ];
 
           // Populate both Step 1 and Step 3 UK county dropdowns
@@ -3261,21 +3347,45 @@
             });
           }
 
+          const phoneLocalInput = document.getElementById("phone-local-input");
+          if (phoneLocalInput) {
+            phoneLocalInput.addEventListener("input", (e) => {
+              const rawDigits = e.target.value.replace(/\D/g, "");
+              const maxDigits = rawDigits.startsWith("0") ? 11 : 10;
+              const digits = rawDigits.slice(0, maxDigits);
+
+              e.target.value =
+                digits.length > 4
+                  ? `${digits.slice(0, 4)} ${digits.slice(4)}`
+                  : digits;
+            });
+          }
+
           // Step 2 conditional fields: Employment Role/Sub-role vs Student Degree/Graduation
-          const empTypeSelect = document.getElementById("employment-type-select");
-          const empRoleGroup = document.getElementById("employment-role-fields");
+          const empTypeSelect = document.getElementById(
+            "employment-type-select",
+          );
+          const empRoleGroup = document.getElementById(
+            "employment-role-fields",
+          );
           const studentGroup = document.getElementById("student-fields");
 
           function updateEmploymentFields() {
             if (!empTypeSelect) return;
             const val = empTypeSelect.value.toLowerCase();
-            const isEmployed = ["full-time", "part-time", "self-employed"].includes(val);
+            const isEmployed = [
+              "full-time",
+              "part-time",
+              "self-employed",
+            ].includes(val);
             const isStudent = val === "student";
 
             if (empRoleGroup) {
               empRoleGroup.style.display = isEmployed ? "block" : "none";
               const roleInput = empRoleGroup.querySelector('[name="emp_role"]');
-              const subRoleInput = empRoleGroup.querySelector('[name="emp_sub_role"]');
+              const subRoleInput = empRoleGroup.querySelector(
+                '[name="emp_sub_role"]',
+              );
               if (roleInput) roleInput.required = isEmployed;
               if (!isEmployed) {
                 if (roleInput) roleInput.value = "";
@@ -3286,7 +3396,9 @@
             if (studentGroup) {
               studentGroup.style.display = isStudent ? "block" : "none";
               const degInput = studentGroup.querySelector('[name="degree"]');
-              const gradInput = studentGroup.querySelector('[name="graduation_date"]');
+              const gradInput = studentGroup.querySelector(
+                '[name="graduation_date"]',
+              );
               if (degInput) degInput.required = isStudent;
               if (gradInput) gradInput.required = isStudent;
               if (!isStudent) {
@@ -3302,7 +3414,9 @@
           }
 
           function isValidUKDate(str) {
-            const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec((str || "").trim());
+            const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(
+              (str || "").trim(),
+            );
             if (!match) return false;
             const dd = Number(match[1]);
             const mm = Number(match[2]);
@@ -3332,21 +3446,25 @@
             {
               label: "Order Form",
               heading: "Complete Your Order",
-              subtext: "Fill in your details below to start your lease order. Your selected vehicle and quote options are attached automatically.",
+              subtext:
+                "Fill in your details below to start your lease order. Your selected vehicle and quote options are attached automatically.",
             },
             {
               label: "Employment Details",
               heading: "Fill out your employment details",
-              subtext: "Please provide your employment and income details so we can find the best finance provider for your lease.",
+              subtext:
+                "Please provide your employment and income details so we can find the best finance provider for your lease.",
             },
             {
               label: "Payment Details",
               heading: "Submit your bank details",
-              subtext: "Complete your payment information in order for us to collect monthly payments. Your account will not be charged at this time.",
+              subtext:
+                "Complete your payment information in order for us to collect monthly payments. Your account will not be charged at this time.",
             },
           ];
 
-          let activeEmail = getParam("email") || signedInUser.email || savedOrder.email || "";
+          let activeEmail =
+            getParam("email") || signedInUser.email || savedOrder.email || "";
           let activeCustomerDetails = {
             firstname: getParam("firstname"),
             lastname: getParam("lastname"),
@@ -3357,13 +3475,21 @@
           function showNativeStep(stepNumber) {
             const idx = Math.max(0, Math.min(2, stepNumber - 1));
             const meta = stepMeta[idx];
-            updateOrderStepHeader(stepNumber, meta.label, meta.heading, meta.subtext);
+            updateOrderStepHeader(
+              stepNumber,
+              meta.label,
+              meta.heading,
+              meta.subtext,
+            );
 
             document.querySelectorAll(".order-step-form").forEach((f) => {
-              f.style.display = Number(f.dataset.step) === stepNumber ? "block" : "none";
+              f.style.display =
+                Number(f.dataset.step) === stepNumber ? "block" : "none";
             });
 
-            hsContainer?.closest("section")?.scrollIntoView({ behavior: "smooth", block: "start" });
+            hsContainer
+              ?.closest("section")
+              ?.scrollIntoView({ behavior: "smooth", block: "start" });
           }
 
           // Pre-fill Step 1 from signed-in account / saved order
@@ -3373,7 +3499,10 @@
               first_name: activeCustomerDetails.firstname,
               last_name: activeCustomerDetails.lastname,
               email: activeEmail,
-              phone_local: (activeCustomerDetails.phone || "").replace(/^\+44/, ""),
+              phone_local: (activeCustomerDetails.phone || "").replace(
+                /^\+44/,
+                "",
+              ),
               street_address: activeCustomerDetails.address,
             };
             Object.entries(prefill).forEach(([k, v]) => {
@@ -3391,7 +3520,9 @@
               if (errEl) errEl.style.display = "none";
 
               if (stepNum === 1 && dobInput && !isValidUKDate(dobInput.value)) {
-                dobInput.setCustomValidity("Please enter a valid date of birth in DD/MM/YYYY format.");
+                dobInput.setCustomValidity(
+                  "Please enter a valid date of birth in DD/MM/YYYY format.",
+                );
                 dobInput.reportValidity();
                 return;
               }
@@ -3400,7 +3531,8 @@
               const payload = { step: stepNum, page_uri: window.location.href };
 
               fd.forEach((val, key) => {
-                if (key === "phone_country_code" || key === "phone_local") return;
+                if (key === "phone_country_code" || key === "phone_local")
+                  return;
                 const cleaned = String(val).trim();
                 if (cleaned !== "") payload[key] = cleaned;
               });
@@ -3410,8 +3542,13 @@
                   fd.get("phone_country_code"),
                   fd.get("phone_local"),
                 );
-                payload.marketing = Boolean(form.querySelector('input[name="marketing"]')?.checked);
-                payload.consent_processing = Boolean(form.querySelector('input[name="consent_processing"]')?.checked);
+                payload.marketing = Boolean(
+                  form.querySelector('input[name="marketing"]')?.checked,
+                );
+                payload.consent_processing = Boolean(
+                  form.querySelector('input[name="consent_processing"]')
+                    ?.checked,
+                );
 
                 activeEmail = payload.email || activeEmail;
                 activeCustomerDetails = {
@@ -3423,7 +3560,9 @@
                     payload.street_address,
                     payload.city,
                     payload.post_code,
-                  ].filter(Boolean).join(", "),
+                  ]
+                    .filter(Boolean)
+                    .join(", "),
                 };
 
                 Object.assign(payload, {
@@ -3441,9 +3580,12 @@
 
               let currentOrder = {};
               try {
-                currentOrder = JSON.parse(localStorage.getItem("leasio_last_order") || "{}");
+                currentOrder = JSON.parse(
+                  localStorage.getItem("leasio_last_order") || "{}",
+                );
               } catch (_) {}
-              if (currentOrder.customer_id) payload.customer_id = currentOrder.customer_id;
+              if (currentOrder.customer_id)
+                payload.customer_id = currentOrder.customer_id;
 
               const origText = btn.innerHTML;
               btn.disabled = true;
@@ -3460,13 +3602,19 @@
                 );
                 const data = await res.json().catch(() => ({}));
                 if (!res.ok) {
-                  throw new Error(data.detail || "Could not save your details. Please try again.");
+                  throw new Error(
+                    data.detail ||
+                      "Could not save your details. Please try again.",
+                  );
                 }
 
                 if (data.customer_id) {
                   currentOrder.customer_id = data.customer_id;
                   try {
-                    localStorage.setItem("leasio_last_order", JSON.stringify(currentOrder));
+                    localStorage.setItem(
+                      "leasio_last_order",
+                      JSON.stringify(currentOrder),
+                    );
                   } catch (_) {}
                 }
 
@@ -3494,7 +3642,8 @@
                 }
               } catch (err) {
                 if (errEl) {
-                  errEl.textContent = err.message || "Something went wrong. Please try again.";
+                  errEl.textContent =
+                    err.message || "Something went wrong. Please try again.";
                   errEl.style.display = "block";
                 }
               } finally {
