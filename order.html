@@ -2095,10 +2095,11 @@
                       >
                       <input
                         type="number"
+                        id="graduation-date-input"
                         name="graduation_date"
-                        min="1950"
+                        min="2026"
                         max="2035"
-                        placeholder="YYYY"
+                        placeholder="2026"
                         class="hs-input"
                       />
                     </div>
@@ -2167,8 +2168,9 @@
                       type="text"
                       name="account_num"
                       inputmode="numeric"
+                      minlength="8"
                       maxlength="10"
-                      placeholder="8 digits"
+                      placeholder="8-10 digits"
                       class="hs-input"
                       required
                     />
@@ -3512,14 +3514,26 @@
           if (phoneLocalInput) {
             phoneLocalInput.addEventListener("input", (e) => {
               const rawDigits = e.target.value.replace(/\D/g, "");
-              const maxDigits = rawDigits.startsWith("0") ? 11 : 10;
+              const startsWithZero = rawDigits.startsWith("0");
+              const maxDigits = startsWithZero ? 11 : 10;
+              const spaceAfter = startsWithZero ? 5 : 4;
               const digits = rawDigits.slice(0, maxDigits);
 
               e.target.value =
-                digits.length > 4
-                  ? `${digits.slice(0, 4)} ${digits.slice(4)}`
+                digits.length > spaceAfter
+                  ? `${digits.slice(0, spaceAfter)} ${digits.slice(spaceAfter)}`
                   : digits;
             });
+          }
+
+          const gradDateInput = document.getElementById(
+            "graduation-date-input",
+          );
+          if (gradDateInput) {
+            const currentYear = new Date().getFullYear();
+            gradDateInput.min = String(currentYear);
+            gradDateInput.max = String(currentYear + 10);
+            gradDateInput.placeholder = String(currentYear);
           }
 
           // Step 2 conditional fields: Employment Role/Sub-role vs Student Degree/Graduation
