@@ -1921,12 +1921,173 @@
                 <div id="student-fields" style="display: none">
                   <fieldset class="form-columns-2">
                     <div class="hs-form-field">
-                      <label
+                      <label for="degree-select"
                         >University Degree
                         <span class="hs-form-required">*</span></label
                       >
-                      <input type="text" name="degree" class="hs-input" />
+                      <select
+                        id="degree-select"
+                        name="degree_choice"
+                        class="hs-input"
+                      >
+                        <option value="">Select degree...</option>
+                        <option value="Accounting and Finance">
+                          Accounting and Finance
+                        </option>
+                        <option
+                          value="Aeronautical and Manufacturing Engineering"
+                        >
+                          Aeronautical and Manufacturing Engineering
+                        </option>
+                        <option value="Agriculture and Forestry">
+                          Agriculture and Forestry
+                        </option>
+                        <option value="Anatomy and Physiology">
+                          Anatomy and Physiology
+                        </option>
+                        <option value="Anthropology">Anthropology</option>
+                        <option value="Archaeology">Archaeology</option>
+                        <option value="Architecture">Architecture</option>
+                        <option value="Art and Design">Art and Design</option>
+                        <option value="Biological Sciences">
+                          Biological Sciences
+                        </option>
+                        <option value="Biomedical Science (Biomedicine)">
+                          Biomedical Science (Biomedicine)
+                        </option>
+                        <option value="Building">Building</option>
+                        <option value="Business and Management Studies">
+                          Business and Management Studies
+                        </option>
+                        <option value="Chemical Engineering">
+                          Chemical Engineering
+                        </option>
+                        <option value="Chemistry">Chemistry</option>
+                        <option value="Civil Engineering">
+                          Civil Engineering
+                        </option>
+                        <option value="Classics and Ancient History">
+                          Classics and Ancient History
+                        </option>
+                        <option value="Communication and Media Studies">
+                          Communication and Media Studies
+                        </option>
+                        <option value="Complementary Medicine">
+                          Complementary Medicine
+                        </option>
+                        <option value="Computer Science">
+                          Computer Science
+                        </option>
+                        <option value="Counselling">Counselling</option>
+                        <option value="Creative Writing">
+                          Creative Writing
+                        </option>
+                        <option value="Criminology">Criminology</option>
+                        <option value="Data Science">Data Science</option>
+                        <option value="Dentistry">Dentistry</option>
+                        <option value="Drama Dance and Cinematics">
+                          Drama Dance and Cinematics
+                        </option>
+                        <option value="Economics">Economics</option>
+                        <option value="Education">Education</option>
+                        <option value="Electrical and Electronic Engineering">
+                          Electrical and Electronic Engineering
+                        </option>
+                        <option value="English">English</option>
+                        <option value="Fashion">Fashion</option>
+                        <option value="Film Making">Film Making</option>
+                        <option value="Food Science">Food Science</option>
+                        <option value="Forensic Science">
+                          Forensic Science
+                        </option>
+                        <option value="General Engineering">
+                          General Engineering
+                        </option>
+                        <option value="Geography and Environmental Sciences">
+                          Geography and Environmental Sciences
+                        </option>
+                        <option value="Geology">Geology</option>
+                        <option value="Health And Social Care">
+                          Health And Social Care
+                        </option>
+                        <option value="History">History</option>
+                        <option value="History of Art Architecture and Design">
+                          History of Art Architecture and Design
+                        </option>
+                        <option
+                          value="Hospitality Leisure Recreation and Tourism"
+                        >
+                          Hospitality Leisure Recreation and Tourism
+                        </option>
+                        <option value="Information Technology">
+                          Information Technology
+                        </option>
+                        <option value="Land and Property Management">
+                          Land and Property Management
+                        </option>
+                        <option value="Law">Law</option>
+                        <option value="Linguistics">Linguistics</option>
+                        <option value="Marketing">Marketing</option>
+                        <option value="Materials Technology">
+                          Materials Technology
+                        </option>
+                        <option value="Mathematics">Mathematics</option>
+                        <option value="Mechanical Engineering">
+                          Mechanical Engineering
+                        </option>
+                        <option value="Medical Technology">
+                          Medical Technology
+                        </option>
+                        <option value="Medicine">Medicine</option>
+                        <option value="Music">Music</option>
+                        <option value="Neuroscience">Neuroscience</option>
+                        <option value="Nursing">Nursing</option>
+                        <option value="Occupational Therapy">
+                          Occupational Therapy
+                        </option>
+                        <option value="Pharmacology and Pharmacy">
+                          Pharmacology and Pharmacy
+                        </option>
+                        <option value="Philosophy">Philosophy</option>
+                        <option value="Physics and Astronomy">
+                          Physics and Astronomy
+                        </option>
+                        <option value="Physiotherapy">Physiotherapy</option>
+                        <option value="Politics">Politics</option>
+                        <option
+                          value="Postgradute Certificate in Education (PGCE)"
+                        >
+                          Postgradute Certificate in Education (PGCE)
+                        </option>
+                        <option value="Project Management">
+                          Project Management
+                        </option>
+                        <option value="Psychology">Psychology</option>
+                        <option value="Public Health">Public Health</option>
+                        <option value="Real Estate">Real Estate</option>
+                        <option value="Robotics">Robotics</option>
+                        <option value="Social Policy">Social Policy</option>
+                        <option value="Social Work">Social Work</option>
+                        <option value="Sociology">Sociology</option>
+                        <option value="Sports Science">Sports Science</option>
+                        <option value="Veterinary Medicine">
+                          Veterinary Medicine
+                        </option>
+                        <option value="Youth Work">Youth Work</option>
+                        <option value="Other">Other</option>
+                      </select>
+
+                      <input
+                        type="text"
+                        id="degree-other-input"
+                        name="degree_other"
+                        class="hs-input"
+                        placeholder="Enter your degree"
+                        maxlength="100"
+                        style="display: none; margin-top: 10px"
+                      />
                     </div>
+
                     <div class="hs-form-field">
                       <label
                         >Graduation Year
@@ -3369,6 +3530,23 @@
             "employment-role-fields",
           );
           const studentGroup = document.getElementById("student-fields");
+          const degreeSelect = document.getElementById("degree-select");
+          const degreeOtherInput =
+            document.getElementById("degree-other-input");
+
+          function updateDegreeFields() {
+            if (!degreeSelect || !degreeOtherInput) return;
+            const isStudent =
+              empTypeSelect && empTypeSelect.value.toLowerCase() === "student";
+            const isOther = isStudent && degreeSelect.value === "Other";
+
+            degreeOtherInput.style.display = isOther ? "block" : "none";
+            degreeOtherInput.required = isOther;
+            if (!isOther) {
+              degreeOtherInput.value = "";
+              degreeOtherInput.setCustomValidity("");
+            }
+          }
 
           function updateEmploymentFields() {
             if (!empTypeSelect) return;
@@ -3395,17 +3573,22 @@
 
             if (studentGroup) {
               studentGroup.style.display = isStudent ? "block" : "none";
-              const degInput = studentGroup.querySelector('[name="degree"]');
               const gradInput = studentGroup.querySelector(
                 '[name="graduation_date"]',
               );
-              if (degInput) degInput.required = isStudent;
+              if (degreeSelect) degreeSelect.required = isStudent;
               if (gradInput) gradInput.required = isStudent;
               if (!isStudent) {
-                if (degInput) degInput.value = "";
+                if (degreeSelect) degreeSelect.value = "";
                 if (gradInput) gradInput.value = "";
               }
             }
+
+            updateDegreeFields();
+          }
+
+          if (degreeSelect) {
+            degreeSelect.addEventListener("change", updateDegreeFields);
           }
 
           if (empTypeSelect) {
@@ -3578,7 +3761,33 @@
                 payload.email = activeEmail;
               }
 
+              if (stepNum === 2) {
+                delete payload.degree_choice;
+                delete payload.degree_other;
+
+                const isStudent =
+                  (payload.employment_type || "").toLowerCase() === "student";
+                const choice = (fd.get("degree_choice") || "").trim();
+                const customDegree = (fd.get("degree_other") || "").trim();
+
+                if (isStudent) {
+                  if (choice === "Other") {
+                    if (!customDegree) {
+                      degreeOtherInput?.setCustomValidity(
+                        "Please enter your degree.",
+                      );
+                      degreeOtherInput?.reportValidity();
+                      return;
+                    }
+                    payload.degree = customDegree;
+                  } else if (choice) {
+                    payload.degree = choice;
+                  }
+                }
+              }
+
               let currentOrder = {};
+
               try {
                 currentOrder = JSON.parse(
                   localStorage.getItem("leasio_last_order") || "{}",
