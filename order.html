@@ -1704,7 +1704,7 @@
                         name="phone_local"
                         class="hs-input"
                         inputmode="tel"
-                        maxlength="11"
+                        maxlength="12"
                         placeholder="7700 900123"
                         autocomplete="tel-national"
                         required
@@ -3351,7 +3351,7 @@
           if (phoneLocalInput) {
             phoneLocalInput.addEventListener("input", (e) => {
               const rawDigits = e.target.value.replace(/\D/g, "");
-              const maxDigits = rawDigits.startsWith("0") ? 10 : 9;
+              const maxDigits = rawDigits.startsWith("0") ? 11 : 10;
               const digits = rawDigits.slice(0, maxDigits);
 
               e.target.value =
