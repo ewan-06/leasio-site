@@ -201,7 +201,9 @@
           onmouseover="this.style.color='#00859b'" onmouseout="this.style.color='#363732'">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00859b" stroke-width="2.2"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            <path
+              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+            </path>
           </svg>
           <span>Contact Us: +44 3701 863 553</span>
         </a>
@@ -513,16 +515,74 @@
             class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600">
         </div>
 
+        <!-- Phone Number (Country Code + Dynamic UK Formatting) -->
         <div>
-          <label for="phone" class="block text-xs font-bold text-slate-500 uppercase mb-1">Phone Number</label>
-          <input type="tel" id="phone" required
-            class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:border-blue-600 focus:ring-1 focus:ring-blue-600 outline-none">
+          <label for="reg-phone-local" class="block text-xs font-bold tracking-wider text-slate-500 mb-1.5">
+            Phone Number <span class="text-[#00859b]">*</span>
+          </label>
+          <div style="display: grid; grid-template-columns: 125px minmax(0, 1fr); gap: 8px;">
+            <select id="reg-phone-country-code" name="phone_country_code" aria-label="Country code"
+              class="w-full bg-white border border-slate-300 rounded-xl px-3 py-3 text-sm font-medium text-slate-900">
+              <option value="+44" selected>UK (+44)</option>
+              <option value="+353">IE (+353)</option>
+              <option value="+1">US/CA (+1)</option>
+              <option value="+33">FR (+33)</option>
+              <option value="+49">DE (+49)</option>
+              <option value="+34">ES (+34)</option>
+              <option value="+39">IT (+39)</option>
+              <option value="+31">NL (+31)</option>
+              <option value="+61">AU (+61)</option>
+            </select>
+            <input type="tel" id="reg-phone-local" name="phone_local" inputmode="tel" maxlength="12"
+              placeholder="7700 900123" autocomplete="tel-national" required
+              class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm font-medium text-slate-900" />
+          </div>
+        </div>
+
+        <!-- Structured UK Address -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="reg-house-name" class="block text-xs font-bold tracking-wider text-slate-500 mb-1.5">
+              House Name / Number <span class="text-[#00859b]">*</span>
+            </label>
+            <input type="text" id="reg-house-name" name="house_name" required
+              class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm font-medium text-slate-900" />
+          </div>
+          <div>
+            <label for="reg-street-address" class="block text-xs font-bold tracking-wider text-slate-500 mb-1.5">
+              Street Address <span class="text-[#00859b]">*</span>
+            </label>
+            <input type="text" id="reg-street-address" name="street_address" autocomplete="address-line1" required
+              class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm font-medium text-slate-900" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="reg-city" class="block text-xs font-bold tracking-wider text-slate-500 mb-1.5">
+              City / Town <span class="text-[#00859b]">*</span>
+            </label>
+            <input type="text" id="reg-city" name="city" autocomplete="address-level2" required
+              class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm font-medium text-slate-900" />
+          </div>
+          <div>
+            <label for="reg-county" class="block text-xs font-bold tracking-wider text-slate-500 mb-1.5">
+              County <span class="text-[#00859b]">*</span>
+            </label>
+            <select id="reg-county" name="county" required
+              class="uk-county-select w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm font-medium text-slate-900">
+              <option value="">Select county...</option>
+            </select>
+          </div>
         </div>
 
         <div>
-          <label for="address" class="block text-xs font-bold text-slate-500 uppercase mb-1">Full Address</label>
-          <textarea id="address" required rows="2"
-            class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:border-blue-600 focus:ring-1 focus:ring-blue-600 outline-none"></textarea>
+          <label for="reg-post-code" class="block text-xs font-bold tracking-wider text-slate-500 mb-1.5">
+            Post Code <span class="text-[#00859b]">*</span>
+          </label>
+          <input type="text" id="reg-post-code" name="post_code" autocomplete="postal-code" placeholder="e.g. SW1A 1AA"
+            maxlength="10" required
+            class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm font-medium text-slate-900 uppercase" />
         </div>
 
         <div>
@@ -594,6 +654,37 @@
           password: document.getElementById('password').value
         };
 
+        const phoneCountryCode = document.getElementById("reg-phone-country-code")?.value || "+44";
+        const phoneLocalRaw = (regPhoneInput?.value || "").replace(/\D/g, "");
+        const requiredDigits = phoneLocalRaw.startsWith("0") ? 11 : 10;
+
+        if (phoneLocalRaw.length !== requiredDigits) {
+          regPhoneInput?.setCustomValidity(
+            `Please enter a valid ${requiredDigits}-digit phone number.`
+          );
+          regPhoneInput?.reportValidity();
+          return;
+        }
+
+        const postcodeVal = (regPostcodeInput?.value || "").trim().toUpperCase();
+        if (!isValidUKPostcode(postcodeVal)) {
+          regPostcodeInput?.setCustomValidity("Please enter a valid UK postcode (e.g. SW1A 1AA).");
+          regPostcodeInput?.reportValidity();
+          return;
+        }
+
+        const formattedPhone = formatFullPhone(phoneCountryCode, regPhoneInput.value);
+        const formattedAddress = [
+          document.getElementById("reg-house-name")?.value.trim(),
+          document.getElementById("reg-street-address")?.value.trim(),
+          document.getElementById("reg-city")?.value.trim(),
+          document.getElementById("reg-county")?.value.trim(),
+          postcodeVal,
+        ]
+          .filter(Boolean)
+          .join(", ");
+
+
         try {
           const response = await fetch('https://leasio-api.onrender.com/api/register', {
             method: 'POST',
@@ -661,6 +752,89 @@
     document.addEventListener("DOMContentLoaded", () => {
       const vatInputs = document.querySelectorAll('.vat-toggle-input');
       const isBusiness = localStorage.getItem('leasio_vat_mode') === 'business';
+
+      const UK_COUNTIES = [
+        "Bedfordshire", "Berkshire", "Bristol", "Buckinghamshire", "Cambridgeshire",
+        "Cheshire", "City of London", "Cornwall", "Cumbria", "Derbyshire", "Devon",
+        "Dorset", "County Durham", "East Riding of Yorkshire", "East Sussex", "Essex",
+        "Gloucestershire", "Greater London", "Greater Manchester", "Hampshire",
+        "Herefordshire", "Hertfordshire", "Isle of Wight", "Kent", "Lancashire",
+        "Leicestershire", "Lincolnshire", "Merseyside", "Norfolk", "North Yorkshire",
+        "Northamptonshire", "Northumberland", "Nottinghamshire", "Oxfordshire",
+        "Rutland", "Shropshire", "Somerset", "South Yorkshire", "Staffordshire",
+        "Suffolk", "Surrey", "Tyne and Wear", "Warwickshire", "West Midlands",
+        "West Sussex", "West Yorkshire", "Wiltshire", "Worcestershire",
+        // Wales
+        "Blaenau Gwent", "Bridgend", "Caerphilly", "Cardiff", "Carmarthenshire",
+        "Ceredigion", "Conwy", "Denbighshire", "Flintshire", "Gwynedd",
+        "Isle of Anglesey", "Merthyr Tydfil", "Monmouthshire", "Neath Port Talbot",
+        "Newport", "Pembrokeshire", "Powys", "Rhondda Cynon Taf", "Swansea",
+        "Torfaen", "Vale of Glamorgan", "Wrexham",
+        // Scotland
+        "Aberdeen City", "Aberdeenshire", "Angus", "Argyll and Bute",
+        "City of Edinburgh", "Clackmannanshire", "Dumfries and Galloway",
+        "Dundee City", "East Ayrshire", "East Dunbartonshire", "East Lothian",
+        "East Renfrewshire", "Falkirk", "Fife", "Glasgow City", "Highland",
+        "Inverclyde", "Midlothian", "Moray", "Na h-Eileanan Siar", "North Ayrshire",
+        "North Lanarkshire", "Orkney Islands", "Perth and Kinross", "Renfrewshire",
+        "Scottish Borders", "Shetland Islands", "South Ayrshire", "South Lanarkshire",
+        "Stirling", "West Dunbartonshire", "West Lothian",
+        // Northern Ireland
+        "Antrim", "Armagh", "Down", "Fermanagh", "Londonderry", "Tyrone"
+      ];
+
+      // Populate County dropdown
+      document.querySelectorAll(".uk-county-select").forEach((sel) => {
+        UK_COUNTIES.forEach((county) => {
+          const opt = document.createElement("option");
+          opt.value = county;
+          opt.textContent = county;
+          sel.appendChild(opt);
+        });
+      });
+
+      // Phone formatting: 0-prefix -> max 11 digits (space after 5); otherwise -> max 10 digits (space after 4)
+      const regPhoneInput = document.getElementById("reg-phone-local");
+      if (regPhoneInput) {
+        regPhoneInput.addEventListener("input", (e) => {
+          const rawDigits = e.target.value.replace(/\D/g, "");
+          const startsWithZero = rawDigits.startsWith("0");
+          const maxDigits = startsWithZero ? 11 : 10;
+          const spaceAfter = startsWithZero ? 5 : 4;
+          const digits = rawDigits.slice(0, maxDigits);
+
+          e.target.value =
+            digits.length > spaceAfter
+              ? `${digits.slice(0, spaceAfter)} ${digits.slice(spaceAfter)}`
+              : digits;
+          e.target.setCustomValidity("");
+        });
+      }
+
+      // Auto-uppercase UK postcode as user types
+      const regPostcodeInput = document.getElementById("reg-post-code");
+      if (regPostcodeInput) {
+        regPostcodeInput.addEventListener("input", (e) => {
+          e.target.value = e.target.value.toUpperCase();
+          e.target.setCustomValidity("");
+        });
+      }
+
+      function formatFullPhone(countryCode, localNumber) {
+        const code = (countryCode || "+44").trim();
+        let digits = (localNumber || "").replace(/\D/g, "");
+        if (!digits) return "";
+        if (code !== "+1" && digits.startsWith("0")) {
+          digits = digits.slice(1);
+        }
+        return `${code}${digits}`;
+      }
+
+      function isValidUKPostcode(val) {
+        const clean = (val || "").trim().toUpperCase();
+        return /^([A-Z]{1,2}\d[A-Z\d]?\s?\d[A-Z]{2}|GIR\s?0AA)$/.test(clean);
+      }
+
 
       // Set initial visual state on page load
       function syncVisuals(businessMode) {
