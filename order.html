@@ -2856,28 +2856,40 @@
           function collectStepFields(formEl, stepIndex, hsEventOrForm = null) {
             const raw = { ...(liveStepRawValues[stepIndex] || {}) };
 
-            if (formEl && formEl.querySelectorAll) {
-              formEl
-                .querySelectorAll("input, select, textarea")
-                .forEach((el) => {
-                  if (!el.name) return;
-                  const key = el.name.toLowerCase();
-                  if (el.type === "radio") {
-                    if (el.checked) raw[key] = el.value.trim();
-                  } else if (el.type === "checkbox") {
-                    raw[key] = Boolean(el.checked);
-                  } else {
-                    const v = (el.value || "").trim();
-                    if (v !== "") raw[key] = v;
-                  }
-                });
-            }
-
             const activePanel = document.getElementById(
               `hs-form-step-${stepIndex + 1}`,
             );
             const scanRoot =
               formEl && formEl.querySelectorAll ? formEl : activePanel;
+
+            if (stepIndex === 0) {
+              const step1Panel = document.getElementById("hs-form-step-1");
+              const phoneHidden =
+                (formEl &&
+                  formEl.querySelector &&
+                  formEl.querySelector('input[type="hidden"][name="phone"]')) ||
+                (step1Panel &&
+                  step1Panel.querySelector(
+                    'input[type="hidden"][name="phone"]',
+                  ));
+              const dobHidden =
+                (formEl &&
+                  formEl.querySelector &&
+                  formEl.querySelector('input[type="hidden"][name="dob"]')) ||
+                (step1Panel &&
+                  step1Panel.querySelector('input[type="hidden"][name="dob"]'));
+
+              if (
+                phoneHidden &&
+                phoneHidden.value &&
+                phoneHidden.value.trim()
+              ) {
+                raw["phone"] = phoneHidden.value.trim();
+              }
+              if (dobHidden && dobHidden.value && dobHidden.value.trim()) {
+                raw["dob"] = dobHidden.value.trim();
+              }
+            }
 
             if (scanRoot && scanRoot.querySelectorAll) {
               scanRoot
