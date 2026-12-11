@@ -565,15 +565,51 @@
     body {
       background-color: #f4f6f8 !important;
       background-image:
-        radial-gradient(rgba(100, 116, 139, 0.45) 1.75px, transparent 1.25px),
-        radial-gradient(circle at 8% 72%, rgba(0, 133, 155, 0.22) 0%, transparent 15%),
-        radial-gradient(circle at 92% 28%, rgba(0, 133, 155, 0.22) 0%, transparent 15%) !important;
-      background-size: 24px 24px, 100% 100%, 100% 100% !important;
+        radial-gradient(rgba(100, 116, 139, 0.26) 1.5px, transparent 1.5px),
+        radial-gradient(460px 460px at 6% 50%, rgba(0, 133, 155, 0.18) 0%, transparent 100%),
+        radial-gradient(460px 460px at 94% 50%, rgba(0, 133, 155, 0.18) 0%, transparent 100%) !important;
+      background-size: 26px 26px, 100% 1100px, 100% 1100px !important;
+      background-position: 0 0, 0 120px, 0 -220px !important;
+      background-repeat: repeat, repeat-y, repeat-y !important;
       background-attachment: scroll !important;
     }
 
     main {
       background-color: transparent !important;
+    }
+
+    /* Give the Welcome header a crisp frosted card backing */
+    #dashboard>div:first-child {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1.5px solid #cfd5df;
+      border-radius: 20px;
+      padding: 24px 28px;
+    }
+
+    /* Darken the muted subtitle so it reads clearly */
+    #dashboard>div:first-child p {
+      color: #475569 !important;
+    }
+
+    /* Soften dots directly behind section headings (Contracts, Documents, Saved Quotes, etc.) */
+    main section>h2,
+    #account-details>div:first-child>h2 {
+      display: inline-block;
+      background: rgba(244, 246, 248, 0.88);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      padding: 4px 14px;
+      margin-left: -14px;
+      border-radius: 10px;
+    }
+
+    /* Subtle elevation so white cards separate cleanly from the dot grid */
+    main .bg-white,
+    #documents-card-upload,
+    #documents-card-list {
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04) !important;
     }
   </style>
 </head>
