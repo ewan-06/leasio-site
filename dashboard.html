@@ -594,16 +594,14 @@
     }
 
     /* Soften dots directly behind section headings (Contracts, Documents, Saved Quotes, etc.) */
-    main section>h2,
-    #account-details>div:first-child>h2 {
-      display: inline-block;
-      background: rgba(244, 246, 248, 0.88);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      padding: 4px 14px;
-      margin-left: -14px;
-      border-radius: 10px;
-    }
+    main section > h2,
+  #account-details > div:first-child > h2 {
+    text-shadow:
+      0 0 14px #f4f6f8,
+      0 0 8px #f4f6f8,
+      0 0 4px #f4f6f8;
+  }
+
 
     /* Subtle elevation so white cards separate cleanly from the dot grid */
     main .bg-white,
