@@ -1277,7 +1277,7 @@
                   ">
                 <div class="hs-form-field" style="margin-bottom: 0">
                   <label>Post Code <span class="hs-form-required">*</span></label>
-                  <input type="text" name="post_code" data-uk-postcode="true" maxlength="10"
+                  <input type="text" name="post_code" data-uk-postcode="true" maxlength="8"
                     placeholder="e.g. SW1A 1AA" autocomplete="postal-code" class="hs-input"
                     style="text-transform: uppercase" required />
                 </div>
@@ -1606,7 +1606,7 @@
               <div class="hs-form-field">
                 <label>Billing Post Code
                   <span class="hs-form-required">*</span></label>
-                <input type="text" name="billing_post_code" data-uk-postcode="true" maxlength="10"
+                <input type="text" name="billing_post_code" data-uk-postcode="true" maxlength="8"
                   placeholder="e.g. SW1A 1AA" class="hs-input" style="text-transform: uppercase" required />
               </div>
 
@@ -2551,8 +2551,37 @@
           });
         });
 
-        // UK Postcode validation & auto-uppercase
-        const UK_POSTCODE_REGEX = /^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i;
+        // Strict UK Postcode validation (BS 7666 / Royal Mail) & live input limiter
+        const UK_POSTCODE_REGEX =
+          /^(GIR\s?0AA|[A-PR-UWYZ]([0-9]{1,2}|([A-HK-Y][0-9]([0-9ABEHMNPRV-Y])?)|[0-9][A-HJKPS-UW])\s?[0-9][ABD-HJLNP-UW-Z]{2})$/i;
+
+        function formatUKPostcodeInput(raw) {
+          const cleaned = (raw || "").replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+          const filtered = [];
+          let digitCount = 0;
+
+          for (const ch of cleaned) {
+            // UK postcodes always begin with a letter
+            if (filtered.length === 0 && !/[A-Z]/.test(ch)) {
+              continue;
+            }
+            // UK postcodes contain at most 3 digits total (e.g. DN55 1PT)
+            if (/\d/.test(ch)) {
+              if (digitCount >= 3) continue;
+              digitCount++;
+            }
+            filtered.push(ch);
+            // Maximum 7 alphanumeric characters in any UK postcode
+            if (filtered.length === 7) break;
+          }
+
+          const alnum = filtered.join("");
+          // Auto-insert space before the 3-character inward code (1 digit + 2 letters)
+          if (alnum.length >= 5 && alnum.length <= 7 && /\d[A-Z]{2}$/.test(alnum)) {
+            return `${alnum.slice(0, -3)} ${alnum.slice(-3)}`;
+          }
+          return alnum;
+        }
 
         function isValidUKPostcode(val) {
           return UK_POSTCODE_REGEX.test((val || "").trim());
@@ -2562,11 +2591,12 @@
           hsContainer.addEventListener("input", (e) => {
             const target = e.target;
             if (target && target.matches('[data-uk-postcode="true"]')) {
-              target.value = target.value.toUpperCase();
+              target.value = formatUKPostcodeInput(target.value);
               target.setCustomValidity("");
             }
           });
         }
+
 
         // Toggle "?" address history tooltip on click (helpful on touch devices)
         document.querySelectorAll(".addr-help-btn").forEach((btn) => {
@@ -2658,7 +2688,7 @@
                 ">
               <div class="hs-form-field" style="margin-bottom: 0">
                 <label>Post Code <span class="hs-form-required">*</span></label>
-                <input type="text" data-prev-field="post_code" data-uk-postcode="true" maxlength="10"
+                <input type="text" data-prev-field="post_code" data-uk-postcode="true" maxlength="8"
                   placeholder="e.g. SW1A 1AA" class="hs-input" style="text-transform: uppercase" required />
               </div>
               <div class="hs-form-field" style="margin-bottom: 0">
