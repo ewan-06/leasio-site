@@ -21,6 +21,14 @@
         BlinkMacSystemFont,
         sans-serif;
       background-color: #f4f6f8 !important;
+      background-image:
+        radial-gradient(rgba(100, 116, 139, 0.28) 1.5px, transparent 1.5px),
+        radial-gradient(460px 460px at 6% 50%, rgba(0, 133, 155, 0.18) 0%, transparent 100%),
+        radial-gradient(460px 460px at 94% 50%, rgba(0, 133, 155, 0.18) 0%, transparent 100%) !important;
+      background-size: 26px 26px, 100% 1100px, 100% 1100px !important;
+      background-position: 0 0, 0 120px, 0 -220px !important;
+      background-repeat: repeat, repeat-y, repeat-y !important;
+      background-attachment: scroll !important;
       color: #363732 !important;
     }
 
@@ -145,7 +153,7 @@
     }
 
     main {
-      background-color: #f4f6f8 !important;
+      background-color: transparent !important;
       color: #363732 !important;
     }
 
@@ -186,6 +194,7 @@
       border: 1.5px solid #cfd5df !important;
       border-radius: 20px;
       box-sizing: border-box;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
     }
 
     .order-summary-box {
@@ -288,20 +297,9 @@
       border-radius: 999px;
     }
 
-    /* Ensure HubSpot embedded form stretches cleanly inside the card */
+    /* Native Multi-Step Order Form — Leasio Theme Styling */
     #hubspot-order-form-container {
       min-height: 220px;
-    }
-
-    #hubspot-order-form-container iframe,
-    #hubspot-order-form-container .hbspt-form {
-      width: 100% !important;
-    }
-
-    /* HubSpot Raw HTML Form — Leasio Theme Styling */
-
-    #hubspot-order-form-container .hbspt-form,
-    #hubspot-order-form-container form.hs-form {
       font-family:
         "Source Sans 3",
         -apple-system,
@@ -310,29 +308,6 @@
       color: #363732 !important;
       font-size: 15px;
       line-height: 1.55;
-    }
-
-    #hubspot-order-form-container .hs-richtext h1,
-    #hubspot-order-form-container .hs-richtext h2,
-    #hubspot-order-form-container .hs-richtext h3,
-    #hubspot-order-form-container .hs-richtext h4 {
-      font-size: 18px !important;
-      line-height: 1.3;
-      margin: 0 0 8px !important;
-    }
-
-    #hubspot-order-form-container .hs-richtext p {
-      margin: 0 0 12px;
-      color: #5c5d56;
-      font-size: 14.5px;
-    }
-
-    #hubspot-order-form-container .hs-richtext {
-      margin-bottom: 22px;
-    }
-
-    #hubspot-order-form-container .hs-richtext> :last-child {
-      margin-bottom: 0;
     }
 
     /* Clean custom chevron & right padding for <select> dropdowns */
@@ -346,19 +321,6 @@
       background-repeat: no-repeat !important;
       background-position: right 14px center !important;
       background-size: 16px 16px !important;
-    }
-
-    /* Extra breathing room above Submit on shorter steps */
-    #hubspot-order-form-container .hs-submit {
-      margin-top: 26px !important;
-    }
-
-    /* Optional: hide the duplicate Leasio logo inside the HubSpot form */
-    #hubspot-order-form-container .hs-richtext img {
-      max-height: 72px;
-      width: auto;
-      margin: 0 auto 16px;
-      display: block;
     }
 
     /* Fieldsets & 2-column rows (e.g. First name / Last name) */
@@ -414,7 +376,7 @@
       margin-left: 2px;
     }
 
-    /* Text, email, tel, number, select, textarea inputs */
+    /* Text, email, tel, number, select inputs */
     #hubspot-order-form-container .hs-input:not([type="radio"]):not([type="checkbox"]) {
       width: 100% !important;
       box-sizing: border-box;
@@ -439,11 +401,6 @@
     #hubspot-order-form-container .hs-input:not([type="radio"]):not([type="checkbox"]):focus {
       border-color: #00859b !important;
       box-shadow: 0 0 0 3px rgba(0, 133, 155, 0.14) !important;
-    }
-
-    #hubspot-order-form-container .hs-input.error:not([type="radio"]):not([type="checkbox"]) {
-      border-color: #dc2626 !important;
-      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1) !important;
     }
 
     /* Radio button group (Title: Mr, Mrs, Ms, Miss, Dr, Prof) -> horizontal pill row */
@@ -507,11 +464,6 @@
       color: #4b4c46;
     }
 
-    #hubspot-order-form-container .legal-consent-container .hs-richtext p {
-      font-size: 13.5px;
-      margin-bottom: 10px;
-    }
-
     #hubspot-order-form-container .hs-form-booleancheckbox-display {
       display: flex;
       align-items: flex-start;
@@ -527,39 +479,9 @@
       margin-top: 3px;
     }
 
-    #hubspot-order-form-container .legal-consent-container a {
-      color: #00859b;
-      font-weight: 600;
-      text-decoration: underline;
-    }
-
-    /* Validation error messages */
-    #hubspot-order-form-container ul.hs-error-msgs {
-      list-style: none !important;
-      margin: 6px 0 0 !important;
-      padding: 0 !important;
-    }
-
-    #hubspot-order-form-container ul.hs-error-msgs label,
-    #hubspot-order-form-container .hs_error_rollup label {
-      font-size: 12.5px !important;
-      font-weight: 600 !important;
-      color: #dc2626 !important;
-      text-transform: none !important;
-      letter-spacing: 0 !important;
-    }
-
-    #hubspot-order-form-container .hs_error_rollup {
-      margin: 14px 0 0;
-      padding: 10px 14px;
-      background-color: #fef2f2;
-      border: 1px solid #fecaca;
-      border-radius: 10px;
-    }
-
     /* Submit button -> matches Leasio primary CTA (#00859b) */
     #hubspot-order-form-container .hs-submit {
-      margin-top: 22px;
+      margin-top: 26px !important;
     }
 
     #hubspot-order-form-container .hs-button,
@@ -609,22 +531,6 @@
     #hubspot-order-form-container .hs-input::-moz-selection {
       background-color: #00859b !important;
       color: #ffffff !important;
-    }
-
-    /* Visually hide the Email row on Steps 2+ while keeping it active for HubSpot validation */
-    #hubspot-order-form-container .hs-step-panel.has-prefilled-email .hs_email,
-    #hubspot-order-form-container .hs-step-panel.has-prefilled-email fieldset:has(.hs_email):not(:has(.hs-form-field:not(.hs_email))) {
-      position: absolute !important;
-      width: 1px !important;
-      height: 1px !important;
-      margin: 0 !important;
-      padding: 0 !important;
-      overflow: hidden !important;
-      clip: rect(0, 0, 0, 0) !important;
-      white-space: nowrap !important;
-      border: 0 !important;
-      opacity: 0 !important;
-      pointer-events: none !important;
     }
 
     /* Address History Help Tooltip (?) */
@@ -813,6 +719,30 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+
+    .sort-code-box.has-warning {
+      border-color: #d97706 !important;
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.14);
+    }
+
+    .sort-code-warning {
+      display: none;
+      align-items: flex-start;
+      gap: 6px;
+      margin: 7px 0 0;
+      padding: 8px 11px;
+      background-color: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: #92400e;
+    }
+
+    .sort-code-warning.is-visible {
+      display: flex;
+    }
   </style>
 </head>
 
@@ -854,15 +784,15 @@
       <div class="flex items-center gap-4 lg:gap-8">
         <!-- Mobile Menu Button (only shown below 768px) -->
         <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle navigation menu"
-          class="md:hidden inline-flex items-center justify-center p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-blue-600 hover:text-white transition-colors">
+          class="md:hidden inline-flex items-center justify-center p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-[#00859b] hover:text-white transition-colors">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M4 6h16M4 12h16M4 18h16"></path>
           </svg>
         </button>
 
         <!-- Logo -->
-        <a aria-label="Leasio home" class="min-w-0 shrink-0 block" href="main.html">
-          <img src="images/base_logo_transparent_background.png" alt="Leasio Logo" width="260" height="80"
+        <a aria-label="Leasio home" class="min-w-0 shrink-0 block" href="/main.html">
+          <img src="/images/base_logo_transparent_background.png" alt="Leasio Logo" width="260" height="80"
             loading="eager" class="block w-auto object-contain" style="height: 66px; max-height: 66px; filter: none" />
         </a>
 
@@ -890,67 +820,67 @@
                     gap: 16px 24px;
                     font-size: 14px;
                   ">
-                <a href="search.html?make=Abarth" class="hover:text-blue-600 transition-colors">Abarth</a>
-                <a href="search.html?make=Aion" class="hover:text-blue-600 transition-colors">Aion</a>
-                <a href="search.html?make=Alfa+Romeo" class="hover:text-blue-600 transition-colors">Alfa Romeo</a>
-                <a href="search.html?make=Alpine" class="hover:text-blue-600 transition-colors">Alpine</a>
-                <a href="search.html?make=Audi" class="hover:text-blue-600 transition-colors">Audi</a>
-                <a href="search.html?make=BMW" class="hover:text-blue-600 transition-colors">BMW</a>
-                <a href="search.html?make=BYD" class="hover:text-blue-600 transition-colors">BYD</a>
-                <a href="search.html?make=Cadillac" class="hover:text-blue-600 transition-colors">Cadillac</a>
-                <a href="search.html?make=Changen" class="hover:text-blue-600 transition-colors">Changen</a>
-                <a href="search.html?make=Chery" class="hover:text-blue-600 transition-colors">Chery</a>
-                <a href="search.html?make=Chevrolet" class="hover:text-blue-600 transition-colors">Chevrolet</a>
-                <a href="search.html?make=Citroen" class="hover:text-blue-600 transition-colors">Citroen</a>
-                <a href="search.html?make=Cupra" class="hover:text-blue-600 transition-colors">Cupra</a>
-                <a href="search.html?make=Dacia" class="hover:text-blue-600 transition-colors">Dacia</a>
-                <a href="search.html?make=Denza" class="hover:text-blue-600 transition-colors">Denza</a>
-                <a href="search.html?make=DS+Automobiles" class="hover:text-blue-600 transition-colors">DS
+                <a href="/search.html?make=Abarth" class="hover:text-blue-600 transition-colors">Abarth</a>
+                <a href="/search.html?make=Aion" class="hover:text-blue-600 transition-colors">Aion</a>
+                <a href="/search.html?make=Alfa+Romeo" class="hover:text-blue-600 transition-colors">Alfa Romeo</a>
+                <a href="/search.html?make=Alpine" class="hover:text-blue-600 transition-colors">Alpine</a>
+                <a href="/search.html?make=Audi" class="hover:text-blue-600 transition-colors">Audi</a>
+                <a href="/search.html?make=BMW" class="hover:text-blue-600 transition-colors">BMW</a>
+                <a href="/search.html?make=BYD" class="hover:text-blue-600 transition-colors">BYD</a>
+                <a href="/search.html?make=Cadillac" class="hover:text-blue-600 transition-colors">Cadillac</a>
+                <a href="/search.html?make=Changen" class="hover:text-blue-600 transition-colors">Changen</a>
+                <a href="/search.html?make=Chery" class="hover:text-blue-600 transition-colors">Chery</a>
+                <a href="/search.html?make=Chevrolet" class="hover:text-blue-600 transition-colors">Chevrolet</a>
+                <a href="/search.html?make=Citroen" class="hover:text-blue-600 transition-colors">Citroen</a>
+                <a href="/search.html?make=Cupra" class="hover:text-blue-600 transition-colors">Cupra</a>
+                <a href="/search.html?make=Dacia" class="hover:text-blue-600 transition-colors">Dacia</a>
+                <a href="/search.html?make=Denza" class="hover:text-blue-600 transition-colors">Denza</a>
+                <a href="/search.html?make=DS+Automobiles" class="hover:text-blue-600 transition-colors">DS
                   Automobiles</a>
-                <a href="search.html?make=Fiat" class="hover:text-blue-600 transition-colors">Fiat</a>
-                <a href="search.html?make=Ford" class="hover:text-blue-600 transition-colors">Ford</a>
-                <a href="search.html?make=Geely" class="hover:text-blue-600 transition-colors">Geely</a>
-                <a href="search.html?make=Genesis" class="hover:text-blue-600 transition-colors">Genesis</a>
-                <a href="search.html?make=GWM+ORA" class="hover:text-blue-600 transition-colors">GWM ORA</a>
-                <a href="search.html?make=Honda" class="hover:text-blue-600 transition-colors">Honda</a>
-                <a href="search.html?make=Hyundai" class="hover:text-blue-600 transition-colors">Hyundai</a>
-                <a href="search.html?make=Ineos" class="hover:text-blue-600 transition-colors">Ineos</a>
-                <a href="search.html?make=Jaecoo" class="hover:text-blue-600 transition-colors">Jaecoo</a>
-                <a href="search.html?make=Jeep" class="hover:text-blue-600 transition-colors">Jeep</a>
-                <a href="search.html?make=KG+Mobility" class="hover:text-blue-600 transition-colors">KG Mobility</a>
-                <a href="search.html?make=Kia" class="hover:text-blue-600 transition-colors">Kia</a>
-                <a href="search.html?make=Land+Rover" class="hover:text-blue-600 transition-colors">Land Rover</a>
-                <a href="search.html?make=Leapmotor" class="hover:text-blue-600 transition-colors">Leapmotor</a>
-                <a href="search.html?make=Lepas" class="hover:text-blue-600 transition-colors">Lepas</a>
-                <a href="search.html?make=Lexus" class="hover:text-blue-600 transition-colors">Lexus</a>
-                <a href="search.html?make=Lotus" class="hover:text-blue-600 transition-colors">Lotus</a>
-                <a href="search.html?make=Maserati" class="hover:text-blue-600 transition-colors">Maserati</a>
-                <a href="search.html?make=Mazda" class="hover:text-blue-600 transition-colors">Mazda</a>
-                <a href="search.html?make=Mercedes" class="hover:text-blue-600 transition-colors">Mercedes</a>
-                <a href="search.html?make=MG+Motor+UK" class="hover:text-blue-600 transition-colors">MG Motor UK</a>
-                <a href="search.html?make=Mini" class="hover:text-blue-600 transition-colors">Mini</a>
-                <a href="search.html?make=Mitsubishi" class="hover:text-blue-600 transition-colors">Mitsubishi</a>
-                <a href="search.html?make=Nissan" class="hover:text-blue-600 transition-colors">Nissan</a>
-                <a href="search.html?make=Omoda" class="hover:text-blue-600 transition-colors">Omoda</a>
-                <a href="search.html?make=Peugeot" class="hover:text-blue-600 transition-colors">Peugeot</a>
-                <a href="search.html?make=Polestar" class="hover:text-blue-600 transition-colors">Polestar</a>
-                <a href="search.html?make=Porsche" class="hover:text-blue-600 transition-colors">Porsche</a>
-                <a href="search.html?make=Raipiar" class="hover:text-blue-600 transition-colors">Raipiar</a>
-                <a href="search.html?make=Renault" class="hover:text-blue-600 transition-colors">Renault</a>
-                <a href="search.html?make=Seat" class="hover:text-blue-600 transition-colors">SEAT</a>
-                <a href="search.html?make=Skoda" class="hover:text-blue-600 transition-colors">Skoda</a>
-                <a href="search.html?make=Smart" class="hover:text-blue-600 transition-colors">SMART</a>
-                <a href="search.html?make=Subaru" class="hover:text-blue-600 transition-colors">Subaru</a>
-                <a href="search.html?make=Suzuki" class="hover:text-blue-600 transition-colors">Suzuki</a>
-                <a href="search.html?make=Tesla" class="hover:text-blue-600 transition-colors">Tesla</a>
-                <a href="search.html?make=Toyota" class="hover:text-blue-600 transition-colors">Toyota</a>
-                <a href="search.html?make=Vauxhall" class="hover:text-blue-600 transition-colors">Vauxhall</a>
-                <a href="search.html?make=Volkswagen" class="hover:text-blue-600 transition-colors">Volkswagen</a>
-                <a href="search.html?make=Volvo" class="hover:text-blue-600 transition-colors">Volvo</a>
-                <a href="search.html?make=Xpeng" class="hover:text-blue-600 transition-colors">Xpeng</a>
+                <a href="/search.html?make=Fiat" class="hover:text-blue-600 transition-colors">Fiat</a>
+                <a href="/search.html?make=Ford" class="hover:text-blue-600 transition-colors">Ford</a>
+                <a href="/search.html?make=Geely" class="hover:text-blue-600 transition-colors">Geely</a>
+                <a href="/search.html?make=Genesis" class="hover:text-blue-600 transition-colors">Genesis</a>
+                <a href="/search.html?make=GWM+ORA" class="hover:text-blue-600 transition-colors">GWM ORA</a>
+                <a href="/search.html?make=Honda" class="hover:text-blue-600 transition-colors">Honda</a>
+                <a href="/search.html?make=Hyundai" class="hover:text-blue-600 transition-colors">Hyundai</a>
+                <a href="/search.html?make=Ineos" class="hover:text-blue-600 transition-colors">Ineos</a>
+                <a href="/search.html?make=Jaecoo" class="hover:text-blue-600 transition-colors">Jaecoo</a>
+                <a href="/search.html?make=Jeep" class="hover:text-blue-600 transition-colors">Jeep</a>
+                <a href="/search.html?make=KG+Mobility" class="hover:text-blue-600 transition-colors">KG Mobility</a>
+                <a href="/search.html?make=Kia" class="hover:text-blue-600 transition-colors">Kia</a>
+                <a href="/search.html?make=Land+Rover" class="hover:text-blue-600 transition-colors">Land Rover</a>
+                <a href="/search.html?make=Leapmotor" class="hover:text-blue-600 transition-colors">Leapmotor</a>
+                <a href="/search.html?make=Lepas" class="hover:text-blue-600 transition-colors">Lepas</a>
+                <a href="/search.html?make=Lexus" class="hover:text-blue-600 transition-colors">Lexus</a>
+                <a href="/search.html?make=Lotus" class="hover:text-blue-600 transition-colors">Lotus</a>
+                <a href="/search.html?make=Maserati" class="hover:text-blue-600 transition-colors">Maserati</a>
+                <a href="/search.html?make=Mazda" class="hover:text-blue-600 transition-colors">Mazda</a>
+                <a href="/search.html?make=Mercedes" class="hover:text-blue-600 transition-colors">Mercedes</a>
+                <a href="/search.html?make=MG+Motor+UK" class="hover:text-blue-600 transition-colors">MG Motor UK</a>
+                <a href="/search.html?make=Mini" class="hover:text-blue-600 transition-colors">Mini</a>
+                <a href="/search.html?make=Mitsubishi" class="hover:text-blue-600 transition-colors">Mitsubishi</a>
+                <a href="/search.html?make=Nissan" class="hover:text-blue-600 transition-colors">Nissan</a>
+                <a href="/search.html?make=Omoda" class="hover:text-blue-600 transition-colors">Omoda</a>
+                <a href="/search.html?make=Peugeot" class="hover:text-blue-600 transition-colors">Peugeot</a>
+                <a href="/search.html?make=Polestar" class="hover:text-blue-600 transition-colors">Polestar</a>
+                <a href="/search.html?make=Porsche" class="hover:text-blue-600 transition-colors">Porsche</a>
+                <a href="/search.html?make=Raipiar" class="hover:text-blue-600 transition-colors">Raipiar</a>
+                <a href="/search.html?make=Renault" class="hover:text-blue-600 transition-colors">Renault</a>
+                <a href="/search.html?make=Seat" class="hover:text-blue-600 transition-colors">SEAT</a>
+                <a href="/search.html?make=Skoda" class="hover:text-blue-600 transition-colors">Skoda</a>
+                <a href="/search.html?make=Smart" class="hover:text-blue-600 transition-colors">SMART</a>
+                <a href="/search.html?make=Subaru" class="hover:text-blue-600 transition-colors">Subaru</a>
+                <a href="/search.html?make=Suzuki" class="hover:text-blue-600 transition-colors">Suzuki</a>
+                <a href="/search.html?make=Tesla" class="hover:text-blue-600 transition-colors">Tesla</a>
+                <a href="/search.html?make=Toyota" class="hover:text-blue-600 transition-colors">Toyota</a>
+                <a href="/search.html?make=Vauxhall" class="hover:text-blue-600 transition-colors">Vauxhall</a>
+                <a href="/search.html?make=Volkswagen" class="hover:text-blue-600 transition-colors">Volkswagen</a>
+                <a href="/search.html?make=Volvo" class="hover:text-blue-600 transition-colors">Volvo</a>
+                <a href="/search.html?make=Xpeng" class="hover:text-blue-600 transition-colors">Xpeng</a>
               </div>
               <div class="mt-8 border-t border-slate-100 pt-4">
-                <a href="search.html"
+                <a href="/search.html"
                   class="font-bold text-sm text-blue-600 hover:text-blue-700 transition-colors">Browse all cars
                   &rarr;</a>
               </div>
@@ -978,41 +908,41 @@
                     gap: 16px 24px;
                     font-size: 14px;
                   ">
-                <a href="search.html?make=BYD&type=vans" class="hover:text-blue-600 transition-colors">BYD</a>
-                <a href="search.html?make=Citroen&type=vans" class="hover:text-blue-600 transition-colors">Citroen</a>
-                <a href="search.html?make=Dacia&type=vans" class="hover:text-blue-600 transition-colors">Dacia</a>
-                <a href="search.html?make=Farizon&type=vans" class="hover:text-blue-600 transition-colors">Farizon</a>
-                <a href="search.html?make=Fiat&type=vans" class="hover:text-blue-600 transition-colors">Fiat</a>
-                <a href="search.html?make=Ford&type=vans" class="hover:text-blue-600 transition-colors">Ford</a>
-                <a href="search.html?make=GWM+ORA&type=vans" class="hover:text-blue-600 transition-colors">GWM ORA</a>
-                <a href="search.html?make=Ineos&type=vans" class="hover:text-blue-600 transition-colors">Ineos</a>
-                <a href="search.html?make=Isuzu&type=vans" class="hover:text-blue-600 transition-colors">Isuzu</a>
-                <a href="search.html?make=Isuzu+Trucks&type=vans" class="hover:text-blue-600 transition-colors">Isuzu
+                <a href="/search.html?make=BYD&type=vans" class="hover:text-blue-600 transition-colors">BYD</a>
+                <a href="/search.html?make=Citroen&type=vans" class="hover:text-blue-600 transition-colors">Citroen</a>
+                <a href="/search.html?make=Dacia&type=vans" class="hover:text-blue-600 transition-colors">Dacia</a>
+                <a href="/search.html?make=Farizon&type=vans" class="hover:text-blue-600 transition-colors">Farizon</a>
+                <a href="/search.html?make=Fiat&type=vans" class="hover:text-blue-600 transition-colors">Fiat</a>
+                <a href="/search.html?make=Ford&type=vans" class="hover:text-blue-600 transition-colors">Ford</a>
+                <a href="/search.html?make=GWM+ORA&type=vans" class="hover:text-blue-600 transition-colors">GWM ORA</a>
+                <a href="/search.html?make=Ineos&type=vans" class="hover:text-blue-600 transition-colors">Ineos</a>
+                <a href="/search.html?make=Isuzu&type=vans" class="hover:text-blue-600 transition-colors">Isuzu</a>
+                <a href="/search.html?make=Isuzu+Trucks&type=vans" class="hover:text-blue-600 transition-colors">Isuzu
                   Trucks</a>
-                <a href="search.html?make=Iveco&type=vans" class="hover:text-blue-600 transition-colors">Iveco</a>
-                <a href="search.html?make=KG+Mobility&type=vans" class="hover:text-blue-600 transition-colors">KG
+                <a href="/search.html?make=Iveco&type=vans" class="hover:text-blue-600 transition-colors">Iveco</a>
+                <a href="/search.html?make=KG+Mobility&type=vans" class="hover:text-blue-600 transition-colors">KG
                   Mobility</a>
-                <a href="search.html?make=Kia&type=vans" class="hover:text-blue-600 transition-colors">KIA</a>
-                <a href="search.html?make=Land+Rover&type=vans" class="hover:text-blue-600 transition-colors">Land
+                <a href="/search.html?make=Kia&type=vans" class="hover:text-blue-600 transition-colors">KIA</a>
+                <a href="/search.html?make=Land+Rover&type=vans" class="hover:text-blue-600 transition-colors">Land
                   Rover</a>
-                <a href="search.html?make=MAN&type=vans" class="hover:text-blue-600 transition-colors">MAN</a>
-                <a href="search.html?make=Mercedes&type=vans" class="hover:text-blue-600 transition-colors">Mercedes</a>
-                <a href="search.html?make=Mitsubishi&type=vans"
+                <a href="/search.html?make=MAN&type=vans" class="hover:text-blue-600 transition-colors">MAN</a>
+                <a href="/search.html?make=Mercedes&type=vans" class="hover:text-blue-600 transition-colors">Mercedes</a>
+                <a href="/search.html?make=Mitsubishi&type=vans"
                   class="hover:text-blue-600 transition-colors">Mitsubishi</a>
-                <a href="search.html?make=Nissan&type=vans" class="hover:text-blue-600 transition-colors">Nissan</a>
-                <a href="search.html?make=Peugeot&type=vans" class="hover:text-blue-600 transition-colors">Peugeot</a>
-                <a href="search.html?make=Renault&type=vans" class="hover:text-blue-600 transition-colors">Renault</a>
-                <a href="search.html?make=Renault+Trucks&type=vans"
+                <a href="/search.html?make=Nissan&type=vans" class="hover:text-blue-600 transition-colors">Nissan</a>
+                <a href="/search.html?make=Peugeot&type=vans" class="hover:text-blue-600 transition-colors">Peugeot</a>
+                <a href="/search.html?make=Renault&type=vans" class="hover:text-blue-600 transition-colors">Renault</a>
+                <a href="/search.html?make=Renault+Trucks&type=vans"
                   class="hover:text-blue-600 transition-colors">Renault Trucks</a>
-                <a href="search.html?make=Skoda&type=vans" class="hover:text-blue-600 transition-colors">Skoda</a>
-                <a href="search.html?make=Toyota&type=vans" class="hover:text-blue-600 transition-colors">Toyota</a>
-                <a href="search.html?make=Vauxhall&type=vans" class="hover:text-blue-600 transition-colors">Vauxhall</a>
-                <a href="search.html?make=Volkswagen&type=vans"
+                <a href="/search.html?make=Skoda&type=vans" class="hover:text-blue-600 transition-colors">Skoda</a>
+                <a href="/search.html?make=Toyota&type=vans" class="hover:text-blue-600 transition-colors">Toyota</a>
+                <a href="/search.html?make=Vauxhall&type=vans" class="hover:text-blue-600 transition-colors">Vauxhall</a>
+                <a href="/search.html?make=Volkswagen&type=vans"
                   class="hover:text-blue-600 transition-colors">Volkswagen</a>
-                <a href="search.html?make=Volvo&type=vans" class="hover:text-blue-600 transition-colors">Volvo</a>
+                <a href="/search.html?make=Volvo&type=vans" class="hover:text-blue-600 transition-colors">Volvo</a>
               </div>
               <div class="mt-8 border-t border-slate-100 pt-4">
-                <a href="search.html?type=vans"
+                <a href="/search.html?type=vans"
                   class="font-bold text-sm text-blue-600 hover:text-blue-700 transition-colors">Browse all vans
                   &rarr;</a>
               </div>
@@ -1020,7 +950,7 @@
           </div>
 
           <a class="px-3 py-2 text-[15px] font-medium text-slate-700 transition-colors hover:text-blue-600"
-            href="main.html#best-offers-section">Offers</a>
+            href="/main.html#best-offers-section">Offers</a>
 
           <!-- Guides Dropdown -->
           <div class="relative inline-block leasio-nav-container">
@@ -1059,9 +989,9 @@
           </div>
 
           <a class="px-3 py-2 text-[15px] font-medium text-slate-700 transition-colors hover:text-blue-600"
-            href="about-us.html">About Us</a>
+            href="/about-us.html">About Us</a>
           <a class="px-3 py-2 text-[15px] font-medium text-slate-700 transition-colors hover:text-blue-600"
-            href="login.html">Login</a>
+            href="/login.html">Login</a>
         </nav>
       </div>
 
@@ -1089,25 +1019,25 @@
               height: 42px;
               padding: 0 22px;
               font-size: 14px;
-            " href="search.html">Search deals</a>
+            " href="/search.html">Search deals</a>
       </div>
     </div>
 
     <!-- Mobile Navigation Drawer -->
     <div id="mobile-nav-drawer" class="hidden md:hidden border-t border-slate-200 bg-white px-5 py-4 space-y-3">
       <div class="flex flex-col gap-1 text-base font-semibold text-slate-800">
-        <a href="search.html"
-          class="px-3 py-2.5 rounded-xl hover:bg-blue-600 hover:text-white transition-colors">Cars</a>
-        <a href="search.html?type=vans"
-          class="px-3 py-2.5 rounded-xl hover:bg-blue-600 hover:text-white transition-colors">Vans</a>
-        <a href="main.html#best-offers-section"
-          class="px-3 py-2.5 rounded-xl hover:bg-blue-600 hover:text-white transition-colors">Offers</a>
-        <a href="guides.html"
-          class="px-3 py-2.5 rounded-xl hover:bg-blue-600 hover:text-white transition-colors">Guides</a>
-        <a href="about-us.html"
-          class="px-3 py-2.5 rounded-xl hover:bg-blue-600 hover:text-white transition-colors">About Us</a>
-        <a href="login.html"
-          class="px-3 py-2.5 rounded-xl hover:bg-blue-600 hover:text-white transition-colors">Login</a>
+        <a href="/search.html"
+          class="px-3 py-2.5 rounded-xl hover:bg-[#00859b] hover:text-white transition-colors">Cars</a>
+        <a href="/search.html?type=vans"
+          class="px-3 py-2.5 rounded-xl hover:bg-[#00859b] hover:text-white transition-colors">Vans</a>
+        <a href="/main.html#best-offers-section"
+          class="px-3 py-2.5 rounded-xl hover:bg-[#00859b] hover:text-white transition-colors">Offers</a>
+        <a href="/guides.html"
+          class="px-3 py-2.5 rounded-xl hover:bg-[#00859b] hover:text-white transition-colors">Guides</a>
+        <a href="/about-us.html"
+          class="px-3 py-2.5 rounded-xl hover:bg-[#00859b] hover:text-white transition-colors">About Us</a>
+        <a href="/login.html"
+          class="px-3 py-2.5 rounded-xl hover:bg-[#00859b] hover:text-white transition-colors">Login</a>
       </div>
     </div>
     <script>
@@ -1190,7 +1120,7 @@
       </div>
 
       <div class="order-layout-grid">
-        <!-- LEFT COLUMN: Embedded HubSpot Order Form + Step 2 Payment -->
+        <!-- LEFT COLUMN: Multi-Step Order Forms + Payment -->
         <section class="order-card shadow-sm" style="padding: 32px">
           <span id="order-step-badge" style="
                 display: inline-block;
@@ -1204,7 +1134,7 @@
                 border-radius: 999px;
                 margin-bottom: 12px;
               ">
-            Step 1 of 2 &bull; Your Details
+            Step 1 of 4 &bull; Order Form
           </span>
           <h1 id="order-step-heading" style="
                 font-size: clamp(28px, 3vw, 36px);
@@ -1340,14 +1270,16 @@
               </fieldset>
 
               <div class="addr-postcode-row" style="
-              display: grid;
-              grid-template-columns: 2fr 1fr 1fr;
-              gap: 16px;
-              margin-bottom: 18px;
-            ">
+                    display: grid;
+                    grid-template-columns: 2fr 1fr 1fr;
+                    gap: 16px;
+                    margin-bottom: 18px;
+                  ">
                 <div class="hs-form-field" style="margin-bottom: 0">
                   <label>Post Code <span class="hs-form-required">*</span></label>
-                  <input type="text" name="post_code" class="hs-input" autocomplete="postal-code" required />
+                  <input type="text" name="post_code" data-uk-postcode="true" maxlength="10"
+                    placeholder="e.g. SW1A 1AA" autocomplete="postal-code" class="hs-input"
+                    style="text-transform: uppercase" required />
                 </div>
                 <div class="hs-form-field" style="margin-bottom: 0">
                   <label style="display: flex; align-items: center;">
@@ -1372,7 +1304,6 @@
 
               <!-- Dynamically populated when total address history is under 3 years -->
               <div id="previous-addresses-container"></div>
-
 
               <div class="legal-consent-container">
                 <label class="hs-form-booleancheckbox-display">
@@ -1640,54 +1571,57 @@
                       <span id="sort-code-bank-name" class="sort-code-bank-name"></span>
                     </span>
                   </div>
+                  <p id="sort-code-warning" class="sort-code-warning" role="alert"></p>
                 </div>
+              </fieldset>
 
-                <fieldset class="form-columns-2">
-                  <div class="hs-form-field">
-                    <label>Billing House Name / Number
-                      <span class="hs-form-required">*</span></label>
-                    <input type="text" name="billing_house_name" class="hs-input" required />
-                  </div>
-                  <div class="hs-form-field">
-                    <label>Billing Street Address
-                      <span class="hs-form-required">*</span></label>
-                    <input type="text" name="billing_street_address" class="hs-input" required />
-                  </div>
-                </fieldset>
-
-                <fieldset class="form-columns-2">
-                  <div class="hs-form-field">
-                    <label>Billing City / Town
-                      <span class="hs-form-required">*</span></label>
-                    <input type="text" name="billing_city" class="hs-input" required />
-                  </div>
-                  <div class="hs-form-field">
-                    <label>Billing County
-                      <span class="hs-form-required">*</span></label>
-                    <select name="billing_county" class="hs-input uk-county-select" required>
-                      <option value="">Select county...</option>
-                    </select>
-                  </div>
-                </fieldset>
-
+              <fieldset class="form-columns-2">
                 <div class="hs-form-field">
-                  <label>Billing Post Code
+                  <label>Billing House Name / Number
                     <span class="hs-form-required">*</span></label>
-                  <input type="text" name="billing_post_code" class="hs-input" required />
+                  <input type="text" name="billing_house_name" class="hs-input" required />
                 </div>
+                <div class="hs-form-field">
+                  <label>Billing Street Address
+                    <span class="hs-form-required">*</span></label>
+                  <input type="text" name="billing_street_address" class="hs-input" required />
+                </div>
+              </fieldset>
 
-                <p class="step-error-msg" style="
+              <fieldset class="form-columns-2">
+                <div class="hs-form-field">
+                  <label>Billing City / Town
+                    <span class="hs-form-required">*</span></label>
+                  <input type="text" name="billing_city" class="hs-input" required />
+                </div>
+                <div class="hs-form-field">
+                  <label>Billing County
+                    <span class="hs-form-required">*</span></label>
+                  <select name="billing_county" class="hs-input uk-county-select" required>
+                    <option value="">Select county...</option>
+                  </select>
+                </div>
+              </fieldset>
+
+              <div class="hs-form-field">
+                <label>Billing Post Code
+                  <span class="hs-form-required">*</span></label>
+                <input type="text" name="billing_post_code" data-uk-postcode="true" maxlength="10"
+                  placeholder="e.g. SW1A 1AA" class="hs-input" style="text-transform: uppercase" required />
+              </div>
+
+              <p class="step-error-msg" style="
                     display: none;
                     color: #dc2626;
                     font-size: 13px;
                     font-weight: 600;
                     margin-top: 12px;
                   "></p>
-                <div class="hs-submit">
-                  <button type="submit" class="hs-button">
-                    Continue to Payment &rarr;
-                  </button>
-                </div>
+              <div class="hs-submit">
+                <button type="submit" class="hs-button">
+                  Continue to Payment &rarr;
+                </button>
+              </div>
             </form>
           </div>
 
@@ -1830,7 +1764,7 @@
             Your Selected Vehicle
           </p>
 
-          <!-- Vehicle Image Placeholder (ready to connect up later) -->
+          <!-- Vehicle Image Placeholder -->
           <div class="order-vehicle-image-wrap" id="order-vehicle-image-wrap">
             <img id="order-vehicle-img" src="" alt="Selected vehicle" />
             <div id="order-vehicle-img-placeholder" style="
@@ -1908,7 +1842,7 @@
             </div>
           </dl>
 
-          <!-- Future Options Section (Colour, Maintenance, Extras) -->
+          <!-- Selected Options Section (Colour, Maintenance, Extras) -->
           <div class="order-options-section">
             <p class="order-options-heading">Selected Options</p>
             <dl class="order-spec-list" style="margin-top: 0">
@@ -1981,7 +1915,7 @@
       const isResumingOrder = p.get("resume") === "true";
       const requestedResumeStep = parseInt(p.get("step") || "", 10);
 
-      // 1. Always load any saved order from localStorage
+      // 1. Load any saved order and signed-in user from localStorage
       let savedOrder = {};
       try {
         savedOrder = JSON.parse(
@@ -2007,35 +1941,6 @@
         address: signedInUser.address || "",
       };
 
-      const liveFormValues = {
-        firstname: "",
-        lastname: "",
-        email: "",
-        phone: "",
-        address: "",
-      };
-
-      let step1SubmittedEmail = "";
-
-      const hsFormContainerEl = document.getElementById(
-        "hubspot-order-form-container",
-      );
-      if (hsFormContainerEl) {
-        const syncLiveField = (e) => {
-          const target = e.target;
-          if (!target || !target.name) return;
-          const key = target.name.toLowerCase();
-          const val = (target.value || "").trim();
-          if (key in liveFormValues && val) {
-            liveFormValues[key] = val;
-          }
-          if (key === "email" && val && target.closest("#hs-form-step-1")) {
-            step1SubmittedEmail = val;
-          }
-        };
-        hsFormContainerEl.addEventListener("input", syncLiveField, true);
-        hsFormContainerEl.addEventListener("change", syncLiveField, true);
-      }
       // 2. URL params override localStorage order, then fall back to the signed-in account
       const getParam = (...keys) => {
         for (const k of keys) {
@@ -2113,7 +2018,7 @@
         } catch (_) { }
       }
 
-      // 4. Clean the address bar (keeps ?payment=success / ?payment=cancelled if present)
+      // 3. Clean the address bar (keeps ?payment=success / ?payment=cancelled / ?resume=true if present)
       if (window.location.search) {
         let cleanUrl = window.location.pathname;
         if (stripeStatus) {
@@ -2140,7 +2045,6 @@
         "order-vehicle-name",
         getParam("vehicle_name") || "No vehicle selected",
       );
-      setElText("order-cap-code", cap || "-");
       setElText("order-type", customerType);
       setElText("order-term", rawTerm ? `${rawTerm} months` : "-");
       setElText(
@@ -2157,7 +2061,7 @@
           : "POA",
       );
 
-      // Populate future options if passed in URL or restored from storage
+      // Populate options if passed in URL or restored from storage
       setText("order-opt-colour", "colour", "Standard");
       setText("order-opt-maintenance", "maintenance", "Not included");
       setText("order-opt-extras", "extras", "None selected");
@@ -2205,54 +2109,6 @@
       );
       let paymentStepRevealed = false;
       let orderRequestPromise = null;
-
-      function readHubSpotFormValues(formOrPayload) {
-        const formEl =
-          (formOrPayload && formOrPayload[0] && formOrPayload[0].querySelector
-            ? formOrPayload[0]
-            : null) ||
-          (formOrPayload && formOrPayload.querySelector
-            ? formOrPayload
-            : null) ||
-          hsContainer?.querySelector("form") ||
-          null;
-
-        const fromDom = (name) => {
-          if (!formEl) return "";
-          const field = formEl.querySelector(`[name="${name}"]`);
-          if (!field) return "";
-          if (field.type === "checkbox")
-            return field.checked ? "true" : "false";
-          return (field.value || "").trim();
-        };
-
-        const rawPayload =
-          (formOrPayload && formOrPayload.submissionValues) ||
-          (formOrPayload &&
-            formOrPayload.data &&
-            formOrPayload.data.submissionValues) ||
-          {};
-
-        const payloadMap = Array.isArray(rawPayload)
-          ? rawPayload.reduce((acc, item) => {
-            if (item && item.name) acc[item.name] = item.value;
-            return acc;
-          }, {})
-          : rawPayload;
-
-        const pick = (name) =>
-          liveFormValues[name] ||
-          fromDom(name) ||
-          String(payloadMap[name] || "").trim();
-
-        return {
-          firstname: pick("firstname"),
-          lastname: pick("lastname"),
-          email: pick("email"),
-          phone: pick("phone"),
-          address: pick("address"),
-        };
-      }
 
       async function recordOrderAndHubSpot({
         capCode,
@@ -2427,32 +2283,8 @@
         }
       }
 
-      const ORDER_FORM_STEPS = [
-        {
-          id: "dd69ffa0-23f8-49a5-bfb2-031c6ccde66b",
-          label: "Order Form",
-          heading: "Complete Your Order",
-          subtext:
-            "Fill in your details below to start your lease order. Your selected vehicle and quote options are attached automatically.",
-        },
-        {
-          id: "75ea36ba-96ea-4da0-bac9-e1dd0729c6a6",
-          label: "Employment Details",
-          heading: "Fill out your employment details",
-          subtext:
-            "Please provide your employment and income details so we can find the best finance provider for your lease.",
-        },
-        {
-          id: "795366a9-031c-4f8e-b6d1-84bcacaef91b",
-          label: "Payment Details",
-          heading: "Submit your bank details",
-          subtext:
-            "Complete your payment information in order for us to collect monthly payments. Your account will not be charged at this time.",
-        },
-      ];
-
-      // Total steps = all HubSpot forms + the final Stripe Payment step
-      const TOTAL_ORDER_STEPS = ORDER_FORM_STEPS.length + 1;
+      // 3 form steps + Step 4 Stripe Payment
+      const TOTAL_ORDER_STEPS = 4;
 
       function updateOrderStepHeader(
         stepNumber,
@@ -2585,7 +2417,9 @@
         }
       }
 
-      // If returning from Stripe Checkout or resuming an unpaid order from Dashboard, show Step 2 immediately
+      const activeEmailInitial =
+        getParam("email") || signedInUser.email || savedOrder.email || "";
+
       const savedResumeStep = parseInt(savedOrder.current_step, 10);
       const resumeStep = isResumingOrder
         ? !isNaN(requestedResumeStep)
@@ -2595,13 +2429,14 @@
             : TOTAL_ORDER_STEPS
         : 1;
 
-      // Only jump straight to the £350 Stripe Payment stage when returning from Stripe or resuming Step 4
+      const canResume =
+        isResumingOrder && Boolean(savedOrder.order_number || activeEmailInitial);
+
+      // Jump straight to Stripe Payment stage when returning from Stripe or resuming Step 4
       if (
         stripeStatus === "success" ||
         stripeStatus === "cancelled" ||
-        (isResumingOrder &&
-          savedOrder.order_number &&
-          resumeStep >= TOTAL_ORDER_STEPS)
+        (canResume && resumeStep >= TOTAL_ORDER_STEPS)
       ) {
         revealPaymentStep(
           getParam("firstname"),
@@ -2706,7 +2541,6 @@
           "West Sussex", "West Yorkshire", "Wiltshire", "Worcestershire", "Wrexham"
         ];
 
-
         // Populate both Step 1 and Step 3 UK county dropdowns
         document.querySelectorAll(".uk-county-select").forEach((sel) => {
           UK_COUNTIES.forEach((county) => {
@@ -2716,6 +2550,23 @@
             sel.appendChild(opt);
           });
         });
+
+        // UK Postcode validation & auto-uppercase
+        const UK_POSTCODE_REGEX = /^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i;
+
+        function isValidUKPostcode(val) {
+          return UK_POSTCODE_REGEX.test((val || "").trim());
+        }
+
+        if (hsContainer) {
+          hsContainer.addEventListener("input", (e) => {
+            const target = e.target;
+            if (target && target.matches('[data-uk-postcode="true"]')) {
+              target.value = target.value.toUpperCase();
+              target.setCustomValidity("");
+            }
+          });
+        }
 
         // Toggle "?" address history tooltip on click (helpful on touch devices)
         document.querySelectorAll(".addr-help-btn").forEach((btn) => {
@@ -2807,7 +2658,8 @@
                 ">
               <div class="hs-form-field" style="margin-bottom: 0">
                 <label>Post Code <span class="hs-form-required">*</span></label>
-                <input type="text" data-prev-field="post_code" class="hs-input" required />
+                <input type="text" data-prev-field="post_code" data-uk-postcode="true" maxlength="10"
+                  placeholder="e.g. SW1A 1AA" class="hs-input" style="text-transform: uppercase" required />
               </div>
               <div class="hs-form-field" style="margin-bottom: 0">
                 <label>Years at Address <span class="hs-form-required">*</span></label>
@@ -2864,18 +2716,15 @@
             const dur = parseDurationMonths(yEl, mEl);
 
             if (!dur.hasInput) {
-              // Wait until the user enters a duration on this card before opening another
               break;
             }
 
             runningMonths += dur.total;
 
             if (runningMonths >= REQUIRED_ADDRESS_MONTHS) {
-              // 3-year requirement met; trim any extra cards after this one
               break;
             }
 
-            // Still under 36 months and this is the last card: open the next one (if > 0 entered)
             if (i === cards.length - 1 && dur.total > 0 && cards.length < MAX_PREV_ADDRESSES) {
               const nextCard = createPreviousAddressCard(
                 cards.length + 1,
@@ -2887,7 +2736,6 @@
             }
           }
 
-          // Remove any extra cards beyond keepCount
           Array.from(prevAddrContainer.querySelectorAll(".prev-address-card"))
             .slice(keepCount)
             .forEach((extra) => extra.remove());
@@ -2904,7 +2752,7 @@
                 street_address: getVal("street_address"),
                 city: getVal("city"),
                 county: getVal("county"),
-                post_code: getVal("post_code"),
+                post_code: getVal("post_code").toUpperCase(),
                 years_at_add: parseInt(getVal("years_at_add"), 10) || 0,
                 months_at_add: parseInt(getVal("months_at_add"), 10) || 0,
               };
@@ -2928,7 +2776,6 @@
           step1MonthsInput.addEventListener("change", syncPreviousAddresses);
         }
 
-
         // Manual DD/MM/YYYY input with automatic slashes
         const dobInput = document.getElementById("dob-manual-input");
         if (dobInput) {
@@ -2945,22 +2792,33 @@
           });
         }
 
-        // UK sort code formatting + inline bank logo/name lookup
+        // UK sort code formatting + inline bank logo/name lookup + 1-digit-off warning
         const sortInput = document.getElementById("sort-code-input");
         const sortBox = document.getElementById("sort-code-box");
         const bankBadge = document.getElementById("sort-code-bank-badge");
         const bankLogoEl = document.getElementById("sort-code-bank-logo");
         const bankNameEl = document.getElementById("sort-code-bank-name");
+        const sortWarningEl = document.getElementById("sort-code-warning");
 
-        // Exact 6-digit matches for challenger / agency banks
+        // Exact 6-digit matches for digital / agency banks (checked before 2-digit prefixes)
         const EXACT_SORT_CODES = {
+          "040003": { name: "Monzo", domain: "monzo.com" },
           "040004": { name: "Monzo", domain: "monzo.com" },
+          "040005": { name: "Monzo", domain: "monzo.com" },
           "040075": { name: "Revolut", domain: "revolut.com" },
+          "042909": { name: "Revolut", domain: "revolut.com" },
+          "040026": { name: "Kroo", domain: "kroo.com" },
+          "040060": { name: "Chase UK", domain: "chase.co.uk" },
+          "608407": { name: "Chase UK", domain: "chase.co.uk" },
+          "608371": { name: "Starling Bank", domain: "starlingbank.com" },
           "230580": { name: "Metro Bank", domain: "metrobankonline.co.uk" },
           "231470": { name: "Wise", domain: "wise.com" },
           "404784": { name: "first direct", domain: "firstdirect.com" },
           "405178": { name: "M&S Bank", domain: "bank.marksandspencer.com" },
-          "608371": { name: "Starling Bank", domain: "starlingbank.com" },
+          "165810": { name: "Triodos Bank", domain: "triodos.co.uk" },
+          "089299": { name: "Co-op Bank", domain: "co-operativebank.co.uk" },
+          "089286": { name: "Smile", domain: "smile.co.uk" },
+          "040016": { name: "Atom Bank", domain: "atombank.co.uk" },
         };
 
         // 2-digit prefix ranges for major UK banks & building societies
@@ -2969,14 +2827,15 @@
           { prefixes: ["05", "82"], name: "Virgin Money", domain: "uk.virginmoney.com" },
           { prefixes: ["07"], name: "Nationwide", domain: "nationwide.co.uk" },
           { prefixes: ["08"], name: "Co-op Bank", domain: "co-operativebank.co.uk" },
-          { prefixes: ["09", "72"], name: "Santander", domain: "santander.co.uk" },
+          { prefixes: ["09", "70", "72"], name: "Santander", domain: "santander.co.uk" },
+          { prefixes: ["10", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39"], name: "Lloyds Bank", domain: "lloydsbank.com" },
           { prefixes: ["11"], name: "Halifax", domain: "halifax.co.uk" },
-          { prefixes: ["16", "83"], name: "RBS", domain: "rbs.co.uk" },
+          { prefixes: ["12", "80", "81"], name: "Bank of Scotland", domain: "bankofscotland.co.uk" },
+          { prefixes: ["15", "16", "17", "83"], name: "RBS", domain: "rbs.co.uk" },
+          { prefixes: ["18"], name: "Coutts", domain: "coutts.com" },
           { prefixes: ["20", "21", "22", "23", "24", "25", "26", "27", "28", "29"], name: "Barclays", domain: "barclays.co.uk" },
-          { prefixes: ["30", "31", "32", "33", "34", "35", "36", "37", "38", "39"], name: "Lloyds Bank", domain: "lloydsbank.com" },
           { prefixes: ["40", "41", "42", "43", "44", "45", "46", "47", "48", "49"], name: "HSBC", domain: "hsbc.co.uk" },
           { prefixes: ["77", "87"], name: "TSB", domain: "tsb.co.uk" },
-          { prefixes: ["80", "81"], name: "Bank of Scotland", domain: "bankofscotland.co.uk" },
           { prefixes: ["90"], name: "Bank of Ireland", domain: "bankofirelanduk.com" },
           { prefixes: ["93"], name: "AIB", domain: "aibni.co.uk" },
           { prefixes: ["95"], name: "Danske Bank", domain: "danskebank.co.uk" },
@@ -2992,6 +2851,66 @@
             }
           }
           return null;
+        }
+
+        function countDigitDifferences(a, b) {
+          if (!a || !b || a.length !== b.length) return Infinity;
+          let diffs = 0;
+          for (let i = 0; i < a.length; i++) {
+            if (a[i] !== b[i]) diffs++;
+          }
+          return diffs;
+        }
+
+        function formatSortCodeDigits(digits) {
+          return `${digits.slice(0, 2)}-${digits.slice(2, 4)}-${digits.slice(4)}`;
+        }
+
+        function findNearSortCodeMatches(sixDigits) {
+          // 1. Check 6-digit exact sort codes first (1 digit different)
+          const exactNear = [];
+          for (const [code, bank] of Object.entries(EXACT_SORT_CODES)) {
+            if (countDigitDifferences(sixDigits, code) === 1) {
+              exactNear.push(`${formatSortCodeDigits(code)} (${bank.name})`);
+            }
+          }
+          if (exactNear.length > 0) {
+            return exactNear.length === 1
+              ? `Please check your sort code — it does not match our bank list and is one digit off from ${exactNear[0]}.`
+              : `Please check your sort code — it does not match our bank list and is one digit off from ${exactNear.slice(0, 2).join(" or ")}.`;
+          }
+
+          // 2. Check 2-digit bank prefixes (1 digit different)
+          const prefixTwo = sixDigits.slice(0, 2);
+          const nearBanks = new Set();
+          for (const entry of SORT_CODE_PREFIXES) {
+            for (const p of entry.prefixes) {
+              if (countDigitDifferences(prefixTwo, p) === 1) {
+                nearBanks.add(entry.name);
+              }
+            }
+          }
+          if (nearBanks.size > 0) {
+            const banks = Array.from(nearBanks);
+            return banks.length <= 2
+              ? `Please check your sort code — it does not match our bank list and is one digit off from a ${banks.join(" or ")} sort code.`
+              : "Please check your sort code — it does not match any listed bank and is one digit off from a known sort code.";
+          }
+
+          return "";
+        }
+
+        function setSortCodeWarning(message) {
+          if (!sortWarningEl) return;
+          if (!message) {
+            sortWarningEl.textContent = "";
+            sortWarningEl.classList.remove("is-visible");
+            sortBox?.classList.remove("has-warning");
+            return;
+          }
+          sortWarningEl.textContent = `\u26A0 ${message}`;
+          sortWarningEl.classList.add("is-visible");
+          sortBox?.classList.add("has-warning");
         }
 
         function renderBankBadge(bank) {
@@ -3021,9 +2940,15 @@
         async function resolveSortCodeBank(sixDigits) {
           const token = ++sortLookupToken;
           const localMatch = lookupLocalBank(sixDigits);
-          renderBankBadge(localMatch);
 
-          // Optional: refine with live backend lookup (covers shared 04-XX-XX digital banks)
+          if (localMatch) {
+            setSortCodeWarning("");
+            renderBankBadge(localMatch);
+          } else {
+            renderBankBadge(null);
+            setSortCodeWarning(findNearSortCodeMatches(sixDigits));
+          }
+
           try {
             const res = await fetch(
               `https://leasio-api.onrender.com/api/sort_code_lookup?sort_code=${encodeURIComponent(sixDigits)}`,
@@ -3031,38 +2956,45 @@
             if (!res.ok || token !== sortLookupToken) return;
             const data = await res.json();
             if (data && data.bank_name) {
+              setSortCodeWarning("");
               renderBankBadge({
                 name: data.bank_name,
                 domain: data.domain || (localMatch ? localMatch.domain : ""),
               });
             }
           } catch (_) {
-            // Keep instant local match if backend endpoint isn't deployed yet
+            // Keep local badge / near-match warning state
+          }
+        }
+
+        function handleSortCodeChange() {
+          if (!sortInput) return;
+          const digits = sortInput.value.replace(/\D/g, "").slice(0, 6);
+          if (digits.length > 4) {
+            sortInput.value = `${digits.slice(0, 2)}-${digits.slice(2, 4)}-${digits.slice(4)}`;
+          } else if (digits.length > 2) {
+            sortInput.value = `${digits.slice(0, 2)}-${digits.slice(2)}`;
+          } else {
+            sortInput.value = digits;
+          }
+
+          if (digits.length === 6) {
+            resolveSortCodeBank(digits);
+          } else {
+            sortLookupToken++;
+            renderBankBadge(null);
+            setSortCodeWarning("");
           }
         }
 
         if (sortBox && sortInput) {
           sortBox.addEventListener("click", () => sortInput.focus());
-
-          sortInput.addEventListener("input", (e) => {
-            const digits = e.target.value.replace(/\D/g, "").slice(0, 6);
-            if (digits.length > 4) {
-              e.target.value = `${digits.slice(0, 2)}-${digits.slice(2, 4)}-${digits.slice(4)}`;
-            } else if (digits.length > 2) {
-              e.target.value = `${digits.slice(0, 2)}-${digits.slice(2)}`;
-            } else {
-              e.target.value = digits;
-            }
-
-            if (digits.length === 6) {
-              resolveSortCodeBank(digits);
-            } else {
-              sortLookupToken++;
-              renderBankBadge(null);
-            }
-          });
         }
-
+        if (sortInput) {
+          sortInput.addEventListener("input", handleSortCodeChange);
+          sortInput.addEventListener("change", handleSortCodeChange);
+          handleSortCodeChange();
+        }
 
         const phoneLocalInput = document.getElementById("phone-local-input");
         if (phoneLocalInput) {
@@ -3077,6 +3009,7 @@
               digits.length > spaceAfter
                 ? `${digits.slice(0, spaceAfter)} ${digits.slice(spaceAfter)}`
                 : digits;
+            e.target.setCustomValidity("");
           });
         }
 
@@ -3214,8 +3147,7 @@
           },
         ];
 
-        let activeEmail =
-          getParam("email") || signedInUser.email || savedOrder.email || "";
+        let activeEmail = activeEmailInitial;
         let activeCustomerDetails = {
           firstname: getParam("firstname"),
           lastname: getParam("lastname"),
@@ -3243,9 +3175,58 @@
             ?.scrollIntoView({ behavior: "smooth", block: "start" });
         }
 
+        // Smart-parse combined comma-separated address from register.html / dbo.Accounts
+        function parseCombinedAddress(rawAddress) {
+          const text = (rawAddress || "").trim();
+          if (!text) return {};
+          if (!text.includes(",")) {
+            return { street_address: text };
+          }
+
+          const parts = text
+            .split(",")
+            .map((part) => part.trim())
+            .filter(Boolean);
+          const result = {};
+
+          // Extract trailing UK postcode if present
+          if (parts.length > 1 && isValidUKPostcode(parts[parts.length - 1])) {
+            result.post_code = parts.pop().toUpperCase();
+          }
+
+          // Extract matching UK county if present
+          const countyIdx = parts.findIndex((part) =>
+            UK_COUNTIES.some((c) => c.toLowerCase() === part.toLowerCase()),
+          );
+          if (countyIdx !== -1) {
+            const matched = UK_COUNTIES.find(
+              (c) => c.toLowerCase() === parts[countyIdx].toLowerCase(),
+            );
+            result.county = matched || parts[countyIdx];
+            parts.splice(countyIdx, 1);
+          }
+
+          // Extract city/town if at least 2 parts remain (street + city)
+          if (parts.length >= 2) {
+            result.city = parts.pop();
+          }
+
+          if (parts.length >= 2) {
+            result.house_name = parts[0];
+            result.street_address = parts.slice(1).join(", ");
+          } else if (parts.length === 1) {
+            result.street_address = parts[0];
+          }
+
+          return result;
+        }
+
         // Pre-fill Step 1 from signed-in account / saved order
         const step1Form = document.getElementById("order-form-step-1");
         if (step1Form) {
+          const parsedAddr = parseCombinedAddress(
+            activeCustomerDetails.address,
+          );
           const prefill = {
             first_name: activeCustomerDetails.firstname,
             last_name: activeCustomerDetails.lastname,
@@ -3254,12 +3235,19 @@
               /^\+44/,
               "",
             ),
-            street_address: activeCustomerDetails.address,
+            house_name: parsedAddr.house_name || "",
+            street_address: parsedAddr.street_address || "",
+            city: parsedAddr.city || "",
+            county: parsedAddr.county || "",
+            post_code: parsedAddr.post_code || "",
           };
           Object.entries(prefill).forEach(([k, v]) => {
             const input = step1Form.querySelector(`[name="${k}"]`);
             if (input && v && !input.value) input.value = v;
           });
+          if (phoneLocalInput && phoneLocalInput.value) {
+            phoneLocalInput.dispatchEvent(new Event("input"));
+          }
         }
 
         document.querySelectorAll(".order-step-form").forEach((form) => {
@@ -3270,22 +3258,79 @@
             const errEl = form.querySelector(".step-error-msg");
             if (errEl) errEl.style.display = "none";
 
-            if (stepNum === 1 && dobInput && !isValidUKDate(dobInput.value)) {
-              dobInput.setCustomValidity(
-                "Please enter a valid date of birth in DD/MM/YYYY format.",
+            if (stepNum === 1) {
+              const phoneDigits = (
+                form.querySelector('[name="phone_local"]')?.value || ""
+              ).replace(/\D/g, "");
+              const requiredPhoneDigits = phoneDigits.startsWith("0") ? 11 : 10;
+              if (phoneDigits.length !== requiredPhoneDigits) {
+                phoneLocalInput?.setCustomValidity(
+                  `Please enter a valid ${requiredPhoneDigits}-digit phone number.`,
+                );
+                phoneLocalInput?.reportValidity();
+                return;
+              }
+
+              if (dobInput && !isValidUKDate(dobInput.value)) {
+                dobInput.setCustomValidity(
+                  "Please enter a valid date of birth in DD/MM/YYYY format.",
+                );
+                dobInput.reportValidity();
+                return;
+              }
+
+              const step1PostcodeInput = form.querySelector(
+                '[name="post_code"]',
               );
-              dobInput.reportValidity();
-              return;
+              if (
+                step1PostcodeInput &&
+                !isValidUKPostcode(step1PostcodeInput.value)
+              ) {
+                step1PostcodeInput.setCustomValidity(
+                  "Please enter a valid UK postcode (e.g. SW1A 1AA).",
+                );
+                step1PostcodeInput.reportValidity();
+                return;
+              }
+
+              const invalidPrevPostcode = Array.from(
+                prevAddrContainer?.querySelectorAll(
+                  '[data-prev-field="post_code"]',
+                ) || [],
+              ).find((inp) => !isValidUKPostcode(inp.value));
+              if (invalidPrevPostcode) {
+                invalidPrevPostcode.setCustomValidity(
+                  "Please enter a valid UK postcode (e.g. SW1A 1AA).",
+                );
+                invalidPrevPostcode.reportValidity();
+                return;
+              }
+
+              if (getTotalAddressMonths() < REQUIRED_ADDRESS_MONTHS) {
+                syncPreviousAddresses();
+                if (errEl) {
+                  errEl.textContent =
+                    "Please provide at least 3 years of address history before continuing.";
+                  errEl.style.display = "block";
+                }
+                return;
+              }
             }
 
-            if (stepNum === 1 && getTotalAddressMonths() < REQUIRED_ADDRESS_MONTHS) {
-              syncPreviousAddresses();
-              if (errEl) {
-                errEl.textContent =
-                  "Please provide at least 3 years of address history before continuing.";
-                errEl.style.display = "block";
+            if (stepNum === 3) {
+              const billingPostcodeInput = form.querySelector(
+                '[name="billing_post_code"]',
+              );
+              if (
+                billingPostcodeInput &&
+                !isValidUKPostcode(billingPostcodeInput.value)
+              ) {
+                billingPostcodeInput.setCustomValidity(
+                  "Please enter a valid UK postcode (e.g. SW1A 1AA).",
+                );
+                billingPostcodeInput.reportValidity();
+                return;
               }
-              return;
             }
 
             const fd = new FormData(form);
@@ -3299,6 +3344,8 @@
             });
 
             if (stepNum === 1) {
+              if (payload.post_code)
+                payload.post_code = payload.post_code.toUpperCase();
               payload.phone = formatFullPhone(
                 fd.get("phone_country_code"),
                 fd.get("phone_local"),
@@ -3369,8 +3416,12 @@
               }
             }
 
-            let currentOrder = {};
+            if (stepNum === 3 && payload.billing_post_code) {
+              payload.billing_post_code =
+                payload.billing_post_code.toUpperCase();
+            }
 
+            let currentOrder = {};
             try {
               currentOrder = JSON.parse(
                 localStorage.getItem("leasio_last_order") || "{}",
@@ -3446,10 +3497,9 @@
         });
 
         // Show Step 1 (or the resumed step when returning from Dashboard)
-        const startStep =
-          isResumingOrder && savedOrder.order_number
-            ? Math.max(1, Math.min(3, resumeStep))
-            : 1;
+        const startStep = canResume
+          ? Math.max(1, Math.min(3, resumeStep))
+          : 1;
         showNativeStep(startStep);
       }
 
@@ -3460,7 +3510,7 @@
           JSON.parse(userJson);
           document
             .querySelectorAll(
-              'header a[href="/login.html"], header a[href="login.html"]',
+              'header a[href$="login.html"], header a[href$="register.html"]',
             )
             .forEach((link) => {
               link.textContent = "Account";
