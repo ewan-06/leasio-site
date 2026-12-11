@@ -749,6 +749,70 @@
         transform: translate(-50%, 0);
       }
     }
+
+    /* Sort code input with inline bank logo + name */
+    .sort-code-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      box-sizing: border-box;
+      background-color: #ffffff;
+      border: 1.5px solid #cfd5df;
+      border-radius: 11px;
+      padding: 0 10px 0 0;
+      cursor: text;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .sort-code-box:focus-within {
+      border-color: #00859b;
+      box-shadow: 0 0 0 3px rgba(0, 133, 155, 0.14);
+    }
+
+    #hubspot-order-form-container .sort-code-box #sort-code-input {
+      border: none !important;
+      box-shadow: none !important;
+      background: transparent !important;
+      width: 96px !important;
+      flex-shrink: 0;
+      padding: 11px 4px 11px 14px !important;
+    }
+
+    .sort-code-bank-badge {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      margin-left: auto;
+      padding: 3px 9px 3px 5px;
+      background-color: #f4f6f8;
+      border: 1px solid #dce1e9;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #363732;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .sort-code-bank-badge.is-visible {
+      display: inline-flex;
+    }
+
+    .sort-code-bank-logo {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      object-fit: contain;
+      flex-shrink: 0;
+      background-color: #ffffff;
+    }
+
+    .sort-code-bank-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
   </style>
 </head>
 
@@ -1565,59 +1629,65 @@
                   <input type="text" name="account_num" inputmode="numeric" minlength="8" maxlength="10"
                     placeholder="8-10 digits" class="hs-input" required />
                 </div>
-                <div class="hs-form-field">
-                  <label>Sort Code <span class="hs-form-required">*</span></label>
-                  <input type="text" id="sort-code-input" name="sort_code" inputmode="numeric" maxlength="8"
-                    placeholder="00-00-00" class="hs-input" required />
-                </div>
-              </fieldset>
 
-              <fieldset class="form-columns-2">
                 <div class="hs-form-field">
-                  <label>Billing House Name / Number
-                    <span class="hs-form-required">*</span></label>
-                  <input type="text" name="billing_house_name" class="hs-input" required />
+                  <label for="sort-code-input">Sort Code <span class="hs-form-required">*</span></label>
+                  <div class="sort-code-box" id="sort-code-box">
+                    <input type="text" id="sort-code-input" name="sort_code" inputmode="numeric" maxlength="8"
+                      placeholder="00-00-00" class="hs-input" required />
+                    <span id="sort-code-bank-badge" class="sort-code-bank-badge" aria-live="polite">
+                      <img id="sort-code-bank-logo" class="sort-code-bank-logo" src="" alt="" />
+                      <span id="sort-code-bank-name" class="sort-code-bank-name"></span>
+                    </span>
+                  </div>
                 </div>
-                <div class="hs-form-field">
-                  <label>Billing Street Address
-                    <span class="hs-form-required">*</span></label>
-                  <input type="text" name="billing_street_address" class="hs-input" required />
-                </div>
-              </fieldset>
 
-              <fieldset class="form-columns-2">
-                <div class="hs-form-field">
-                  <label>Billing City / Town
-                    <span class="hs-form-required">*</span></label>
-                  <input type="text" name="billing_city" class="hs-input" required />
-                </div>
-                <div class="hs-form-field">
-                  <label>Billing County
-                    <span class="hs-form-required">*</span></label>
-                  <select name="billing_county" class="hs-input uk-county-select" required>
-                    <option value="">Select county...</option>
-                  </select>
-                </div>
-              </fieldset>
+                <fieldset class="form-columns-2">
+                  <div class="hs-form-field">
+                    <label>Billing House Name / Number
+                      <span class="hs-form-required">*</span></label>
+                    <input type="text" name="billing_house_name" class="hs-input" required />
+                  </div>
+                  <div class="hs-form-field">
+                    <label>Billing Street Address
+                      <span class="hs-form-required">*</span></label>
+                    <input type="text" name="billing_street_address" class="hs-input" required />
+                  </div>
+                </fieldset>
 
-              <div class="hs-form-field">
-                <label>Billing Post Code
-                  <span class="hs-form-required">*</span></label>
-                <input type="text" name="billing_post_code" class="hs-input" required />
-              </div>
+                <fieldset class="form-columns-2">
+                  <div class="hs-form-field">
+                    <label>Billing City / Town
+                      <span class="hs-form-required">*</span></label>
+                    <input type="text" name="billing_city" class="hs-input" required />
+                  </div>
+                  <div class="hs-form-field">
+                    <label>Billing County
+                      <span class="hs-form-required">*</span></label>
+                    <select name="billing_county" class="hs-input uk-county-select" required>
+                      <option value="">Select county...</option>
+                    </select>
+                  </div>
+                </fieldset>
 
-              <p class="step-error-msg" style="
+                <div class="hs-form-field">
+                  <label>Billing Post Code
+                    <span class="hs-form-required">*</span></label>
+                  <input type="text" name="billing_post_code" class="hs-input" required />
+                </div>
+
+                <p class="step-error-msg" style="
                     display: none;
                     color: #dc2626;
                     font-size: 13px;
                     font-weight: 600;
                     margin-top: 12px;
                   "></p>
-              <div class="hs-submit">
-                <button type="submit" class="hs-button">
-                  Continue to Payment &rarr;
-                </button>
-              </div>
+                <div class="hs-submit">
+                  <button type="submit" class="hs-button">
+                    Continue to Payment &rarr;
+                  </button>
+                </div>
             </form>
           </div>
 
@@ -2875,9 +2945,105 @@
           });
         }
 
-        // Optional: auto-format UK sort code as 00-00-00
+        // UK sort code formatting + inline bank logo/name lookup
         const sortInput = document.getElementById("sort-code-input");
-        if (sortInput) {
+        const sortBox = document.getElementById("sort-code-box");
+        const bankBadge = document.getElementById("sort-code-bank-badge");
+        const bankLogoEl = document.getElementById("sort-code-bank-logo");
+        const bankNameEl = document.getElementById("sort-code-bank-name");
+
+        // Exact 6-digit matches for challenger / agency banks
+        const EXACT_SORT_CODES = {
+          "040004": { name: "Monzo", domain: "monzo.com" },
+          "040075": { name: "Revolut", domain: "revolut.com" },
+          "230580": { name: "Metro Bank", domain: "metrobankonline.co.uk" },
+          "231470": { name: "Wise", domain: "wise.com" },
+          "404784": { name: "first direct", domain: "firstdirect.com" },
+          "405178": { name: "M&S Bank", domain: "bank.marksandspencer.com" },
+          "608371": { name: "Starling Bank", domain: "starlingbank.com" },
+        };
+
+        // 2-digit prefix ranges for major UK banks & building societies
+        const SORT_CODE_PREFIXES = [
+          { prefixes: ["01", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59", "60", "61", "62", "63", "64", "65", "66"], name: "NatWest", domain: "natwest.com" },
+          { prefixes: ["05", "82"], name: "Virgin Money", domain: "uk.virginmoney.com" },
+          { prefixes: ["07"], name: "Nationwide", domain: "nationwide.co.uk" },
+          { prefixes: ["08"], name: "Co-op Bank", domain: "co-operativebank.co.uk" },
+          { prefixes: ["09", "72"], name: "Santander", domain: "santander.co.uk" },
+          { prefixes: ["11"], name: "Halifax", domain: "halifax.co.uk" },
+          { prefixes: ["16", "83"], name: "RBS", domain: "rbs.co.uk" },
+          { prefixes: ["20", "21", "22", "23", "24", "25", "26", "27", "28", "29"], name: "Barclays", domain: "barclays.co.uk" },
+          { prefixes: ["30", "31", "32", "33", "34", "35", "36", "37", "38", "39"], name: "Lloyds Bank", domain: "lloydsbank.com" },
+          { prefixes: ["40", "41", "42", "43", "44", "45", "46", "47", "48", "49"], name: "HSBC", domain: "hsbc.co.uk" },
+          { prefixes: ["77", "87"], name: "TSB", domain: "tsb.co.uk" },
+          { prefixes: ["80", "81"], name: "Bank of Scotland", domain: "bankofscotland.co.uk" },
+          { prefixes: ["90"], name: "Bank of Ireland", domain: "bankofirelanduk.com" },
+          { prefixes: ["93"], name: "AIB", domain: "aibni.co.uk" },
+          { prefixes: ["95"], name: "Danske Bank", domain: "danskebank.co.uk" },
+          { prefixes: ["98"], name: "Ulster Bank", domain: "ulsterbank.co.uk" },
+        ];
+
+        function lookupLocalBank(sixDigits) {
+          if (EXACT_SORT_CODES[sixDigits]) return EXACT_SORT_CODES[sixDigits];
+          const p2 = sixDigits.slice(0, 2);
+          for (const entry of SORT_CODE_PREFIXES) {
+            if (entry.prefixes.includes(p2)) {
+              return { name: entry.name, domain: entry.domain };
+            }
+          }
+          return null;
+        }
+
+        function renderBankBadge(bank) {
+          if (!bankBadge || !bankNameEl || !bankLogoEl) return;
+          if (!bank || !bank.name) {
+            bankBadge.classList.remove("is-visible");
+            bankNameEl.textContent = "";
+            bankLogoEl.removeAttribute("src");
+            return;
+          }
+          bankNameEl.textContent = bank.name;
+          if (bank.domain) {
+            bankLogoEl.src = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(bank.domain)}&sz=64`;
+            bankLogoEl.alt = `${bank.name} logo`;
+            bankLogoEl.style.display = "block";
+            bankLogoEl.onerror = () => {
+              bankLogoEl.style.display = "none";
+            };
+          } else {
+            bankLogoEl.style.display = "none";
+          }
+          bankBadge.classList.add("is-visible");
+        }
+
+        let sortLookupToken = 0;
+
+        async function resolveSortCodeBank(sixDigits) {
+          const token = ++sortLookupToken;
+          const localMatch = lookupLocalBank(sixDigits);
+          renderBankBadge(localMatch);
+
+          // Optional: refine with live backend lookup (covers shared 04-XX-XX digital banks)
+          try {
+            const res = await fetch(
+              `https://leasio-api.onrender.com/api/sort_code_lookup?sort_code=${encodeURIComponent(sixDigits)}`,
+            );
+            if (!res.ok || token !== sortLookupToken) return;
+            const data = await res.json();
+            if (data && data.bank_name) {
+              renderBankBadge({
+                name: data.bank_name,
+                domain: data.domain || (localMatch ? localMatch.domain : ""),
+              });
+            }
+          } catch (_) {
+            // Keep instant local match if backend endpoint isn't deployed yet
+          }
+        }
+
+        if (sortBox && sortInput) {
+          sortBox.addEventListener("click", () => sortInput.focus());
+
           sortInput.addEventListener("input", (e) => {
             const digits = e.target.value.replace(/\D/g, "").slice(0, 6);
             if (digits.length > 4) {
@@ -2887,8 +3053,16 @@
             } else {
               e.target.value = digits;
             }
+
+            if (digits.length === 6) {
+              resolveSortCodeBank(digits);
+            } else {
+              sortLookupToken++;
+              renderBankBadge(null);
+            }
           });
         }
+
 
         const phoneLocalInput = document.getElementById("phone-local-input");
         if (phoneLocalInput) {
