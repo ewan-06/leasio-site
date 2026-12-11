@@ -767,14 +767,18 @@
       const userJson = localStorage.getItem('leasio_user');
       if (!userJson) return;
       try {
-        JSON.parse(userJson);
-        document.querySelectorAll('header a[href="/login.html"], header a[href="/register.html"]').forEach(link => {
-          if (link.textContent.includes("Login") || link.getAttribute("href") === "login.html") {
+        const user = JSON.parse(userJson);
+        if (!user || !user.email) return;
+
+        document
+          .querySelectorAll('header a[href$="login.html"], header a[href$="register.html"]')
+          .forEach(link => {
             link.textContent = "Account";
-            link.setAttribute("href", "dashboard.html");
-            link.className = "px-3 py-2 text-[15px] font-semibold text-slate-700 transition-colors";
-          }
-        });
+            link.setAttribute("href", "/dashboard.html");
+            if (!link.closest("#mobile-nav-drawer")) {
+              link.className = "px-3 py-2 text-[15px] font-semibold text-slate-700 transition-colors";
+            }
+          });
       } catch (e) {
         console.error("Failed to parse user session", e);
         localStorage.removeItem('leasio_user');
