@@ -517,7 +517,7 @@
 
         <!-- Phone Number (Country Code + Dynamic UK Formatting) -->
         <div>
-          <label for="reg-phone-local" class="block text-xs font-bold tracking-wider text-slate-500 mb-1.5">
+          <label for="reg-phone-local" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
             Phone Number <span class="text-[#00859b]">*</span>
           </label>
           <div style="display: grid; grid-template-columns: 125px minmax(0, 1fr); gap: 8px;">
@@ -539,24 +539,27 @@
           </div>
         </div>
 
-        <!-- Structured UK Address -->
-            <label for="reg-street-address" class="block text-xs font-bold tracking-wider text-slate-500 mb-1.5">
-              Street Address <span class="text-[#00859b]">*</span>
-            </label>
-            <input type="text" id="reg-street-address" name="street_address" autocomplete="address-line1" required
-              class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm font-medium text-slate-900" />
+        <!-- Street Address -->
+        <div>
+          <label for="reg-street-address"
+            class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+            Street Address <span class="text-[#00859b]">*</span>
+          </label>
+          <input type="text" id="reg-street-address" name="street_address" autocomplete="address-line1" required
+            class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm font-medium text-slate-900" />
         </div>
 
+        <!-- City / Town & County -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label for="reg-city" class="block text-xs font-bold tracking-wider text-slate-500 mb-1.5">
+            <label for="reg-city" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
               City / Town <span class="text-[#00859b]">*</span>
             </label>
             <input type="text" id="reg-city" name="city" autocomplete="address-level2" required
               class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm font-medium text-slate-900" />
           </div>
           <div>
-            <label for="reg-county" class="block text-xs font-bold tracking-wider text-slate-500 mb-1.5">
+            <label for="reg-county" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
               County <span class="text-[#00859b]">*</span>
             </label>
             <select id="reg-county" name="county" required
@@ -566,14 +569,16 @@
           </div>
         </div>
 
+        <!-- Post Code -->
         <div>
-          <label for="reg-post-code" class="block text-xs font-bold tracking-wider text-slate-500 mb-1.5">
+          <label for="reg-post-code" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
             Post Code <span class="text-[#00859b]">*</span>
           </label>
           <input type="text" id="reg-post-code" name="post_code" autocomplete="postal-code" placeholder="e.g. SW1A 1AA"
             maxlength="10" required
             class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm font-medium text-slate-900 uppercase" />
         </div>
+
 
         <div>
           <label for="password" class="block text-xs font-bold text-slate-500 uppercase mb-1">Password</label>
