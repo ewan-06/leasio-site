@@ -626,6 +626,129 @@
       opacity: 0 !important;
       pointer-events: none !important;
     }
+
+    /* Address History Help Tooltip (?) */
+    .addr-help-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .addr-help-btn {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      border: 1.5px solid #00859b;
+      background-color: #f0f9fa;
+      color: #00859b;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .addr-help-btn:hover,
+    .addr-help-btn:focus-visible,
+    .addr-help-wrap.is-open .addr-help-btn {
+      background-color: #00859b;
+      color: #ffffff;
+      outline: none;
+    }
+
+    .addr-help-tooltip {
+      position: absolute;
+      bottom: calc(100% + 10px);
+      right: -12px;
+      width: 260px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background-color: #363732;
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0;
+      line-height: 1.45;
+      text-transform: none;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(4px);
+      transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+      z-index: 40;
+    }
+
+    .addr-help-wrap:hover .addr-help-tooltip,
+    .addr-help-wrap:focus-within .addr-help-tooltip,
+    .addr-help-wrap.is-open .addr-help-tooltip {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    /* Cascading Previous Address Cards */
+    .prev-address-card {
+      background-color: #f8fafc;
+      border: 1.5px solid #dce1e9;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .prev-address-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .prev-address-title {
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: #363732;
+      margin: 0;
+    }
+
+    .prev-address-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: #00859b;
+      background-color: #f0f9fa;
+      border: 1px solid #d4edf1;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    @media (max-width: 640px) {
+      .addr-postcode-row {
+        grid-template-columns: 1fr !important;
+      }
+
+      .addr-help-tooltip {
+        right: auto;
+        left: 50%;
+        transform: translate(-50%, 4px);
+      }
+
+      .addr-help-wrap:hover .addr-help-tooltip,
+      .addr-help-wrap:focus-within .addr-help-tooltip,
+      .addr-help-wrap.is-open .addr-help-tooltip {
+        transform: translate(-50%, 0);
+      }
+    }
   </style>
 </head>
 
@@ -1152,19 +1275,29 @@
                 </div>
               </fieldset>
 
-              <div style="
-                    display: grid;
-                    grid-template-columns: 2fr 1fr 1fr;
-                    gap: 16px;
-                    margin-bottom: 18px;
-                  ">
+              <div class="addr-postcode-row" style="
+              display: grid;
+              grid-template-columns: 2fr 1fr 1fr;
+              gap: 16px;
+              margin-bottom: 18px;
+            ">
                 <div class="hs-form-field" style="margin-bottom: 0">
                   <label>Post Code <span class="hs-form-required">*</span></label>
                   <input type="text" name="post_code" class="hs-input" autocomplete="postal-code" required />
                 </div>
                 <div class="hs-form-field" style="margin-bottom: 0">
-                  <label>Years at Address
-                    <span class="hs-form-required">*</span></label>
+                  <label style="display: flex; align-items: center;">
+                    <span>Years at Address <span class="hs-form-required">*</span></span>
+                    <span class="addr-help-wrap">
+                      <button type="button" class="addr-help-btn" aria-label="Why we need 3 years of address history"
+                        aria-expanded="false">?</button>
+                      <span class="addr-help-tooltip" role="tooltip">
+                        UK finance lenders require a full 3-year address history to verify your identity and complete
+                        credit checks for your lease application. If you have lived at your current address for less
+                        than 3 years, we will ask for your previous address(es).
+                      </span>
+                    </span>
+                  </label>
                   <input type="number" name="years_at_add" min="0" max="99" class="hs-input" required />
                 </div>
                 <div class="hs-form-field" style="margin-bottom: 0">
@@ -1172,6 +1305,10 @@
                   <input type="number" name="months_at_add" min="0" max="11" class="hs-input" required />
                 </div>
               </div>
+
+              <!-- Dynamically populated when total address history is under 3 years -->
+              <div id="previous-addresses-container"></div>
+
 
               <div class="legal-consent-container">
                 <label class="hs-form-booleancheckbox-display">
@@ -2510,6 +2647,218 @@
           });
         });
 
+        // Toggle "?" address history tooltip on click (helpful on touch devices)
+        document.querySelectorAll(".addr-help-btn").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const wrap = btn.closest(".addr-help-wrap");
+            const isOpen = wrap.classList.toggle("is-open");
+            btn.setAttribute("aria-expanded", String(isOpen));
+          });
+        });
+        document.addEventListener("click", (e) => {
+          if (!e.target.closest(".addr-help-wrap")) {
+            document.querySelectorAll(".addr-help-wrap.is-open").forEach((wrap) => {
+              wrap.classList.remove("is-open");
+              wrap.querySelector(".addr-help-btn")?.setAttribute("aria-expanded", "false");
+            });
+          }
+        });
+
+        // Cascading 3-year (36-month) previous address boxes
+        const REQUIRED_ADDRESS_MONTHS = 36;
+        const MAX_PREV_ADDRESSES = 6;
+        const prevAddrContainer = document.getElementById("previous-addresses-container");
+        const step1YearsInput = document.querySelector('#order-form-step-1 [name="years_at_add"]');
+        const step1MonthsInput = document.querySelector('#order-form-step-1 [name="months_at_add"]');
+
+        function parseDurationMonths(yearsEl, monthsEl) {
+          const yRaw = (yearsEl?.value || "").trim();
+          const mRaw = (monthsEl?.value || "").trim();
+          const hasInput = yRaw !== "" || mRaw !== "";
+          const years = Math.max(0, parseInt(yRaw, 10) || 0);
+          const months = Math.max(0, Math.min(11, parseInt(mRaw, 10) || 0));
+          return { hasInput, years, months, total: years * 12 + months };
+        }
+
+        function formatRemainingLabel(remainingMonths) {
+          const yrs = Math.floor(remainingMonths / 12);
+          const mos = remainingMonths % 12;
+          const parts = [];
+          if (yrs > 0) parts.push(`${yrs} yr${yrs === 1 ? "" : "s"}`);
+          if (mos > 0) parts.push(`${mos} mo${mos === 1 ? "" : "s"}`);
+          return `${parts.join(" ")} more needed`;
+        }
+
+        function createPreviousAddressCard(index, remainingMonths) {
+          const card = document.createElement("div");
+          card.className = "prev-address-card";
+
+          const countyOptions = UK_COUNTIES.map(
+            (c) => `<option value="${c}">${c}</option>`,
+          ).join("");
+
+          card.innerHTML = `
+            <div class="prev-address-header">
+              <h3 class="prev-address-title">Previous Address ${index}</h3>
+              <span class="prev-address-badge">${formatRemainingLabel(remainingMonths)}</span>
+            </div>
+
+            <fieldset class="form-columns-2">
+              <div class="hs-form-field">
+                <label>House Name / Number <span class="hs-form-required">*</span></label>
+                <input type="text" data-prev-field="house_name" class="hs-input" required />
+              </div>
+              <div class="hs-form-field">
+                <label>Street Address <span class="hs-form-required">*</span></label>
+                <input type="text" data-prev-field="street_address" class="hs-input" required />
+              </div>
+            </fieldset>
+
+            <fieldset class="form-columns-2">
+              <div class="hs-form-field">
+                <label>City / Town <span class="hs-form-required">*</span></label>
+                <input type="text" data-prev-field="city" class="hs-input" required />
+              </div>
+              <div class="hs-form-field">
+                <label>County <span class="hs-form-required">*</span></label>
+                <select data-prev-field="county" class="hs-input" required>
+                  <option value="">Select county...</option>
+                  ${countyOptions}
+                </select>
+              </div>
+            </fieldset>
+
+            <div class="addr-postcode-row" style="
+                  display: grid;
+                  grid-template-columns: 2fr 1fr 1fr;
+                  gap: 16px;
+                ">
+              <div class="hs-form-field" style="margin-bottom: 0">
+                <label>Post Code <span class="hs-form-required">*</span></label>
+                <input type="text" data-prev-field="post_code" class="hs-input" required />
+              </div>
+              <div class="hs-form-field" style="margin-bottom: 0">
+                <label>Years at Address <span class="hs-form-required">*</span></label>
+                <input type="number" data-prev-field="years_at_add" min="0" max="99" class="hs-input prev-duration-input" required />
+              </div>
+              <div class="hs-form-field" style="margin-bottom: 0">
+                <label>Months <span class="hs-form-required">*</span></label>
+                <input type="number" data-prev-field="months_at_add" min="0" max="11" class="hs-input prev-duration-input" required />
+              </div>
+            </div>
+          `;
+
+          card.querySelectorAll(".prev-duration-input").forEach((inp) => {
+            inp.addEventListener("input", syncPreviousAddresses);
+            inp.addEventListener("change", syncPreviousAddresses);
+          });
+
+          return card;
+        }
+
+        function syncPreviousAddresses() {
+          if (!prevAddrContainer || !step1YearsInput || !step1MonthsInput) return;
+
+          const currentDur = parseDurationMonths(step1YearsInput, step1MonthsInput);
+
+          // Do not open boxes before the user enters a duration, or once 3+ years is met
+          if (!currentDur.hasInput || currentDur.total >= REQUIRED_ADDRESS_MONTHS) {
+            prevAddrContainer.innerHTML = "";
+            return;
+          }
+
+          let runningMonths = currentDur.total;
+          let cards = Array.from(prevAddrContainer.querySelectorAll(".prev-address-card"));
+
+          if (cards.length === 0) {
+            const firstCard = createPreviousAddressCard(1, REQUIRED_ADDRESS_MONTHS - runningMonths);
+            prevAddrContainer.appendChild(firstCard);
+            return;
+          }
+
+          let keepCount = 0;
+          for (let i = 0; i < cards.length; i++) {
+            const card = cards[i];
+            keepCount = i + 1;
+
+            const remainingBeforeCard = Math.max(0, REQUIRED_ADDRESS_MONTHS - runningMonths);
+            const titleEl = card.querySelector(".prev-address-title");
+            const badgeEl = card.querySelector(".prev-address-badge");
+            if (titleEl) titleEl.textContent = `Previous Address ${keepCount}`;
+            if (badgeEl) badgeEl.textContent = formatRemainingLabel(remainingBeforeCard);
+
+            const yEl = card.querySelector('[data-prev-field="years_at_add"]');
+            const mEl = card.querySelector('[data-prev-field="months_at_add"]');
+            const dur = parseDurationMonths(yEl, mEl);
+
+            if (!dur.hasInput) {
+              // Wait until the user enters a duration on this card before opening another
+              break;
+            }
+
+            runningMonths += dur.total;
+
+            if (runningMonths >= REQUIRED_ADDRESS_MONTHS) {
+              // 3-year requirement met; trim any extra cards after this one
+              break;
+            }
+
+            // Still under 36 months and this is the last card: open the next one (if > 0 entered)
+            if (i === cards.length - 1 && dur.total > 0 && cards.length < MAX_PREV_ADDRESSES) {
+              const nextCard = createPreviousAddressCard(
+                cards.length + 1,
+                REQUIRED_ADDRESS_MONTHS - runningMonths,
+              );
+              prevAddrContainer.appendChild(nextCard);
+              keepCount = cards.length + 1;
+              break;
+            }
+          }
+
+          // Remove any extra cards beyond keepCount
+          Array.from(prevAddrContainer.querySelectorAll(".prev-address-card"))
+            .slice(keepCount)
+            .forEach((extra) => extra.remove());
+        }
+
+        function collectPreviousAddresses() {
+          if (!prevAddrContainer) return [];
+          return Array.from(prevAddrContainer.querySelectorAll(".prev-address-card")).map(
+            (card) => {
+              const getVal = (field) =>
+                (card.querySelector(`[data-prev-field="${field}"]`)?.value || "").trim();
+              return {
+                house_name: getVal("house_name"),
+                street_address: getVal("street_address"),
+                city: getVal("city"),
+                county: getVal("county"),
+                post_code: getVal("post_code"),
+                years_at_add: parseInt(getVal("years_at_add"), 10) || 0,
+                months_at_add: parseInt(getVal("months_at_add"), 10) || 0,
+              };
+            },
+          );
+        }
+
+        function getTotalAddressMonths() {
+          const cur = parseDurationMonths(step1YearsInput, step1MonthsInput).total;
+          const prev = collectPreviousAddresses().reduce(
+            (sum, a) => sum + a.years_at_add * 12 + a.months_at_add,
+            0,
+          );
+          return cur + prev;
+        }
+
+        if (step1YearsInput && step1MonthsInput) {
+          step1YearsInput.addEventListener("input", syncPreviousAddresses);
+          step1YearsInput.addEventListener("change", syncPreviousAddresses);
+          step1MonthsInput.addEventListener("input", syncPreviousAddresses);
+          step1MonthsInput.addEventListener("change", syncPreviousAddresses);
+        }
+
+
         // Manual DD/MM/YYYY input with automatic slashes
         const dobInput = document.getElementById("dob-manual-input");
         if (dobInput) {
@@ -2755,6 +3104,16 @@
               return;
             }
 
+            if (stepNum === 1 && getTotalAddressMonths() < REQUIRED_ADDRESS_MONTHS) {
+              syncPreviousAddresses();
+              if (errEl) {
+                errEl.textContent =
+                  "Please provide at least 3 years of address history before continuing.";
+                errEl.style.display = "block";
+              }
+              return;
+            }
+
             const fd = new FormData(form);
             const payload = { step: stepNum, page_uri: window.location.href };
 
@@ -2777,6 +3136,11 @@
                 form.querySelector('input[name="consent_processing"]')
                   ?.checked,
               );
+
+              const prevAddresses = collectPreviousAddresses();
+              if (prevAddresses.length > 0) {
+                payload.previous_addresses = prevAddresses;
+              }
 
               activeEmail = payload.email || activeEmail;
               activeCustomerDetails = {
