@@ -2,1661 +2,1773 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/x-icon" href="images/base_icon_transparent_background.ico">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Leasio | Find the best leasing deal for you.</title>
-    <link href="output.css" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,600;9..40,700;9..40,800&family=Source+Sans+3:wght@400;500;600;700&display=block"
-        rel="stylesheet">
-    <style>
-        body {
-            margin: 0;
-            font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: #ffffff;
-            color: #363732;
-        }
+	<meta charset="UTF-8" />
+	<link rel="icon" type="image/x-icon" href="images/base_icon_transparent_background.ico">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Leasio | Find the best leasing deal for you.</title>
+	<link href="output.css" rel="stylesheet">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link
+		href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,600;9..40,700;9..40,800&family=Source+Sans+3:wght@400;500;600;700&display=block"
+		rel="stylesheet">
+	<style>
+		body {
+			margin: 0;
+			font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+			background-color: #ffffff;
+			color: #363732;
+		}
 
-        h1,
-        h2,
-        h3,
-        h4,
-        h5,
-        h6 {
-            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            letter-spacing: -0.02em;
-        }
+		h1,
+		h2,
+		h3,
+		h4,
+		h5,
+		h6 {
+			font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+			letter-spacing: -0.02em;
+		}
 
-        .font-mono {
-            font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
-        }
+		.font-mono {
+			font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+		}
 
-        .l-btn-sec {
-            background: #ffffff !important;
-            color: #00859b !important;
-            border: 2px solid #00859b !important;
-        }
+		.l-btn-sec {
+			background: #ffffff !important;
+			color: #00859b !important;
+			border: 2px solid #00859b !important;
+		}
 
-        .l-btn-sec:hover {
-            background-color: #00859b !important;
-            border-color: #00859b !important;
-            color: #ffffff !important;
-        }
+		.l-btn-sec:hover {
+			background-color: #00859b !important;
+			border-color: #00859b !important;
+			color: #ffffff !important;
+		}
 
-        .l-tab {
-            border: none;
-            background: transparent;
-            font: inherit;
-            font-weight: 600;
-            font-size: 14px;
-            color: #72736b;
-            padding: 8px 6px;
-            border-bottom: 3px solid transparent;
-            cursor: pointer;
-            transition: color 0.15s ease, border-color 0.15s ease;
-        }
+		.l-tab {
+			border: none;
+			background: transparent;
+			font: inherit;
+			font-weight: 600;
+			font-size: 14px;
+			color: #72736b;
+			padding: 8px 6px;
+			border-bottom: 3px solid transparent;
+			cursor: pointer;
+			transition: color 0.15s ease, border-color 0.15s ease;
+		}
 
-        .l-tab:hover {
-            color: #363732;
-        }
+		.l-tab:hover {
+			color: #363732;
+		}
 
-        .l-tab.on {
-            color: #00859b;
-            border-color: #00859b;
-        }
+		.l-tab.on {
+			color: #00859b;
+			border-color: #00859b;
+		}
 
-        .l-field {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            font-size: 13px;
-            font-weight: 600;
-            color: #363732;
-            flex: 1 1 0;
-            min-width: 0;
-        }
+		.l-field {
+			display: flex;
+			flex-direction: column;
+			gap: 6px;
+			font-size: 13px;
+			font-weight: 600;
+			color: #363732;
+			flex: 1 1 0;
+			min-width: 0;
+		}
 
-        .l-select {
-            height: 46px;
-            width: 100%;
-            min-width: 0;
-            border: 1.5px solid #bcc4d0;
-            border-radius: 10px;
-            padding: 0 24px 0 10px;
-            font: inherit;
-            font-size: 13.5px;
-            font-weight: 500;
-            background-color: #ffffff;
-            color: #363732;
-            outline: none;
-        }
+		.l-select {
+			height: 46px;
+			width: 100%;
+			min-width: 0;
+			border: 1.5px solid #bcc4d0;
+			border-radius: 10px;
+			padding: 0 24px 0 10px;
+			font: inherit;
+			font-size: 13.5px;
+			font-weight: 500;
+			background-color: #ffffff;
+			color: #363732;
+			outline: none;
+		}
 
-        .l-select:focus {
-            border-color: #00859b;
-            box-shadow: 0 0 0 3px rgba(0, 133, 155, 0.15);
-        }
+		.l-select:focus {
+			border-color: #00859b;
+			box-shadow: 0 0 0 3px rgba(0, 133, 155, 0.15);
+		}
 
-        .l-select:disabled {
-            opacity: 0.55;
-            background: #DCE1E9;
-        }
+		.l-select:disabled {
+			opacity: 0.55;
+			background: #DCE1E9;
+		}
 
-        .l-card {
-            flex: 0 0 260px;
-            width: 260px;
-            min-width: 260px;
-            max-width: 260px;
-            height: 356px;
-            overflow: hidden;
-            scroll-snap-align: start;
-            border: 1.5px solid #cfd5df;
-            border-radius: 18px;
-            padding: 18px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            background: #ffffff;
-            box-sizing: border-box;
-            transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
-        }
+		.l-card {
+			flex: 0 0 260px;
+			width: 260px;
+			min-width: 260px;
+			max-width: 260px;
+			height: 356px;
+			overflow: hidden;
+			scroll-snap-align: start;
+			border: 1.5px solid #cfd5df;
+			border-radius: 18px;
+			padding: 18px;
+			display: flex;
+			flex-direction: column;
+			gap: 10px;
+			background: #ffffff;
+			box-sizing: border-box;
+			transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+		}
 
-        .l-card:hover {
-            border-color: #a3d3db;
-            box-shadow: 0 12px 28px rgba(54, 55, 50, 0.08);
-            transform: translateY(-2px);
-        }
+		.l-card:hover {
+			border-color: #a3d3db;
+			box-shadow: 0 12px 28px rgba(54, 55, 50, 0.08);
+			transform: translateY(-2px);
+		}
 
-        .l-stat {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            min-width: 150px;
-        }
+		.l-stat {
+			display: flex;
+			flex-direction: column;
+			gap: 4px;
+			min-width: 150px;
+		}
 
-        input[type="range"] {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 100%;
-            height: 5px;
-            background: #cfd5df;
-            border-radius: 999px;
-            outline: none;
-        }
+		input[type="range"] {
+			-webkit-appearance: none;
+			appearance: none;
+			width: 100%;
+			height: 5px;
+			background: #cfd5df;
+			border-radius: 999px;
+			outline: none;
+		}
 
-        input[type="range"]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            background: #00859b;
-            cursor: pointer;
-            border: 2px solid #ffffff;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
-            transition: transform 0.15s ease;
-        }
+		input[type="range"]::-webkit-slider-thumb {
+			-webkit-appearance: none;
+			appearance: none;
+			width: 16px;
+			height: 16px;
+			border-radius: 50%;
+			background: #00859b;
+			cursor: pointer;
+			border: 2px solid #ffffff;
+			box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+			transition: transform 0.15s ease;
+		}
 
-        input[type="range"]::-webkit-slider-thumb:hover {
-            transform: scale(1.15);
-            background: #006f82;
-        }
+		input[type="range"]::-webkit-slider-thumb:hover {
+			transform: scale(1.15);
+			background: #006f82;
+		}
 
-        /* Header Container & CTA Button Sizing */
-        .l-wrap {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 32px;
-            box-sizing: border-box;
-        }
+		/* Header Container & CTA Button Sizing */
+		.l-wrap {
+			max-width: 1200px;
+			margin: 0 auto;
+			padding: 0 32px;
+			box-sizing: border-box;
+		}
 
-        @media (max-width: 640px) {
-            .l-wrap {
-                padding: 0 16px;
-            }
-        }
+		@media (max-width: 640px) {
+			.l-wrap {
+				padding: 0 16px;
+			}
+		}
 
-        .l-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            min-height: 48px;
-            padding: 0 26px;
-            border-radius: 999px;
-            font-weight: 600;
-            font-size: 16px;
-            line-height: 1;
-            white-space: nowrap;
-            border: 2px solid transparent;
-            cursor: pointer;
-            font-family: inherit;
-            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-            text-decoration: none;
-        }
+		.l-btn {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 8px;
+			min-height: 48px;
+			padding: 0 26px;
+			border-radius: 999px;
+			font-weight: 600;
+			font-size: 16px;
+			line-height: 1;
+			white-space: nowrap;
+			border: 2px solid transparent;
+			cursor: pointer;
+			font-family: inherit;
+			transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+			text-decoration: none;
+		}
 
-        .l-btn-pri {
-            background: #00859b;
-            color: #ffffff;
-        }
+		.l-btn-pri {
+			background: #00859b;
+			color: #ffffff;
+		}
 
-        .l-btn-pri:hover {
-            background: #006f82;
-        }
+		.l-btn-pri:hover {
+			background: #006f82;
+		}
 
-        /* Header dropdown button hover highlight */
-        .leasio-nav-container>button,
-        header nav>a {
-            border-radius: 10px;
-            line-height: 1.2;
-            white-space: nowrap;
-            transition: background-color 0.2s ease, color 0.2s ease;
-        }
+		/* Header dropdown button hover highlight */
+		.leasio-nav-container>button,
+		header nav>a {
+			border-radius: 10px;
+			line-height: 1.2;
+			white-space: nowrap;
+			transition: background-color 0.2s ease, color 0.2s ease;
+		}
 
-        .leasio-nav-container>button:hover,
-        header nav>a:hover {
-            background-color: #00859b !important;
-            color: #ffffff !important;
-        }
+		.leasio-nav-container>button:hover,
+		header nav>a:hover {
+			background-color: #00859b !important;
+			color: #ffffff !important;
+		}
 
-        /* Dropdown menu item hover highlight */
-        .leasio-mega-menu a {
-            display: inline-block;
-            padding: 6px 10px;
-            margin: -6px -10px;
-            border-radius: 8px;
-            transition: background-color 0.2s ease, color 0.2s ease;
-        }
+		/* Dropdown menu item hover highlight */
+		.leasio-mega-menu a {
+			display: inline-block;
+			padding: 6px 10px;
+			margin: -6px -10px;
+			border-radius: 8px;
+			transition: background-color 0.2s ease, color 0.2s ease;
+		}
 
-        .leasio-mega-menu a:hover {
-            background-color: #00859b !important;
-            color: #ffffff !important;
-        }
+		.leasio-mega-menu a:hover {
+			background-color: #00859b !important;
+			color: #ffffff !important;
+		}
 
-        /* Hide mobile menu button/drawer on desktop and tablet (768px+) */
-        @media (min-width: 768px) {
+		/* Hide mobile menu button/drawer on desktop and tablet (768px+) */
+		@media (min-width: 768px) {
 
-            #mobile-menu-btn,
-            #mobile-nav-drawer {
-                display: none !important;
-            }
-        }
+			#mobile-menu-btn,
+			#mobile-nav-drawer {
+				display: none !important;
+			}
+		}
 
-        .offers-carousel-shell {
-            position: relative;
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            height: 382px;
-        }
+		.offers-carousel-shell {
+			position: relative;
+			display: flex;
+			align-items: center;
+			gap: 14px;
+			height: 382px;
+		}
 
-        .offers-viewport {
-            position: relative;
-            overflow: hidden;
-            flex: 1;
-            height: 382px;
-            padding: 6px 2px 16px;
-            box-sizing: border-box;
-        }
+		.offers-viewport {
+			position: relative;
+			overflow: hidden;
+			flex: 1;
+			height: 382px;
+			padding: 6px 2px 16px;
+			box-sizing: border-box;
+		}
 
-        .offers-viewport::before,
-        .offers-viewport::after {
-            content: "";
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            width: 64px;
-            pointer-events: none;
-            z-index: 6;
-        }
+		.offers-viewport::before,
+		.offers-viewport::after {
+			content: "";
+			position: absolute;
+			top: 0;
+			bottom: 0;
+			width: 64px;
+			pointer-events: none;
+			z-index: 6;
+		}
 
-        .offers-viewport::before {
-            left: 0;
-            background: linear-gradient(to right, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0) 100%);
-        }
+		.offers-viewport::before {
+			left: 0;
+			background: linear-gradient(to right, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0) 100%);
+		}
 
-        .offers-viewport::after {
-            right: 0;
-            background: linear-gradient(to left, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0) 100%);
-        }
+		.offers-viewport::after {
+			right: 0;
+			background: linear-gradient(to left, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0) 100%);
+		}
 
-        #best-offers-grid {
-            display: flex;
-            gap: 18px;
-            will-change: transform;
-        }
+		#best-offers-grid {
+			display: flex;
+			gap: 18px;
+			will-change: transform;
+		}
 
-        .offers-arrow {
-            position: relative;
-            z-index: 10;
-            width: 44px;
-            height: 44px;
-            border-radius: 999px;
-            background: #ffffff;
-            border: 1.5px solid #bcc4d0;
-            color: #363732;
-            box-shadow: 0 4px 14px rgba(54, 55, 50, 0.08);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
-        }
+		.offers-arrow {
+			position: relative;
+			z-index: 10;
+			width: 44px;
+			height: 44px;
+			border-radius: 999px;
+			background: #ffffff;
+			border: 1.5px solid #bcc4d0;
+			color: #363732;
+			box-shadow: 0 4px 14px rgba(54, 55, 50, 0.08);
+			cursor: pointer;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			flex-shrink: 0;
+			transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+		}
 
-        .offers-arrow:hover {
-            background-color: #00859b;
-            border-color: #00859b;
-            color: #ffffff;
-        }
+		.offers-arrow:hover {
+			background-color: #00859b;
+			border-color: #00859b;
+			color: #ffffff;
+		}
 
-        .offers-arrow:active {
-            transform: scale(0.95);
-        }
+		.offers-arrow:active {
+			transform: scale(0.95);
+		}
 
-        @media (max-width: 640px) {
+		@media (max-width: 640px) {
 
-            .offers-viewport::before,
-            .offers-viewport::after {
-                width: 28px;
-            }
-        }
+			.offers-viewport::before,
+			.offers-viewport::after {
+				width: 28px;
+			}
+		}
 
-        .js-dynamic-price {
-            font-variant-numeric: tabular-nums;
-            display: inline-block;
-        }
+		.js-dynamic-price {
+			font-variant-numeric: tabular-nums;
+			display: inline-block;
+		}
 
-        .js-vat-suffix {
-            display: inline-block;
-            margin-left: 4px;
-            transition: opacity 0.18s ease;
-        }
+		.js-vat-suffix {
+			display: inline-block;
+			margin-left: 4px;
+			transition: opacity 0.18s ease;
+		}
 
-        .js-vat-suffix.is-fading {
-            opacity: 0;
-        }
+		.js-vat-suffix.is-fading {
+			opacity: 0;
+		}
 
-        select,
-        #hero-body-btn,
-        #filter-body-btn {
-            appearance: none;
-            -webkit-appearance: none;
-            -moz-appearance: none;
-            cursor: pointer;
-            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-        }
+		select,
+		#hero-body-btn,
+		#filter-body-btn {
+			appearance: none;
+			-webkit-appearance: none;
+			-moz-appearance: none;
+			cursor: pointer;
+			transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+		}
 
-        select:hover:not(:disabled),
-        #hero-body-btn:hover,
-        #filter-body-btn:hover {
-            background-color: #00859b !important;
-            border-color: #00859b !important;
-            color: #ffffff !important;
-        }
+		select:hover:not(:disabled),
+		#hero-body-btn:hover,
+		#filter-body-btn:hover {
+			background-color: #00859b !important;
+			border-color: #00859b !important;
+			color: #ffffff !important;
+		}
 
-        /* Keep native <option> items readable when the browser menu opens */
-        select option {
-            background-color: #ffffff;
-            color: #363732;
-        }
+		/* Keep native <option> items readable when the browser menu opens */
+		select option {
+			background-color: #ffffff;
+			color: #363732;
+		}
 
-        select option:disabled {
-            color: #989990;
-        }
+		select option:disabled {
+			color: #989990;
+		}
 
-        @media (max-width: 640px) {
-            .l-wrap {
-                padding: 0 16px;
-            }
+		@media (max-width: 640px) {
+			.l-wrap {
+				padding: 0 16px;
+			}
 
-            header img[alt="Leasio Logo"] {
-                height: 44px !important;
-                max-height: 44px !important;
-            }
+			header img[alt="Leasio Logo"] {
+				height: 44px !important;
+				max-height: 44px !important;
+			}
 
-            .l-field {
-                display: flex;
-                flex-direction: column;
-                gap: 6px;
-                font-size: 13px;
-                font-weight: 600;
-                color: #363732;
-                flex: 1 1 135px;
-                min-width: 135px;
-            }
+			.l-field {
+				display: flex;
+				flex-direction: column;
+				gap: 6px;
+				font-size: 13px;
+				font-weight: 600;
+				color: #363732;
+				flex: 1 1 135px;
+				min-width: 135px;
+			}
 
-            #hero-search-btn,
-            #hero-clear-btn {
-                flex: 1 1 auto;
-                width: 100%;
-            }
-        }
+			#hero-search-btn,
+			#hero-clear-btn {
+				flex: 1 1 auto;
+				width: 100%;
+			}
+		}
 
-        @media (max-width: 767px) {
-            .leasio-mega-menu {
-                width: calc(100vw - 32px) !important;
-                max-width: 100%;
-                left: 0 !important;
-                padding: 20px !important;
-            }
+		@media (max-width: 767px) {
+			.leasio-mega-menu {
+				width: calc(100vw - 32px) !important;
+				max-width: 100%;
+				left: 0 !important;
+				padding: 20px !important;
+			}
 
-            .offers-arrow {
-                width: 36px;
-                height: 36px;
-            }
-        }
+			.offers-arrow {
+				width: 36px;
+				height: 36px;
+			}
+		}
 
-        header,
-        header .leasio-mega-menu,
-        header #mobile-nav-drawer {
-            background-color: #ffffff !important;
-        }
+		header,
+		header .leasio-mega-menu,
+		header #mobile-nav-drawer {
+			background-color: #ffffff !important;
+		}
 
-        body,
-        main {
-            background-color: #ffffff !important;
-        }
+		body,
+		main {
+			background-color: #ffffff !important;
+		}
 
-        label:has(.vat-toggle-input)>div::after,
-        label:has(.vat-toggle-input)>div:checked::after {
-            background-color: #ffffff !important;
-        }
-    </style>
+		label:has(.vat-toggle-input)>div::after,
+		label:has(.vat-toggle-input)>div:checked::after {
+			background-color: #ffffff !important;
+		}
+	</style>
 </head>
 
 <body class="antialiased selection:bg-blue-600 selection:text-white">
 
-    <!-- Header -->
-    <header class="relative z-50 sticky top-0 bg-white border-b border-slate-200/70">
-        <!-- Top Contact Bar -->
-        <div style="background-color: #f4f6f8; border-bottom: 1px solid #e2e8f0;">
-            <div class="l-wrap" style="height: 38px; display: flex; align-items: center; justify-content: flex-end;">
-                <a href="tel:+443701863553"
-                    style="display: inline-flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 700; color: #363732; text-decoration: none; white-space: nowrap; transition: color 0.15s ease;"
-                    onmouseover="this.style.color = '#00859b'" onmouseout="this.style.color = '#363732'">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00859b" stroke-width="2.2"
-                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path
-                            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
-                        </path>
-                    </svg>
-                    <span>Contact Us: 03701 863553</span>
-                </a>
-            </div>
-        </div>
-
-        <div class="l-wrap flex items-center justify-between gap-4 relative" style="height: 78px;">
-            <!-- Left Side: Logo & Navigation Menu -->
-            <div class="flex items-center gap-4 lg:gap-8">
-                <!-- Mobile Menu Button (only shown below 768px) -->
-                <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()"
-                    aria-label="Toggle navigation menu"
-                    class="md:hidden inline-flex items-center justify-center p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-blue-600 hover:text-white transition-colors">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M4 6h16M4 12h16M4 18h16"></path>
-                    </svg>
-                </button>
-
-                <!-- Logo -->
-                <a aria-label="Leasio home" class="min-w-0 shrink-0 block" href="main.html">
-                    <img src="images/base_logo_transparent_background.png" alt="Leasio Logo" width="260" height="80"
-                        loading="eager" class="block w-auto object-contain"
-                        style="height: 66px; max-height: 66px; filter: none;">
-                </a>
-
-                <!-- Navigation Links -->
-                <nav aria-label="Main navigation"
-                    class="hidden md:flex items-center gap-1 text-[15px] font-medium text-slate-700">
-                    <!-- Cars Menu -->
-                    <div class="relative inline-block leasio-nav-container">
-                        <button type="button" onclick="toggleMegaMenu('cars-mega')"
-                            class="flex items-center gap-1 px-3 py-2 text-[15px] font-medium text-slate-700 transition-colors hover:text-blue-600 focus:outline-none">
-                            <span>Cars</span>
-                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2" class="lucide lucide-chevron-down">
-                                <path d="m6 9 6 6 6-6"></path>
-                            </svg>
-                        </button>
-                        <div id="cars-mega"
-                            class="leasio-mega-menu absolute top-full left-0 mt-2 bg-white border border-slate-200 p-8 hidden shadow-2xl rounded-2xl z-50"
-                            style="width: 750px;">
-                            <h3 class="text-xs text-blue-600 mb-5 font-bold">Cars
-                                Manufacturers</h3>
-                            <div class="grid text-slate-800"
-                                style="grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px 24px; font-size: 14px;">
-                                <a href="search.html?make=Abarth"
-                                    class="hover:text-blue-600 transition-colors">Abarth</a>
-                                <a href="search.html?make=Aion" class="hover:text-blue-600 transition-colors">Aion</a>
-                                <a href="search.html?make=Alfa+Romeo" class="hover:text-blue-600 transition-colors">Alfa
-                                    Romeo</a>
-                                <a href="search.html?make=Alpine"
-                                    class="hover:text-blue-600 transition-colors">Alpine</a>
-                                <a href="search.html?make=Audi" class="hover:text-blue-600 transition-colors">Audi</a>
-                                <a href="search.html?make=BMW" class="hover:text-blue-600 transition-colors">BMW</a>
-                                <a href="search.html?make=BYD" class="hover:text-blue-600 transition-colors">BYD</a>
-                                <a href="search.html?make=Cadillac"
-                                    class="hover:text-blue-600 transition-colors">Cadillac</a>
-                                <a href="search.html?make=Changen"
-                                    class="hover:text-blue-600 transition-colors">Changen</a>
-                                <a href="search.html?make=Chery" class="hover:text-blue-600 transition-colors">Chery</a>
-                                <a href="search.html?make=Chevrolet"
-                                    class="hover:text-blue-600 transition-colors">Chevrolet</a>
-                                <a href="search.html?make=Citroen"
-                                    class="hover:text-blue-600 transition-colors">Citroen</a>
-                                <a href="search.html?make=Cupra" class="hover:text-blue-600 transition-colors">Cupra</a>
-                                <a href="search.html?make=Dacia" class="hover:text-blue-600 transition-colors">Dacia</a>
-                                <a href="search.html?make=Denza" class="hover:text-blue-600 transition-colors">Denza</a>
-                                <a href="search.html?make=DS+Automobiles"
-                                    class="hover:text-blue-600 transition-colors">DS
-                                    Automobiles</a>
-                                <a href="search.html?make=Fiat" class="hover:text-blue-600 transition-colors">Fiat</a>
-                                <a href="search.html?make=Ford" class="hover:text-blue-600 transition-colors">Ford</a>
-                                <a href="search.html?make=Geely" class="hover:text-blue-600 transition-colors">Geely</a>
-                                <a href="search.html?make=Genesis"
-                                    class="hover:text-blue-600 transition-colors">Genesis</a>
-                                <a href="search.html?make=GWM+ORA" class="hover:text-blue-600 transition-colors">GWM
-                                    ORA</a>
-                                <a href="search.html?make=Honda" class="hover:text-blue-600 transition-colors">Honda</a>
-                                <a href="search.html?make=Hyundai"
-                                    class="hover:text-blue-600 transition-colors">Hyundai</a>
-                                <a href="search.html?make=Ineos" class="hover:text-blue-600 transition-colors">Ineos</a>
-                                <a href="search.html?make=Jaecoo"
-                                    class="hover:text-blue-600 transition-colors">Jaecoo</a>
-                                <a href="search.html?make=Jeep" class="hover:text-blue-600 transition-colors">Jeep</a>
-                                <a href="search.html?make=KG+Mobility" class="hover:text-blue-600 transition-colors">KG
-                                    Mobility</a>
-                                <a href="search.html?make=Kia" class="hover:text-blue-600 transition-colors">Kia</a>
-                                <a href="search.html?make=Land+Rover" class="hover:text-blue-600 transition-colors">Land
-                                    Rover</a>
-                                <a href="search.html?make=Leapmotor"
-                                    class="hover:text-blue-600 transition-colors">Leapmotor</a>
-                                <a href="search.html?make=Lepas" class="hover:text-blue-600 transition-colors">Lepas</a>
-                                <a href="search.html?make=Lexus" class="hover:text-blue-600 transition-colors">Lexus</a>
-                                <a href="search.html?make=Lotus" class="hover:text-blue-600 transition-colors">Lotus</a>
-                                <a href="search.html?make=Maserati"
-                                    class="hover:text-blue-600 transition-colors">Maserati</a>
-                                <a href="search.html?make=Mazda" class="hover:text-blue-600 transition-colors">Mazda</a>
-                                <a href="search.html?make=Mercedes"
-                                    class="hover:text-blue-600 transition-colors">Mercedes</a>
-                                <a href="search.html?make=MG+Motor+UK" class="hover:text-blue-600 transition-colors">MG
-                                    Motor UK</a>
-                                <a href="search.html?make=Mini" class="hover:text-blue-600 transition-colors">Mini</a>
-                                <a href="search.html?make=Mitsubishi"
-                                    class="hover:text-blue-600 transition-colors">Mitsubishi</a>
-                                <a href="search.html?make=Nissan"
-                                    class="hover:text-blue-600 transition-colors">Nissan</a>
-                                <a href="search.html?make=Omoda" class="hover:text-blue-600 transition-colors">Omoda</a>
-                                <a href="search.html?make=Peugeot"
-                                    class="hover:text-blue-600 transition-colors">Peugeot</a>
-                                <a href="search.html?make=Polestar"
-                                    class="hover:text-blue-600 transition-colors">Polestar</a>
-                                <a href="search.html?make=Porsche"
-                                    class="hover:text-blue-600 transition-colors">Porsche</a>
-                                <a href="search.html?make=Raipiar"
-                                    class="hover:text-blue-600 transition-colors">Raipiar</a>
-                                <a href="search.html?make=Renault"
-                                    class="hover:text-blue-600 transition-colors">Renault</a>
-                                <a href="search.html?make=Seat" class="hover:text-blue-600 transition-colors">SEAT</a>
-                                <a href="search.html?make=Skoda" class="hover:text-blue-600 transition-colors">Skoda</a>
-                                <a href="search.html?make=Smart" class="hover:text-blue-600 transition-colors">SMART</a>
-                                <a href="search.html?make=Subaru"
-                                    class="hover:text-blue-600 transition-colors">Subaru</a>
-                                <a href="search.html?make=Suzuki"
-                                    class="hover:text-blue-600 transition-colors">Suzuki</a>
-                                <a href="search.html?make=Tesla" class="hover:text-blue-600 transition-colors">Tesla</a>
-                                <a href="search.html?make=Toyota"
-                                    class="hover:text-blue-600 transition-colors">Toyota</a>
-                                <a href="search.html?make=Vauxhall"
-                                    class="hover:text-blue-600 transition-colors">Vauxhall</a>
-                                <a href="search.html?make=Volkswagen"
-                                    class="hover:text-blue-600 transition-colors">Volkswagen</a>
-                                <a href="search.html?make=Volvo" class="hover:text-blue-600 transition-colors">Volvo</a>
-                                <a href="search.html?make=Xpeng" class="hover:text-blue-600 transition-colors">Xpeng</a>
-                            </div>
-                            <div class="mt-8 border-t border-slate-100 pt-4">
-                                <a href="search.html"
-                                    class="font-bold text-sm text-blue-600 hover:text-blue-700 transition-colors">Browse
-                                    all cars &rarr;</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Vans Menu -->
-                    <div class="relative inline-block leasio-nav-container">
-                        <button type="button" onclick="toggleMegaMenu('vans-mega')"
-                            class="flex items-center gap-1 px-3 py-2 text-[15px] font-medium text-slate-700 transition-colors hover:text-blue-600 focus:outline-none">
-                            <span>Vans</span>
-                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2" class="lucide lucide-chevron-down">
-                                <path d="m6 9 6 6 6-6"></path>
-                            </svg>
-                        </button>
-                        <div id="vans-mega"
-                            class="leasio-mega-menu absolute top-full left-0 mt-2 bg-white border border-slate-200 p-8 hidden shadow-2xl rounded-2xl z-50"
-                            style="width: 400px;">
-                            <h3 class="text-xs text-blue-600 mb-5 font-bold">Vans
-                                Manufacturers</h3>
-                            <div class="grid text-slate-800"
-                                style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; font-size: 14px;">
-                                <a href="search.html?make=BYD&type=vans"
-                                    class="hover:text-blue-600 transition-colors">BYD</a>
-                                <a href="search.html?make=Citroen&type=vans"
-                                    class="hover:text-blue-600 transition-colors">Citroen</a>
-                                <a href="search.html?make=Dacia&type=vans"
-                                    class="hover:text-blue-600 transition-colors">Dacia</a>
-                                <a href="search.html?make=Farizon&type=vans"
-                                    class="hover:text-blue-600 transition-colors">Farizon</a>
-                                <a href="search.html?make=Fiat&type=vans"
-                                    class="hover:text-blue-600 transition-colors">Fiat</a>
-                                <a href="search.html?make=Ford&type=vans"
-                                    class="hover:text-blue-600 transition-colors">Ford</a>
-                                <a href="search.html?make=GWM+ORA&type=vans"
-                                    class="hover:text-blue-600 transition-colors">GWM ORA</a>
-                                <a href="search.html?make=Ineos&type=vans"
-                                    class="hover:text-blue-600 transition-colors">Ineos</a>
-                                <a href="search.html?make=Isuzu&type=vans"
-                                    class="hover:text-blue-600 transition-colors">Isuzu</a>
-                                <a href="search.html?make=Isuzu+Trucks&type=vans"
-                                    class="hover:text-blue-600 transition-colors">Isuzu
-                                    Trucks</a>
-                                <a href="search.html?make=Iveco&type=vans"
-                                    class="hover:text-blue-600 transition-colors">Iveco</a>
-                                <a href="search.html?make=KG+Mobility&type=vans"
-                                    class="hover:text-blue-600 transition-colors">KG
-                                    Mobility</a>
-                                <a href="search.html?make=Kia&type=vans"
-                                    class="hover:text-blue-600 transition-colors">KIA</a>
-                                <a href="search.html?make=Land+Rover&type=vans"
-                                    class="hover:text-blue-600 transition-colors">Land
-                                    Rover</a>
-                                <a href="search.html?make=MAN&type=vans"
-                                    class="hover:text-blue-600 transition-colors">MAN</a>
-                                <a href="search.html?make=Mercedes&type=vans"
-                                    class="hover:text-blue-600 transition-colors">Mercedes</a>
-                                <a href="search.html?make=Mitsubishi&type=vans"
-                                    class="hover:text-blue-600 transition-colors">Mitsubishi</a>
-                                <a href="search.html?make=Nissan&type=vans"
-                                    class="hover:text-blue-600 transition-colors">Nissan</a>
-                                <a href="search.html?make=Peugeot&type=vans"
-                                    class="hover:text-blue-600 transition-colors">Peugeot</a>
-                                <a href="search.html?make=Renault&type=vans"
-                                    class="hover:text-blue-600 transition-colors">Renault</a>
-                                <a href="search.html?make=Renault+Trucks&type=vans"
-                                    class="hover:text-blue-600 transition-colors">Renault Trucks</a>
-                                <a href="search.html?make=Skoda&type=vans"
-                                    class="hover:text-blue-600 transition-colors">Skoda</a>
-                                <a href="search.html?make=Toyota&type=vans"
-                                    class="hover:text-blue-600 transition-colors">Toyota</a>
-                                <a href="search.html?make=Vauxhall&type=vans"
-                                    class="hover:text-blue-600 transition-colors">Vauxhall</a>
-                                <a href="search.html?make=Volkswagen&type=vans"
-                                    class="hover:text-blue-600 transition-colors">Volkswagen</a>
-                                <a href="search.html?make=Volvo&type=vans"
-                                    class="hover:text-blue-600 transition-colors">Volvo</a>
-                            </div>
-                            <div class="mt-8 border-t border-slate-100 pt-4">
-                                <a href="search.html?type=vans"
-                                    class="font-bold text-sm text-blue-600 hover:text-blue-700 transition-colors">Browse
-                                    all vans &rarr;</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <a class="px-3 py-2 text-[15px] font-medium text-slate-700 transition-colors hover:text-blue-600"
-                        href="main.html#best-offers-section">Offers</a>
-
-                    <!-- Guides Dropdown -->
-                    <div class="relative inline-block leasio-nav-container">
-                        <button type="button" onclick="toggleMegaMenu('guides-mega')"
-                            class="flex items-center gap-1 px-3 py-2 text-[15px] font-medium text-slate-700 transition-colors hover:text-blue-600 focus:outline-none">
-                            <span>Guides</span>
-                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2" class="lucide lucide-chevron-down">
-                                <path d="m6 9 6 6 6-6"></path>
-                            </svg>
-                        </button>
-                        <div id="guides-mega"
-                            class="leasio-mega-menu absolute top-full left-0 mt-2 bg-white border border-slate-200 p-6 hidden shadow-2xl rounded-2xl z-50"
-                            style="width: 280px;">
-                            <h3 class="text-xs text-blue-600 mb-4 font-bold">Leasing
-                                Guides</h3>
-                            <div class="flex flex-col gap-3 text-sm text-slate-800">
-                                <a href="/guides/personal-contract-hire"
-                                    class="hover:text-blue-600 transition-colors">Personal
-                                    Contract Hire</a>
-                                <a href="/guides/business-contract-hire"
-                                    class="hover:text-blue-600 transition-colors">Business
-                                    Contract Hire</a>
-                                <a href="/guides/car-leasing" class="hover:text-blue-600 transition-colors">Car
-                                    Leasing</a>
-                                <a href="/guides/van-leasing" class="hover:text-blue-600 transition-colors">Van
-                                    Leasing</a>
-                                <a href="/guides/hybrid-phev-vehicles"
-                                    class="hover:text-blue-600 transition-colors">Hybrid/PHEV
-                                    Vehicles</a>
-                                <a href="/guides/electric-vehicles"
-                                    class="hover:text-blue-600 transition-colors">Electric
-                                    Vehicles</a>
-                                <a href="/guides/leasing-faqs" class="hover:text-blue-600 transition-colors">Leasing
-                                    FAQs</a>
-                            </div>
-                            <div class="mt-5 border-t border-slate-100 pt-3">
-                                <a href="/guides.html"
-                                    class="font-bold text-xs text-blue-600 hover:text-blue-700 transition-colors">
-                                    View all guides &rarr;
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <a class="px-3 py-2 text-[15px] font-medium text-slate-700 transition-colors hover:text-blue-600"
-                        href="about-us.html">About Us</a>
-                    <a class="px-3 py-2 text-[15px] font-medium text-slate-700 transition-colors hover:text-blue-600"
-                        href="login.html">Login</a>
-                </nav>
-            </div>
-
-            <!-- Right Side: Global VAT Toggle + Primary CTA -->
-            <div class="flex items-center gap-3 shrink-0">
-                <div class="flex items-center gap-2 shrink-0 whitespace-nowrap">
-                    <span class="text-xs font-semibold leading-none transition-colors text-blue-600"
-                        id="label-personal">Personal</span>
-
-                    <label class="relative inline-flex items-center cursor-pointer shrink-0">
-                        <input type="checkbox" class="sr-only peer vat-toggle-input">
-                        <div
-                            class="w-11 h-6 bg-blue-600 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-200 after:border after:rounded-full after:h-5 after:w-5 after:transition-all">
-                        </div>
-                    </label>
-
-                    <span class="text-xs font-semibold leading-none transition-colors text-slate-400"
-                        id="label-business">Business</span>
-                </div>
-
-                <a class="l-btn l-btn-pri shrink-0"
-                    style="min-height: 42px; height: 42px; padding: 0 22px; font-size: 14px;" href="search.html">Search
-                    deals</a>
-            </div>
-        </div>
-
-        <!-- Mobile Navigation Drawer -->
-        <div id="mobile-nav-drawer" class="hidden md:hidden border-t border-slate-200 bg-white px-5 py-4 space-y-3">
-            <div class="flex flex-col gap-1 text-base font-semibold text-slate-800">
-                <a href="search.html"
-                    class="px-3 py-2.5 rounded-xl hover:bg-blue-600 hover:text-white transition-colors">Cars</a>
-                <a href="search.html?type=vans"
-                    class="px-3 py-2.5 rounded-xl hover:bg-blue-600 hover:text-white transition-colors">Vans</a>
-                <a href="main.html#best-offers-section"
-                    class="px-3 py-2.5 rounded-xl hover:bg-blue-600 hover:text-white transition-colors">Offers</a>
-                <a href="guides.html"
-                    class="px-3 py-2.5 rounded-xl hover:bg-blue-600 hover:text-white transition-colors">Guides</a>
-                <a href="about-us.html"
-                    class="px-3 py-2.5 rounded-xl hover:bg-blue-600 hover:text-white transition-colors">About
-                    Us</a>
-                <a href="login.html"
-                    class="px-3 py-2.5 rounded-xl hover:bg-blue-600 hover:text-white transition-colors">Login</a>
-            </div>
-        </div>
-        <script>
-            function toggleMegaMenu(id) {
-                const menus = document.querySelectorAll('.leasio-mega-menu');
-                const target = document.getElementById(id);
-                menus.forEach(menu => { if (menu !== target) menu.classList.add('hidden'); });
-                if (target) target.classList.toggle('hidden');
-            }
-            document.addEventListener('click', function (event) {
-                if (!event.target.closest('.leasio-nav-container')) {
-                    document.querySelectorAll('.leasio-mega-menu').forEach(menu => menu.classList.add('hidden'));
-                }
-            });
-            function toggleMobileMenu() {
-                const drawer = document.getElementById('mobile-nav-drawer');
-                if (drawer) drawer.classList.toggle('hidden');
-            }
-        </script>
-    </header>
-
-    <!-- Hero Band (Matches Template.dc.html Split Layout & Sizing) -->
-    <section style="background: #e8f3f5;">
-        <!-- Hero Split Row -->
-        <div class="l-wrap"
-            style="display: flex; gap: 48px; flex-wrap: wrap; align-items: center; padding-top: 48px; padding-bottom: 84px;">
-            <div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 18px;">
-                <h1 class="font-extrabold text-slate-900"
-                    style="font-size: clamp(36px, 4.5vw, 52px); line-height: 1.08; margin: 0;">
-                    Car &amp; van leasing made <span class="text-blue-600">easy.</span>
-                </h1>
-                <p class="text-slate-600" style="font-size: 17px; line-height: 1.6; max-width: 480px; margin: 0;">
-                    Personal and business contract hire across the UK, ranked by real value. Fixed monthly rentals,
-                    road tax, manufacturer warranty, and free mainland delivery included.
-                </p>
-                <div style="margin-top: 4px;">
-                    <a href="search.html" class="l-btn l-btn-pri">Browse all deals</a>
-                </div>
-            </div>
-
-            <div
-                style="flex: 1 1 420px; height: 320px; border-radius: 24px; overflow: hidden; background: #cce3e8; box-shadow: 0 12px 32px rgba(54, 55, 50, 0.08);">
-                <img src="images/hero-suv.jpg" alt="SUV driving on an open road" loading="eager"
-                    style="width: 100%; height: 100%; object-fit: cover; object-position: 65% 58%; display: block;" />
-            </div>
-        </div>
-    </section>
-
-    <!-- Overlapping Floating Search Bar (Matches Template.dc.html) -->
-    <section class="l-wrap relative z-40" style="margin-top: -44px;">
-        <div
-            style="background: #ffffff; border: 1.5px solid #cce3e8; border-radius: 20px; padding: 24px; box-shadow: 0 12px 32px rgba(54, 55, 50, 0.08); box-sizing: border-box;">
-
-            <!-- Cars / Vans Underline Tabs -->
-            <div style="display: flex; gap: 12px; margin-bottom: 16px; border-bottom: 1px solid #e5e9f0;">
-                <button type="button" id="hero-tab-car" onclick="switchHeroVehicleType('car')" class="l-tab on">
-                    Cars
-                </button>
-                <button type="button" id="hero-tab-vans" onclick="switchHeroVehicleType('vans')" class="l-tab">
-                    Vans
-                </button>
-            </div>
-
-            <!-- Horizontal Filter Row -->
-            <div style="display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap;" class="lg:flex-nowrap">
-
-                <!-- Make -->
-                <div class="l-field">
-                    <span>Make</span>
-                    <select id="hero-make" class="l-select">
-                        <option value="Any make">Any make</option>
-                    </select>
-                </div>
-
-                <!-- Model -->
-                <div class="l-field">
-                    <span>Model</span>
-                    <select id="hero-model" disabled class="l-select">
-                        <option value="">Select a make first</option>
-                    </select>
-                </div>
-
-                <!-- Fuel Type -->
-                <div class="l-field">
-                    <span>Fuel type</span>
-                    <select id="hero-fuel" class="l-select">
-                        <option value="Any fuel type">Any fuel type</option>
-                    </select>
-                </div>
-
-                <!-- Body Style Custom Dropdown -->
-                <div class="l-field relative z-40">
-                    <span>Body style</span>
-                    <button type="button" id="hero-body-btn"
-                        class="l-select flex items-center justify-between w-full text-left">
-                        <span id="hero-body-label" class="truncate">Any style</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2"
-                            class="text-slate-400 shrink-0 transition-transform duration-200" id="hero-body-icon">
-                            <path d="m6 9 6 6 6-6"></path>
-                        </svg>
-                    </button>
-
-                    <div id="hero-body-dropdown"
-                        class="hidden absolute top-full left-0 sm:left-auto sm:right-0 mt-2 w-full sm:w-[320px] bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden z-50">
-                        <div class="p-4 max-h-[400px] overflow-y-auto">
-                            <button type="button" onclick="selectHeroBodyFilter('', '')"
-                                class="w-full text-left px-3 py-2 text-xs font-bold text-slate-500 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors mb-3">
-                                View All (Clear Filter)
-                            </button>
-
-                            <h4 class="block text-xs font-semibold text-slate-600 mb-2">
-                                Vehicle Size</h4>
-                            <div class="grid grid-cols-3 gap-2 mb-5">
-                                <button type="button" onclick="selectHeroBodyFilter('size', 'small')"
-                                    class="flex flex-col items-center justify-center p-2 rounded-xl border border-slate-100 bg-slate-50 hover:border-blue-600 hover:bg-blue-50 transition-colors group">
-                                    <div class="h-8 w-full mb-1 flex items-center justify-center">
-                                        <img src="images/small.png" alt="Small"
-                                            class="w-full h-full object-contain opacity-60 group-hover:opacity-100 transition-opacity mix-blend-multiply" />
-                                    </div>
-                                    <span class="text-[10px] font-bold text-slate-700">Small</span>
-                                </button>
-                                <button type="button" onclick="selectHeroBodyFilter('size', 'medium')"
-                                    class="flex flex-col items-center justify-center p-2 rounded-xl border border-slate-100 bg-slate-50 hover:border-blue-600 hover:bg-blue-50 transition-colors group">
-                                    <div class="h-8 w-full mb-1 flex items-center justify-center">
-                                        <img src="images/medium.png" alt="Medium"
-                                            class="w-full h-full object-contain opacity-60 group-hover:opacity-100 transition-opacity mix-blend-multiply" />
-                                    </div>
-                                    <span class="text-[10px] font-bold text-slate-700">Medium</span>
-                                </button>
-                                <button type="button" onclick="selectHeroBodyFilter('size', 'large')"
-                                    class="flex flex-col items-center justify-center p-2 rounded-xl border border-slate-100 bg-slate-50 hover:border-blue-600 hover:bg-blue-50 transition-colors group">
-                                    <div class="h-8 w-full mb-1 flex items-center justify-center">
-                                        <img src="images/large.png" alt="Large"
-                                            class="w-full h-full object-contain opacity-60 group-hover:opacity-100 transition-opacity mix-blend-multiply" />
-                                    </div>
-                                    <span class="text-[10px] font-bold text-slate-700">Large</span>
-                                </button>
-                            </div>
-
-                            <h4 class="block text-xs font-semibold text-slate-600 mb-2">
-                                Body Type</h4>
-                            <div class="grid grid-cols-2 gap-2">
-                                <button type="button" onclick="selectHeroBodyFilter('bodytype', 'hatchback')"
-                                    class="flex items-center gap-2 p-2 rounded-xl border border-slate-100 bg-slate-50 hover:border-blue-600 hover:bg-blue-50 transition-colors group">
-                                    <div class="w-6 h-6 flex shrink-0 items-center justify-center">
-                                        <img src="images/hatchback.png" alt="Hatchback"
-                                            class="w-full h-full object-contain opacity-60 group-hover:opacity-100 transition-opacity mix-blend-multiply" />
-                                    </div>
-                                    <span class="text-[10px] font-bold text-slate-700">Hatchback</span>
-                                </button>
-                                <button type="button" onclick="selectHeroBodyFilter('bodytype', 'convertible')"
-                                    class="flex items-center gap-2 p-2 rounded-xl border border-slate-100 bg-slate-50 hover:border-blue-600 hover:bg-blue-50 transition-colors group">
-                                    <div class="w-6 h-6 flex shrink-0 items-center justify-center">
-                                        <img src="images/convertible.png" alt="Convertible"
-                                            class="w-full h-full object-contain opacity-60 group-hover:opacity-100 transition-opacity mix-blend-multiply" />
-                                    </div>
-                                    <span class="text-[10px] font-bold text-slate-700">Convertible</span>
-                                </button>
-                                <button type="button" onclick="selectHeroBodyFilter('bodytype', 'coupe')"
-                                    class="flex items-center gap-2 p-2 rounded-xl border border-slate-100 bg-slate-50 hover:border-blue-600 hover:bg-blue-50 transition-colors group">
-                                    <div class="w-6 h-6 flex shrink-0 items-center justify-center">
-                                        <img src="images/coupe.png" alt="Coupe"
-                                            class="w-full h-full object-contain opacity-60 group-hover:opacity-100 transition-opacity mix-blend-multiply" />
-                                    </div>
-                                    <span class="text-[10px] font-bold text-slate-700">Coupe</span>
-                                </button>
-                                <button type="button" onclick="selectHeroBodyFilter('bodytype', 'saloon')"
-                                    class="flex items-center gap-2 p-2 rounded-xl border border-slate-100 bg-slate-50 hover:border-blue-600 hover:bg-blue-50 transition-colors group">
-                                    <div class="w-6 h-6 flex shrink-0 items-center justify-center">
-                                        <img src="images/saloon.png" alt="Saloon"
-                                            class="w-full h-full object-contain opacity-60 group-hover:opacity-100 transition-opacity mix-blend-multiply" />
-                                    </div>
-                                    <span class="text-[10px] font-bold text-slate-700">Saloon</span>
-                                </button>
-                                <button type="button" onclick="selectHeroBodyFilter('bodytype', 'Estate')"
-                                    class="flex items-center gap-2 p-2 rounded-xl border border-slate-100 bg-slate-50 hover:border-blue-600 hover:bg-blue-50 transition-colors group">
-                                    <div class="w-6 h-6 flex shrink-0 items-center justify-center">
-                                        <img src="images/estate.png" alt="Estate"
-                                            class="w-full h-full object-contain opacity-60 group-hover:opacity-100 transition-opacity mix-blend-multiply" />
-                                    </div>
-                                    <span class="text-[10px] font-bold text-slate-700">Estate</span>
-                                </button>
-                                <button type="button" onclick="selectHeroBodyFilter('bodytype', 'suv')"
-                                    class="flex items-center gap-2 p-2 rounded-xl border border-slate-100 bg-slate-50 hover:border-blue-600 hover:bg-blue-50 transition-colors group">
-                                    <div class="w-6 h-6 flex shrink-0 items-center justify-center">
-                                        <img src="images/SUV.png" alt="SUV"
-                                            class="w-full h-full object-contain opacity-60 group-hover:opacity-100 transition-opacity mix-blend-multiply" />
-                                    </div>
-                                    <span class="text-[10px] font-bold text-slate-700">SUV</span>
-                                </button>
-                                <button type="button" onclick="selectHeroBodyFilter('bodytype', 'mpv')"
-                                    class="flex items-center gap-2 p-2 rounded-xl border border-slate-100 bg-slate-50 hover:border-blue-600 hover:bg-blue-50 transition-colors group">
-                                    <div class="w-6 h-6 flex shrink-0 items-center justify-center">
-                                        <img src="images/MPV.png" alt="MPV"
-                                            class="w-full h-full object-contain opacity-60 group-hover:opacity-100 transition-opacity mix-blend-multiply" />
-                                    </div>
-                                    <span class="text-[10px] font-bold text-slate-700">MPV</span>
-                                </button>
-                                <button type="button" onclick="selectHeroBodyFilter('bodytype', 'van')"
-                                    class="flex items-center gap-2 p-2 rounded-xl border border-slate-100 bg-slate-50 hover:border-blue-600 hover:bg-blue-50 transition-colors group">
-                                    <div class="w-6 h-6 flex shrink-0 items-center justify-center">
-                                        <img src="images/van.png" alt="Van"
-                                            class="w-full h-full object-contain opacity-60 group-hover:opacity-100 transition-opacity mix-blend-multiply" />
-                                    </div>
-                                    <span class="text-[10px] font-bold text-slate-700">Van</span>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Max Budget -->
-                <div class="l-field" style="min-width: 165px;">
-                    <div class="flex justify-between items-center">
-                        <span>Max budget</span>
-                        <span id="budget-display" class="text-xs font-bold text-blue-600">Any price</span>
-                    </div>
-                    <div class="l-select flex items-center" style="padding: 0 12px;">
-                        <input id="budget-slider" type="range" min="150" max="2000" step="50" value="2000" />
-                    </div>
-                </div>
-
-                <button id="hero-search-btn" type="button" class="l-btn l-btn-pri"
-                    style="flex: 0 0 auto; min-width: 130px; padding: 0 18px; height: 46px; min-height: 46px; font-size: 14px; white-space: nowrap;">
-                    Search deals
-                </button>
-
-                <button id="hero-clear-btn" type="button" onclick="clearHeroFilters()" class="l-btn l-btn-sec"
-                    style="flex: 0 0 auto; min-width: 130px; padding: 0 14px; height: 46px; min-height: 46px; font-size: 14px; white-space: nowrap;">
-                    Clear filters
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <!-- Best Offers Section (Matches Template.dc.html Header + Horizontal Rail) -->
-    <section id="best-offers-section">
-        <div class="l-wrap"
-            style="padding-top: 64px; padding-bottom: 16px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px;">
-            <div class="flex flex-wrap items-center gap-5">
-                <h2 class="font-extrabold text-slate-900" style="font-size: 32px; margin: 0;">Best Leasing Offers</h2>
-                <div class="inline-flex items-center gap-2 border-b border-slate-200">
-                    <button type="button" id="offers-tab-car" onclick="switchOffersTab('car')" class="l-tab on">
-                        Car Offers
-                    </button>
-                    <button type="button" id="offers-tab-vans" onclick="switchOffersTab('vans')" class="l-tab">
-                        Van Offers
-                    </button>
-                </div>
-            </div>
-
-            <a href="search.html" class="l-btn l-btn-sec">View all deals</a>
-        </div>
-
-        <div class="l-wrap" style="padding-bottom: 56px;">
-            <div class="offers-carousel-shell" style="height: 382px;">
-                <!-- Left Arrow -->
-                <button type="button" id="offers-prev-btn" class="offers-arrow" aria-label="Previous offers"
-                    onclick="moveOffersCarousel(-1)">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <path d="m15 18-6-6 6-6"></path>
-                    </svg>
-                </button>
-
-                <!-- Clipped Viewport + Sliding Track -->
-                <div class="offers-viewport" style="height: 382px;">
-                    <div id="best-offers-grid"></div>
-                </div>
-
-                <!-- Right Arrow -->
-                <button type="button" id="offers-next-btn" class="offers-arrow" aria-label="Next offers"
-                    onclick="moveOffersCarousel(1)">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <path d="m9 18 6-6-6-6"></path>
-                    </svg>
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <!-- Value Stats Band (Matches Template.dc.html Blue Band) -->
-    <section style="background: #00859b; color: #ffffff;">
-        <div class="l-wrap"
-            style="padding-top: 40px; padding-bottom: 40px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 24px; text-align: center;">
-            <div class="l-stat">
-                <span style="font-family: 'DM Sans', sans-serif; font-size: 32px; font-weight: 700;">9,000+</span>
-                <span style="font-size: 14px; color: #cce3e8;">live car &amp; van deals</span>
-            </div>
-            <div class="l-stat">
-                <span style="font-family: 'DM Sans', sans-serif; font-size: 32px; font-weight: 700;">Value Ranked</span>
-                <span style="font-size: 14px; color: #cce3e8;">sorted by monthly vs list price</span>
-            </div>
-            <div class="l-stat">
-                <span style="font-family: 'DM Sans', sans-serif; font-size: 32px; font-weight: 700;">Free
-                    Delivery</span>
-                <span style="font-size: 14px; color: #cce3e8;">across UK mainland</span>
-            </div>
-            <div class="l-stat">
-                <span style="font-family: 'DM Sans', sans-serif; font-size: 32px; font-weight: 700;">All Included</span>
-                <span style="font-size: 14px; color: #cce3e8;">road tax &amp; warranty included</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer style="background: #363732; color: #ffffff; margin-top: auto;">
-        <div class="l-wrap" style="padding-top: 28px; padding-bottom: 24px;">
-            <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-size: 14px;">
-                <span class="text-slate-300">&copy; 2026 Leasio. Car &amp; van leasing made simple.</span>
-                <span style="display: flex; gap: 20px; flex-wrap: wrap;" class="text-slate-300">
-                    <a href="/about-us.html" class="hover:text-white transition-colors">About Us</a>
-                    <a href="/guides.html" class="hover:text-white transition-colors">Guides</a>
-                    <a href="/initial-disclosure.html" class="hover:text-white transition-colors">Initial Disclosure</a>
-                    <a href="/complaints.html" class="hover:text-white transition-colors">Complaints</a>
-                    <a href="/terms.html" class="hover:text-white transition-colors">Terms &amp; Conditions</a>
-                    <a href="/privacy.html" class="hover:text-white transition-colors">Privacy Notice</a>
-                    <a href="/cookies.html" class="hover:text-white transition-colors">Cookies</a>
-                    <a href="/login.html" class="hover:text-white transition-colors">Login</a>
-                    <a href="/contact-us.html" class="hover:text-white transition-colors">Contact Us</a>
-                </span>
-            </div>
-            <div
-                style="margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.14); font-size: 12.5px; line-height: 1.6; color: #cbd5e1;">
-                <p style="margin: 0 0 6px;">
-                    <strong>Leasio</strong> is a trading name of <strong>[Legal Company Name Ltd]</strong> (Company No.
-                    [XXXXXXXX], Registered Office: 61 Bridge Street, Kington, Hereford, HR5 3DJ).
-                    <strong>We are a credit broker and not a lender.</strong> We work with a selected panel of finance
-                    providers and may receive a commission from the funder for introducing you, which may affect the
-                    amount you pay.
-                </p>
-                <p style="margin: 0;">
-                    [Legal Company Name Ltd] is an Appointed Representative of <strong>[Principal Firm Name
-                        Ltd]</strong> (FRN: [XXXXXX]), which is authorised and regulated by the Financial Conduct
-                    Authority. You can check these details on the Financial Services Register at
-                    <a href="https://register.fca.org.uk" target="_blank" rel="noopener"
-                        style="color: #7fc1cc; text-decoration: underline;">register.fca.org.uk</a>.
-                </p>
-            </div>
-        </div>
-    </footer>
-
-
-    <script>
-        const API_BASE = "https://leasio-api.onrender.com";
-        let currentHeroType = "car";
-
-        function switchHeroVehicleType(type) {
-            currentHeroType = type;
-            const carBtn = document.getElementById("hero-tab-car");
-            const vanBtn = document.getElementById("hero-tab-vans");
-
-            if (type === "car") {
-                carBtn.classList.add("on");
-                vanBtn.classList.remove("on");
-            } else {
-                vanBtn.classList.add("on");
-                carBtn.classList.remove("on");
-            }
-
-            loadHeroMakes(type);
-            loadHeroModels("", type);
-            loadHeroFuels("", "", type);
-        }
-
-        function switchOffersTab(type) {
-            const carTab = document.getElementById("offers-tab-car");
-            const vanTab = document.getElementById("offers-tab-vans");
-
-            if (type === "car") {
-                carTab.classList.add("on");
-                vanTab.classList.remove("on");
-                loadBestOffers("car");
-            } else {
-                vanTab.classList.add("on");
-                carTab.classList.remove("on");
-                loadBestOffers("vans");
-            }
-        }
-
-        async function loadHeroMakes(vehicleType = "car") {
-            const makeSelect = document.getElementById("hero-make");
-            if (!makeSelect) return;
-
-            try {
-                const res = await fetch(`${API_BASE}/api/get_makes?vehicle_type=${encodeURIComponent(vehicleType)}`);
-                if (!res.ok) return;
-                const data = await res.json();
-                const makes = data.makes || [];
-
-                makeSelect.innerHTML = '<option value="Any make">Any make</option>';
-                makes.forEach(make => {
-                    const opt = document.createElement("option");
-                    opt.value = make;
-                    opt.textContent = make;
-                    makeSelect.appendChild(opt);
-                });
-            } catch (err) {
-                console.error("Error loading hero makes:", err);
-            }
-        }
-
-        async function loadHeroModels(selectedMake, vehicleType = "car") {
-            const modelSelect = document.getElementById("hero-model");
-            if (!modelSelect) return;
-
-            if (!selectedMake || selectedMake === "Any make") {
-                modelSelect.innerHTML = '<option value="">Select a make first</option>';
-                modelSelect.disabled = true;
-                return;
-            }
-
-            try {
-                const res = await fetch(`${API_BASE}/api/get_models?make=${encodeURIComponent(selectedMake)}&vehicle_type=${encodeURIComponent(vehicleType)}`);
-                if (!res.ok) return;
-                const data = await res.json();
-                const models = data.models || [];
-
-                modelSelect.innerHTML = '<option value="">Any model</option>';
-                models.forEach(model => {
-                    const opt = document.createElement("option");
-                    opt.value = model;
-                    opt.textContent = model;
-                    modelSelect.appendChild(opt);
-                });
-                modelSelect.disabled = false;
-            } catch (err) {
-                console.error("Error loading hero models:", err);
-            }
-        }
-
-        async function loadHeroFuels(selectedMake = "", selectedModel = "", vehicleType = "car") {
-            const fuelSelect = document.getElementById("hero-fuel");
-            if (!fuelSelect) return;
-
-            try {
-                const params = new URLSearchParams({ vehicle_type: vehicleType });
-                if (selectedMake && selectedMake !== "Any make") params.append("make", selectedMake);
-                if (selectedModel) params.append("model", selectedModel);
-
-                const res = await fetch(`${API_BASE}/api/get_fuels?${params.toString()}`);
-                if (!res.ok) return;
-                const data = await res.json();
-                const fuels = data.fuels || [];
-
-                fuelSelect.innerHTML = '<option value="Any fuel type">Any fuel type</option>';
-                fuels.forEach(fuel => {
-                    const opt = document.createElement("option");
-                    opt.value = fuel;
-                    opt.textContent = fuel;
-                    fuelSelect.appendChild(opt);
-                });
-            } catch (err) {
-                console.error("Error loading fuels:", err);
-            }
-        }
-
-        const offersCarousel = {
-            index: 0,
-            total: 0,
-            cloneCount: 0,
-            fallbackTimer: null
-        };
-
-        const offersCache = {
-            car: null,
-            vans: null
-        };
-
-        function getCarouselStep(track) {
-            const firstCard = track.querySelector(".l-card");
-            return firstCard ? firstCard.offsetWidth + 18 : 278; // 260px card + 18px gap
-        }
-
-        function setCarouselPosition(track, animate) {
-            const viewport = track.parentElement;
-            const step = getCarouselStep(track);
-            const cardWidth = step - 18;
-            const viewportWidth = viewport ? viewport.clientWidth : step * 4;
-
-            // Center the active card so left and right edges are cut off equally
-            const centerOffset = (viewportWidth - cardWidth) / 2;
-            const translateX = centerOffset - (offersCarousel.index * step);
-
-            track.style.transition = animate
-                ? "transform 0.42s cubic-bezier(0.25, 0.8, 0.25, 1)"
-                : "none";
-            track.style.transform = `translateX(${translateX}px)`;
-        }
-
-        function wrapCarouselIfNeeded(track) {
-            clearTimeout(offersCarousel.fallbackTimer);
-            if (offersCarousel.total <= 1) return;
-
-            if (offersCarousel.index >= offersCarousel.cloneCount + offersCarousel.total) {
-                offersCarousel.index -= offersCarousel.total;
-                setCarouselPosition(track, false);
-                void track.offsetWidth; // invisible instant snap
-            } else if (offersCarousel.index < offersCarousel.cloneCount) {
-                offersCarousel.index += offersCarousel.total;
-                setCarouselPosition(track, false);
-                void track.offsetWidth;
-            }
-        }
-
-        function moveOffersCarousel(direction) {
-            const track = document.getElementById("best-offers-grid");
-            if (!track || offersCarousel.total <= 1) return;
-
-            // If a previous click landed on a clone edge, wrap cleanly before moving
-            wrapCarouselIfNeeded(track);
-
-            offersCarousel.index += direction;
-            setCarouselPosition(track, true);
-
-            // Guarantee wrap completes even if transitionend is skipped
-            clearTimeout(offersCarousel.fallbackTimer);
-            offersCarousel.fallbackTimer = setTimeout(() => wrapCarouselIfNeeded(track), 450);
-        }
-
-        function createOfferCard(offer, vehicleType) {
-            const make = offer.Make || "";
-            const model = offer.Model || "";
-            const derivative = offer.CAP_Derivative || "Standard Spec";
-            const fuel = offer.Fuel || "";
-            const capCode = offer.CAP_Code || "";
-            const isVan = vehicleType === "vans";
-            const typeParam = isVan ? "&type=vans" : "";
-
-            const sampleImage = isVan ? "/images/sample_van.png" : "/images/sample_car.png";
-            const imageUrl = offer.Image_URL ? offer.Image_URL : sampleImage;
-
-            const baseMonthly = typeof offer.Monthly === "number" ? offer.Monthly : parseFloat(offer.Monthly);
-            const hasNumericPrice = !isNaN(baseMonthly);
-            const isBusiness = localStorage.getItem('leasio_vat_mode') === 'business';
-            const displayMonthly = hasNumericPrice ? (isBusiness ? baseMonthly : baseMonthly * 1.2) : null;
-            const vatSuffix = isBusiness ? '+VAT' : 'inc VAT';
-
-            const priceHtml = hasNumericPrice
-                ? `<span class="js-dynamic-price" data-base-price="${baseMonthly.toFixed(2)}" data-current-price="${displayMonthly.toFixed(2)}">£${displayMonthly.toFixed(2)}</span><span class="js-vat-suffix" style="font-size: 12px; font-weight: 500; color: #72736b;">${vatSuffix}</span>`
-                : `<span>${offer.Monthly || "POA"}</span>`;
-
-            const card = document.createElement("div");
-            card.className = "l-card";
-            card.innerHTML = `
-                <div style="position: relative; height: 130px; border-radius: 14px; background: #e8f3f5; overflow: hidden; display: flex; align-items: center; justify-content: center; box-sizing: border-box;">
-                    <img src="${imageUrl}" alt="${make} ${model}" loading="lazy"
-                        style="width: 100%; height: 100%; object-fit: contain; padding: 8px; box-sizing: border-box; mix-blend-mode: multiply;"
-                        onerror="this.onerror=null; this.src='${sampleImage}';" />
-                    <span style="position: absolute; top: 10px; right: 10px; z-index: 2; background: #ffffff; color: #006f82; border: 1px solid #cce3e8; font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 999px; white-space: nowrap;">
-                        ${fuel}
-                    </span>
-                </div>
-                <h3 class="font-bold text-slate-900" style="font-size: 18px; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;">${make} ${model}</h3>
-                <p class="text-slate-500" style="font-size: 13px; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;">${derivative}</p>
-                <div style="display: flex; flex-direction: column; gap: 3px; margin: 2px 0 0;">
-                    <p style="font-size: 12px; font-weight: 600; color: #5c5d56; margin: 0;">
-                        48 mo &middot; 12 mo initial &middot; 5,000 mi/yr
-                    </p>
-                    <p style="font-size: 11.5px; font-weight: 600; color: #006f82; margin: 0;">
-                        + £350 processing fee (inc. VAT)
-                    </p>
-                </div>
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 6px;">
-                    <span style="font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 20px; color: #00859b; white-space: nowrap;">
-                        ${priceHtml}
-                    </span>
-                    <a href="/vehicles.html?cap=${encodeURIComponent(capCode)}${typeParam}" class="l-btn l-btn-sec"
-                        style="min-height: 40px; padding: 0 16px; font-size: 14px;">
-                        View
-                    </a>
-                </div>
-            `;
-            return card;
-        }
-
-        function renderOffersCarousel(track, offers, vehicleType) {
-            track.innerHTML = "";
-
-            if (!Array.isArray(offers) || offers.length === 0) {
-                track.innerHTML = '<div style="width: 100%; height: 334px; display: flex; align-items: center; justify-content: center;" class="text-slate-500">No active offers found.</div>';
-                return;
-            }
-
-            const slice = offers.slice(0, 9);
-            const cloneCount = Math.min(4, slice.length);
-
-            offersCarousel.total = slice.length;
-            offersCarousel.cloneCount = cloneCount;
-            offersCarousel.index = cloneCount;
-
-            slice.slice(-cloneCount).forEach(offer => track.appendChild(createOfferCard(offer, vehicleType)));
-            slice.forEach(offer => track.appendChild(createOfferCard(offer, vehicleType)));
-            slice.slice(0, cloneCount).forEach(offer => track.appendChild(createOfferCard(offer, vehicleType)));
-
-            setCarouselPosition(track, false);
-        }
-
-        async function fetchOffersData(vehicleType) {
-            if (offersCache[vehicleType]) {
-                return offersCache[vehicleType];
-            }
-            const res = await fetch(`${API_BASE}/api/best_offers?vehicle_type=${encodeURIComponent(vehicleType)}&limit=9`);
-            if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
-            const offers = await res.json();
-            if (offers.error) throw new Error(offers.error);
-
-            offersCache[vehicleType] = offers;
-            return offers;
-        }
-
-        async function prefetchOffers(vehicleType) {
-            try {
-                await fetchOffersData(vehicleType);
-            } catch (err) {
-                console.error(`Prefetch failed for ${vehicleType}:`, err);
-            }
-        }
-
-        async function loadBestOffers(vehicleType = "car") {
-            const track = document.getElementById("best-offers-grid");
-            if (!track) return;
-
-            clearTimeout(offersCarousel.fallbackTimer);
-
-            if (!track.dataset.carouselBound) {
-                track.addEventListener("transitionend", (e) => {
-                    if (e.target === track && e.propertyName === "transform") {
-                        wrapCarouselIfNeeded(track);
-                    }
-                });
-                window.addEventListener("resize", () => {
-                    if (offersCarousel.total > 0) setCarouselPosition(track, false);
-                });
-                track.dataset.carouselBound = "true";
-            }
-
-            if (offersCache[vehicleType]) {
-                renderOffersCarousel(track, offersCache[vehicleType], vehicleType);
-                return;
-            }
-
-            track.style.transition = "none";
-            track.style.transform = "translateX(0px)";
-            track.innerHTML = "";
-
-            try {
-                const offers = await fetchOffersData(vehicleType);
-                renderOffersCarousel(track, offers, vehicleType);
-            } catch (err) {
-                console.error("Failed to load best offers:", err);
-                track.innerHTML = '<div style="width: 100%; height: 334px; display: flex; align-items: center; justify-content: center;" class="text-red-500">Failed to load offers. Please try again shortly.</div>';
-            }
-        }
-
-        document.addEventListener("DOMContentLoaded", () => {
-            loadHeroMakes("car");
-            loadHeroFuels("", "", "car");
-            loadBestOffers("car");
-            prefetchOffers("vans");
-
-            const makeSelect = document.getElementById("hero-make");
-            const modelSelect = document.getElementById("hero-model");
-
-            if (makeSelect) {
-                makeSelect.addEventListener("change", (e) => {
-                    const selectedMake = e.target.value;
-                    loadHeroModels(selectedMake, currentHeroType);
-                    loadHeroFuels(selectedMake, "", currentHeroType);
-                });
-            }
-
-            if (modelSelect) {
-                modelSelect.addEventListener("change", (e) => {
-                    const selectedMake = makeSelect ? makeSelect.value : "";
-                    loadHeroFuels(selectedMake, e.target.value, currentHeroType);
-                });
-            }
-
-            const budgetSlider = document.getElementById("budget-slider");
-            const budgetDisplay = document.getElementById("budget-display");
-            if (budgetSlider && budgetDisplay) {
-                budgetSlider.addEventListener("input", (e) => {
-                    const val = Number(e.target.value);
-                    budgetDisplay.textContent = val >= 2000 ? "Any price" : `Up to £${val}/mo`;
-                });
-            }
-
-            const searchBtn = document.getElementById("hero-search-btn");
-            if (searchBtn) {
-                searchBtn.addEventListener("click", (e) => {
-                    e.preventDefault();
-                    const make = makeSelect ? makeSelect.value : "";
-                    const model = modelSelect ? modelSelect.value : "";
-                    const fuelSelect = document.getElementById("hero-fuel");
-                    const fuel = fuelSelect ? fuelSelect.value : "";
-                    const budget = budgetSlider ? budgetSlider.value : "";
-
-                    const params = new URLSearchParams();
-                    params.append("type", currentHeroType);
-
-                    if (make && make !== "Any make") params.append("make", make);
-                    if (model) params.append("model", model);
-                    if (fuel && fuel !== "Any fuel type") params.append("fuel", fuel);
-                    if (budget && Number(budget) < 2000) params.append("max_price", budget);
-
-                    if (heroSelectedBodyCategory && heroSelectedBodyValue) {
-                        params.append(heroSelectedBodyCategory, heroSelectedBodyValue);
-                    }
-
-                    window.location.href = `search.html?${params.toString()}`;
-                });
-            }
-        });
-
-        // Auth Nav Swap
-        (function () {
-            const userJson = localStorage.getItem('leasio_user');
-            if (!userJson) return;
-            try {
-                JSON.parse(userJson);
-                document.querySelectorAll('header a[href="login.html"]').forEach(link => {
-                    link.textContent = "Account";
-                    link.setAttribute("href", "dashboard.html");
-                });
-            } catch (e) {
-                console.error("Failed to parse user session", e);
-                localStorage.removeItem('leasio_user');
-            }
-        })();
-
-        // Body Style Dropdown
-        let heroSelectedBodyCategory = "";
-        let heroSelectedBodyValue = "";
-
-        const heroBodyBtn = document.getElementById("hero-body-btn");
-        const heroBodyDropdown = document.getElementById("hero-body-dropdown");
-        const heroBodyIcon = document.getElementById("hero-body-icon");
-
-        if (heroBodyBtn) {
-            heroBodyBtn.addEventListener("click", () => {
-                heroBodyDropdown.classList.toggle("hidden");
-                heroBodyIcon.classList.toggle("rotate-180");
-            });
-
-            document.addEventListener("click", (e) => {
-                if (!heroBodyBtn.contains(e.target) && !heroBodyDropdown.contains(e.target)) {
-                    heroBodyDropdown.classList.add("hidden");
-                    heroBodyIcon.classList.remove("rotate-180");
-                }
-            });
-        }
-
-        function selectHeroBodyFilter(category, value) {
-            heroSelectedBodyCategory = category;
-            heroSelectedBodyValue = value;
-
-            const label = document.getElementById("hero-body-label");
-            if (!value) {
-                label.textContent = "Any style";
-                label.classList.remove("text-blue-600", "font-bold");
-            } else {
-                label.textContent = value.charAt(0).toUpperCase() + value.slice(1);
-                label.classList.add("text-blue-600", "font-bold");
-            }
-
-            heroBodyDropdown.classList.add("hidden");
-            heroBodyIcon.classList.remove("rotate-180");
-        }
-    </script>
-    <!-- VAT Toggle Script (runs immediately to avoid flash) -->
-    <script>
-        (function () {
-            const vatInputs = document.querySelectorAll('.vat-toggle-input');
-            const isBusiness = localStorage.getItem('leasio_vat_mode') === 'business';
-            function syncVisuals(businessMode) {
-                vatInputs.forEach(input => input.checked = businessMode);
-
-                const lblPersonal = document.getElementById('label-personal');
-                const lblBusiness = document.getElementById('label-business');
-
-                if (lblPersonal && lblBusiness) {
-                    lblPersonal.style.color = businessMode ? '#989990' : '#00859b';
-                    lblBusiness.style.color = businessMode ? '#00859b' : '#989990';
-                }
-
-                document.querySelectorAll('.vat-status-text').forEach(el => {
-                    el.innerText = businessMode ? 'Business' : 'Personal';
-                    el.style.color = '#00859b';
-                });
-            }
-
-            syncVisuals(isBusiness);
-
-            vatInputs.forEach(input => {
-                input.addEventListener('change', (e) => {
-                    const isBusinessMode = e.target.checked;
-                    localStorage.setItem('leasio_vat_mode', isBusinessMode ? 'business' : 'personal');
-                    syncVisuals(isBusinessMode);
-
-                    if (typeof window.refreshPagePrices === 'function') {
-                        window.refreshPagePrices(isBusinessMode, true);
-                    }
-                });
-            });
-        })();
-
-        // Shared VAT price animator for main.html, search.html, and vehicles.html
-        window.animatePriceElement = function (el, targetValue, duration = 350) {
-            if (!el || isNaN(targetValue)) return;
-
-            if (el._priceAnimFrame) {
-                cancelAnimationFrame(el._priceAnimFrame);
-            }
-
-            const startValue = parseFloat(el.dataset.currentPrice);
-            if (isNaN(startValue) || duration <= 0) {
-                el.dataset.currentPrice = targetValue.toFixed(2);
-                el.textContent = `£${targetValue.toFixed(2)}`;
-                return;
-            }
-
-            const startTime = performance.now();
-
-            function tick(now) {
-                const elapsed = now - startTime;
-                const progress = Math.min(elapsed / duration, 1);
-                // Smooth ease-out cubic
-                const eased = 1 - Math.pow(1 - progress, 3);
-                const current = startValue + (targetValue - startValue) * eased;
-
-                el.dataset.currentPrice = current.toFixed(2);
-                el.textContent = `£${current.toFixed(2)}`;
-
-                if (progress < 1) {
-                    el._priceAnimFrame = requestAnimationFrame(tick);
-                } else {
-                    el.dataset.currentPrice = targetValue.toFixed(2);
-                    el.textContent = `£${targetValue.toFixed(2)}`;
-                    el._priceAnimFrame = null;
-                }
-            }
-
-            el._priceAnimFrame = requestAnimationFrame(tick);
-        };
-
-        window.refreshPagePrices = function (isBusiness, animate = true) {
-            document.querySelectorAll('.js-dynamic-price[data-base-price]').forEach((el) => {
-                const base = parseFloat(el.dataset.basePrice);
-                if (isNaN(base)) return;
-
-                const target = isBusiness ? base : base * 1.2;
-                window.animatePriceElement(el, target, animate ? 350 : 0);
-            });
-
-            document.querySelectorAll('.js-vat-suffix').forEach((el) => {
-                el.textContent = isBusiness ? ' /mo +VAT' : ' /mo inc VAT';
-            });
-        };
-        function clearHeroFilters() {
-            const makeSelect = document.getElementById("hero-make");
-            const modelSelect = document.getElementById("hero-model");
-            const fuelSelect = document.getElementById("hero-fuel");
-            const budgetSlider = document.getElementById("budget-slider");
-            const budgetDisplay = document.getElementById("budget-display");
-
-            if (makeSelect) makeSelect.value = "Any make";
-
-            if (modelSelect) {
-                modelSelect.innerHTML = '<option value="">Select a make first</option>';
-                modelSelect.disabled = true;
-            }
-
-            if (fuelSelect) fuelSelect.value = "Any fuel type";
-            loadHeroFuels("", "", currentHeroType);
-
-            if (typeof selectHeroBodyFilter === "function") {
-                selectHeroBodyFilter("", "");
-            } else {
-                heroSelectedBodyCategory = "";
-                heroSelectedBodyValue = "";
-                const bodyLabel = document.getElementById("hero-body-label");
-                if (bodyLabel) {
-                    bodyLabel.textContent = "Any style";
-                    bodyLabel.classList.remove("text-blue-600", "font-bold");
-                }
-            }
-
-            if (budgetSlider) budgetSlider.value = "2000";
-            if (budgetDisplay) budgetDisplay.textContent = "Any price";
-        }
-    </script>
-
-    <!-- Start of HubSpot Embed Code -->
-    <script type="text/javascript" id="hs-script-loader" async defer
-        src="//js-eu1.hs-scripts.com/149894181.js"></script>
-    <!-- End of HubSpot Embed Code -->
+	<!-- Header -->
+	<header class="relative z-50 sticky top-0 bg-white border-b border-slate-200/70">
+		<!-- Top Contact Bar -->
+		<div style="background-color: #f4f6f8; border-bottom: 1px solid #e2e8f0;">
+			<div class="l-wrap" style="height: 38px; display: flex; align-items: center; justify-content: flex-end;">
+				<a href="tel:+443701863553"
+					style="display: inline-flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 700; color: #363732; text-decoration: none; white-space: nowrap; transition: color 0.15s ease;"
+					onmouseover="this.style.color = '#00859b'" onmouseout="this.style.color = '#363732'">
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00859b" stroke-width="2.2"
+						stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<path
+							d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+						</path>
+					</svg>
+					<span>Contact Us: 03701 863553</span>
+				</a>
+			</div>
+		</div>
+
+		<div class="l-wrap flex items-center justify-between gap-4 relative" style="height: 78px;">
+			<!-- Left Side: Logo & Navigation Menu -->
+			<div class="flex items-center gap-4 lg:gap-8">
+				<!-- Mobile Menu Button (only shown below 768px) -->
+				<button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()"
+					aria-label="Toggle navigation menu"
+					class="md:hidden inline-flex items-center justify-center p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-blue-600 hover:text-white transition-colors">
+					<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+						<path d="M4 6h16M4 12h16M4 18h16"></path>
+					</svg>
+				</button>
+
+				<!-- Logo -->
+				<a aria-label="Leasio home" class="min-w-0 shrink-0 block" href="main.html">
+					<img src="images/base_logo_transparent_background.png" alt="Leasio Logo" width="260" height="80"
+						loading="eager" class="block w-auto object-contain"
+						style="height: 66px; max-height: 66px; filter: none;">
+				</a>
+
+				<!-- Navigation Links -->
+				<nav aria-label="Main navigation"
+					class="hidden md:flex items-center gap-1 text-[15px] font-medium text-slate-700">
+					<!-- Cars Menu -->
+					<div class="relative inline-block leasio-nav-container">
+						<button type="button" onclick="toggleMegaMenu('cars-mega')"
+							class="flex items-center gap-1 px-3 py-2 text-[15px] font-medium text-slate-700 transition-colors hover:text-blue-600 focus:outline-none">
+							<span>Cars</span>
+							<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+								stroke-width="2" class="lucide lucide-chevron-down">
+								<path d="m6 9 6 6 6-6"></path>
+							</svg>
+						</button>
+						<div id="cars-mega"
+							class="leasio-mega-menu absolute top-full left-0 mt-2 bg-white border border-slate-200 p-8 hidden shadow-2xl rounded-2xl z-50"
+							style="width: 750px;">
+							<h3 class="text-xs text-blue-600 mb-5 font-bold">Cars
+								Manufacturers</h3>
+							<div class="grid text-slate-800"
+								style="grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px 24px; font-size: 14px;">
+								<a href="search.html?make=Abarth"
+									class="hover:text-blue-600 transition-colors">Abarth</a>
+								<a href="search.html?make=Aion" class="hover:text-blue-600 transition-colors">Aion</a>
+								<a href="search.html?make=Alfa+Romeo" class="hover:text-blue-600 transition-colors">Alfa
+									Romeo</a>
+								<a href="search.html?make=Alpine"
+									class="hover:text-blue-600 transition-colors">Alpine</a>
+								<a href="search.html?make=Audi" class="hover:text-blue-600 transition-colors">Audi</a>
+								<a href="search.html?make=BMW" class="hover:text-blue-600 transition-colors">BMW</a>
+								<a href="search.html?make=BYD" class="hover:text-blue-600 transition-colors">BYD</a>
+								<a href="search.html?make=Cadillac"
+									class="hover:text-blue-600 transition-colors">Cadillac</a>
+								<a href="search.html?make=Changen"
+									class="hover:text-blue-600 transition-colors">Changen</a>
+								<a href="search.html?make=Chery" class="hover:text-blue-600 transition-colors">Chery</a>
+								<a href="search.html?make=Chevrolet"
+									class="hover:text-blue-600 transition-colors">Chevrolet</a>
+								<a href="search.html?make=Citroen"
+									class="hover:text-blue-600 transition-colors">Citroen</a>
+								<a href="search.html?make=Cupra" class="hover:text-blue-600 transition-colors">Cupra</a>
+								<a href="search.html?make=Dacia" class="hover:text-blue-600 transition-colors">Dacia</a>
+								<a href="search.html?make=Denza" class="hover:text-blue-600 transition-colors">Denza</a>
+								<a href="search.html?make=DS+Automobiles"
+									class="hover:text-blue-600 transition-colors">DS
+									Automobiles</a>
+								<a href="search.html?make=Fiat" class="hover:text-blue-600 transition-colors">Fiat</a>
+								<a href="search.html?make=Ford" class="hover:text-blue-600 transition-colors">Ford</a>
+								<a href="search.html?make=Geely" class="hover:text-blue-600 transition-colors">Geely</a>
+								<a href="search.html?make=Genesis"
+									class="hover:text-blue-600 transition-colors">Genesis</a>
+								<a href="search.html?make=GWM+ORA" class="hover:text-blue-600 transition-colors">GWM
+									ORA</a>
+								<a href="search.html?make=Honda" class="hover:text-blue-600 transition-colors">Honda</a>
+								<a href="search.html?make=Hyundai"
+									class="hover:text-blue-600 transition-colors">Hyundai</a>
+								<a href="search.html?make=Ineos" class="hover:text-blue-600 transition-colors">Ineos</a>
+								<a href="search.html?make=Jaecoo"
+									class="hover:text-blue-600 transition-colors">Jaecoo</a>
+								<a href="search.html?make=Jeep" class="hover:text-blue-600 transition-colors">Jeep</a>
+								<a href="search.html?make=KG+Mobility" class="hover:text-blue-600 transition-colors">KG
+									Mobility</a>
+								<a href="search.html?make=Kia" class="hover:text-blue-600 transition-colors">Kia</a>
+								<a href="search.html?make=Land+Rover" class="hover:text-blue-600 transition-colors">Land
+									Rover</a>
+								<a href="search.html?make=Leapmotor"
+									class="hover:text-blue-600 transition-colors">Leapmotor</a>
+								<a href="search.html?make=Lepas" class="hover:text-blue-600 transition-colors">Lepas</a>
+								<a href="search.html?make=Lexus" class="hover:text-blue-600 transition-colors">Lexus</a>
+								<a href="search.html?make=Lotus" class="hover:text-blue-600 transition-colors">Lotus</a>
+								<a href="search.html?make=Maserati"
+									class="hover:text-blue-600 transition-colors">Maserati</a>
+								<a href="search.html?make=Mazda" class="hover:text-blue-600 transition-colors">Mazda</a>
+								<a href="search.html?make=Mercedes"
+									class="hover:text-blue-600 transition-colors">Mercedes</a>
+								<a href="search.html?make=MG+Motor+UK" class="hover:text-blue-600 transition-colors">MG
+									Motor UK</a>
+								<a href="search.html?make=Mini" class="hover:text-blue-600 transition-colors">Mini</a>
+								<a href="search.html?make=Mitsubishi"
+									class="hover:text-blue-600 transition-colors">Mitsubishi</a>
+								<a href="search.html?make=Nissan"
+									class="hover:text-blue-600 transition-colors">Nissan</a>
+								<a href="search.html?make=Omoda" class="hover:text-blue-600 transition-colors">Omoda</a>
+								<a href="search.html?make=Peugeot"
+									class="hover:text-blue-600 transition-colors">Peugeot</a>
+								<a href="search.html?make=Polestar"
+									class="hover:text-blue-600 transition-colors">Polestar</a>
+								<a href="search.html?make=Porsche"
+									class="hover:text-blue-600 transition-colors">Porsche</a>
+								<a href="search.html?make=Raipiar"
+									class="hover:text-blue-600 transition-colors">Raipiar</a>
+								<a href="search.html?make=Renault"
+									class="hover:text-blue-600 transition-colors">Renault</a>
+								<a href="search.html?make=Seat" class="hover:text-blue-600 transition-colors">SEAT</a>
+								<a href="search.html?make=Skoda" class="hover:text-blue-600 transition-colors">Skoda</a>
+								<a href="search.html?make=Smart" class="hover:text-blue-600 transition-colors">SMART</a>
+								<a href="search.html?make=Subaru"
+									class="hover:text-blue-600 transition-colors">Subaru</a>
+								<a href="search.html?make=Suzuki"
+									class="hover:text-blue-600 transition-colors">Suzuki</a>
+								<a href="search.html?make=Tesla" class="hover:text-blue-600 transition-colors">Tesla</a>
+								<a href="search.html?make=Toyota"
+									class="hover:text-blue-600 transition-colors">Toyota</a>
+								<a href="search.html?make=Vauxhall"
+									class="hover:text-blue-600 transition-colors">Vauxhall</a>
+								<a href="search.html?make=Volkswagen"
+									class="hover:text-blue-600 transition-colors">Volkswagen</a>
+								<a href="search.html?make=Volvo" class="hover:text-blue-600 transition-colors">Volvo</a>
+								<a href="search.html?make=Xpeng" class="hover:text-blue-600 transition-colors">Xpeng</a>
+							</div>
+							<div class="mt-8 border-t border-slate-100 pt-4">
+								<a href="search.html"
+									class="font-bold text-sm text-blue-600 hover:text-blue-700 transition-colors">Browse
+									all cars &rarr;</a>
+							</div>
+						</div>
+					</div>
+
+					<!-- Vans Menu -->
+					<div class="relative inline-block leasio-nav-container">
+						<button type="button" onclick="toggleMegaMenu('vans-mega')"
+							class="flex items-center gap-1 px-3 py-2 text-[15px] font-medium text-slate-700 transition-colors hover:text-blue-600 focus:outline-none">
+							<span>Vans</span>
+							<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+								stroke-width="2" class="lucide lucide-chevron-down">
+								<path d="m6 9 6 6 6-6"></path>
+							</svg>
+						</button>
+						<div id="vans-mega"
+							class="leasio-mega-menu absolute top-full left-0 mt-2 bg-white border border-slate-200 p-8 hidden shadow-2xl rounded-2xl z-50"
+							style="width: 400px;">
+							<h3 class="text-xs text-blue-600 mb-5 font-bold">Vans
+								Manufacturers</h3>
+							<div class="grid text-slate-800"
+								style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; font-size: 14px;">
+								<a href="search.html?make=BYD&type=vans"
+									class="hover:text-blue-600 transition-colors">BYD</a>
+								<a href="search.html?make=Citroen&type=vans"
+									class="hover:text-blue-600 transition-colors">Citroen</a>
+								<a href="search.html?make=Dacia&type=vans"
+									class="hover:text-blue-600 transition-colors">Dacia</a>
+								<a href="search.html?make=Farizon&type=vans"
+									class="hover:text-blue-600 transition-colors">Farizon</a>
+								<a href="search.html?make=Fiat&type=vans"
+									class="hover:text-blue-600 transition-colors">Fiat</a>
+								<a href="search.html?make=Ford&type=vans"
+									class="hover:text-blue-600 transition-colors">Ford</a>
+								<a href="search.html?make=GWM+ORA&type=vans"
+									class="hover:text-blue-600 transition-colors">GWM ORA</a>
+								<a href="search.html?make=Ineos&type=vans"
+									class="hover:text-blue-600 transition-colors">Ineos</a>
+								<a href="search.html?make=Isuzu&type=vans"
+									class="hover:text-blue-600 transition-colors">Isuzu</a>
+								<a href="search.html?make=Isuzu+Trucks&type=vans"
+									class="hover:text-blue-600 transition-colors">Isuzu
+									Trucks</a>
+								<a href="search.html?make=Iveco&type=vans"
+									class="hover:text-blue-600 transition-colors">Iveco</a>
+								<a href="search.html?make=KG+Mobility&type=vans"
+									class="hover:text-blue-600 transition-colors">KG
+									Mobility</a>
+								<a href="search.html?make=Kia&type=vans"
+									class="hover:text-blue-600 transition-colors">KIA</a>
+								<a href="search.html?make=Land+Rover&type=vans"
+									class="hover:text-blue-600 transition-colors">Land
+									Rover</a>
+								<a href="search.html?make=MAN&type=vans"
+									class="hover:text-blue-600 transition-colors">MAN</a>
+								<a href="search.html?make=Mercedes&type=vans"
+									class="hover:text-blue-600 transition-colors">Mercedes</a>
+								<a href="search.html?make=Mitsubishi&type=vans"
+									class="hover:text-blue-600 transition-colors">Mitsubishi</a>
+								<a href="search.html?make=Nissan&type=vans"
+									class="hover:text-blue-600 transition-colors">Nissan</a>
+								<a href="search.html?make=Peugeot&type=vans"
+									class="hover:text-blue-600 transition-colors">Peugeot</a>
+								<a href="search.html?make=Renault&type=vans"
+									class="hover:text-blue-600 transition-colors">Renault</a>
+								<a href="search.html?make=Renault+Trucks&type=vans"
+									class="hover:text-blue-600 transition-colors">Renault Trucks</a>
+								<a href="search.html?make=Skoda&type=vans"
+									class="hover:text-blue-600 transition-colors">Skoda</a>
+								<a href="search.html?make=Toyota&type=vans"
+									class="hover:text-blue-600 transition-colors">Toyota</a>
+								<a href="search.html?make=Vauxhall&type=vans"
+									class="hover:text-blue-600 transition-colors">Vauxhall</a>
+								<a href="search.html?make=Volkswagen&type=vans"
+									class="hover:text-blue-600 transition-colors">Volkswagen</a>
+								<a href="search.html?make=Volvo&type=vans"
+									class="hover:text-blue-600 transition-colors">Volvo</a>
+							</div>
+							<div class="mt-8 border-t border-slate-100 pt-4">
+								<a href="search.html?type=vans"
+									class="font-bold text-sm text-blue-600 hover:text-blue-700 transition-colors">Browse
+									all vans &rarr;</a>
+							</div>
+						</div>
+					</div>
+
+					<a class="px-3 py-2 text-[15px] font-medium text-slate-700 transition-colors hover:text-blue-600"
+						href="main.html#best-offers-section">Offers</a>
+
+					<!-- Guides Dropdown -->
+					<div class="relative inline-block leasio-nav-container">
+						<button type="button" onclick="toggleMegaMenu('guides-mega')"
+							class="flex items-center gap-1 px-3 py-2 text-[15px] font-medium text-slate-700 transition-colors hover:text-blue-600 focus:outline-none">
+							<span>Guides</span>
+							<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+								stroke-width="2" class="lucide lucide-chevron-down">
+								<path d="m6 9 6 6 6-6"></path>
+							</svg>
+						</button>
+						<div id="guides-mega"
+							class="leasio-mega-menu absolute top-full left-0 mt-2 bg-white border border-slate-200 p-6 hidden shadow-2xl rounded-2xl z-50"
+							style="width: 280px;">
+							<h3 class="text-xs text-blue-600 mb-4 font-bold">Leasing
+								Guides</h3>
+							<div class="flex flex-col gap-3 text-sm text-slate-800">
+								<a href="/guides/personal-contract-hire"
+									class="hover:text-blue-600 transition-colors">Personal
+									Contract Hire</a>
+								<a href="/guides/business-contract-hire"
+									class="hover:text-blue-600 transition-colors">Business
+									Contract Hire</a>
+								<a href="/guides/car-leasing" class="hover:text-blue-600 transition-colors">Car
+									Leasing</a>
+								<a href="/guides/van-leasing" class="hover:text-blue-600 transition-colors">Van
+									Leasing</a>
+								<a href="/guides/hybrid-phev-vehicles"
+									class="hover:text-blue-600 transition-colors">Hybrid/PHEV
+									Vehicles</a>
+								<a href="/guides/electric-vehicles"
+									class="hover:text-blue-600 transition-colors">Electric
+									Vehicles</a>
+								<a href="/guides/leasing-faqs" class="hover:text-blue-600 transition-colors">Leasing
+									FAQs</a>
+							</div>
+							<div class="mt-5 border-t border-slate-100 pt-3">
+								<a href="/guides.html"
+									class="font-bold text-xs text-blue-600 hover:text-blue-700 transition-colors">
+									View all guides &rarr;
+								</a>
+							</div>
+						</div>
+					</div>
+
+					<a class="px-3 py-2 text-[15px] font-medium text-slate-700 transition-colors hover:text-blue-600"
+						href="about-us.html">About Us</a>
+					<a class="px-3 py-2 text-[15px] font-medium text-slate-700 transition-colors hover:text-blue-600"
+						href="login.html">Login</a>
+				</nav>
+			</div>
+
+			<!-- Right Side: Global VAT Toggle + Primary CTA -->
+			<div class="flex items-center gap-3 shrink-0">
+				<div class="flex items-center gap-2 shrink-0 whitespace-nowrap">
+					<span class="text-xs font-semibold leading-none transition-colors text-blue-600"
+						id="label-personal">Personal</span>
+
+					<label class="relative inline-flex items-center cursor-pointer shrink-0">
+						<input type="checkbox" class="sr-only peer vat-toggle-input">
+						<div
+							class="w-11 h-6 bg-blue-600 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-200 after:border after:rounded-full after:h-5 after:w-5 after:transition-all">
+						</div>
+					</label>
+
+					<span class="text-xs font-semibold leading-none transition-colors text-slate-400"
+						id="label-business">Business</span>
+				</div>
+
+				<a class="l-btn l-btn-pri shrink-0"
+					style="min-height: 42px; height: 42px; padding: 0 22px; font-size: 14px;" href="search.html">Search
+					deals</a>
+			</div>
+		</div>
+
+		<!-- Mobile Navigation Drawer -->
+		<div id="mobile-nav-drawer" class="hidden md:hidden border-t border-slate-200 bg-white px-5 py-4 space-y-3">
+			<div class="flex flex-col gap-1 text-base font-semibold text-slate-800">
+				<a href="search.html"
+					class="px-3 py-2.5 rounded-xl hover:bg-blue-600 hover:text-white transition-colors">Cars</a>
+				<a href="search.html?type=vans"
+					class="px-3 py-2.5 rounded-xl hover:bg-blue-600 hover:text-white transition-colors">Vans</a>
+				<a href="main.html#best-offers-section"
+					class="px-3 py-2.5 rounded-xl hover:bg-blue-600 hover:text-white transition-colors">Offers</a>
+				<a href="guides.html"
+					class="px-3 py-2.5 rounded-xl hover:bg-blue-600 hover:text-white transition-colors">Guides</a>
+				<a href="about-us.html"
+					class="px-3 py-2.5 rounded-xl hover:bg-blue-600 hover:text-white transition-colors">About
+					Us</a>
+				<a href="login.html"
+					class="px-3 py-2.5 rounded-xl hover:bg-blue-600 hover:text-white transition-colors">Login</a>
+			</div>
+		</div>
+		<script>
+			function toggleMegaMenu(id) {
+				const menus = document.querySelectorAll('.leasio-mega-menu');
+				const target = document.getElementById(id);
+				menus.forEach(menu => { if (menu !== target) menu.classList.add('hidden'); });
+				if (target) target.classList.toggle('hidden');
+			}
+			document.addEventListener('click', function (event) {
+				if (!event.target.closest('.leasio-nav-container')) {
+					document.querySelectorAll('.leasio-mega-menu').forEach(menu => menu.classList.add('hidden'));
+				}
+			});
+			function toggleMobileMenu() {
+				const drawer = document.getElementById('mobile-nav-drawer');
+				if (drawer) drawer.classList.toggle('hidden');
+			}
+		</script>
+	</header>
+
+	<!-- Hero Band (Matches Template.dc.html Split Layout & Sizing) -->
+	<section style="background: #e8f3f5;">
+		<!-- Hero Split Row -->
+		<div class="l-wrap"
+			style="display: flex; gap: 48px; flex-wrap: wrap; align-items: center; padding-top: 48px; padding-bottom: 84px;">
+			<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 18px;">
+				<h1 class="font-extrabold text-slate-900"
+					style="font-size: clamp(36px, 4.5vw, 52px); line-height: 1.08; margin: 0;">
+					Car &amp; van leasing made <span class="text-blue-600">easy.</span>
+				</h1>
+				<p class="text-slate-600" style="font-size: 17px; line-height: 1.6; max-width: 480px; margin: 0;">
+					Personal and business contract hire across the UK, ranked by real value. Fixed monthly rentals,
+					road tax, manufacturer warranty, and free mainland delivery included.
+				</p>
+				<div style="margin-top: 4px;">
+					<a href="search.html" class="l-btn l-btn-pri">Browse all deals</a>
+				</div>
+			</div>
+
+			<div
+				style="flex: 1 1 420px; height: 320px; border-radius: 24px; overflow: hidden; background: #cce3e8; box-shadow: 0 12px 32px rgba(54, 55, 50, 0.08);">
+				<img src="images/hero-suv.jpg" alt="SUV driving on an open road" loading="eager"
+					style="width: 100%; height: 100%; object-fit: cover; object-position: 65% 58%; display: block;" />
+			</div>
+		</div>
+	</section>
+
+	<!-- Overlapping Floating Search Bar (Matches Template.dc.html) -->
+	<section class="l-wrap relative z-40" style="margin-top: -44px;">
+		<div
+			style="background: #ffffff; border: 1.5px solid #cce3e8; border-radius: 20px; padding: 24px; box-shadow: 0 12px 32px rgba(54, 55, 50, 0.08); box-sizing: border-box;">
+
+			<!-- Cars / Vans Underline Tabs -->
+			<div style="display: flex; gap: 12px; margin-bottom: 16px; border-bottom: 1px solid #e5e9f0;">
+				<button type="button" id="hero-tab-car" onclick="switchHeroVehicleType('car')" class="l-tab on">
+					Cars
+				</button>
+				<button type="button" id="hero-tab-vans" onclick="switchHeroVehicleType('vans')" class="l-tab">
+					Vans
+				</button>
+			</div>
+
+			<!-- Horizontal Filter Row -->
+			<div style="display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap;" class="lg:flex-nowrap">
+
+				<!-- Make -->
+				<div class="l-field">
+					<span>Make</span>
+					<select id="hero-make" class="l-select">
+						<option value="Any make">Any make</option>
+					</select>
+				</div>
+
+				<!-- Model -->
+				<div class="l-field">
+					<span>Model</span>
+					<select id="hero-model" disabled class="l-select">
+						<option value="">Select a make first</option>
+					</select>
+				</div>
+
+				<!-- Fuel Type -->
+				<div class="l-field">
+					<span>Fuel type</span>
+					<select id="hero-fuel" class="l-select">
+						<option value="Any fuel type">Any fuel type</option>
+					</select>
+				</div>
+
+				<!-- Body Style Custom Dropdown -->
+				<div class="l-field relative z-40">
+					<span>Body style</span>
+					<button type="button" id="hero-body-btn"
+						class="l-select flex items-center justify-between w-full text-left">
+						<span id="hero-body-label" class="truncate">Any style</span>
+						<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+							stroke="currentColor" stroke-width="2"
+							class="text-slate-400 shrink-0 transition-transform duration-200" id="hero-body-icon">
+							<path d="m6 9 6 6 6-6"></path>
+						</svg>
+					</button>
+
+					<div id="hero-body-dropdown"
+						class="hidden absolute top-full left-0 sm:left-auto sm:right-0 mt-2 w-full sm:w-[320px] bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden z-50">
+						<div class="p-4 max-h-[400px] overflow-y-auto">
+							<button type="button" onclick="selectHeroBodyFilter('', '')"
+								class="w-full text-left px-3 py-2 text-xs font-bold text-slate-500 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors mb-3">
+								View All (Clear Filter)
+							</button>
+
+							<h4 class="block text-xs font-semibold text-slate-600 mb-2">
+								Vehicle Size</h4>
+							<div class="grid grid-cols-3 gap-2 mb-5">
+								<button type="button" onclick="selectHeroBodyFilter('size', 'small')"
+									class="flex flex-col items-center justify-center p-2 rounded-xl border border-slate-100 bg-slate-50 hover:border-blue-600 hover:bg-blue-50 transition-colors group">
+									<div class="h-8 w-full mb-1 flex items-center justify-center">
+										<img src="images/small.png" alt="Small"
+											class="w-full h-full object-contain opacity-60 group-hover:opacity-100 transition-opacity mix-blend-multiply" />
+									</div>
+									<span class="text-[10px] font-bold text-slate-700">Small</span>
+								</button>
+								<button type="button" onclick="selectHeroBodyFilter('size', 'medium')"
+									class="flex flex-col items-center justify-center p-2 rounded-xl border border-slate-100 bg-slate-50 hover:border-blue-600 hover:bg-blue-50 transition-colors group">
+									<div class="h-8 w-full mb-1 flex items-center justify-center">
+										<img src="images/medium.png" alt="Medium"
+											class="w-full h-full object-contain opacity-60 group-hover:opacity-100 transition-opacity mix-blend-multiply" />
+									</div>
+									<span class="text-[10px] font-bold text-slate-700">Medium</span>
+								</button>
+								<button type="button" onclick="selectHeroBodyFilter('size', 'large')"
+									class="flex flex-col items-center justify-center p-2 rounded-xl border border-slate-100 bg-slate-50 hover:border-blue-600 hover:bg-blue-50 transition-colors group">
+									<div class="h-8 w-full mb-1 flex items-center justify-center">
+										<img src="images/large.png" alt="Large"
+											class="w-full h-full object-contain opacity-60 group-hover:opacity-100 transition-opacity mix-blend-multiply" />
+									</div>
+									<span class="text-[10px] font-bold text-slate-700">Large</span>
+								</button>
+							</div>
+
+							<h4 class="block text-xs font-semibold text-slate-600 mb-2">
+								Body Type</h4>
+							<div class="grid grid-cols-2 gap-2">
+								<button type="button" onclick="selectHeroBodyFilter('bodytype', 'hatchback')"
+									class="flex items-center gap-2 p-2 rounded-xl border border-slate-100 bg-slate-50 hover:border-blue-600 hover:bg-blue-50 transition-colors group">
+									<div class="w-6 h-6 flex shrink-0 items-center justify-center">
+										<img src="images/hatchback.png" alt="Hatchback"
+											class="w-full h-full object-contain opacity-60 group-hover:opacity-100 transition-opacity mix-blend-multiply" />
+									</div>
+									<span class="text-[10px] font-bold text-slate-700">Hatchback</span>
+								</button>
+								<button type="button" onclick="selectHeroBodyFilter('bodytype', 'convertible')"
+									class="flex items-center gap-2 p-2 rounded-xl border border-slate-100 bg-slate-50 hover:border-blue-600 hover:bg-blue-50 transition-colors group">
+									<div class="w-6 h-6 flex shrink-0 items-center justify-center">
+										<img src="images/convertible.png" alt="Convertible"
+											class="w-full h-full object-contain opacity-60 group-hover:opacity-100 transition-opacity mix-blend-multiply" />
+									</div>
+									<span class="text-[10px] font-bold text-slate-700">Convertible</span>
+								</button>
+								<button type="button" onclick="selectHeroBodyFilter('bodytype', 'coupe')"
+									class="flex items-center gap-2 p-2 rounded-xl border border-slate-100 bg-slate-50 hover:border-blue-600 hover:bg-blue-50 transition-colors group">
+									<div class="w-6 h-6 flex shrink-0 items-center justify-center">
+										<img src="images/coupe.png" alt="Coupe"
+											class="w-full h-full object-contain opacity-60 group-hover:opacity-100 transition-opacity mix-blend-multiply" />
+									</div>
+									<span class="text-[10px] font-bold text-slate-700">Coupe</span>
+								</button>
+								<button type="button" onclick="selectHeroBodyFilter('bodytype', 'saloon')"
+									class="flex items-center gap-2 p-2 rounded-xl border border-slate-100 bg-slate-50 hover:border-blue-600 hover:bg-blue-50 transition-colors group">
+									<div class="w-6 h-6 flex shrink-0 items-center justify-center">
+										<img src="images/saloon.png" alt="Saloon"
+											class="w-full h-full object-contain opacity-60 group-hover:opacity-100 transition-opacity mix-blend-multiply" />
+									</div>
+									<span class="text-[10px] font-bold text-slate-700">Saloon</span>
+								</button>
+								<button type="button" onclick="selectHeroBodyFilter('bodytype', 'Estate')"
+									class="flex items-center gap-2 p-2 rounded-xl border border-slate-100 bg-slate-50 hover:border-blue-600 hover:bg-blue-50 transition-colors group">
+									<div class="w-6 h-6 flex shrink-0 items-center justify-center">
+										<img src="images/estate.png" alt="Estate"
+											class="w-full h-full object-contain opacity-60 group-hover:opacity-100 transition-opacity mix-blend-multiply" />
+									</div>
+									<span class="text-[10px] font-bold text-slate-700">Estate</span>
+								</button>
+								<button type="button" onclick="selectHeroBodyFilter('bodytype', 'suv')"
+									class="flex items-center gap-2 p-2 rounded-xl border border-slate-100 bg-slate-50 hover:border-blue-600 hover:bg-blue-50 transition-colors group">
+									<div class="w-6 h-6 flex shrink-0 items-center justify-center">
+										<img src="images/SUV.png" alt="SUV"
+											class="w-full h-full object-contain opacity-60 group-hover:opacity-100 transition-opacity mix-blend-multiply" />
+									</div>
+									<span class="text-[10px] font-bold text-slate-700">SUV</span>
+								</button>
+								<button type="button" onclick="selectHeroBodyFilter('bodytype', 'mpv')"
+									class="flex items-center gap-2 p-2 rounded-xl border border-slate-100 bg-slate-50 hover:border-blue-600 hover:bg-blue-50 transition-colors group">
+									<div class="w-6 h-6 flex shrink-0 items-center justify-center">
+										<img src="images/MPV.png" alt="MPV"
+											class="w-full h-full object-contain opacity-60 group-hover:opacity-100 transition-opacity mix-blend-multiply" />
+									</div>
+									<span class="text-[10px] font-bold text-slate-700">MPV</span>
+								</button>
+								<button type="button" onclick="selectHeroBodyFilter('bodytype', 'van')"
+									class="flex items-center gap-2 p-2 rounded-xl border border-slate-100 bg-slate-50 hover:border-blue-600 hover:bg-blue-50 transition-colors group">
+									<div class="w-6 h-6 flex shrink-0 items-center justify-center">
+										<img src="images/van.png" alt="Van"
+											class="w-full h-full object-contain opacity-60 group-hover:opacity-100 transition-opacity mix-blend-multiply" />
+									</div>
+									<span class="text-[10px] font-bold text-slate-700">Van</span>
+								</button>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Max Budget -->
+				<div class="l-field" style="min-width: 165px;">
+					<div class="flex justify-between items-center">
+						<span>Max budget</span>
+						<span id="budget-display" class="text-xs font-bold text-blue-600">Any price</span>
+					</div>
+					<div class="l-select flex items-center" style="padding: 0 12px;">
+						<input id="budget-slider" type="range" min="150" max="2000" step="50" value="2000" />
+					</div>
+				</div>
+
+				<button id="hero-search-btn" type="button" class="l-btn l-btn-pri"
+					style="flex: 0 0 auto; min-width: 130px; padding: 0 18px; height: 46px; min-height: 46px; font-size: 14px; white-space: nowrap;">
+					Search deals
+				</button>
+
+				<button id="hero-clear-btn" type="button" onclick="clearHeroFilters()" class="l-btn l-btn-sec"
+					style="flex: 0 0 auto; min-width: 130px; padding: 0 14px; height: 46px; min-height: 46px; font-size: 14px; white-space: nowrap;">
+					Clear filters
+				</button>
+			</div>
+		</div>
+	</section>
+
+	<!-- Best Offers Section (Matches Template.dc.html Header + Horizontal Rail) -->
+	<section id="best-offers-section">
+		<div class="l-wrap"
+			style="padding-top: 64px; padding-bottom: 16px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px;">
+			<div class="flex flex-wrap items-center gap-5">
+				<h2 class="font-extrabold text-slate-900" style="font-size: 32px; margin: 0;">Best Leasing Offers</h2>
+				<div class="inline-flex items-center gap-2 border-b border-slate-200">
+					<button type="button" id="offers-tab-car" onclick="switchOffersTab('car')" class="l-tab on">
+						Car Offers
+					</button>
+					<button type="button" id="offers-tab-vans" onclick="switchOffersTab('vans')" class="l-tab">
+						Van Offers
+					</button>
+				</div>
+			</div>
+
+			<a href="search.html" class="l-btn l-btn-sec">View all deals</a>
+		</div>
+
+		<div class="l-wrap" style="padding-bottom: 56px;">
+			<div class="offers-carousel-shell" style="height: 382px;">
+				<!-- Left Arrow -->
+				<button type="button" id="offers-prev-btn" class="offers-arrow" aria-label="Previous offers"
+					onclick="moveOffersCarousel(-1)">
+					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+						stroke-linecap="round" stroke-linejoin="round">
+						<path d="m15 18-6-6 6-6"></path>
+					</svg>
+				</button>
+
+				<!-- Clipped Viewport + Sliding Track -->
+				<div class="offers-viewport" style="height: 382px;">
+					<div id="best-offers-grid"></div>
+				</div>
+
+				<!-- Right Arrow -->
+				<button type="button" id="offers-next-btn" class="offers-arrow" aria-label="Next offers"
+					onclick="moveOffersCarousel(1)">
+					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+						stroke-linecap="round" stroke-linejoin="round">
+						<path d="m9 18 6-6-6-6"></path>
+					</svg>
+				</button>
+			</div>
+		</div>
+	</section>
+
+	<!-- Value Stats Band (Matches Template.dc.html Blue Band) -->
+	<section style="background: #00859b; color: #ffffff;">
+		<div class="l-wrap"
+			style="padding-top: 40px; padding-bottom: 40px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 24px; text-align: center;">
+			<div class="l-stat">
+				<span style="font-family: 'DM Sans', sans-serif; font-size: 32px; font-weight: 700;">9,000+</span>
+				<span style="font-size: 14px; color: #cce3e8;">live car &amp; van deals</span>
+			</div>
+			<div class="l-stat">
+				<span style="font-family: 'DM Sans', sans-serif; font-size: 32px; font-weight: 700;">Value Ranked</span>
+				<span style="font-size: 14px; color: #cce3e8;">sorted by monthly vs list price</span>
+			</div>
+			<div class="l-stat">
+				<span style="font-family: 'DM Sans', sans-serif; font-size: 32px; font-weight: 700;">Free
+					Delivery</span>
+				<span style="font-size: 14px; color: #cce3e8;">across UK mainland</span>
+			</div>
+			<div class="l-stat">
+				<span style="font-family: 'DM Sans', sans-serif; font-size: 32px; font-weight: 700;">All Included</span>
+				<span style="font-size: 14px; color: #cce3e8;">road tax &amp; warranty included</span>
+			</div>
+		</div>
+	</section>
+
+	<!-- Footer -->
+	<footer style="background: #363732; color: #ffffff; margin-top: auto;">
+		<div class="l-wrap" style="padding-top: 28px; padding-bottom: 24px;">
+			<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-size: 14px;">
+				<span class="text-slate-300">&copy; 2026 Leasio. Car &amp; van leasing made simple.</span>
+				<span style="display: flex; gap: 20px; flex-wrap: wrap;" class="text-slate-300">
+					<a href="/about-us.html" class="hover:text-white transition-colors">About Us</a>
+					<a href="/guides.html" class="hover:text-white transition-colors">Guides</a>
+					<a href="/initial-disclosure.html" class="hover:text-white transition-colors">Initial Disclosure</a>
+					<a href="/complaints.html" class="hover:text-white transition-colors">Complaints</a>
+					<a href="/terms.html" class="hover:text-white transition-colors">Terms &amp; Conditions</a>
+					<a href="/privacy.html" class="hover:text-white transition-colors">Privacy Notice</a>
+					<a href="/cookies.html" class="hover:text-white transition-colors">Cookies</a>
+					<button type="button" onclick="window.openCookiePreferences && window.openCookiePreferences()"
+						style="background: none; border: none; padding: 0; color: inherit; font: inherit; cursor: pointer;"
+						class="hover:text-white transition-colors">Cookie Settings</button>
+
+					<a href="/login.html" class="hover:text-white transition-colors">Login</a>
+					<a href="/contact-us.html" class="hover:text-white transition-colors">Contact Us</a>
+				</span>
+			</div>
+			<div
+				style="margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.14); font-size: 12.5px; line-height: 1.6; color: #cbd5e1;">
+				<p style="margin: 0 0 6px;">
+					<strong>Leasio</strong> is a trading name of <strong>[Legal Company Name Ltd]</strong> (Company No.
+					[XXXXXXXX], Registered Office: 61 Bridge Street, Kington, Hereford, HR5 3DJ).
+					<strong>We are a credit broker and not a lender.</strong> We work with a selected panel of finance
+					providers and may receive a commission from the funder for introducing you, which may affect the
+					amount you pay.
+				</p>
+				<p style="margin: 0;">
+					[Legal Company Name Ltd] is an Appointed Representative of <strong>[Principal Firm Name
+						Ltd]</strong> (FRN: [XXXXXX]), which is authorised and regulated by the Financial Conduct
+					Authority. You can check these details on the Financial Services Register at
+					<a href="https://register.fca.org.uk" target="_blank" rel="noopener"
+						style="color: #7fc1cc; text-decoration: underline;">register.fca.org.uk</a>.
+				</p>
+			</div>
+		</div>
+	</footer>
+
+
+	<script>
+		const API_BASE = "https://leasio-api.onrender.com";
+		let currentHeroType = "car";
+
+		function switchHeroVehicleType(type) {
+			currentHeroType = type;
+			const carBtn = document.getElementById("hero-tab-car");
+			const vanBtn = document.getElementById("hero-tab-vans");
+
+			if (type === "car") {
+				carBtn.classList.add("on");
+				vanBtn.classList.remove("on");
+			} else {
+				vanBtn.classList.add("on");
+				carBtn.classList.remove("on");
+			}
+
+			loadHeroMakes(type);
+			loadHeroModels("", type);
+			loadHeroFuels("", "", type);
+		}
+
+		function switchOffersTab(type) {
+			const carTab = document.getElementById("offers-tab-car");
+			const vanTab = document.getElementById("offers-tab-vans");
+
+			if (type === "car") {
+				carTab.classList.add("on");
+				vanTab.classList.remove("on");
+				loadBestOffers("car");
+			} else {
+				vanTab.classList.add("on");
+				carTab.classList.remove("on");
+				loadBestOffers("vans");
+			}
+		}
+
+		async function loadHeroMakes(vehicleType = "car") {
+			const makeSelect = document.getElementById("hero-make");
+			if (!makeSelect) return;
+
+			try {
+				const res = await fetch(`${API_BASE}/api/get_makes?vehicle_type=${encodeURIComponent(vehicleType)}`);
+				if (!res.ok) return;
+				const data = await res.json();
+				const makes = data.makes || [];
+
+				makeSelect.innerHTML = '<option value="Any make">Any make</option>';
+				makes.forEach(make => {
+					const opt = document.createElement("option");
+					opt.value = make;
+					opt.textContent = make;
+					makeSelect.appendChild(opt);
+				});
+			} catch (err) {
+				console.error("Error loading hero makes:", err);
+			}
+		}
+
+		async function loadHeroModels(selectedMake, vehicleType = "car") {
+			const modelSelect = document.getElementById("hero-model");
+			if (!modelSelect) return;
+
+			if (!selectedMake || selectedMake === "Any make") {
+				modelSelect.innerHTML = '<option value="">Select a make first</option>';
+				modelSelect.disabled = true;
+				return;
+			}
+
+			try {
+				const res = await fetch(`${API_BASE}/api/get_models?make=${encodeURIComponent(selectedMake)}&vehicle_type=${encodeURIComponent(vehicleType)}`);
+				if (!res.ok) return;
+				const data = await res.json();
+				const models = data.models || [];
+
+				modelSelect.innerHTML = '<option value="">Any model</option>';
+				models.forEach(model => {
+					const opt = document.createElement("option");
+					opt.value = model;
+					opt.textContent = model;
+					modelSelect.appendChild(opt);
+				});
+				modelSelect.disabled = false;
+			} catch (err) {
+				console.error("Error loading hero models:", err);
+			}
+		}
+
+		async function loadHeroFuels(selectedMake = "", selectedModel = "", vehicleType = "car") {
+			const fuelSelect = document.getElementById("hero-fuel");
+			if (!fuelSelect) return;
+
+			try {
+				const params = new URLSearchParams({ vehicle_type: vehicleType });
+				if (selectedMake && selectedMake !== "Any make") params.append("make", selectedMake);
+				if (selectedModel) params.append("model", selectedModel);
+
+				const res = await fetch(`${API_BASE}/api/get_fuels?${params.toString()}`);
+				if (!res.ok) return;
+				const data = await res.json();
+				const fuels = data.fuels || [];
+
+				fuelSelect.innerHTML = '<option value="Any fuel type">Any fuel type</option>';
+				fuels.forEach(fuel => {
+					const opt = document.createElement("option");
+					opt.value = fuel;
+					opt.textContent = fuel;
+					fuelSelect.appendChild(opt);
+				});
+			} catch (err) {
+				console.error("Error loading fuels:", err);
+			}
+		}
+
+		const offersCarousel = {
+			index: 0,
+			total: 0,
+			cloneCount: 0,
+			fallbackTimer: null
+		};
+
+		const offersCache = {
+			car: null,
+			vans: null
+		};
+
+		function getCarouselStep(track) {
+			const firstCard = track.querySelector(".l-card");
+			return firstCard ? firstCard.offsetWidth + 18 : 278; // 260px card + 18px gap
+		}
+
+		function setCarouselPosition(track, animate) {
+			const viewport = track.parentElement;
+			const step = getCarouselStep(track);
+			const cardWidth = step - 18;
+			const viewportWidth = viewport ? viewport.clientWidth : step * 4;
+
+			// Center the active card so left and right edges are cut off equally
+			const centerOffset = (viewportWidth - cardWidth) / 2;
+			const translateX = centerOffset - (offersCarousel.index * step);
+
+			track.style.transition = animate
+				? "transform 0.42s cubic-bezier(0.25, 0.8, 0.25, 1)"
+				: "none";
+			track.style.transform = `translateX(${translateX}px)`;
+		}
+
+		function wrapCarouselIfNeeded(track) {
+			clearTimeout(offersCarousel.fallbackTimer);
+			if (offersCarousel.total <= 1) return;
+
+			if (offersCarousel.index >= offersCarousel.cloneCount + offersCarousel.total) {
+				offersCarousel.index -= offersCarousel.total;
+				setCarouselPosition(track, false);
+				void track.offsetWidth; // invisible instant snap
+			} else if (offersCarousel.index < offersCarousel.cloneCount) {
+				offersCarousel.index += offersCarousel.total;
+				setCarouselPosition(track, false);
+				void track.offsetWidth;
+			}
+		}
+
+		function moveOffersCarousel(direction) {
+			const track = document.getElementById("best-offers-grid");
+			if (!track || offersCarousel.total <= 1) return;
+
+			// If a previous click landed on a clone edge, wrap cleanly before moving
+			wrapCarouselIfNeeded(track);
+
+			offersCarousel.index += direction;
+			setCarouselPosition(track, true);
+
+			// Guarantee wrap completes even if transitionend is skipped
+			clearTimeout(offersCarousel.fallbackTimer);
+			offersCarousel.fallbackTimer = setTimeout(() => wrapCarouselIfNeeded(track), 450);
+		}
+
+		function createOfferCard(offer, vehicleType) {
+			const make = offer.Make || "";
+			const model = offer.Model || "";
+			const derivative = offer.CAP_Derivative || "Standard Spec";
+			const fuel = offer.Fuel || "";
+			const capCode = offer.CAP_Code || "";
+			const isVan = vehicleType === "vans";
+			const typeParam = isVan ? "&type=vans" : "";
+
+			const sampleImage = isVan ? "/images/sample_van.png" : "/images/sample_car.png";
+			const imageUrl = offer.Image_URL ? offer.Image_URL : sampleImage;
+
+			const baseMonthly = typeof offer.Monthly === "number" ? offer.Monthly : parseFloat(offer.Monthly);
+			const hasNumericPrice = !isNaN(baseMonthly);
+			const isBusiness = localStorage.getItem('leasio_vat_mode') === 'business';
+			const displayMonthly = hasNumericPrice ? (isBusiness ? baseMonthly : baseMonthly * 1.2) : null;
+			const vatSuffix = isBusiness ? '+VAT' : 'inc VAT';
+
+			const priceHtml = hasNumericPrice
+				? `<span class="js-dynamic-price" data-base-price="${baseMonthly.toFixed(2)}" data-current-price="${displayMonthly.toFixed(2)}">£${displayMonthly.toFixed(2)}</span><span class="js-vat-suffix" style="font-size: 12px; font-weight: 500; color: #72736b;">${vatSuffix}</span>`
+				: `<span>${offer.Monthly || "POA"}</span>`;
+
+			const card = document.createElement("div");
+			card.className = "l-card";
+			card.innerHTML = `
+				<div style="position: relative; height: 130px; border-radius: 14px; background: #e8f3f5; overflow: hidden; display: flex; align-items: center; justify-content: center; box-sizing: border-box;">
+					<img src="${imageUrl}" alt="${make} ${model}" loading="lazy"
+						style="width: 100%; height: 100%; object-fit: contain; padding: 8px; box-sizing: border-box; mix-blend-mode: multiply;"
+						onerror="this.onerror=null; this.src='${sampleImage}';" />
+					<span style="position: absolute; top: 10px; right: 10px; z-index: 2; background: #ffffff; color: #006f82; border: 1px solid #cce3e8; font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 999px; white-space: nowrap;">
+						${fuel}
+					</span>
+				</div>
+				<h3 class="font-bold text-slate-900" style="font-size: 18px; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;">${make} ${model}</h3>
+				<p class="text-slate-500" style="font-size: 13px; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;">${derivative}</p>
+				<div style="display: flex; flex-direction: column; gap: 3px; margin: 2px 0 0;">
+					<p style="font-size: 12px; font-weight: 600; color: #5c5d56; margin: 0;">
+						48 mo &middot; 12 mo initial &middot; 5,000 mi/yr
+					</p>
+					<p style="font-size: 11.5px; font-weight: 600; color: #006f82; margin: 0;">
+						+ £350 processing fee (inc. VAT)
+					</p>
+				</div>
+				<div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 6px;">
+					<span style="font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 20px; color: #00859b; white-space: nowrap;">
+						${priceHtml}
+					</span>
+					<a href="/vehicles.html?cap=${encodeURIComponent(capCode)}${typeParam}" class="l-btn l-btn-sec"
+						style="min-height: 40px; padding: 0 16px; font-size: 14px;">
+						View
+					</a>
+				</div>
+			`;
+			return card;
+		}
+
+		function renderOffersCarousel(track, offers, vehicleType) {
+			track.innerHTML = "";
+
+			if (!Array.isArray(offers) || offers.length === 0) {
+				track.innerHTML = '<div style="width: 100%; height: 334px; display: flex; align-items: center; justify-content: center;" class="text-slate-500">No active offers found.</div>';
+				return;
+			}
+
+			const slice = offers.slice(0, 9);
+			const cloneCount = Math.min(4, slice.length);
+
+			offersCarousel.total = slice.length;
+			offersCarousel.cloneCount = cloneCount;
+			offersCarousel.index = cloneCount;
+
+			slice.slice(-cloneCount).forEach(offer => track.appendChild(createOfferCard(offer, vehicleType)));
+			slice.forEach(offer => track.appendChild(createOfferCard(offer, vehicleType)));
+			slice.slice(0, cloneCount).forEach(offer => track.appendChild(createOfferCard(offer, vehicleType)));
+
+			setCarouselPosition(track, false);
+		}
+
+		async function fetchOffersData(vehicleType) {
+			if (offersCache[vehicleType]) {
+				return offersCache[vehicleType];
+			}
+			const res = await fetch(`${API_BASE}/api/best_offers?vehicle_type=${encodeURIComponent(vehicleType)}&limit=9`);
+			if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+			const offers = await res.json();
+			if (offers.error) throw new Error(offers.error);
+
+			offersCache[vehicleType] = offers;
+			return offers;
+		}
+
+		async function prefetchOffers(vehicleType) {
+			try {
+				await fetchOffersData(vehicleType);
+			} catch (err) {
+				console.error(`Prefetch failed for ${vehicleType}:`, err);
+			}
+		}
+
+		async function loadBestOffers(vehicleType = "car") {
+			const track = document.getElementById("best-offers-grid");
+			if (!track) return;
+
+			clearTimeout(offersCarousel.fallbackTimer);
+
+			if (!track.dataset.carouselBound) {
+				track.addEventListener("transitionend", (e) => {
+					if (e.target === track && e.propertyName === "transform") {
+						wrapCarouselIfNeeded(track);
+					}
+				});
+				window.addEventListener("resize", () => {
+					if (offersCarousel.total > 0) setCarouselPosition(track, false);
+				});
+				track.dataset.carouselBound = "true";
+			}
+
+			if (offersCache[vehicleType]) {
+				renderOffersCarousel(track, offersCache[vehicleType], vehicleType);
+				return;
+			}
+
+			track.style.transition = "none";
+			track.style.transform = "translateX(0px)";
+			track.innerHTML = "";
+
+			try {
+				const offers = await fetchOffersData(vehicleType);
+				renderOffersCarousel(track, offers, vehicleType);
+			} catch (err) {
+				console.error("Failed to load best offers:", err);
+				track.innerHTML = '<div style="width: 100%; height: 334px; display: flex; align-items: center; justify-content: center;" class="text-red-500">Failed to load offers. Please try again shortly.</div>';
+			}
+		}
+
+		document.addEventListener("DOMContentLoaded", () => {
+			loadHeroMakes("car");
+			loadHeroFuels("", "", "car");
+			loadBestOffers("car");
+			prefetchOffers("vans");
+
+			const makeSelect = document.getElementById("hero-make");
+			const modelSelect = document.getElementById("hero-model");
+
+			if (makeSelect) {
+				makeSelect.addEventListener("change", (e) => {
+					const selectedMake = e.target.value;
+					loadHeroModels(selectedMake, currentHeroType);
+					loadHeroFuels(selectedMake, "", currentHeroType);
+				});
+			}
+
+			if (modelSelect) {
+				modelSelect.addEventListener("change", (e) => {
+					const selectedMake = makeSelect ? makeSelect.value : "";
+					loadHeroFuels(selectedMake, e.target.value, currentHeroType);
+				});
+			}
+
+			const budgetSlider = document.getElementById("budget-slider");
+			const budgetDisplay = document.getElementById("budget-display");
+			if (budgetSlider && budgetDisplay) {
+				budgetSlider.addEventListener("input", (e) => {
+					const val = Number(e.target.value);
+					budgetDisplay.textContent = val >= 2000 ? "Any price" : `Up to £${val}/mo`;
+				});
+			}
+
+			const searchBtn = document.getElementById("hero-search-btn");
+			if (searchBtn) {
+				searchBtn.addEventListener("click", (e) => {
+					e.preventDefault();
+					const make = makeSelect ? makeSelect.value : "";
+					const model = modelSelect ? modelSelect.value : "";
+					const fuelSelect = document.getElementById("hero-fuel");
+					const fuel = fuelSelect ? fuelSelect.value : "";
+					const budget = budgetSlider ? budgetSlider.value : "";
+
+					const params = new URLSearchParams();
+					params.append("type", currentHeroType);
+
+					if (make && make !== "Any make") params.append("make", make);
+					if (model) params.append("model", model);
+					if (fuel && fuel !== "Any fuel type") params.append("fuel", fuel);
+					if (budget && Number(budget) < 2000) params.append("max_price", budget);
+
+					if (heroSelectedBodyCategory && heroSelectedBodyValue) {
+						params.append(heroSelectedBodyCategory, heroSelectedBodyValue);
+					}
+
+					window.location.href = `search.html?${params.toString()}`;
+				});
+			}
+		});
+
+		// Auth Nav Swap
+		(function () {
+			const userJson = localStorage.getItem('leasio_user');
+			if (!userJson) return;
+			try {
+				JSON.parse(userJson);
+				document.querySelectorAll('header a[href="login.html"]').forEach(link => {
+					link.textContent = "Account";
+					link.setAttribute("href", "dashboard.html");
+				});
+			} catch (e) {
+				console.error("Failed to parse user session", e);
+				localStorage.removeItem('leasio_user');
+			}
+		})();
+
+		// Body Style Dropdown
+		let heroSelectedBodyCategory = "";
+		let heroSelectedBodyValue = "";
+
+		const heroBodyBtn = document.getElementById("hero-body-btn");
+		const heroBodyDropdown = document.getElementById("hero-body-dropdown");
+		const heroBodyIcon = document.getElementById("hero-body-icon");
+
+		if (heroBodyBtn) {
+			heroBodyBtn.addEventListener("click", () => {
+				heroBodyDropdown.classList.toggle("hidden");
+				heroBodyIcon.classList.toggle("rotate-180");
+			});
+
+			document.addEventListener("click", (e) => {
+				if (!heroBodyBtn.contains(e.target) && !heroBodyDropdown.contains(e.target)) {
+					heroBodyDropdown.classList.add("hidden");
+					heroBodyIcon.classList.remove("rotate-180");
+				}
+			});
+		}
+
+		function selectHeroBodyFilter(category, value) {
+			heroSelectedBodyCategory = category;
+			heroSelectedBodyValue = value;
+
+			const label = document.getElementById("hero-body-label");
+			if (!value) {
+				label.textContent = "Any style";
+				label.classList.remove("text-blue-600", "font-bold");
+			} else {
+				label.textContent = value.charAt(0).toUpperCase() + value.slice(1);
+				label.classList.add("text-blue-600", "font-bold");
+			}
+
+			heroBodyDropdown.classList.add("hidden");
+			heroBodyIcon.classList.remove("rotate-180");
+		}
+	</script>
+	<!-- VAT Toggle Script (runs immediately to avoid flash) -->
+	<script>
+		(function () {
+			const vatInputs = document.querySelectorAll('.vat-toggle-input');
+			const isBusiness = localStorage.getItem('leasio_vat_mode') === 'business';
+			function syncVisuals(businessMode) {
+				vatInputs.forEach(input => input.checked = businessMode);
+
+				const lblPersonal = document.getElementById('label-personal');
+				const lblBusiness = document.getElementById('label-business');
+
+				if (lblPersonal && lblBusiness) {
+					lblPersonal.style.color = businessMode ? '#989990' : '#00859b';
+					lblBusiness.style.color = businessMode ? '#00859b' : '#989990';
+				}
+
+				document.querySelectorAll('.vat-status-text').forEach(el => {
+					el.innerText = businessMode ? 'Business' : 'Personal';
+					el.style.color = '#00859b';
+				});
+			}
+
+			syncVisuals(isBusiness);
+
+			vatInputs.forEach(input => {
+				input.addEventListener('change', (e) => {
+					const isBusinessMode = e.target.checked;
+					localStorage.setItem('leasio_vat_mode', isBusinessMode ? 'business' : 'personal');
+					syncVisuals(isBusinessMode);
+
+					if (typeof window.refreshPagePrices === 'function') {
+						window.refreshPagePrices(isBusinessMode, true);
+					}
+				});
+			});
+		})();
+
+		// Shared VAT price animator for main.html, search.html, and vehicles.html
+		window.animatePriceElement = function (el, targetValue, duration = 350) {
+			if (!el || isNaN(targetValue)) return;
+
+			if (el._priceAnimFrame) {
+				cancelAnimationFrame(el._priceAnimFrame);
+			}
+
+			const startValue = parseFloat(el.dataset.currentPrice);
+			if (isNaN(startValue) || duration <= 0) {
+				el.dataset.currentPrice = targetValue.toFixed(2);
+				el.textContent = `£${targetValue.toFixed(2)}`;
+				return;
+			}
+
+			const startTime = performance.now();
+
+			function tick(now) {
+				const elapsed = now - startTime;
+				const progress = Math.min(elapsed / duration, 1);
+				// Smooth ease-out cubic
+				const eased = 1 - Math.pow(1 - progress, 3);
+				const current = startValue + (targetValue - startValue) * eased;
+
+				el.dataset.currentPrice = current.toFixed(2);
+				el.textContent = `£${current.toFixed(2)}`;
+
+				if (progress < 1) {
+					el._priceAnimFrame = requestAnimationFrame(tick);
+				} else {
+					el.dataset.currentPrice = targetValue.toFixed(2);
+					el.textContent = `£${targetValue.toFixed(2)}`;
+					el._priceAnimFrame = null;
+				}
+			}
+
+			el._priceAnimFrame = requestAnimationFrame(tick);
+		};
+
+		window.refreshPagePrices = function (isBusiness, animate = true) {
+			document.querySelectorAll('.js-dynamic-price[data-base-price]').forEach((el) => {
+				const base = parseFloat(el.dataset.basePrice);
+				if (isNaN(base)) return;
+
+				const target = isBusiness ? base : base * 1.2;
+				window.animatePriceElement(el, target, animate ? 350 : 0);
+			});
+
+			document.querySelectorAll('.js-vat-suffix').forEach((el) => {
+				el.textContent = isBusiness ? ' /mo +VAT' : ' /mo inc VAT';
+			});
+		};
+		function clearHeroFilters() {
+			const makeSelect = document.getElementById("hero-make");
+			const modelSelect = document.getElementById("hero-model");
+			const fuelSelect = document.getElementById("hero-fuel");
+			const budgetSlider = document.getElementById("budget-slider");
+			const budgetDisplay = document.getElementById("budget-display");
+
+			if (makeSelect) makeSelect.value = "Any make";
+
+			if (modelSelect) {
+				modelSelect.innerHTML = '<option value="">Select a make first</option>';
+				modelSelect.disabled = true;
+			}
+
+			if (fuelSelect) fuelSelect.value = "Any fuel type";
+			loadHeroFuels("", "", currentHeroType);
+
+			if (typeof selectHeroBodyFilter === "function") {
+				selectHeroBodyFilter("", "");
+			} else {
+				heroSelectedBodyCategory = "";
+				heroSelectedBodyValue = "";
+				const bodyLabel = document.getElementById("hero-body-label");
+				if (bodyLabel) {
+					bodyLabel.textContent = "Any style";
+					bodyLabel.classList.remove("text-blue-600", "font-bold");
+				}
+			}
+
+			if (budgetSlider) budgetSlider.value = "2000";
+			if (budgetDisplay) budgetDisplay.textContent = "Any price";
+		}
+	</script>
+
+	<!-- PECR Cookie Consent Banner (Blocks HubSpot until accepted) -->
+	<div id="leasio-cookie-banner" role="dialog" aria-label="Cookie consent" aria-live="polite" style="
+		display: none;
+		position: fixed;
+		left: 16px;
+		right: 16px;
+		bottom: 16px;
+		z-index: 9999;
+		max-width: 960px;
+		margin: 0 auto;
+		background: #ffffff;
+		border: 1.5px solid #cfd5df;
+		border-radius: 18px;
+		padding: 20px 24px;
+		box-shadow: 0 18px 42px rgba(54, 55, 50, 0.16);
+		font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+		color: #363732;
+	">
+		<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+			<div style="flex: 1 1 380px; min-width: 240px;">
+				<p
+					style="margin: 0 0 4px; font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 700; color: #363732;">
+					We use cookies on Leasio
+				</p>
+				<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #5c5d56;">
+					We use strictly necessary browser storage to keep you signed in and remember your Personal/Business
+					pricing.
+					With your permission, we also use HubSpot analytics cookies to understand site usage. Read our
+					<a href="/cookies.html" style="color: #00859b; font-weight: 600; text-decoration: underline;">Cookie
+						Policy</a>.
+				</p>
+			</div>
+
+			<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; flex-shrink: 0;">
+				<button type="button" id="cookie-reject-btn" style="
+			min-height: 42px;
+			padding: 0 18px;
+			border-radius: 999px;
+			border: 2px solid #00859b;
+			background: #ffffff;
+			color: #00859b;
+			font-family: 'DM Sans', sans-serif;
+			font-size: 14px;
+			font-weight: 700;
+			cursor: pointer;
+		">
+					Reject non-essential
+				</button>
+				<button type="button" id="cookie-accept-btn" style="
+			min-height: 42px;
+			padding: 0 20px;
+			border-radius: 999px;
+			border: 2px solid #00859b;
+			background: #00859b;
+			color: #ffffff;
+			font-family: 'DM Sans', sans-serif;
+			font-size: 14px;
+			font-weight: 700;
+			cursor: pointer;
+		">
+					Accept analytics
+				</button>
+			</div>
+		</div>
+	</div>
+
+	<script>
+		(function () {
+			const CONSENT_KEY = "leasio_cookie_consent";
+			const CONSENT_AT_KEY = "leasio_cookie_consent_at";
+			const HUBSPOT_SRC = "https://js-eu1.hs-scripts.com/149894181.js";
+
+			const banner = document.getElementById("leasio-cookie-banner");
+			const acceptBtn = document.getElementById("cookie-accept-btn");
+			const rejectBtn = document.getElementById("cookie-reject-btn");
+
+			function loadHubSpot() {
+				if (document.getElementById("hs-script-loader")) return;
+				const s = document.createElement("script");
+				s.type = "text/javascript";
+				s.id = "hs-script-loader";
+				s.async = true;
+				s.defer = true;
+				s.src = HUBSPOT_SRC;
+				document.body.appendChild(s);
+			}
+
+			function setConsent(choice) {
+				localStorage.setItem(CONSENT_KEY, choice);
+				localStorage.setItem(CONSENT_AT_KEY, new Date().toISOString());
+				if (banner) banner.style.display = "none";
+				if (choice === "accepted") {
+					loadHubSpot();
+				}
+			}
+
+			window.openCookiePreferences = function () {
+				if (banner) banner.style.display = "block";
+			};
+
+			const saved = localStorage.getItem(CONSENT_KEY);
+			if (saved === "accepted") {
+				loadHubSpot();
+			} else if (saved !== "rejected") {
+				if (banner) banner.style.display = "block";
+			}
+
+			acceptBtn?.addEventListener("click", () => setConsent("accepted"));
+			rejectBtn?.addEventListener("click", () => setConsent("rejected"));
+		})();
+	</script>
+
 </body>
 
 </html>
