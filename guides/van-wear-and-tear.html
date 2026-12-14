@@ -530,8 +530,7 @@
             <!-- Right Side: Global VAT Toggle + Primary CTA -->
             <div class="flex items-center gap-3 shrink-0">
                 <div class="flex items-center gap-2 shrink-0 whitespace-nowrap">
-                    <span
-                        class="text-xs font-semibold leading-none transition-colors text-blue-600"
+                    <span class="text-xs font-semibold leading-none transition-colors text-blue-600"
                         id="label-personal">Personal</span>
 
                     <label class="relative inline-flex items-center cursor-pointer shrink-0">
@@ -541,8 +540,7 @@
                         </div>
                     </label>
 
-                    <span
-                        class="text-xs font-semibold leading-none transition-colors text-slate-400"
+                    <span class="text-xs font-semibold leading-none transition-colors text-slate-400"
                         id="label-business">Business</span>
                 </div>
 
@@ -639,8 +637,7 @@
                     <div class="fwt-highlights-grid">
                         <div
                             style="background: #e8f3f5; border: 1.5px solid #cce3e8; border-radius: 14px; padding: 18px;">
-                            <p
-                                style="margin: 0 0 6px; font-size: 13.5px; font-weight: 700; color: #00859b;">
+                            <p style="margin: 0 0 6px; font-size: 13.5px; font-weight: 700; color: #00859b;">
                                 Exterior Bodywork
                             </p>
                             <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #363732;">
@@ -650,8 +647,7 @@
                         </div>
                         <div
                             style="background: #e8f3f5; border: 1.5px solid #cce3e8; border-radius: 14px; padding: 18px;">
-                            <p
-                                style="margin: 0 0 6px; font-size: 13.5px; font-weight: 700; color: #00859b;">
+                            <p style="margin: 0 0 6px; font-size: 13.5px; font-weight: 700; color: #00859b;">
                                 Load &amp; Working Areas
                             </p>
                             <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #363732;">
@@ -661,8 +657,7 @@
                         </div>
                         <div
                             style="background: #e8f3f5; border: 1.5px solid #cce3e8; border-radius: 14px; padding: 18px;">
-                            <p
-                                style="margin: 0 0 6px; font-size: 13.5px; font-weight: 700; color: #00859b;">
+                            <p style="margin: 0 0 6px; font-size: 13.5px; font-weight: 700; color: #00859b;">
                                 Cab &amp; Fittings
                             </p>
                             <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #363732;">
@@ -776,6 +771,132 @@
             </span>
         </div>
     </footer>
+    <script>
+        // Auth Nav Swap
+        (function () {
+            const userJson = localStorage.getItem('leasio_user');
+            if (!userJson) return;
+            try {
+                JSON.parse(userJson);
+                const saveBtn = document.getElementById('save-quote-btn');
+                if (saveBtn) saveBtn.classList.remove('hidden');
+                document.querySelectorAll('header a[href="login.html"], header a[href="register.html"]').forEach(link => {
+                    if (link.textContent.includes("Login") || link.getAttribute("href") === "login.html") {
+                        link.textContent = "Account";
+                        link.setAttribute("href", "dashboard.html");
+                        link.className = "px-3 py-2 text-[15px] font-semibold text-slate-700 transition-colors";
+                    }
+                });
+            } catch (e) {
+                console.error("Failed to parse user session", e);
+                localStorage.removeItem('leasio_user');
+            }
+        })();
+    </script>
+
+
+    <!-- VAT TOGGLE SYNC SCRIPT -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const vatInputs = document.querySelectorAll('.vat-toggle-input');
+            const isBusiness = localStorage.getItem('leasio_vat_mode') === 'business';
+            const formatGbp = (val) => `£${val.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+            window.animatePriceElement = function (el, targetValue, duration = 350) {
+                if (!el || isNaN(targetValue)) return;
+                if (el._priceAnimFrame) cancelAnimationFrame(el._priceAnimFrame);
+
+                const startValue = parseFloat(el.dataset.currentPrice);
+                if (isNaN(startValue) || duration <= 0) {
+                    el.dataset.currentPrice = targetValue.toFixed(2);
+                    el.textContent = formatGbp(targetValue);
+                    return;
+                }
+
+                const startTime = performance.now();
+                function tick(now) {
+                    const progress = Math.min((now - startTime) / duration, 1);
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    const current = startValue + (targetValue - startValue) * eased;
+                    el.dataset.currentPrice = current.toFixed(2);
+                    el.textContent = formatGbp(current);
+                    if (progress < 1) {
+                        el._priceAnimFrame = requestAnimationFrame(tick);
+                    } else {
+                        el.dataset.currentPrice = targetValue.toFixed(2);
+                        el.textContent = formatGbp(targetValue);
+                        el._priceAnimFrame = null;
+                    }
+                }
+                el._priceAnimFrame = requestAnimationFrame(tick);
+            };
+
+            window.refreshPagePrices = function (isBusiness, animate = true) {
+                document.querySelectorAll('.js-dynamic-price[data-base-price]').forEach((el) => {
+                    const base = parseFloat(el.dataset.basePrice);
+                    if (isNaN(base)) return;
+                    const target = isBusiness ? base : base * 1.2;
+                    window.animatePriceElement(el, target, animate ? 350 : 0);
+                });
+
+                document.querySelectorAll('.js-vat-suffix').forEach((el) => {
+                    const nextSuffix = isBusiness
+                        ? (el.dataset.suffixBusiness || '+ VAT')
+                        : (el.dataset.suffixPersonal || 'inc VAT');
+
+                    if (el.textContent.trim() === nextSuffix) return;
+
+                    if (!animate) {
+                        el.textContent = nextSuffix;
+                        el.classList.remove('is-fading');
+                        return;
+                    }
+
+                    el.classList.add('is-fading');
+                    clearTimeout(el._suffixFadeTimer);
+                    el._suffixFadeTimer = setTimeout(() => {
+                        el.textContent = nextSuffix;
+                        el.classList.remove('is-fading');
+                    }, 140);
+                });
+            };
+
+            syncVisuals(isBusiness);
+
+            // Listen for slider clicks
+            vatInputs.forEach(input => {
+                input.addEventListener('change', (e) => {
+                    const isBusinessMode = e.target.checked;
+                    localStorage.setItem('leasio_vat_mode', isBusinessMode ? 'business' : 'personal');
+                    syncVisuals(isBusinessMode);
+
+                    if (typeof window.refreshPagePrices === 'function') {
+                        window.refreshPagePrices(isBusinessMode, true);
+                    }
+                    if (typeof window.resetSaveQuoteButton === 'function') {
+                        window.resetSaveQuoteButton(false);
+                    }
+                });
+            });
+            function syncVisuals(businessMode) {
+                vatInputs.forEach(input => input.checked = businessMode);
+
+                const lblPersonal = document.getElementById('label-personal');
+                const lblBusiness = document.getElementById('label-business');
+
+                if (lblPersonal && lblBusiness) {
+                    // Whichever side is active gets blue (#00859b), inactive gets muted slate (#989990)
+                    lblPersonal.style.color = businessMode ? '#989990' : '#00859b';
+                    lblBusiness.style.color = businessMode ? '#00859b' : '#989990';
+                }
+
+                document.querySelectorAll('.vat-status-text').forEach(el => {
+                    el.innerText = businessMode ? 'Business' : 'Personal';
+                    el.style.color = '#00859b';
+                });
+            }
+        });
+    </script>
 </body>
 
 </html>
