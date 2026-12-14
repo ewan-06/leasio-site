@@ -665,7 +665,7 @@
             <div id="cars-mega"
               class="leasio-mega-menu absolute top-full left-0 mt-2 bg-white border border-slate-200 p-8 hidden shadow-2xl rounded-2xl z-50"
               style="width: 750px">
-              <h3 class="text-[11px] tracking-[0.12em] text-blue-600 mb-6 font-bold">
+              <h3 class="text-xs text-blue-600 mb-5 font-bold">
                 Cars Manufacturers
               </h3>
               <div class="grid text-slate-800" style="
@@ -753,7 +753,7 @@
             <div id="vans-mega"
               class="leasio-mega-menu absolute top-full left-0 mt-2 bg-white border border-slate-200 p-8 hidden shadow-2xl rounded-2xl z-50"
               style="width: 400px">
-              <h3 class="text-[11px] tracking-[0.12em] text-blue-600 mb-6 font-bold">
+              <h3 class="text-xs text-blue-600 mb-5 font-bold">
                 Vans Manufacturers
               </h3>
               <div class="grid text-slate-800" style="
@@ -818,7 +818,7 @@
             <div id="guides-mega"
               class="leasio-mega-menu absolute top-full left-0 mt-2 bg-white border border-slate-200 p-6 hidden shadow-2xl rounded-2xl z-50"
               style="width: 280px">
-              <h3 class="text-[11px] tracking-[0.12em] text-blue-600 mb-4 uppercase font-bold">
+              <h3 class="text-xs text-blue-600 mb-4 font-bold">
                 Leasing Guides
               </h3>
               <div class="flex flex-col gap-3 text-sm text-slate-800">
@@ -852,7 +852,7 @@
       <div class="flex items-center gap-3 shrink-0">
         <div class="flex items-center gap-2 shrink-0 whitespace-nowrap">
           <span
-            class="text-[10px] font-mono tracking-widest uppercase font-bold leading-none transition-colors text-blue-600"
+            class="text-xs font-semibold leading-none transition-colors text-blue-600"
             id="label-personal">Personal</span>
 
           <label class="relative inline-flex items-center cursor-pointer shrink-0">
@@ -863,7 +863,7 @@
           </label>
 
           <span
-            class="text-[10px] font-mono tracking-widest uppercase font-bold leading-none transition-colors text-slate-400"
+            class="text-xs font-semibold leading-none transition-colors text-slate-400"
             id="label-business">Business</span>
         </div>
 
@@ -924,7 +924,7 @@
       <div class="space-y-6">
         <!-- User Quick View -->
         <div class="px-3 pb-6 border-b border-slate-100">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Signed in as</span>
+          <span class="text-xs font-medium text-slate-500 block mb-1">Signed in as</span>
           <p id="sidebar-user-name" class="text-sm font-extrabold text-slate-900 truncate">
             Loading...
           </p>
@@ -962,7 +962,7 @@
       <!-- Sign Out Button inside Sidebar -->
       <div class="pt-6 border-t border-slate-100 mt-6 shrink-0">
         <button id="logout-btn"
-          class="w-full border border-red-200 bg-red-50 hover:bg-red-100 text-red-600 font-bold text-xs uppercase tracking-wider px-4 py-3 rounded-xl transition text-center">
+          class="w-full border border-red-200 bg-red-50 hover:bg-red-100 text-red-600 font-bold text-xs px-4 py-3 rounded-xl transition text-center">
           Sign Out
         </button>
       </div>
@@ -974,10 +974,6 @@
       <section id="dashboard" class="scroll-mt-28 mb-20">
         <div class="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <span
-              class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-blue-100 text-blue-700 mb-2">
-              Member Dashboard
-            </span>
             <h1 id="welcome-heading" class="text-3xl font-extrabold text-slate-900">
               Welcome back
             </h1>
@@ -991,13 +987,13 @@
         <div
           class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">
+            <h3 class="text-xs font-semibold text-slate-500 mb-1">
               Full Name
             </h3>
             <p id="user-name" class="text-base font-bold text-slate-900">-</p>
           </div>
           <div>
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">
+            <h3 class="text-xs font-semibold text-slate-500 mb-1">
               Email Address
             </h3>
             <p id="user-email" class="text-base font-bold text-slate-900">
@@ -1038,7 +1034,7 @@
 
             <form id="doc-upload-form">
               <div>
-                <label for="doc-type" style="color: #5c5d56" class="block text-xs font-bold tracking-wider">
+                <label for="doc-type" style="color: #5c5d56" class="block text-xs font-semibold">
                   Document Type
                 </label>
                 <select id="doc-type" name="doc_type">
@@ -1061,7 +1057,7 @@
               </div>
 
               <div>
-                <label for="doc-order-select" style="color: #5c5d56" class="block text-xs font-bold tracking-wider">
+                <label for="doc-order-select" style="color: #5c5d56" class="block text-xs font-semibold">
                   Related Order (Optional)
                 </label>
                 <select id="doc-order-select" name="order_number">
@@ -1072,7 +1068,7 @@
               </div>
 
               <div>
-                <label for="doc-file-input" style="color: #5c5d56" class="block text-xs font-bold tracking-wider">
+                <label for="doc-file-input" style="color: #5c5d56" class="block text-xs font-semibold">
                   Select File
                 </label>
                 <input type="file" id="doc-file-input" name="file" accept=".pdf,.jpg,.jpeg,.png,.webp" required />
@@ -1139,7 +1135,7 @@
         <div class="flex items-center justify-between gap-4 mb-4">
           <h2 class="text-2xl font-bold text-slate-900">Account Details</h2>
           <button type="button" id="toggle-edit-details-btn"
-            class="bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 px-5 rounded-xl transition text-xs tracking-wider shadow-sm">
+            class="bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 px-5 rounded-xl transition text-xs shadow-sm">
             Edit Details
           </button>
         </div>
@@ -1147,7 +1143,7 @@
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-6 sm:p-8">
           <div id="account-details-summary" class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div>
-              <h3 class="text-xs font-bold tracking-wider text-slate-400 mb-1">
+              <h3 class="text-xs font-semibold text-slate-500 mb-1">
                 Email Address
               </h3>
               <p id="summary-email" class="text-sm font-bold text-slate-900 break-all">
@@ -1155,7 +1151,7 @@
               </p>
             </div>
             <div>
-              <h3 class="text-xs font-bold tracking-wider text-slate-400 mb-1">
+              <h3 class="text-xs font-semibold text-slate-500 mb-1">
                 Phone Number
               </h3>
               <p id="summary-phone" class="text-sm font-bold text-slate-900">
@@ -1163,7 +1159,7 @@
               </p>
             </div>
             <div>
-              <h3 class="text-xs font-bold tracking-wider text-slate-400 mb-1">
+              <h3 class="text-xs font-semibold text-slate-500 mb-1">
                 Address
               </h3>
               <p id="summary-address" class="text-sm font-bold text-slate-900">
@@ -1176,14 +1172,14 @@
           <form id="account-details-form" class="hidden mt-6 pt-6 border-t border-slate-100 space-y-5" novalidate>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div>
-                <label for="edit-email" class="block text-xs font-bold tracking-wider text-slate-500 mb-1.5">Email
+                <label for="edit-email" class="block text-xs font-semibold text-slate-600 mb-1.5">Email
                   Address</label>
                 <input type="email" id="edit-email" name="email"
                   class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-semibold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600" />
               </div>
 
               <div>
-                <label for="edit-phone" class="block text-xs font-bold tracking-wider text-slate-500 mb-1.5">Phone
+                <label for="edit-phone" class="block text-xs font-semibold text-slate-600 mb-1.5">Phone
                   Number</label>
                 <input type="tel" id="edit-phone" name="phone"
                   class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-semibold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600" />
@@ -1192,7 +1188,7 @@
 
             <div>
               <label for="edit-address"
-                class="block text-xs font-bold tracking-wider text-slate-500 mb-1.5">Address</label>
+                class="block text-xs font-semibold text-slate-600 mb-1.5">Address</label>
               <textarea id="edit-address" name="address" rows="2"
                 class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-semibold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"></textarea>
             </div>
@@ -1200,7 +1196,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2 border-t border-slate-100">
               <div>
                 <label for="edit-current-password"
-                  class="block text-xs font-bold tracking-wider text-slate-500 mb-1.5">Current Password
+                  class="block text-xs font-semibold text-slate-600 mb-1.5">Current Password
                   (Required)</label>
                 <input type="password" id="edit-current-password" name="current_password"
                   placeholder="Enter current password"
@@ -1208,7 +1204,7 @@
               </div>
 
               <div>
-                <label for="edit-new-password" class="block text-xs font-bold tracking-wider text-slate-500 mb-1.5">New
+                <label for="edit-new-password" class="block text-xs font-semibold text-slate-600 mb-1.5">New
                   Password (Optional)</label>
                 <input type="password" id="edit-new-password" name="new_password"
                   placeholder="Leave blank to keep current password"
@@ -1792,18 +1788,18 @@
                     badge: "Step 2: Employment Details",
                     summary:
                       "Order started — continue to Step 2 (Employment Details)",
-                    btn: "Continue Step 2: Employment Details &rarr;",
+                    btn: "Continue to employment details",
                   },
                   3: {
                     badge: "Step 3: Bank Details",
                     summary:
                       "Employment details saved — continue to Step 3 (Bank Details)",
-                    btn: "Continue Step 3: Bank Details &rarr;",
+                    btn: "Continue to bank details",
                   },
                   4: {
                     badge: "Awaiting £350 Fee",
                     summary: "Order placed — awaiting £350 processing fee",
-                    btn: "Complete £350 Payment &rarr;",
+                    btn: "Complete £350 payment",
                   },
                 }[currentStep];
 
@@ -1816,7 +1812,7 @@
                 );
 
                 const actionHtml = isPaid
-                  ? `<a href="${vehicleUrl}" style="color:#00859b;" class="text-xs font-bold hover:underline">View Vehicle &rarr;</a>`
+                  ? `<a href="${vehicleUrl}" style="color:#00859b;" class="text-xs font-bold hover:underline">View vehicle</a>`
                   : `<button type="button" onclick="resumeOrderPayment('${encodeURIComponent(JSON.stringify(order))}')" style="background:#00859b;color:#ffffff;border-radius:999px;padding:7px 16px;font-size:12px;font-weight:700;cursor:pointer;">${stepMeta.btn}</button>`;
 
                 return `
@@ -1828,10 +1824,10 @@
                     </a>
                     <div class="min-w-0">
                       <div class="flex flex-wrap items-center gap-2 mb-2">
-                        <span style="background:#f0f9fa;color:#00859b;border:1px solid #d4edf1;" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase">
+                        <span style="background:#f0f9fa;color:#00859b;border:1px solid #d4edf1;" class="px-2.5 py-0.5 rounded-full text-xs font-semibold">
                           ${escapeHtml(order.OrderNumber)}
                         </span>
-                        <span class="contract-status-badge px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wider"
+                        <span class="contract-status-badge px-2.5 py-0.5 rounded-full text-xs font-semibold"
                           style="background:#fef3c7;color:#b45309;border:1px solid #fde68a;">
                           ${isPaid ? "Awaiting £350 Fee" : stepMeta.badge}
                         </span>
@@ -1848,7 +1844,7 @@
 
                   <div class="text-left sm:text-right shrink-0">
                     <p style="color:#00859b;" class="text-2xl font-extrabold">£${Number(order.MonthlyPriceGBP || 0).toFixed(2)}<span class="text-xs font-semibold text-slate-500">/mo</span></p>
-                    <p class="text-[11px] font-mono text-slate-400 uppercase">${escapeHtml(order.VatStatus)}</p>
+                    <p class="text-xs text-slate-500">${escapeHtml(order.VatStatus)}</p>
                     <div class="mt-3">${actionHtml}</div>
                   </div>
                 </div>
@@ -1858,7 +1854,7 @@
                 <div style="margin-top:18px;padding-top:16px;border-top:1px solid #eef2f6;">
                   <div class="flex items-center justify-between gap-2 mb-3">
                     <span class="contract-stage-summary text-xs font-bold text-slate-700">${isPaid ? "Order placed — awaiting £350 processing fee" : stepMeta.summary}</span>
-                    <span class="contract-step-count text-xs font-mono font-bold" style="color:#00859b;">0/${totalSteps}</span>
+                    <span class="contract-step-count text-xs font-bold" style="color:#00859b;">0/${totalSteps}</span>
                   </div>
 
                   <div class="contract-steps-grid">
@@ -1888,7 +1884,7 @@
 
       function getExpiryBadge(savedAtIso) {
         if (!savedAtIso) {
-          return `<span class="bg-blue-50 text-blue-700 border border-blue-200 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase">30 days left</span>`;
+          return `<span class="bg-blue-50 text-blue-700 border border-blue-200 px-2.5 py-0.5 rounded-full text-[11px] font-semibold">30 days left</span>`;
         }
 
         const savedDate = new Date(savedAtIso);
@@ -1898,7 +1894,7 @@
         const diffMs = expiryDate - new Date();
 
         if (diffMs <= 0) {
-          return `<span class="bg-red-50 text-red-600 border border-red-200 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase">Expired</span>`;
+          return `<span class="bg-red-50 text-red-600 border border-red-200 px-2.5 py-0.5 rounded-full text-[11px] font-semibold">Expired</span>`;
         }
 
         const daysLeft = Math.floor(diffMs / (1000 * 60 * 60 * 24));
@@ -1907,11 +1903,11 @@
         );
 
         if (daysLeft === 0) {
-          return `<span class="bg-red-50 text-red-600 border border-red-200 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase">Expires in ${hoursLeft}h</span>`;
+          return `<span class="bg-red-50 text-red-600 border border-red-200 px-2.5 py-0.5 rounded-full text-[11px] font-semibold">Expires in ${hoursLeft}h</span>`;
         } else if (daysLeft <= 5) {
-          return `<span class="bg-slate-100 text-slate-700 border border-slate-200 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase">Expires in ${daysLeft}d ${hoursLeft}h</span>`;
+          return `<span class="bg-slate-100 text-slate-700 border border-slate-200 px-2.5 py-0.5 rounded-full text-[11px] font-semibold">Expires in ${daysLeft}d ${hoursLeft}h</span>`;
         }
-        return `<span class="bg-blue-50 text-blue-700 border border-blue-200 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase">${daysLeft} days left</span>`;
+        return `<span class="bg-blue-50 text-blue-700 border border-blue-200 px-2.5 py-0.5 rounded-full text-[11px] font-semibold">${daysLeft} days left</span>`;
       }
 
       window.removeSavedQuote = async function (quoteId, btnEl) {
@@ -2016,9 +2012,9 @@
                   <div class="flex items-center gap-2 mb-1.5">
                     ${getExpiryBadge(savedAt)}
                   </div>
-                  <h3 class="font-extrabold text-slate-900 uppercase">${escapeHtml(make)} ${escapeHtml(model)}</h3>
+                  <h3 class="font-extrabold text-slate-900">${escapeHtml(make)} ${escapeHtml(model)}</h3>
                   <p class="text-xs text-slate-500 line-clamp-1">${escapeHtml(derivative)}</p>
-                  <div class="flex items-center gap-2 mt-2 font-mono text-[10px] text-slate-400">
+                  <div class="flex items-center gap-2 mt-2 text-xs text-slate-500">
                     <span class="bg-slate-100 px-2 py-0.5 rounded">${escapeHtml(initial)}mo Initial</span>
                     <span class="bg-slate-100 px-2 py-0.5 rounded">${escapeHtml(term)}mo Term</span>
                     <span class="bg-slate-100 px-2 py-0.5 rounded">${escapeHtml(mileage)} mi/yr</span>
@@ -2028,15 +2024,14 @@
               <div class="text-left sm:text-right shrink-0 flex flex-col sm:items-end justify-between">
                 <div>
                   <p class="text-2xl font-bold text-blue-600">£${price.toFixed(2)}</p>
-                  <p class="text-[10px] font-mono text-slate-400 uppercase">${isBiz ? "+VAT" : "inc VAT"}</p>
+                  <p class="text-xs text-slate-500">${isBiz ? "+VAT" : "inc VAT"}</p>
                 </div>
                 <div class="flex items-center gap-4 mt-3">
                   <button type="button" onclick="removeSavedQuote(${quoteId}, this)" class="text-xs font-bold text-red-600 hover:underline transition">
                     Remove
                   </button>
                   <a href="${vehicleUrl}" class="text-xs font-bold text-blue-600 hover:text-blue-800">
-                    View Vehicle &rarr;
-                  </a>
+                    View vehicle</a>
                 </div>
               </div>
             </div>
