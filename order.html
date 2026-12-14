@@ -741,6 +741,30 @@
     .sort-code-warning.is-visible {
       display: flex;
     }
+
+    #stripe-pay-btn {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(6px);
+      transition:
+        opacity 0.3s ease,
+        transform 0.3s ease,
+        visibility 0s linear 0.3s,
+        background-color 0.15s ease;
+    }
+
+    #stripe-pay-btn.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+      transition:
+        opacity 0.3s ease,
+        transform 0.3s ease,
+        visibility 0s linear 0s,
+        background-color 0.15s ease;
+    }
   </style>
 </head>
 
@@ -3681,8 +3705,8 @@
         const syncPayBtnState = () => {
           const accepted = !feeConfirmCb || feeConfirmCb.checked;
           payBtn.disabled = !accepted;
-          payBtn.style.opacity = accepted ? "1" : "0.55";
-          payBtn.style.cursor = accepted ? "pointer" : "not-allowed";
+          payBtn.classList.toggle("is-visible", accepted);
+          payBtn.setAttribute("aria-hidden", String(!accepted));
           if (accepted && errEl) errEl.style.display = "none";
         };
 

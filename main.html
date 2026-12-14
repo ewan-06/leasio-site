@@ -109,7 +109,7 @@
             width: 260px;
             min-width: 260px;
             max-width: 260px;
-            height: 334px;
+            height: 356px;
             overflow: hidden;
             scroll-snap-align: start;
             border: 1.5px solid #cfd5df;
@@ -249,14 +249,14 @@
             display: flex;
             align-items: center;
             gap: 14px;
-            height: 360px;
+            height: 382px;
         }
 
         .offers-viewport {
             position: relative;
             overflow: hidden;
             flex: 1;
-            height: 360px;
+            height: 382px;
             padding: 6px 2px 16px;
             box-sizing: border-box;
         }
@@ -1014,7 +1014,7 @@
         </div>
 
         <div class="l-wrap" style="padding-bottom: 56px;">
-            <div class="offers-carousel-shell" style="height: 360px;">
+            <div class="offers-carousel-shell" style="height: 382px;">
                 <!-- Left Arrow -->
                 <button type="button" id="offers-prev-btn" class="offers-arrow" aria-label="Previous offers"
                     onclick="moveOffersCarousel(-1)">
@@ -1025,7 +1025,7 @@
                 </button>
 
                 <!-- Clipped Viewport + Sliding Track -->
-                <div class="offers-viewport" style="height: 360px;">
+                <div class="offers-viewport" style="height: 382px;">
                     <div id="best-offers-grid"></div>
                 </div>
 
@@ -1315,7 +1315,14 @@
                 </div>
                 <h3 class="font-bold text-slate-900" style="font-size: 18px; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;">${make} ${model}</h3>
                 <p class="text-slate-500" style="font-size: 13px; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;">${derivative}</p>
-                <p class="text-slate-400" style="font-size: 12px; margin: 0;">48 mo · 5k miles · 12m initial</p>
+                <div style="display: flex; flex-direction: column; gap: 3px; margin: 2px 0 0;">
+                    <p style="font-size: 12px; font-weight: 600; color: #5c5d56; margin: 0;">
+                        48 mo &middot; 12 mo initial &middot; 5,000 mi/yr
+                    </p>
+                    <p style="font-size: 11.5px; font-weight: 600; color: #006f82; margin: 0;">
+                        + £350 processing fee (inc. VAT)
+                    </p>
+                </div>
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 6px;">
                     <span style="font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 20px; color: #00859b; white-space: nowrap;">
                         ${priceHtml}
