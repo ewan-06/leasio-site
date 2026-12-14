@@ -1708,6 +1708,63 @@
                 </div>
               </div>
 
+              <!-- CONC 4.4 Pre-Fee Information Notice -->
+              <div id="conc-fee-notice-box" style="
+                    background: #f0f9fa;
+                    border: 1.5px solid #cce3e8;
+                    border-radius: 14px;
+                    padding: 16px 18px;
+                    margin-bottom: 16px;
+                    font-size: 13px;
+                    line-height: 1.55;
+                    color: #363732;
+                  ">
+                <p style="margin: 0 0 8px; font-weight: 700; color: #00859b; font-size: 13.5px;">
+                  Important Fee &amp; Commission Information Notice
+                </p>
+                <p style="margin: 0 0 8px;">
+                  <strong>[Legal Company Name Ltd]</strong> trading as <strong>Leasio</strong> is a
+                  <strong>credit broker and not a lender</strong> (Appointed Representative of
+                  <strong>[Principal Firm Name Ltd]</strong>, FRN: [XXXXXX]). We charge a fixed
+                  <strong>£350.00 (inc. VAT)</strong> order processing fee, payable by card via Stripe below,
+                  to cover vehicle sourcing, administration, and finance submission.
+                </p>
+                <p style="margin: 0 0 10px;">
+                  We may also receive commission from the finance provider, which may affect what you pay
+                  (you may ask for the amount before signing). You have a <strong>14-day cancellation right</strong>
+                  for distance contracts (CONC 11.1) and statutory refund rights under Section 155 of the
+                  Consumer Credit Act 1974 if no regulated agreement is entered into within 6 months. See our
+                  <a href="/initial-disclosure.html" target="_blank" rel="noopener"
+                    style="color: #00859b; font-weight: 700; text-decoration: underline;">Initial Disclosure
+                    Document</a>
+                  and
+                  <a href="/terms.html" target="_blank" rel="noopener"
+                    style="color: #00859b; font-weight: 700; text-decoration: underline;">Terms &amp; Conditions</a>.
+                </p>
+                <label for="conc-fee-confirm" style="
+                      display: flex;
+                      align-items: flex-start;
+                      gap: 10px;
+                      cursor: pointer;
+                      font-weight: 600;
+                      color: #1e293b;
+                      margin: 0;
+                    ">
+                  <input type="checkbox" id="conc-fee-confirm" style="
+                        margin-top: 3px;
+                        width: 16px;
+                        height: 16px;
+                        accent-color: #00859b;
+                        flex-shrink: 0;
+                        cursor: pointer;
+                      " />
+                  <span>
+                    I confirm I have read and understood this £350.00 processing fee Information Notice,
+                    that Leasio is a credit broker and not a lender, and the commission and refund terms above.
+                  </span>
+                </label>
+              </div>
+
               <button type="button" id="stripe-pay-btn" class="l-btn l-btn-pri" style="width: 100%">
                 Pay £350.00 via Stripe
               </button>
@@ -2465,6 +2522,9 @@
             if (totalRowLabel) totalRowLabel.textContent = "Order Fee Paid";
             if (totalRowVal) totalRowVal.textContent = "£350.00";
           }
+
+          const feeNoticeBox = document.getElementById("conc-fee-notice-box");
+          if (feeNoticeBox) feeNoticeBox.style.display = "none";
 
           const payBtn = document.getElementById("stripe-pay-btn");
           if (payBtn) {
@@ -3617,10 +3677,29 @@
         }
         if (totalEl) totalEl.textContent = `£${FIXED_FEE_GBP.toFixed(2)}`;
 
+        const feeConfirmCb = document.getElementById("conc-fee-confirm");
+        const syncPayBtnState = () => {
+          const accepted = !feeConfirmCb || feeConfirmCb.checked;
+          payBtn.disabled = !accepted;
+          payBtn.style.opacity = accepted ? "1" : "0.55";
+          payBtn.style.cursor = accepted ? "pointer" : "not-allowed";
+          if (accepted && errEl) errEl.style.display = "none";
+        };
+
         payBtn.innerHTML = `Pay £${FIXED_FEE_GBP.toFixed(2)} via Stripe`;
-        payBtn.disabled = false;
+        syncPayBtnState();
+        if (feeConfirmCb) {
+          feeConfirmCb.onchange = syncPayBtnState;
+        }
 
         payBtn.onclick = async () => {
+          if (feeConfirmCb && !feeConfirmCb.checked) {
+            if (errEl) {
+              errEl.textContent = "Please confirm you have read the £350 processing fee Information Notice before continuing.";
+              errEl.style.display = "block";
+            }
+            return;
+          }
           payBtn.disabled = true;
           payBtn.textContent = "Redirecting to Stripe...";
           if (errEl) errEl.style.display = "none";
