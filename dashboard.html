@@ -9,7 +9,10 @@
   <script>
     (function () {
       const userJson = localStorage.getItem("leasio_user");
-      if (!userJson) {
+      const token = localStorage.getItem("leasio_token");
+      if (!userJson || !token) {
+        localStorage.removeItem("leasio_user");
+        localStorage.removeItem("leasio_token");
         window.location.replace("login.html");
         return;
       }
@@ -18,12 +21,14 @@
         const user = JSON.parse(userJson);
         if (!user || !user.email) {
           localStorage.removeItem("leasio_user");
+          localStorage.removeItem("leasio_token");
           window.location.replace("login.html");
           return;
         }
         window.currentLeasioUser = user;
       } catch (e) {
         localStorage.removeItem("leasio_user");
+        localStorage.removeItem("leasio_token");
         window.location.replace("login.html");
       }
     })();
@@ -1296,6 +1301,25 @@
       }
     })();
 
+    function getAuthToken() {
+      return localStorage.getItem("leasio_token") || "";
+    }
+
+    function authHeaders(extra = {}) {
+      const token = getAuthToken();
+      return token ? { ...extra, Authorization: `Bearer ${token}` } : { ...extra };
+    }
+
+    function handleAuthStatus(res) {
+      if (res && res.status === 401) {
+        localStorage.removeItem("leasio_user");
+        localStorage.removeItem("leasio_token");
+        window.location.replace("login.html");
+        throw new Error("Session expired");
+      }
+      return res;
+    }
+
     if (user) {
       document.getElementById("sidebar-user-name").textContent =
         `${user.first_name} ${user.last_name}`;
@@ -1380,17 +1404,17 @@
         }
 
         try {
-          const res = await fetch(
+          const res = handleAuthStatus(await fetch(
             "https://leasio-api.onrender.com/api/delete_document",
             {
               method: "POST",
-              headers: { "Content-Type": "application/json" },
+              headers: authHeaders({ "Content-Type": "application/json" }),
               body: JSON.stringify({
                 email: user.email,
                 document_id: Number(docId),
               }),
             },
-          );
+          ));
 
           const data = await res.json().catch(() => ({}));
           if (!res.ok) {
@@ -1419,13 +1443,49 @@
         }
       };
 
+      window.downloadCustomerDocument = async function (docId, fileName, btnEl) {
+        if (!docId) return;
+        const origText = btnEl ? btnEl.textContent : "Download";
+        if (btnEl) {
+          btnEl.disabled = true;
+          btnEl.textContent = "Downloading...";
+        }
+        try {
+          const res = handleAuthStatus(
+            await fetch(
+              `https://leasio-api.onrender.com/api/download_document/${encodeURIComponent(docId)}`,
+              { headers: authHeaders() },
+            ),
+          );
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const blob = await res.blob();
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = fileName || "document";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 5000);
+        } catch (err) {
+          console.error("Download failed:", err);
+        } finally {
+          if (btnEl) {
+            btnEl.disabled = false;
+            btnEl.textContent = origText;
+          }
+        }
+      };
+
       function loadCustomerDocuments(email) {
         const listEl = document.getElementById("documents-list-container");
         if (!listEl || !email) return;
 
         fetch(
-          `https://leasio-api.onrender.com/api/get_documents?email=${encodeURIComponent(email)}`,
+          `https://leasio-api.onrender.com/api/get_documents`,
+          { headers: authHeaders() },
         )
+          .then(handleAuthStatus)
           .then((res) => {
             if (!res.ok) throw new Error(`HTTP Error: ${res.status}`);
             return res.json();
@@ -1444,7 +1504,7 @@
                   ? `<span style="background:#ecfdf5;color:#059669;border:1px solid #a7f3d0;" class="px-2 py-0.5 rounded-full text-[10px] font-bold">Receipt / Invoice</span>`
                   : `<span style="background:#f0f9fa;color:#00859b;border:1px solid #d4edf1;" class="px-2 py-0.5 rounded-full text-[10px] font-bold">Finance Proof</span>`;
 
-                const downloadUrl = `https://leasio-api.onrender.com/api/download_document/${encodeURIComponent(doc.DocumentID)}?email=${encodeURIComponent(email)}`;
+                const safeFileArg = escapeHtml(doc.FileName || "document").replace(/'/g, "\\'");
                 const dateText = doc.UploadedAt
                   ? new Date(doc.UploadedAt).toLocaleDateString("en-GB")
                   : "";
@@ -1472,9 +1532,9 @@
                   ${metaParts ? `<p class="text-xs text-slate-500 mt-0.5">${escapeHtml(metaParts)}</p>` : ""}
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
-                  <a href="${downloadUrl}" target="_blank" rel="noopener" class="doc-download-btn">
+                  <button type="button" onclick="downloadCustomerDocument(${Number(doc.DocumentID)}, '${safeFileArg}', this)" class="doc-download-btn" style="cursor:pointer;">
                     Download
-                  </a>
+                  </button>
                   ${removeBtnHtml}
                 </div>
               </div>
@@ -1518,12 +1578,15 @@
           btnEl.textContent = "Uploading...";
 
           try {
-            const res = await fetch(
-              "https://leasio-api.onrender.com/api/upload_document",
-              {
-                method: "POST",
-                body: formData,
-              },
+            const res = handleAuthStatus(
+              await fetch(
+                "https://leasio-api.onrender.com/api/upload_document",
+                {
+                  method: "POST",
+                  headers: authHeaders(),
+                  body: formData,
+                },
+              ),
             );
             const data = await res.json().catch(() => ({}));
             if (!res.ok) {
@@ -1723,8 +1786,10 @@
         if (!container || !email) return;
 
         fetch(
-          `https://leasio-api.onrender.com/api/get_orders?email=${encodeURIComponent(email)}`,
+          `https://leasio-api.onrender.com/api/get_orders`,
+          { headers: authHeaders() },
         )
+          .then(handleAuthStatus)
           .then((res) => {
             if (!res.ok) throw new Error(`HTTP Error: ${res.status}`);
             return res.json();
@@ -1920,16 +1985,18 @@
         btnEl.disabled = true;
 
         try {
-          const res = await fetch(
-            "https://leasio-api.onrender.com/api/delete_quote",
-            {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                email: user.email,
-                quote_id: Number(quoteId),
-              }),
-            },
+          const res = handleAuthStatus(
+            await fetch(
+              "https://leasio-api.onrender.com/api/delete_quote",
+              {
+                method: "POST",
+                headers: authHeaders({ "Content-Type": "application/json" }),
+                body: JSON.stringify({
+                  email: user.email,
+                  quote_id: Number(quoteId),
+                }),
+              },
+            ),
           );
 
           if (!res.ok) throw new Error(`HTTP Error: ${res.status}`);
@@ -1951,8 +2018,10 @@
       };
 
       fetch(
-        `https://leasio-api.onrender.com/api/get_quotes?email=${encodeURIComponent(user.email)}`,
+        `https://leasio-api.onrender.com/api/get_quotes`,
+        { headers: authHeaders() },
       )
+        .then(handleAuthStatus)
         .then((res) => {
           if (!res.ok) throw new Error(`HTTP Error: ${res.status}`);
           return res.json();
@@ -2081,8 +2150,10 @@
     applyProfileToUI(user);
 
     fetch(
-      `https://leasio-api.onrender.com/api/account?email=${encodeURIComponent(user.email)}`,
+      `https://leasio-api.onrender.com/api/account`,
+      { headers: authHeaders() },
     )
+      .then(handleAuthStatus)
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         const profile = data && data.user ? data.user : data;
@@ -2140,13 +2211,15 @@
       saveProfileBtn.textContent = "Saving...";
 
       try {
-        const res = await fetch(
-          "https://leasio-api.onrender.com/api/update_account",
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload),
-          },
+        const res = handleAuthStatus(
+          await fetch(
+            "https://leasio-api.onrender.com/api/update_account",
+            {
+              method: "POST",
+              headers: authHeaders({ "Content-Type": "application/json" }),
+              body: JSON.stringify(payload),
+            },
+          ),
         );
         const data = await res.json().catch(() => ({}));
 
@@ -2166,6 +2239,9 @@
         };
         user.email = updatedUser.email;
         localStorage.setItem("leasio_user", JSON.stringify(updatedUser));
+        if (data.access_token) {
+          localStorage.setItem("leasio_token", data.access_token);
+        }
         applyProfileToUI(updatedUser);
 
         currentPasswordInput.value = "";
@@ -2186,6 +2262,7 @@
     // 4. Handle Logout
     document.getElementById("logout-btn").addEventListener("click", () => {
       localStorage.removeItem("leasio_user");
+      localStorage.removeItem("leasio_token");
       window.location.href = "main.html";
     });
   </script>

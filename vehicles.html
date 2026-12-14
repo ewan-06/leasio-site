@@ -421,7 +421,6 @@
       box-shadow: none;
     }
   </style>
-  <link rel="canonical" href="https://leasio.co.uk/vehicles/1">
 </head>
 
 <body class="antialiased selection:bg-blue-600 selection:text-white">
@@ -969,8 +968,7 @@
           </div>
         </div>
       </div>
-  </div>
-  </main>
+    </main>
 
   <!-- Footer -->
   <footer style="background: #363732; color: #ffffff; margin-top: auto;">
@@ -1099,7 +1097,7 @@
       </div>
     </div>
   </div>
-  
+  <!-- WORKING SCRIPT LOGIC -->
   <script>
     document.addEventListener("DOMContentLoaded", async () => {
       const urlParams = new URLSearchParams(window.location.search);
@@ -1375,11 +1373,26 @@
                       is_business: Boolean(currentIsBusiness)
                     };
 
+                    const authToken = localStorage.getItem("leasio_token") || "";
+                    if (!authToken) {
+                      localStorage.removeItem("leasio_user");
+                      window.location.href = "login.html";
+                      return;
+                    }
                     const saveRes = await fetch("https://leasio-api.onrender.com/api/save_quote", {
                       method: "POST",
-                      headers: { "Content-Type": "application/json" },
+                      headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${authToken}`
+                      },
                       body: JSON.stringify(payload)
                     });
+                    if (saveRes.status === 401) {
+                      localStorage.removeItem("leasio_user");
+                      localStorage.removeItem("leasio_token");
+                      window.location.href = "login.html";
+                      return;
+                    }
 
                     const responseData = await saveRes.json();
 
