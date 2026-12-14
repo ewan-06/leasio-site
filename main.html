@@ -495,6 +495,71 @@
 		main .l-card {
 			background-color: #ffffff !important;
 		}
+
+		/* Animated hover dropdowns for Cars, Vans, and Guides */
+		.leasio-nav-container>.leasio-mega-menu,
+		.leasio-nav-container>.leasio-mega-menu.hidden {
+			display: block !important;
+			opacity: 0;
+			visibility: hidden;
+			pointer-events: none;
+			transform: translateY(-6px) scale(0.985);
+			transform-origin: top left;
+			transition:
+				opacity 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+				transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+				visibility 0s linear 0.18s;
+		}
+
+		/* Invisible bridge across the 8px (mt-2) gap so hover never drops */
+		.leasio-nav-container>.leasio-mega-menu::before {
+			content: "";
+			position: absolute;
+			top: -12px;
+			left: 0;
+			right: 0;
+			height: 12px;
+		}
+
+		/* Open state on hover (desktop) or .is-open (click/touch) */
+		.leasio-nav-container:hover>.leasio-mega-menu,
+		.leasio-nav-container.is-open>.leasio-mega-menu {
+			opacity: 1;
+			visibility: visible;
+			pointer-events: auto;
+			transform: translateY(0) scale(1);
+			transition:
+				opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+				transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+				visibility 0s linear 0s;
+		}
+
+		/* Keep parent nav button highlighted & rotate chevron while open */
+		.leasio-nav-container:hover>button,
+		.leasio-nav-container.is-open>button {
+			background-color: #00859b !important;
+			color: #ffffff !important;
+		}
+
+		.leasio-nav-container>button svg {
+			transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+		}
+
+		.leasio-nav-container:hover>button svg,
+		.leasio-nav-container.is-open>button svg {
+			transform: rotate(180deg);
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+
+			.leasio-nav-container>.leasio-mega-menu,
+			.leasio-nav-container:hover>.leasio-mega-menu,
+			.leasio-nav-container.is-open>.leasio-mega-menu,
+			.leasio-nav-container>button svg {
+				transition: none;
+				transform: none;
+			}
+		}
 	</style>
 </head>
 
@@ -833,14 +898,16 @@
 		</div>
 		<script>
 			function toggleMegaMenu(id) {
-				const menus = document.querySelectorAll('.leasio-mega-menu');
 				const target = document.getElementById(id);
-				menus.forEach(menu => { if (menu !== target) menu.classList.add('hidden'); });
-				if (target) target.classList.toggle('hidden');
+				const targetContainer = target ? target.closest('.leasio-nav-container') : null;
+				document.querySelectorAll('.leasio-nav-container').forEach(c => {
+					if (c !== targetContainer) c.classList.remove('is-open');
+				});
+				if (targetContainer) targetContainer.classList.toggle('is-open');
 			}
 			document.addEventListener('click', function (event) {
 				if (!event.target.closest('.leasio-nav-container')) {
-					document.querySelectorAll('.leasio-mega-menu').forEach(menu => menu.classList.add('hidden'));
+					document.querySelectorAll('.leasio-nav-container').forEach(c => c.classList.remove('is-open'));
 				}
 			});
 			function toggleMobileMenu() {
