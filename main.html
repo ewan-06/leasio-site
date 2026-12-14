@@ -485,11 +485,17 @@
 			background-color: #ffffff !important;
 		}
 
-
-		/* Let the dots show behind every page section while keeping cards/widgets white */
-		main>section,
-		main>div {
+		/* Only keep Best Offers transparent so the #e8f3f5 hero and #00859b stats bands stay solid */
+		#best-offers-section {
 			background-color: transparent !important;
+		}
+
+		.offers-viewport::before {
+			background: linear-gradient(to right, rgba(244, 246, 248, 0.96) 0%, rgba(244, 246, 248, 0) 100%) !important;
+		}
+
+		.offers-viewport::after {
+			background: linear-gradient(to left, rgba(244, 246, 248, 0.96) 0%, rgba(244, 246, 248, 0) 100%) !important;
 		}
 
 		main .l-card {
