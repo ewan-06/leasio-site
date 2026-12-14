@@ -1351,22 +1351,24 @@
 				<h3 class="font-bold text-slate-900" style="font-size: 18px; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;">${make} ${model}</h3>
 				<p class="text-slate-500" style="font-size: 13px; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;">${derivative}</p>
 				<div style="display: flex; flex-direction: column; gap: 3px; margin: 2px 0 0;">
-					<p style="font-size: 12px; font-weight: 600; color: #5c5d56; margin: 0;">
-						48 mo &middot; 12 mo initial &middot; 5,000 mi/yr
-					</p>
-					<p style="font-size: 11.5px; font-weight: 600; color: #006f82; margin: 0;">
-						+ £350 processing fee (inc. VAT)
-					</p>
-				</div>
-				<div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 6px;">
-					<span style="font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 20px; color: #00859b; white-space: nowrap;">
-						${priceHtml}
-					</span>
-					<a href="/vehicles.html?cap=${encodeURIComponent(capCode)}${typeParam}" class="l-btn l-btn-sec"
-						style="min-height: 40px; padding: 0 16px; font-size: 14px;">
-						View
-					</a>
-				</div>
+					<p style="font-size: 12px; font-weight: 600; color: #64748b; margin: 0;">
+                    48 mo &middot; 12 mo initial &middot; 5,000 mi/yr
+                </p>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 6px;">
+                    <div style="display: flex; flex-direction: column; gap: 1px;">
+                        <span style="font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 20px; color: #00859b; white-space: nowrap; line-height: 1.15;">
+                            ${priceHtml}
+                        </span>
+                        <span style="font-size: 11.5px; font-weight: 500; color: #64748b; line-height: 1.3;">
+                            + £350 processing fee (inc. VAT)
+                        </span>
+                    </div>
+                    <a href="/vehicles.html?cap=${encodeURIComponent(capCode)}${typeParam}" class="l-btn l-btn-sec"
+                        style="min-height: 40px; padding: 0 16px; font-size: 14px;">
+                        View
+                    </a>
+                </div>
+
 			`;
 			return card;
 		}

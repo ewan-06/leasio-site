@@ -1286,15 +1286,24 @@
             </div>
           </div>
           
-          <div class="mt-6 pt-4 border-t border-slate-100 flex items-end justify-between">
+          <div class="mt-6 pt-4 border-t border-slate-100 flex items-end justify-between gap-3">
             <div>
-              <span class="text-xs font-medium text-slate-400 block mb-0.5">Monthly Rental</span>
-              <span class="text-2xl font-extrabold text-blue-600">${priceDisplay}</span>
-              ${labelDisplay}
+              <span class="text-xs font-medium text-slate-500 block mb-0.5">Monthly Rental</span>
+              <div class="leading-tight">
+                <span class="text-2xl font-extrabold text-blue-600">${priceDisplay}</span>
+                ${labelDisplay}
+              </div>
+              <span class="block text-xs font-medium text-slate-500 mt-1">
+                48 mo &middot; 12 mo initial &middot; 5,000 mi/yr
+              </span>
+              <span class="block text-[11.5px] font-medium text-slate-500 mt-0.5">
+                + £350 processing fee (inc. VAT)
+              </span>
             </div>
-            <a class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm shadow-blue-600/20 transition" href="vehicles.html?cap=${encodeURIComponent(car.CAP_Code)}&type=${cardType}">
+            <a class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm shadow-blue-600/20 transition shrink-0" href="vehicles.html?cap=${encodeURIComponent(car.CAP_Code)}&type=${cardType}">
               View deal</a>
           </div>
+
         </article>`;
     }
 
