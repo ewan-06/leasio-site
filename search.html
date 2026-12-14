@@ -451,6 +451,30 @@
       padding-top: 9px !important;
       padding-bottom: 9px !important;
     }
+
+    /* Dotted background strictly beneath header and above footer */
+    main {
+      background-color: #f4f6f8 !important;
+      background-image:
+        radial-gradient(rgba(100, 116, 139, 0.45) 1.75px, transparent 1.25px),
+        radial-gradient(circle at 8% 72%, rgba(0, 133, 155, 0.22) 0%, transparent 15%),
+        radial-gradient(circle at 92% 28%, rgba(0, 133, 155, 0.22) 0%, transparent 15%) !important;
+      background-size: 24px 24px, 100% 100%, 100% 100% !important;
+      background-attachment: scroll !important;
+    }
+
+    /* Let the dots show behind the top results bar and page wrappers */
+    main>div.border-b.bg-white,
+    main>section {
+      background-color: transparent !important;
+    }
+
+    /* Keep filter card, vehicle cards, and loading skeletons crisp white */
+    #filter-sidebar>div>div,
+    #search-results-grid>article,
+    #search-results-grid>div.animate-pulse {
+      background-color: #ffffff !important;
+    }
   </style>
   <link rel="canonical" href="https://leasio.co.uk/search">
 </head>
