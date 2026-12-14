@@ -424,6 +424,37 @@
 		label:has(.vat-toggle-input)>div:checked::after {
 			background-color: #ffffff !important;
 		}
+
+		#leasio-cookie-banner {
+			opacity: 0;
+			transform: translateY(18px) scale(0.985);
+			visibility: hidden;
+			pointer-events: none;
+			transition:
+				opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+				transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+				visibility 0s linear 0.32s;
+		}
+
+		#leasio-cookie-banner.is-open {
+			opacity: 1;
+			transform: translateY(0) scale(1);
+			visibility: visible;
+			pointer-events: auto;
+			transition:
+				opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+				transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+				visibility 0s linear 0s;
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+
+			#leasio-cookie-banner,
+			#leasio-cookie-banner.is-open {
+				transition: none;
+				transform: none;
+			}
+		}
 	</style>
 </head>
 
@@ -1659,7 +1690,7 @@
 
 	<!-- PECR Cookie Consent Banner (Blocks HubSpot until accepted) -->
 	<div id="leasio-cookie-banner" role="dialog" aria-label="Cookie consent" aria-live="polite" style="
-		display: none;
+		display: block;
 		position: fixed;
 		left: 16px;
 		right: 16px;
@@ -1675,6 +1706,7 @@
 		font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
 		color: #363732;
 	">
+
 		<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
 			<div style="flex: 1 1 380px; min-width: 240px;">
 				<p
@@ -1744,30 +1776,45 @@
 				document.body.appendChild(s);
 			}
 
+			function showBannerAnimated() {
+				if (!banner) return;
+				banner.classList.remove("is-open");
+				void banner.offsetWidth;
+				requestAnimationFrame(() => {
+					banner.classList.add("is-open");
+				});
+			}
+
+			function hideBannerAnimated() {
+				if (!banner) return;
+				banner.classList.remove("is-open");
+			}
+
 			function setConsent(choice) {
 				localStorage.setItem(CONSENT_KEY, choice);
 				localStorage.setItem(CONSENT_AT_KEY, new Date().toISOString());
-				if (banner) banner.style.display = "none";
+				hideBannerAnimated();
 				if (choice === "accepted") {
 					loadHubSpot();
 				}
 			}
 
 			window.openCookiePreferences = function () {
-				if (banner) banner.style.display = "block";
+				showBannerAnimated();
 			};
 
 			const saved = localStorage.getItem(CONSENT_KEY);
 			if (saved === "accepted") {
 				loadHubSpot();
 			} else if (saved !== "rejected") {
-				if (banner) banner.style.display = "block";
+				showBannerAnimated();
 			}
 
 			acceptBtn?.addEventListener("click", () => setConsent("accepted"));
 			rejectBtn?.addEventListener("click", () => setConsent("rejected"));
 		})();
 	</script>
+
 
 </body>
 
