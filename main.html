@@ -467,6 +467,25 @@
 			background-attachment: scroll !important;
 		}
 
+		/* Show dots behind Best Offers while preserving the #e8f3f5 hero and #00859b stats band */
+		#best-offers-section {
+			background-color: transparent !important;
+		}
+
+		/* Blend the left/right carousel edge fades into #f4f6f8 instead of white */
+		.offers-viewport::before {
+			background: linear-gradient(to right, rgba(244, 246, 248, 0.96) 0%, rgba(244, 246, 248, 0) 100%) !important;
+		}
+
+		.offers-viewport::after {
+			background: linear-gradient(to left, rgba(244, 246, 248, 0.96) 0%, rgba(244, 246, 248, 0) 100%) !important;
+		}
+
+		main .l-card {
+			background-color: #ffffff !important;
+		}
+
+
 		/* Let the dots show behind every page section while keeping cards/widgets white */
 		main>section,
 		main>div {
@@ -831,292 +850,296 @@
 		</script>
 	</header>
 
-	<!-- Hero Band (Matches Template.dc.html Split Layout & Sizing) -->
-	<section style="background: #e8f3f5;">
-		<!-- Hero Split Row -->
-		<div class="l-wrap"
-			style="display: flex; gap: 48px; flex-wrap: wrap; align-items: center; padding-top: 48px; padding-bottom: 84px;">
-			<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 18px;">
-				<h1 class="font-extrabold text-slate-900"
-					style="font-size: clamp(36px, 4.5vw, 52px); line-height: 1.08; margin: 0;">
-					Car &amp; van leasing made <span class="text-blue-600">easy.</span>
-				</h1>
-				<p class="text-slate-600" style="font-size: 17px; line-height: 1.6; max-width: 480px; margin: 0;">
-					Personal and business contract hire across the UK, ranked by real value. Fixed monthly rentals,
-					road tax, manufacturer warranty, and free mainland delivery included.
-				</p>
-				<div style="margin-top: 4px;">
-					<a href="search.html" class="l-btn l-btn-pri">Browse all deals</a>
+	<main>
+		<!-- Hero Band (Matches Template.dc.html Split Layout & Sizing) -->
+		<section style="background: #e8f3f5;">
+			<!-- Hero Split Row -->
+			<div class="l-wrap"
+				style="display: flex; gap: 48px; flex-wrap: wrap; align-items: center; padding-top: 48px; padding-bottom: 84px;">
+				<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 18px;">
+					<h1 class="font-extrabold text-slate-900"
+						style="font-size: clamp(36px, 4.5vw, 52px); line-height: 1.08; margin: 0;">
+						Car &amp; van leasing made <span class="text-blue-600">easy.</span>
+					</h1>
+					<p class="text-slate-600" style="font-size: 17px; line-height: 1.6; max-width: 480px; margin: 0;">
+						Personal and business contract hire across the UK, ranked by real value. Fixed monthly rentals,
+						road tax, manufacturer warranty, and free mainland delivery included.
+					</p>
+					<div style="margin-top: 4px;">
+						<a href="search.html" class="l-btn l-btn-pri">Browse all deals</a>
+					</div>
+				</div>
+
+				<div
+					style="flex: 1 1 420px; height: 320px; border-radius: 24px; overflow: hidden; background: #cce3e8; box-shadow: 0 12px 32px rgba(54, 55, 50, 0.08);">
+					<img src="images/hero-suv.jpg" alt="SUV driving on an open road" loading="eager"
+						style="width: 100%; height: 100%; object-fit: cover; object-position: 65% 58%; display: block;" />
 				</div>
 			</div>
+		</section>
 
+		<!-- Overlapping Floating Search Bar (Matches Template.dc.html) -->
+		<section class="l-wrap relative z-40" style="margin-top: -44px;">
 			<div
-				style="flex: 1 1 420px; height: 320px; border-radius: 24px; overflow: hidden; background: #cce3e8; box-shadow: 0 12px 32px rgba(54, 55, 50, 0.08);">
-				<img src="images/hero-suv.jpg" alt="SUV driving on an open road" loading="eager"
-					style="width: 100%; height: 100%; object-fit: cover; object-position: 65% 58%; display: block;" />
-			</div>
-		</div>
-	</section>
+				style="background: #ffffff; border: 1.5px solid #cce3e8; border-radius: 20px; padding: 24px; box-shadow: 0 12px 32px rgba(54, 55, 50, 0.08); box-sizing: border-box;">
 
-	<!-- Overlapping Floating Search Bar (Matches Template.dc.html) -->
-	<section class="l-wrap relative z-40" style="margin-top: -44px;">
-		<div
-			style="background: #ffffff; border: 1.5px solid #cce3e8; border-radius: 20px; padding: 24px; box-shadow: 0 12px 32px rgba(54, 55, 50, 0.08); box-sizing: border-box;">
-
-			<!-- Cars / Vans Underline Tabs -->
-			<div style="display: flex; gap: 12px; margin-bottom: 16px; border-bottom: 1px solid #e5e9f0;">
-				<button type="button" id="hero-tab-car" onclick="switchHeroVehicleType('car')" class="l-tab on">
-					Cars
-				</button>
-				<button type="button" id="hero-tab-vans" onclick="switchHeroVehicleType('vans')" class="l-tab">
-					Vans
-				</button>
-			</div>
-
-			<!-- Horizontal Filter Row -->
-			<div style="display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap;" class="lg:flex-nowrap">
-
-				<!-- Make -->
-				<div class="l-field">
-					<span>Make</span>
-					<select id="hero-make" class="l-select">
-						<option value="Any make">Any make</option>
-					</select>
-				</div>
-
-				<!-- Model -->
-				<div class="l-field">
-					<span>Model</span>
-					<select id="hero-model" disabled class="l-select">
-						<option value="">Select a make first</option>
-					</select>
-				</div>
-
-				<!-- Fuel Type -->
-				<div class="l-field">
-					<span>Fuel type</span>
-					<select id="hero-fuel" class="l-select">
-						<option value="Any fuel type">Any fuel type</option>
-					</select>
-				</div>
-
-				<!-- Body Style Custom Dropdown -->
-				<div class="l-field relative z-40">
-					<span>Body style</span>
-					<button type="button" id="hero-body-btn"
-						class="l-select flex items-center justify-between w-full text-left">
-						<span id="hero-body-label" class="truncate">Any style</span>
-						<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
-							stroke="currentColor" stroke-width="2"
-							class="text-slate-400 shrink-0 transition-transform duration-200" id="hero-body-icon">
-							<path d="m6 9 6 6 6-6"></path>
-						</svg>
+				<!-- Cars / Vans Underline Tabs -->
+				<div style="display: flex; gap: 12px; margin-bottom: 16px; border-bottom: 1px solid #e5e9f0;">
+					<button type="button" id="hero-tab-car" onclick="switchHeroVehicleType('car')" class="l-tab on">
+						Cars
 					</button>
+					<button type="button" id="hero-tab-vans" onclick="switchHeroVehicleType('vans')" class="l-tab">
+						Vans
+					</button>
+				</div>
 
-					<div id="hero-body-dropdown"
-						class="hidden absolute top-full left-0 sm:left-auto sm:right-0 mt-2 w-full sm:w-[320px] bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden z-50">
-						<div class="p-4 max-h-[400px] overflow-y-auto">
-							<button type="button" onclick="selectHeroBodyFilter('', '')"
-								class="w-full text-left px-3 py-2 text-xs font-bold text-slate-500 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors mb-3">
-								View All (Clear Filter)
-							</button>
+				<!-- Horizontal Filter Row -->
+				<div style="display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap;" class="lg:flex-nowrap">
 
-							<h4 class="block text-xs font-semibold text-slate-600 mb-2">
-								Vehicle Size</h4>
-							<div class="grid grid-cols-3 gap-2 mb-5">
-								<button type="button" onclick="selectHeroBodyFilter('size', 'small')"
-									class="flex flex-col items-center justify-center p-2 rounded-xl border border-slate-100 bg-slate-50 hover:border-blue-600 hover:bg-blue-50 transition-colors group">
-									<div class="h-8 w-full mb-1 flex items-center justify-center">
-										<img src="images/small.png" alt="Small"
-											class="w-full h-full object-contain opacity-60 group-hover:opacity-100 transition-opacity mix-blend-multiply" />
-									</div>
-									<span class="text-[10px] font-bold text-slate-700">Small</span>
-								</button>
-								<button type="button" onclick="selectHeroBodyFilter('size', 'medium')"
-									class="flex flex-col items-center justify-center p-2 rounded-xl border border-slate-100 bg-slate-50 hover:border-blue-600 hover:bg-blue-50 transition-colors group">
-									<div class="h-8 w-full mb-1 flex items-center justify-center">
-										<img src="images/medium.png" alt="Medium"
-											class="w-full h-full object-contain opacity-60 group-hover:opacity-100 transition-opacity mix-blend-multiply" />
-									</div>
-									<span class="text-[10px] font-bold text-slate-700">Medium</span>
-								</button>
-								<button type="button" onclick="selectHeroBodyFilter('size', 'large')"
-									class="flex flex-col items-center justify-center p-2 rounded-xl border border-slate-100 bg-slate-50 hover:border-blue-600 hover:bg-blue-50 transition-colors group">
-									<div class="h-8 w-full mb-1 flex items-center justify-center">
-										<img src="images/large.png" alt="Large"
-											class="w-full h-full object-contain opacity-60 group-hover:opacity-100 transition-opacity mix-blend-multiply" />
-									</div>
-									<span class="text-[10px] font-bold text-slate-700">Large</span>
-								</button>
-							</div>
+					<!-- Make -->
+					<div class="l-field">
+						<span>Make</span>
+						<select id="hero-make" class="l-select">
+							<option value="Any make">Any make</option>
+						</select>
+					</div>
 
-							<h4 class="block text-xs font-semibold text-slate-600 mb-2">
-								Body Type</h4>
-							<div class="grid grid-cols-2 gap-2">
-								<button type="button" onclick="selectHeroBodyFilter('bodytype', 'hatchback')"
-									class="flex items-center gap-2 p-2 rounded-xl border border-slate-100 bg-slate-50 hover:border-blue-600 hover:bg-blue-50 transition-colors group">
-									<div class="w-6 h-6 flex shrink-0 items-center justify-center">
-										<img src="images/hatchback.png" alt="Hatchback"
-											class="w-full h-full object-contain opacity-60 group-hover:opacity-100 transition-opacity mix-blend-multiply" />
-									</div>
-									<span class="text-[10px] font-bold text-slate-700">Hatchback</span>
+					<!-- Model -->
+					<div class="l-field">
+						<span>Model</span>
+						<select id="hero-model" disabled class="l-select">
+							<option value="">Select a make first</option>
+						</select>
+					</div>
+
+					<!-- Fuel Type -->
+					<div class="l-field">
+						<span>Fuel type</span>
+						<select id="hero-fuel" class="l-select">
+							<option value="Any fuel type">Any fuel type</option>
+						</select>
+					</div>
+
+					<!-- Body Style Custom Dropdown -->
+					<div class="l-field relative z-40">
+						<span>Body style</span>
+						<button type="button" id="hero-body-btn"
+							class="l-select flex items-center justify-between w-full text-left">
+							<span id="hero-body-label" class="truncate">Any style</span>
+							<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+								fill="none" stroke="currentColor" stroke-width="2"
+								class="text-slate-400 shrink-0 transition-transform duration-200" id="hero-body-icon">
+								<path d="m6 9 6 6 6-6"></path>
+							</svg>
+						</button>
+
+						<div id="hero-body-dropdown"
+							class="hidden absolute top-full left-0 sm:left-auto sm:right-0 mt-2 w-full sm:w-[320px] bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden z-50">
+							<div class="p-4 max-h-[400px] overflow-y-auto">
+								<button type="button" onclick="selectHeroBodyFilter('', '')"
+									class="w-full text-left px-3 py-2 text-xs font-bold text-slate-500 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors mb-3">
+									View All (Clear Filter)
 								</button>
-								<button type="button" onclick="selectHeroBodyFilter('bodytype', 'convertible')"
-									class="flex items-center gap-2 p-2 rounded-xl border border-slate-100 bg-slate-50 hover:border-blue-600 hover:bg-blue-50 transition-colors group">
-									<div class="w-6 h-6 flex shrink-0 items-center justify-center">
-										<img src="images/convertible.png" alt="Convertible"
-											class="w-full h-full object-contain opacity-60 group-hover:opacity-100 transition-opacity mix-blend-multiply" />
-									</div>
-									<span class="text-[10px] font-bold text-slate-700">Convertible</span>
-								</button>
-								<button type="button" onclick="selectHeroBodyFilter('bodytype', 'coupe')"
-									class="flex items-center gap-2 p-2 rounded-xl border border-slate-100 bg-slate-50 hover:border-blue-600 hover:bg-blue-50 transition-colors group">
-									<div class="w-6 h-6 flex shrink-0 items-center justify-center">
-										<img src="images/coupe.png" alt="Coupe"
-											class="w-full h-full object-contain opacity-60 group-hover:opacity-100 transition-opacity mix-blend-multiply" />
-									</div>
-									<span class="text-[10px] font-bold text-slate-700">Coupe</span>
-								</button>
-								<button type="button" onclick="selectHeroBodyFilter('bodytype', 'saloon')"
-									class="flex items-center gap-2 p-2 rounded-xl border border-slate-100 bg-slate-50 hover:border-blue-600 hover:bg-blue-50 transition-colors group">
-									<div class="w-6 h-6 flex shrink-0 items-center justify-center">
-										<img src="images/saloon.png" alt="Saloon"
-											class="w-full h-full object-contain opacity-60 group-hover:opacity-100 transition-opacity mix-blend-multiply" />
-									</div>
-									<span class="text-[10px] font-bold text-slate-700">Saloon</span>
-								</button>
-								<button type="button" onclick="selectHeroBodyFilter('bodytype', 'Estate')"
-									class="flex items-center gap-2 p-2 rounded-xl border border-slate-100 bg-slate-50 hover:border-blue-600 hover:bg-blue-50 transition-colors group">
-									<div class="w-6 h-6 flex shrink-0 items-center justify-center">
-										<img src="images/estate.png" alt="Estate"
-											class="w-full h-full object-contain opacity-60 group-hover:opacity-100 transition-opacity mix-blend-multiply" />
-									</div>
-									<span class="text-[10px] font-bold text-slate-700">Estate</span>
-								</button>
-								<button type="button" onclick="selectHeroBodyFilter('bodytype', 'suv')"
-									class="flex items-center gap-2 p-2 rounded-xl border border-slate-100 bg-slate-50 hover:border-blue-600 hover:bg-blue-50 transition-colors group">
-									<div class="w-6 h-6 flex shrink-0 items-center justify-center">
-										<img src="images/SUV.png" alt="SUV"
-											class="w-full h-full object-contain opacity-60 group-hover:opacity-100 transition-opacity mix-blend-multiply" />
-									</div>
-									<span class="text-[10px] font-bold text-slate-700">SUV</span>
-								</button>
-								<button type="button" onclick="selectHeroBodyFilter('bodytype', 'mpv')"
-									class="flex items-center gap-2 p-2 rounded-xl border border-slate-100 bg-slate-50 hover:border-blue-600 hover:bg-blue-50 transition-colors group">
-									<div class="w-6 h-6 flex shrink-0 items-center justify-center">
-										<img src="images/MPV.png" alt="MPV"
-											class="w-full h-full object-contain opacity-60 group-hover:opacity-100 transition-opacity mix-blend-multiply" />
-									</div>
-									<span class="text-[10px] font-bold text-slate-700">MPV</span>
-								</button>
-								<button type="button" onclick="selectHeroBodyFilter('bodytype', 'van')"
-									class="flex items-center gap-2 p-2 rounded-xl border border-slate-100 bg-slate-50 hover:border-blue-600 hover:bg-blue-50 transition-colors group">
-									<div class="w-6 h-6 flex shrink-0 items-center justify-center">
-										<img src="images/van.png" alt="Van"
-											class="w-full h-full object-contain opacity-60 group-hover:opacity-100 transition-opacity mix-blend-multiply" />
-									</div>
-									<span class="text-[10px] font-bold text-slate-700">Van</span>
-								</button>
+
+								<h4 class="block text-xs font-semibold text-slate-600 mb-2">
+									Vehicle Size</h4>
+								<div class="grid grid-cols-3 gap-2 mb-5">
+									<button type="button" onclick="selectHeroBodyFilter('size', 'small')"
+										class="flex flex-col items-center justify-center p-2 rounded-xl border border-slate-100 bg-slate-50 hover:border-blue-600 hover:bg-blue-50 transition-colors group">
+										<div class="h-8 w-full mb-1 flex items-center justify-center">
+											<img src="images/small.png" alt="Small"
+												class="w-full h-full object-contain opacity-60 group-hover:opacity-100 transition-opacity mix-blend-multiply" />
+										</div>
+										<span class="text-[10px] font-bold text-slate-700">Small</span>
+									</button>
+									<button type="button" onclick="selectHeroBodyFilter('size', 'medium')"
+										class="flex flex-col items-center justify-center p-2 rounded-xl border border-slate-100 bg-slate-50 hover:border-blue-600 hover:bg-blue-50 transition-colors group">
+										<div class="h-8 w-full mb-1 flex items-center justify-center">
+											<img src="images/medium.png" alt="Medium"
+												class="w-full h-full object-contain opacity-60 group-hover:opacity-100 transition-opacity mix-blend-multiply" />
+										</div>
+										<span class="text-[10px] font-bold text-slate-700">Medium</span>
+									</button>
+									<button type="button" onclick="selectHeroBodyFilter('size', 'large')"
+										class="flex flex-col items-center justify-center p-2 rounded-xl border border-slate-100 bg-slate-50 hover:border-blue-600 hover:bg-blue-50 transition-colors group">
+										<div class="h-8 w-full mb-1 flex items-center justify-center">
+											<img src="images/large.png" alt="Large"
+												class="w-full h-full object-contain opacity-60 group-hover:opacity-100 transition-opacity mix-blend-multiply" />
+										</div>
+										<span class="text-[10px] font-bold text-slate-700">Large</span>
+									</button>
+								</div>
+
+								<h4 class="block text-xs font-semibold text-slate-600 mb-2">
+									Body Type</h4>
+								<div class="grid grid-cols-2 gap-2">
+									<button type="button" onclick="selectHeroBodyFilter('bodytype', 'hatchback')"
+										class="flex items-center gap-2 p-2 rounded-xl border border-slate-100 bg-slate-50 hover:border-blue-600 hover:bg-blue-50 transition-colors group">
+										<div class="w-6 h-6 flex shrink-0 items-center justify-center">
+											<img src="images/hatchback.png" alt="Hatchback"
+												class="w-full h-full object-contain opacity-60 group-hover:opacity-100 transition-opacity mix-blend-multiply" />
+										</div>
+										<span class="text-[10px] font-bold text-slate-700">Hatchback</span>
+									</button>
+									<button type="button" onclick="selectHeroBodyFilter('bodytype', 'convertible')"
+										class="flex items-center gap-2 p-2 rounded-xl border border-slate-100 bg-slate-50 hover:border-blue-600 hover:bg-blue-50 transition-colors group">
+										<div class="w-6 h-6 flex shrink-0 items-center justify-center">
+											<img src="images/convertible.png" alt="Convertible"
+												class="w-full h-full object-contain opacity-60 group-hover:opacity-100 transition-opacity mix-blend-multiply" />
+										</div>
+										<span class="text-[10px] font-bold text-slate-700">Convertible</span>
+									</button>
+									<button type="button" onclick="selectHeroBodyFilter('bodytype', 'coupe')"
+										class="flex items-center gap-2 p-2 rounded-xl border border-slate-100 bg-slate-50 hover:border-blue-600 hover:bg-blue-50 transition-colors group">
+										<div class="w-6 h-6 flex shrink-0 items-center justify-center">
+											<img src="images/coupe.png" alt="Coupe"
+												class="w-full h-full object-contain opacity-60 group-hover:opacity-100 transition-opacity mix-blend-multiply" />
+										</div>
+										<span class="text-[10px] font-bold text-slate-700">Coupe</span>
+									</button>
+									<button type="button" onclick="selectHeroBodyFilter('bodytype', 'saloon')"
+										class="flex items-center gap-2 p-2 rounded-xl border border-slate-100 bg-slate-50 hover:border-blue-600 hover:bg-blue-50 transition-colors group">
+										<div class="w-6 h-6 flex shrink-0 items-center justify-center">
+											<img src="images/saloon.png" alt="Saloon"
+												class="w-full h-full object-contain opacity-60 group-hover:opacity-100 transition-opacity mix-blend-multiply" />
+										</div>
+										<span class="text-[10px] font-bold text-slate-700">Saloon</span>
+									</button>
+									<button type="button" onclick="selectHeroBodyFilter('bodytype', 'Estate')"
+										class="flex items-center gap-2 p-2 rounded-xl border border-slate-100 bg-slate-50 hover:border-blue-600 hover:bg-blue-50 transition-colors group">
+										<div class="w-6 h-6 flex shrink-0 items-center justify-center">
+											<img src="images/estate.png" alt="Estate"
+												class="w-full h-full object-contain opacity-60 group-hover:opacity-100 transition-opacity mix-blend-multiply" />
+										</div>
+										<span class="text-[10px] font-bold text-slate-700">Estate</span>
+									</button>
+									<button type="button" onclick="selectHeroBodyFilter('bodytype', 'suv')"
+										class="flex items-center gap-2 p-2 rounded-xl border border-slate-100 bg-slate-50 hover:border-blue-600 hover:bg-blue-50 transition-colors group">
+										<div class="w-6 h-6 flex shrink-0 items-center justify-center">
+											<img src="images/SUV.png" alt="SUV"
+												class="w-full h-full object-contain opacity-60 group-hover:opacity-100 transition-opacity mix-blend-multiply" />
+										</div>
+										<span class="text-[10px] font-bold text-slate-700">SUV</span>
+									</button>
+									<button type="button" onclick="selectHeroBodyFilter('bodytype', 'mpv')"
+										class="flex items-center gap-2 p-2 rounded-xl border border-slate-100 bg-slate-50 hover:border-blue-600 hover:bg-blue-50 transition-colors group">
+										<div class="w-6 h-6 flex shrink-0 items-center justify-center">
+											<img src="images/MPV.png" alt="MPV"
+												class="w-full h-full object-contain opacity-60 group-hover:opacity-100 transition-opacity mix-blend-multiply" />
+										</div>
+										<span class="text-[10px] font-bold text-slate-700">MPV</span>
+									</button>
+									<button type="button" onclick="selectHeroBodyFilter('bodytype', 'van')"
+										class="flex items-center gap-2 p-2 rounded-xl border border-slate-100 bg-slate-50 hover:border-blue-600 hover:bg-blue-50 transition-colors group">
+										<div class="w-6 h-6 flex shrink-0 items-center justify-center">
+											<img src="images/van.png" alt="Van"
+												class="w-full h-full object-contain opacity-60 group-hover:opacity-100 transition-opacity mix-blend-multiply" />
+										</div>
+										<span class="text-[10px] font-bold text-slate-700">Van</span>
+									</button>
+								</div>
 							</div>
 						</div>
 					</div>
-				</div>
 
-				<!-- Max Budget -->
-				<div class="l-field" style="min-width: 165px;">
-					<div class="flex justify-between items-center">
-						<span>Max budget</span>
-						<span id="budget-display" class="text-xs font-bold text-blue-600">Any price</span>
+					<!-- Max Budget -->
+					<div class="l-field" style="min-width: 165px;">
+						<div class="flex justify-between items-center">
+							<span>Max budget</span>
+							<span id="budget-display" class="text-xs font-bold text-blue-600">Any price</span>
+						</div>
+						<div class="l-select flex items-center" style="padding: 0 12px;">
+							<input id="budget-slider" type="range" min="150" max="2000" step="50" value="2000" />
+						</div>
 					</div>
-					<div class="l-select flex items-center" style="padding: 0 12px;">
-						<input id="budget-slider" type="range" min="150" max="2000" step="50" value="2000" />
-					</div>
-				</div>
 
-				<button id="hero-search-btn" type="button" class="l-btn l-btn-pri"
-					style="flex: 0 0 auto; min-width: 130px; padding: 0 18px; height: 46px; min-height: 46px; font-size: 14px; white-space: nowrap;">
-					Search deals
-				</button>
-
-				<button id="hero-clear-btn" type="button" onclick="clearHeroFilters()" class="l-btn l-btn-sec"
-					style="flex: 0 0 auto; min-width: 130px; padding: 0 14px; height: 46px; min-height: 46px; font-size: 14px; white-space: nowrap;">
-					Clear filters
-				</button>
-			</div>
-		</div>
-	</section>
-
-	<!-- Best Offers Section (Matches Template.dc.html Header + Horizontal Rail) -->
-	<section id="best-offers-section">
-		<div class="l-wrap"
-			style="padding-top: 64px; padding-bottom: 16px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px;">
-			<div class="flex flex-wrap items-center gap-5">
-				<h2 class="font-extrabold text-slate-900" style="font-size: 32px; margin: 0;">Best Leasing Offers</h2>
-				<div class="inline-flex items-center gap-2 border-b border-slate-200">
-					<button type="button" id="offers-tab-car" onclick="switchOffersTab('car')" class="l-tab on">
-						Car Offers
+					<button id="hero-search-btn" type="button" class="l-btn l-btn-pri"
+						style="flex: 0 0 auto; min-width: 130px; padding: 0 18px; height: 46px; min-height: 46px; font-size: 14px; white-space: nowrap;">
+						Search deals
 					</button>
-					<button type="button" id="offers-tab-vans" onclick="switchOffersTab('vans')" class="l-tab">
-						Van Offers
+
+					<button id="hero-clear-btn" type="button" onclick="clearHeroFilters()" class="l-btn l-btn-sec"
+						style="flex: 0 0 auto; min-width: 130px; padding: 0 14px; height: 46px; min-height: 46px; font-size: 14px; white-space: nowrap;">
+						Clear filters
 					</button>
 				</div>
 			</div>
+		</section>
 
-			<a href="search.html" class="l-btn l-btn-sec">View all deals</a>
-		</div>
-
-		<div class="l-wrap" style="padding-bottom: 56px;">
-			<div class="offers-carousel-shell" style="height: 338px;">
-				<!-- Left Arrow -->
-				<button type="button" id="offers-prev-btn" class="offers-arrow" aria-label="Previous offers"
-					onclick="moveOffersCarousel(-1)">
-					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-						stroke-linecap="round" stroke-linejoin="round">
-						<path d="m15 18-6-6 6-6"></path>
-					</svg>
-				</button>
-
-				<!-- Clipped Viewport + Sliding Track -->
-				<div class="offers-viewport" style="height: 338px;">
-					<div id="best-offers-grid"></div>
+		<!-- Best Offers Section (Matches Template.dc.html Header + Horizontal Rail) -->
+		<section id="best-offers-section">
+			<div class="l-wrap"
+				style="padding-top: 64px; padding-bottom: 16px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px;">
+				<div class="flex flex-wrap items-center gap-5">
+					<h2 class="font-extrabold text-slate-900" style="font-size: 32px; margin: 0;">Best Leasing Offers
+					</h2>
+					<div class="inline-flex items-center gap-2 border-b border-slate-200">
+						<button type="button" id="offers-tab-car" onclick="switchOffersTab('car')" class="l-tab on">
+							Car Offers
+						</button>
+						<button type="button" id="offers-tab-vans" onclick="switchOffersTab('vans')" class="l-tab">
+							Van Offers
+						</button>
+					</div>
 				</div>
 
-				<!-- Right Arrow -->
-				<button type="button" id="offers-next-btn" class="offers-arrow" aria-label="Next offers"
-					onclick="moveOffersCarousel(1)">
-					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-						stroke-linecap="round" stroke-linejoin="round">
-						<path d="m9 18 6-6-6-6"></path>
-					</svg>
-				</button>
+				<a href="search.html" class="l-btn l-btn-sec">View all deals</a>
 			</div>
-		</div>
-	</section>
 
-	<!-- Value Stats Band (Matches Template.dc.html Blue Band) -->
-	<section style="background: #00859b; color: #ffffff;">
-		<div class="l-wrap"
-			style="padding-top: 40px; padding-bottom: 40px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 24px; text-align: center;">
-			<div class="l-stat">
-				<span style="font-family: 'DM Sans', sans-serif; font-size: 32px; font-weight: 700;">9,000+</span>
-				<span style="font-size: 14px; color: #cce3e8;">live car &amp; van deals</span>
-			</div>
-			<div class="l-stat">
-				<span style="font-family: 'DM Sans', sans-serif; font-size: 32px; font-weight: 700;">Value Ranked</span>
-				<span style="font-size: 14px; color: #cce3e8;">sorted by monthly vs list price</span>
-			</div>
-			<div class="l-stat">
-				<span style="font-family: 'DM Sans', sans-serif; font-size: 32px; font-weight: 700;">Free
-					Delivery</span>
-				<span style="font-size: 14px; color: #cce3e8;">across UK mainland</span>
-			</div>
-			<div class="l-stat">
-				<span style="font-family: 'DM Sans', sans-serif; font-size: 32px; font-weight: 700;">All Included</span>
-				<span style="font-size: 14px; color: #cce3e8;">road tax &amp; warranty included</span>
-			</div>
-		</div>
-	</section>
+			<div class="l-wrap" style="padding-bottom: 56px;">
+				<div class="offers-carousel-shell" style="height: 338px;">
+					<!-- Left Arrow -->
+					<button type="button" id="offers-prev-btn" class="offers-arrow" aria-label="Previous offers"
+						onclick="moveOffersCarousel(-1)">
+						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+							stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+							<path d="m15 18-6-6 6-6"></path>
+						</svg>
+					</button>
 
+					<!-- Clipped Viewport + Sliding Track -->
+					<div class="offers-viewport" style="height: 338px;">
+						<div id="best-offers-grid"></div>
+					</div>
+
+					<!-- Right Arrow -->
+					<button type="button" id="offers-next-btn" class="offers-arrow" aria-label="Next offers"
+						onclick="moveOffersCarousel(1)">
+						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+							stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+							<path d="m9 18 6-6-6-6"></path>
+						</svg>
+					</button>
+				</div>
+			</div>
+		</section>
+
+		<!-- Value Stats Band (Matches Template.dc.html Blue Band) -->
+		<section style="background: #00859b; color: #ffffff;">
+			<div class="l-wrap"
+				style="padding-top: 40px; padding-bottom: 40px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 24px; text-align: center;">
+				<div class="l-stat">
+					<span style="font-family: 'DM Sans', sans-serif; font-size: 32px; font-weight: 700;">9,000+</span>
+					<span style="font-size: 14px; color: #cce3e8;">live car &amp; van deals</span>
+				</div>
+				<div class="l-stat">
+					<span style="font-family: 'DM Sans', sans-serif; font-size: 32px; font-weight: 700;">Value
+						Ranked</span>
+					<span style="font-size: 14px; color: #cce3e8;">sorted by monthly vs list price</span>
+				</div>
+				<div class="l-stat">
+					<span style="font-family: 'DM Sans', sans-serif; font-size: 32px; font-weight: 700;">Free
+						Delivery</span>
+					<span style="font-size: 14px; color: #cce3e8;">across UK mainland</span>
+				</div>
+				<div class="l-stat">
+					<span style="font-family: 'DM Sans', sans-serif; font-size: 32px; font-weight: 700;">All
+						Included</span>
+					<span style="font-size: 14px; color: #cce3e8;">road tax &amp; warranty included</span>
+				</div>
+			</div>
+		</section>
+	</main>
 	<!-- Footer -->
 	<footer style="background: #363732; color: #ffffff; margin-top: auto;">
 		<div class="l-wrap" style="padding-top: 28px; padding-bottom: 24px;">
