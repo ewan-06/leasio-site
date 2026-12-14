@@ -401,6 +401,56 @@
       color: #ffffff !important;
       box-shadow: 0 2px 6px rgba(0, 133, 155, 0.22);
     }
+
+    /* Compact the filter sidebar so "Remove all filters" fits without scrolling */
+    #filter-sidebar>div>div {
+      padding: 16px 18px !important;
+    }
+
+    #filter-sidebar h2,
+    #filter-sidebar h3 {
+      margin-bottom: 10px !important;
+    }
+
+    #filter-sidebar .space-y-5> :not([hidden])~ :not([hidden]),
+    #filter-sidebar .space-y-6> :not([hidden])~ :not([hidden]) {
+      margin-top: 10px !important;
+    }
+
+    #filter-sidebar label {
+      margin-bottom: 4px !important;
+      font-size: 11.5px !important;
+    }
+
+    #filter-sidebar select,
+    #filter-body-btn {
+      padding-top: 7px !important;
+      padding-bottom: 7px !important;
+      font-size: 13px !important;
+    }
+
+    /* Compact Max Monthly Price slider box */
+    #filter-sidebar .bg-slate-50:has(#filter-max-price) {
+      padding: 8px 10px !important;
+      border-radius: 10px !important;
+    }
+
+    #filter-sidebar .bg-slate-50:has(#filter-max-price) label,
+    #filter-sidebar .bg-slate-50:has(#filter-max-price) span {
+      font-size: 11px !important;
+      line-height: 1.2 !important;
+    }
+
+    #filter-max-price {
+      margin: 4px 0 !important;
+      height: 4px !important;
+    }
+
+    #clear-filters-btn {
+      margin-top: 10px !important;
+      padding-top: 9px !important;
+      padding-bottom: 9px !important;
+    }
   </style>
   <link rel="canonical" href="https://leasio.co.uk/search">
 </head>
