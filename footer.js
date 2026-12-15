@@ -110,16 +110,12 @@
         document.body.insertAdjacentHTML("beforeend", bannerHTML);
         }
 
-        // 4. Cookie Consent & HubSpot Blocking Logic
-        const CONSENT_KEY = "leasio_cookie_consent";
-        const CONSENT_AT_KEY = "leasio_cookie_consent_at";
-        const HUBSPOT_SRC = "https://js-eu1.hs-scripts.com/149894181.js";
-
-        const banner = document.getElementById("leasio-cookie-banner");
-        const acceptBtn = document.getElementById("cookie-accept-btn");
-        const rejectBtn = document.getElementById("cookie-reject-btn");
-
-        function loadHubSpot() {
+    // 4. Cookie Consent & HubSpot Blocking Logic
+    const CONSENT_KEY = "leasio_cookie_consent";
+    const CONSENT_AT_KEY = "leasio_cookie_consent_at";
+    const HUBSPOT_SRC = "https://js-eu1.hs-scripts.com/149894181.js";
+    
+    function loadHubSpot() {
         if (document.getElementById("hs-script-loader")) return;
         const s = document.createElement("script");
         s.type = "text/javascript";
@@ -128,42 +124,57 @@
         s.defer = true;
         s.src = HUBSPOT_SRC;
         document.body.appendChild(s);
-        }
-
-        function showBannerAnimated() {
+    }
+    
+    function getBanner() {
+        return document.getElementById("leasio-cookie-banner");
+    }
+    
+    function showBannerAnimated() {
+        const banner = getBanner();
         if (!banner) return;
+        banner.style.display = "block";
         banner.classList.remove("is-open");
         void banner.offsetWidth;
         requestAnimationFrame(() => {
-            banner.classList.add("is-open");
+        banner.classList.add("is-open");
         });
-        }
-
-        function hideBannerAnimated() {
+    }
+    
+    function hideBannerAnimated() {
+        const banner = getBanner();
         if (!banner) return;
         banner.classList.remove("is-open");
-        }
-
-        function setConsent(choice) {
+    }
+    
+    function setConsent(choice) {
         localStorage.setItem(CONSENT_KEY, choice);
         localStorage.setItem(CONSENT_AT_KEY, new Date().toISOString());
         hideBannerAnimated();
         if (choice === "accepted") {
-            loadHubSpot();
-        }
-        }
-
-        window.openCookiePreferences = function () {
-        showBannerAnimated();
-        };
-
-        const saved = localStorage.getItem(CONSENT_KEY);
-        if (saved === "accepted") {
         loadHubSpot();
-        } else if (saved !== "rejected") {
-        showBannerAnimated();
         }
-
-        acceptBtn?.addEventListener("click", () => setConsent("accepted"));
-        rejectBtn?.addEventListener("click", () => setConsent("rejected"));
-})();
+    }
+    
+    window.openCookiePreferences = function () {
+        showBannerAnimated();
+    };
+    
+    if (!window.__leasioCookieClickBound) {
+        window.__leasioCookieClickBound = true;
+        document.addEventListener("click", function (e) {
+        if (e.target.closest("#cookie-accept-btn")) {
+            setConsent("accepted");
+        } else if (e.target.closest("#cookie-reject-btn")) {
+            setConsent("rejected");
+        }
+        });
+    }
+    
+    const saved = localStorage.getItem(CONSENT_KEY);
+    if (saved === "accepted") {
+        loadHubSpot();
+    } else if (saved !== "rejected") {
+        showBannerAnimated();
+    }
+    })();
