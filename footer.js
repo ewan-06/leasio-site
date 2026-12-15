@@ -1,4 +1,39 @@
 (function () {
+    // Inject cookie banner animation & hidden-by-default CSS into <head>
+    if (!document.getElementById("leasio-cookie-banner-styles")) {
+        const style = document.createElement("style");
+        style.id = "leasio-cookie-banner-styles";
+        style.textContent = `
+            #leasio-cookie-banner {
+                opacity: 0;
+                transform: translateY(18px) scale(0.985);
+                visibility: hidden;
+                pointer-events: none;
+                transition:
+                    opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                    visibility 0s linear 0.32s;
+            }
+            #leasio-cookie-banner.is-open {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                visibility: visible;
+                pointer-events: auto;
+                transition:
+                    opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                    visibility 0s linear 0s;
+            }
+            @media (prefers-reduced-motion: reduce) {
+                #leasio-cookie-banner,
+                #leasio-cookie-banner.is-open {
+                    transition: none;
+                    transform: none;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    }
     const footerHTML = `
     <footer style="background: #363732; color: #ffffff; margin-top: auto;">
         <div class="l-wrap" style="padding-top: 28px; padding-bottom: 24px;">
@@ -108,13 +143,13 @@
         </div>`;
 
         document.body.insertAdjacentHTML("beforeend", bannerHTML);
-        }
+    }
 
     // 4. Cookie Consent & HubSpot Blocking Logic
     const CONSENT_KEY = "leasio_cookie_consent";
     const CONSENT_AT_KEY = "leasio_cookie_consent_at";
     const HUBSPOT_SRC = "https://js-eu1.hs-scripts.com/149894181.js";
-    
+
     function loadHubSpot() {
         if (document.getElementById("hs-script-loader")) return;
         const s = document.createElement("script");
@@ -125,11 +160,11 @@
         s.src = HUBSPOT_SRC;
         document.body.appendChild(s);
     }
-    
+
     function getBanner() {
         return document.getElementById("leasio-cookie-banner");
     }
-    
+
     function showBannerAnimated() {
         const banner = getBanner();
         if (!banner) return;
@@ -137,44 +172,44 @@
         banner.classList.remove("is-open");
         void banner.offsetWidth;
         requestAnimationFrame(() => {
-        banner.classList.add("is-open");
+            banner.classList.add("is-open");
         });
     }
-    
+
     function hideBannerAnimated() {
         const banner = getBanner();
         if (!banner) return;
         banner.classList.remove("is-open");
     }
-    
+
     function setConsent(choice) {
         localStorage.setItem(CONSENT_KEY, choice);
         localStorage.setItem(CONSENT_AT_KEY, new Date().toISOString());
         hideBannerAnimated();
         if (choice === "accepted") {
-        loadHubSpot();
+            loadHubSpot();
         }
     }
-    
+
     window.openCookiePreferences = function () {
         showBannerAnimated();
     };
-    
+
     if (!window.__leasioCookieClickBound) {
         window.__leasioCookieClickBound = true;
         document.addEventListener("click", function (e) {
-        if (e.target.closest("#cookie-accept-btn")) {
-            setConsent("accepted");
-        } else if (e.target.closest("#cookie-reject-btn")) {
-            setConsent("rejected");
-        }
+            if (e.target.closest("#cookie-accept-btn")) {
+                setConsent("accepted");
+            } else if (e.target.closest("#cookie-reject-btn")) {
+                setConsent("rejected");
+            }
         });
     }
-    
+
     const saved = localStorage.getItem(CONSENT_KEY);
     if (saved === "accepted") {
         loadHubSpot();
     } else if (saved !== "rejected") {
         showBannerAnimated();
     }
-    })();
+})();
