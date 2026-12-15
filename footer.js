@@ -1,0 +1,169 @@
+(function () {
+    const footerHTML = `
+    <footer style="background: #363732; color: #ffffff; margin-top: auto;">
+        <div class="l-wrap" style="padding-top: 28px; padding-bottom: 24px;">
+            <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-size: 14px;">
+                <span class="text-slate-300">&copy; 2026 Leasio. Car &amp; van leasing made simple.</span>
+                <span style="display: flex; gap: 20px; flex-wrap: wrap;" class="text-slate-300">
+                <a href="/about-us.html" class="hover:text-white transition-colors">About Us</a>
+                <a href="/guides.html" class="hover:text-white transition-colors">Guides</a>
+                <a href="/initial-disclosure.html" class="hover:text-white transition-colors">Initial Disclosure</a>
+                <a href="/complaints.html" class="hover:text-white transition-colors">Complaints</a>
+                <a href="/terms.html" class="hover:text-white transition-colors">Terms &amp; Conditions</a>
+                <a href="/privacy.html" class="hover:text-white transition-colors">Privacy Notice</a>
+                <a href="/cookies.html" class="hover:text-white transition-colors">Cookies</a>
+                <button type="button" onclick="window.openCookiePreferences && window.openCookiePreferences()"
+                    style="background: none; border: none; padding: 0; color: inherit; font: inherit; cursor: pointer;"
+                    class="hover:text-white transition-colors">Cookie Settings</button>
+                <a href="/login.html" class="hover:text-white transition-colors">Login</a>
+                <a href="/contact-us.html" class="hover:text-white transition-colors">Contact Us</a>
+                </span>
+            </div>
+        <div
+            style="margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.14); font-size: 12.5px; line-height: 1.6; color: #cbd5e1;">
+            <p style="margin: 0 0 6px;">
+            Leasio is a trading name of <strong>[Legal Company Name Ltd]</strong> (Company No.
+            <strong>[XXXXXXXX]</strong>, Registered Office: 61 Bridge Street, Kington, Hereford, HR5 3DJ).
+            We are a credit broker and not a lender. We work with a selected panel of finance
+            providers and may receive a commission from the funder for introducing you, which may affect the
+            amount you pay.
+            </p>
+            <p style="margin: 0;">
+            <strong>[Legal Company Name Ltd]</strong> is an Appointed Representative of <strong>[Principal Firm
+            Name Ltd]</strong> (FRN: [<strong>XXXXXX</strong>]), which is authorised and regulated by the
+            Financial Conduct Authority. You can check these details on the Financial Services Register at
+            <a href="https://register.fca.org.uk" target="_blank" rel="noopener"
+                style="color: #7fc1cc; text-decoration: underline;">register.fca.org.uk</a>.
+            </p>
+        </div>
+    </div>
+    </footer>`;
+
+    const mount = document.getElementById("site-footer");
+    if (mount) {
+        mount.outerHTML = footerHTML;
+    }
+    if (!document.getElementById("leasio-cookie-banner")) {
+        const bannerHTML = `
+        <div id="leasio-cookie-banner" role="dialog" aria-label="Cookie consent" aria-live="polite" style="
+            display: block;
+            position: fixed;
+            left: 16px;
+            right: 16px;
+            bottom: 16px;
+            z-index: 9999;
+            max-width: 960px;
+            margin: 0 auto;
+            background: #ffffff;
+            border: 1.5px solid #cfd5df;
+            border-radius: 18px;
+            padding: 20px 24px;
+            box-shadow: 0 18px 42px rgba(54, 55, 50, 0.16);
+            font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #363732;
+        ">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+            <div style="flex: 1 1 380px; min-width: 240px;">
+                <p style="margin: 0 0 4px; font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 700; color: #363732;">
+                We use cookies on Leasio
+                </p>
+                <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #5c5d56;">
+                We use strictly necessary browser storage to keep you signed in and remember your Personal/Business pricing.
+                With your permission, we also use HubSpot analytics cookies to understand site usage. Read our
+                <a href="/cookies.html" style="color: #00859b; font-weight: 600; text-decoration: underline;">Cookie Policy</a>.
+                </p>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; flex-shrink: 0;">
+                <button type="button" id="cookie-reject-btn" style="
+                min-height: 42px;
+                padding: 0 18px;
+                border-radius: 999px;
+                border: 2px solid #00859b;
+                background: #ffffff;
+                color: #00859b;
+                font-family: 'DM Sans', sans-serif;
+                font-size: 14px;
+                font-weight: 700;
+                cursor: pointer;
+                ">
+                Reject non-essential
+                </button>
+                <button type="button" id="cookie-accept-btn" style="
+                min-height: 42px;
+                padding: 0 20px;
+                border-radius: 999px;
+                border: 2px solid #00859b;
+                background: #00859b;
+                color: #ffffff;
+                font-family: 'DM Sans', sans-serif;
+                font-size: 14px;
+                font-weight: 700;
+                cursor: pointer;
+                ">
+                Accept analytics
+                </button>
+            </div>
+            </div>
+        </div>`;
+
+        document.body.insertAdjacentHTML("beforeend", bannerHTML);
+        }
+
+        // 4. Cookie Consent & HubSpot Blocking Logic
+        const CONSENT_KEY = "leasio_cookie_consent";
+        const CONSENT_AT_KEY = "leasio_cookie_consent_at";
+        const HUBSPOT_SRC = "https://js-eu1.hs-scripts.com/149894181.js";
+
+        const banner = document.getElementById("leasio-cookie-banner");
+        const acceptBtn = document.getElementById("cookie-accept-btn");
+        const rejectBtn = document.getElementById("cookie-reject-btn");
+
+        function loadHubSpot() {
+        if (document.getElementById("hs-script-loader")) return;
+        const s = document.createElement("script");
+        s.type = "text/javascript";
+        s.id = "hs-script-loader";
+        s.async = true;
+        s.defer = true;
+        s.src = HUBSPOT_SRC;
+        document.body.appendChild(s);
+        }
+
+        function showBannerAnimated() {
+        if (!banner) return;
+        banner.classList.remove("is-open");
+        void banner.offsetWidth;
+        requestAnimationFrame(() => {
+            banner.classList.add("is-open");
+        });
+        }
+
+        function hideBannerAnimated() {
+        if (!banner) return;
+        banner.classList.remove("is-open");
+        }
+
+        function setConsent(choice) {
+        localStorage.setItem(CONSENT_KEY, choice);
+        localStorage.setItem(CONSENT_AT_KEY, new Date().toISOString());
+        hideBannerAnimated();
+        if (choice === "accepted") {
+            loadHubSpot();
+        }
+        }
+
+        window.openCookiePreferences = function () {
+        showBannerAnimated();
+        };
+
+        const saved = localStorage.getItem(CONSENT_KEY);
+        if (saved === "accepted") {
+        loadHubSpot();
+        } else if (saved !== "rejected") {
+        showBannerAnimated();
+        }
+
+        acceptBtn?.addEventListener("click", () => setConsent("accepted"));
+        rejectBtn?.addEventListener("click", () => setConsent("rejected"));
+})();
