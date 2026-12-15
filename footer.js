@@ -171,8 +171,13 @@
         banner.style.display = "block";
         banner.classList.remove("is-open");
         void banner.offsetWidth;
+        // Double rAF + short delay guarantees the browser paints opacity: 0 first on new page loads
         requestAnimationFrame(() => {
-            banner.classList.add("is-open");
+            requestAnimationFrame(() => {
+                setTimeout(() => {
+                    banner.classList.add("is-open");
+                }, 60);
+            });
         });
     }
 
@@ -197,11 +202,56 @@
 
     if (!window.__leasioCookieClickBound) {
         window.__leasioCookieClickBound = true;
+
         document.addEventListener("click", function (e) {
             if (e.target.closest("#cookie-accept-btn")) {
                 setConsent("accepted");
-            } else if (e.target.closest("#cookie-reject-btn")) {
+                return;
+            }
+            if (e.target.closest("#cookie-reject-btn")) {
                 setConsent("rejected");
+                return;
+            }
+
+            // Fade the banner out before navigating to another internal page/subpage
+            const link = e.target.closest("a[href]");
+            const banner = getBanner();
+            if (
+                !link ||
+                !banner ||
+                !banner.classList.contains("is-open") ||
+                e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0 ||
+                link.target === "_blank" ||
+                link.hasAttribute("download")
+            ) {
+                return;
+            }
+
+            const rawHref = link.getAttribute("href") || "";
+            if (!rawHref || rawHref.startsWith("#") || rawHref.startsWith("tel:") || rawHref.startsWith("mailto:") || rawHref.startsWith("javascript:")) {
+                return;
+            }
+
+            const targetUrl = new URL(link.href, window.location.href);
+            if (targetUrl.origin !== window.location.origin || targetUrl.href === window.location.href) {
+                return;
+            }
+
+            e.preventDefault();
+            hideBannerAnimated();
+            setTimeout(() => {
+                window.location.href = targetUrl.href;
+            }, 220);
+        });
+
+        // Re-animate cleanly if the user navigates back/forward via browser cache
+        window.addEventListener("pageshow", function (e) {
+            if (!e.persisted) return;
+            const current = localStorage.getItem(CONSENT_KEY);
+            if (current !== "accepted" && current !== "rejected") {
+                showBannerAnimated();
+            } else {
+                hideBannerAnimated();
             }
         });
     }
