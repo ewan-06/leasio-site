@@ -3751,7 +3751,6 @@
               retEditDetailsBtn.textContent = isComplete
                 ? "Re-enter full form instead"
                 : "Fill out full form instead →";
-              retEditDetailsBtn.className = "l-btn l-btn-sec";
             }
           } else if (idPrefix === "step1-ret") {
             if (confirmUseSavedBtn) {
@@ -4973,6 +4972,7 @@
         const retConsentWrap = document.getElementById("returning-consent-wrap");
         const retConsentCb = document.getElementById("returning-consent-checkbox");
         const retExpressSubmitBtn = document.getElementById("returning-express-submit-btn");
+        const retEditDetailsBtn = document.getElementById("returning-edit-details-btn");
         const retPanelError = document.getElementById("returning-panel-error");
 
         let returningVerifiedEmail = "";
@@ -5120,7 +5120,6 @@
               retEditDetailsBtn.textContent = isComplete
                 ? "Update my details instead"
                 : "Continue & complete details →";
-              retEditDetailsBtn.className = isComplete ? "l-btn l-btn-sec" : "l-btn l-btn-pri";
             }
 
             if (retVerifiedStage) retVerifiedStage.style.display = "block";
