@@ -1041,6 +1041,43 @@
       font-weight: 700;
       margin-bottom: 2px;
     }
+
+    /* Smooth open animation for Returning Customer OTP box */
+    @keyframes leasioOtpSlideOpen {
+      0% {
+        opacity: 0;
+        transform: translateY(-10px);
+        max-height: 0;
+        overflow: hidden;
+      }
+
+      99% {
+        overflow: hidden;
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+        max-height: 260px;
+        overflow: visible;
+      }
+    }
+
+    #returning-send-status.is-opening {
+      animation: leasioOtpSlideOpen 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    #returning-otp-stage.is-opening {
+      animation: leasioOtpSlideOpen 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      #returning-send-status.is-opening,
+      #returning-otp-stage.is-opening {
+        animation: none;
+      }
+    }
   </style>
 </head>
 
@@ -1173,12 +1210,14 @@
             <!-- RETURNING CUSTOMER EXPRESS SECTION (Email + 6-digit OTP) -->
             <div id="order-returning-panel" style="display: none;">
               <div class="returning-express-card">
-                <p style="font-family: 'DM Sans', sans-serif; font-size: 17px; font-weight: 700; color: #363732; margin: 0 0 6px;">
+                <p
+                  style="font-family: 'DM Sans', sans-serif; font-size: 17px; font-weight: 700; color: #363732; margin: 0 0 6px;">
                   Fast checkout for returning customers
                 </p>
                 <p style="font-size: 14px; color: #5c5d56; margin: 0 0 18px; line-height: 1.5;">
                   Enter the email address you used on your previous Leasio order. We'll email you a one-time 6-digit
-                  code to confirm your identity and securely attach your saved details on our server — no need to re-enter your forms.
+                  code to confirm your identity and securely attach your saved details on our server — no need to
+                  re-enter your forms.
                 </p>
 
                 <!-- Step A: Email & Send Code -->
@@ -1194,11 +1233,14 @@
                   </div>
                 </div>
 
-                <p id="returning-send-status" style="display: none; font-size: 13px; color: #006f82; font-weight: 600; margin: 0 0 14px;"></p>
+                <p id="returning-send-status"
+                  style="display: none; font-size: 13px; color: #006f82; font-weight: 600; margin: 0 0 14px;"></p>
 
                 <!-- Step B: 6-Digit OTP Input -->
-                <div id="returning-otp-stage" style="display: none; margin-top: 14px; padding-top: 16px; border-top: 1px solid #e2e8f0;">
-                  <label for="returning-otp-input" style="display: block; font-size: 13px; font-weight: 600; color: #4b4c46; margin-bottom: 7px;">
+                <div id="returning-otp-stage"
+                  style="display: none; margin-top: 14px; padding-top: 16px; border-top: 1px solid #e2e8f0;">
+                  <label for="returning-otp-input"
+                    style="display: block; font-size: 13px; font-weight: 600; color: #4b4c46; margin-bottom: 7px;">
                     6-Digit Verification Code <span class="hs-form-required">*</span>
                   </label>
                   <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
@@ -1217,22 +1259,29 @@
                 </div>
 
                 <!-- Step C: Verified Masked Details Summary & 1-Click Confirm -->
-                <div id="returning-verified-stage" style="display: none; margin-top: 16px; padding: 18px; border-radius: 14px; background: #f0f9fa; border: 1.5px solid #cce3e8;">
-                  <span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px; border-radius: 999px; background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; font-size: 12px; font-weight: 700; margin-bottom: 10px;">
+                <div id="returning-verified-stage"
+                  style="display: none; margin-top: 16px; padding: 18px; border-radius: 14px; background: #f0f9fa; border: 1.5px solid #cce3e8;">
+                  <span
+                    style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px; border-radius: 999px; background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; font-size: 12px; font-weight: 700; margin-bottom: 10px;">
                     &#10003; Email Verified
                   </span>
-                  <p id="returning-verified-heading" style="font-family: 'DM Sans', sans-serif; font-size: 15.5px; font-weight: 700; color: #363732; margin: 0 0 4px;">
+                  <p id="returning-verified-heading"
+                    style="font-family: 'DM Sans', sans-serif; font-size: 15.5px; font-weight: 700; color: #363732; margin: 0 0 4px;">
                     Confirm your saved details
                   </p>
-                  <p id="returning-verified-subtext" style="font-size: 13.5px; color: #5c5d56; margin: 0; line-height: 1.5;">
-                    For your security, only masked previews are shown below. Your full details stay encrypted on our server.
+                  <p id="returning-verified-subtext"
+                    style="font-size: 13.5px; color: #5c5d56; margin: 0; line-height: 1.5;">
+                    For your security, only masked previews are shown below. Your full details stay encrypted on our
+                    server.
                   </p>
 
                   <div id="returning-preview-list" class="returning-preview-list"></div>
 
-                  <label id="returning-consent-wrap" class="hs-form-booleancheckbox-display" style="margin: 12px 0 16px;">
+                  <label id="returning-consent-wrap" class="hs-form-booleancheckbox-display"
+                    style="margin: 12px 0 16px;">
                     <input type="checkbox" id="returning-consent-checkbox" />
-                    <span>I confirm these details are still accurate and allow Leasio to process my personal data for this lease order. <span class="hs-form-required">*</span></span>
+                    <span>I confirm these details are still accurate and allow Leasio to process my personal data for
+                      this lease order. <span class="hs-form-required">*</span></span>
                   </label>
 
                   <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
@@ -1247,13 +1296,15 @@
                   </div>
                 </div>
 
-                <p id="returning-panel-error" style="display: none; color: #dc2626; font-size: 13px; font-weight: 600; margin: 12px 0 0;"></p>
+                <p id="returning-panel-error"
+                  style="display: none; color: #dc2626; font-size: 13px; font-weight: 600; margin: 12px 0 0;"></p>
               </div>
             </div>
 
             <!-- STEP 1: Personal & Address (New Customer / Update Details) -->
             <form id="order-form-step-1" class="order-step-form" data-step="1">
-              <div id="step1-verified-banner" style="display: none; margin-bottom: 18px; padding: 12px 16px; border-radius: 12px; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; font-size: 13.5px; font-weight: 600;">
+              <div id="step1-verified-banner"
+                style="display: none; margin-bottom: 18px; padding: 12px 16px; border-radius: 12px; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; font-size: 13.5px; font-weight: 600;">
                 &#10003; Email verified &mdash; submit the form below to update your saved details and continue.
               </div>
               <div class="hs-form-field">
@@ -1818,7 +1869,7 @@
                     color: #363732;
                     margin: 0 0 6px;
                   ">
-                Order Processing Fee (£350)
+                Order Processing Fee
               </h2>
               <p style="
                     font-size: 14px;
@@ -3975,7 +4026,7 @@
             });
           }
 
-          let syncEdPrevAddresses = () => {};
+          let syncEdPrevAddresses = () => { };
           let collectEdPrevAddresses = () => [];
           if (section === "address") {
             const edPrevWrap = document.getElementById(`${idPrefix}-ed-prev-addresses`);
@@ -4967,11 +5018,23 @@
             if (retSendStatus) {
               retSendStatus.textContent =
                 data.message || "If we have previous order details for this email, a 6-digit code has been sent.";
+              retSendStatus.classList.remove("is-opening");
               retSendStatus.style.display = "block";
+              void retSendStatus.offsetWidth;
+              retSendStatus.classList.add("is-opening");
             }
-            if (retOtpStage) retOtpStage.style.display = "block";
+            if (retOtpStage) {
+              const wasHidden = getComputedStyle(retOtpStage).display === "none";
+              retOtpStage.style.display = "block";
+              if (wasHidden) {
+                retOtpStage.classList.remove("is-opening");
+                void retOtpStage.offsetWidth;
+                retOtpStage.classList.add("is-opening");
+              }
+            }
             if (retVerifiedStage) retVerifiedStage.style.display = "none";
             retOtpInput?.focus();
+
           } catch (err) {
             showRetError(err.message || "Could not send code. Please try again.");
           } finally {
