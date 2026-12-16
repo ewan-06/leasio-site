@@ -771,8 +771,8 @@
 <body class="antialiased selection:bg-[#00859b] selection:text-white flex flex-col min-h-screen">
 
   <!-- Header -->
-	<div id="site-header"></div>
-	<script src="header.js"></script>
+  <div id="site-header"></div>
+  <script src="header.js"></script>
 
   <!-- Main Content -->
   <main class="flex-1">
@@ -1015,6 +1015,27 @@
                   <span>I agree to receive marketing emails and offers from
                     Leasio.</span>
                 </label>
+              </div>
+
+              <div id="otp-verification-box" class="hidden mt-4 p-4 rounded-xl border border-[#cce3e8] bg-[#e8f3f5]">
+                <p class="text-sm font-bold text-slate-900 mb-1">Verify your email to continue</p>
+                <p id="otp-status-msg" class="text-xs text-slate-600 mb-3">
+                  We've sent a 6-digit code to your email to confirm your returning customer details.
+                </p>
+                <div class="flex flex-wrap items-center gap-2">
+                  <input id="order-otp-input" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}"
+                    placeholder="Enter 6-digit code"
+                    class="px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-sm font-bold tracking-widest w-44 focus:outline-none focus:border-[#00859b]" />
+                  <button type="button" id="verify-otp-btn" class="l-btn l-btn-pri"
+                    style="min-height: 38px; padding: 0 18px; font-size: 13.5px;">
+                    Verify &amp; Continue
+                  </button>
+                  <button type="button" id="resend-otp-btn"
+                    class="text-xs font-semibold text-[#00859b] hover:underline ml-1">
+                    Resend code
+                  </button>
+                </div>
+                <p id="otp-error-msg" class="hidden text-xs font-semibold text-red-600 mt-2"></p>
               </div>
 
               <p class="step-error-msg" style="
@@ -1452,14 +1473,14 @@
                   <strong>[Legal Company Name Ltd]</strong> trading as <strong>Leasio</strong> is a
                   <strong>credit broker and not a lender</strong> (Appointed Representative of
                   <strong>[Principal Firm Name Ltd]</strong>, FRN: [XXXXXX]). We charge a fixed
-                  <strong>£350.00 (inc. VAT)</strong> order processing fee, payable by card via Stripe below,
+                  <strong>£350.00 (inc. VAT)</strong> order processing fee, payable via Stripe below
                   to cover vehicle sourcing, administration, and finance submission.
                 </p>
                 <p style="margin: 0 0 10px;">
                   We may also receive commission from the finance provider, which may affect what you pay
                   (you may ask for the amount before signing). You have a <strong>14-day cancellation right</strong>
-                  for distance contracts (CONC 11.1) and statutory refund rights under Section 155 of the
-                  Consumer Credit Act 1974 if no regulated agreement is entered into within 6 months. See our
+                  for distance contracts and statutory refund rights if no regulated agreement
+                  is entered into within 6 months. See our
                   <a href="/initial-disclosure.html" target="_blank" rel="noopener"
                     style="color: #00859b; font-weight: 700; text-decoration: underline;">Initial Disclosure
                     Document</a>
@@ -1485,7 +1506,7 @@
                         cursor: pointer;
                       " />
                   <span>
-                    I confirm I have read and understood the terms and conditions as 
+                    I confirm I have read and understood the terms and conditions as
                   </span>
                 </label>
               </div>
@@ -1622,8 +1643,8 @@
   </main>
 
   <!-- Footer -->
-	<div id="site-footer"></div>
-	<script src="/footer.js"></script>
+  <div id="site-footer"></div>
+  <script src="/footer.js"></script>
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
@@ -1838,6 +1859,7 @@
         initialMonths,
         isBusiness,
         currentStep = 2,
+        verificationCode = null,
       }) {
         let currentOrder = {};
         try {
@@ -1849,7 +1871,7 @@
         }
 
         if (currentOrder.order_number) {
-          return currentOrder.order_number;
+          return { orderNumber: currentOrder.order_number };
         }
 
         const monthlyNum = parseFloat(monthly) || 0;
@@ -1904,12 +1926,29 @@
                 phone: phone || "",
                 address: address || "",
                 current_step: currentStep,
+                verification_code: verificationCode || null,
               }),
             },
           );
 
-          const data = await res.json();
-          if (res.ok && data.order_number) {
+          const data = await res.json().catch(() => ({}));
+
+          if (data.requires_verification) {
+            return {
+              requiresVerification: true,
+              message:
+                data.message ||
+                "We've sent a 6-digit code to your email to confirm your returning customer details.",
+            };
+          }
+
+          if (!res.ok) {
+            return {
+              error: data.detail || "Could not create order. Please try again.",
+            };
+          }
+
+          if (data.order_number) {
             currentOrder.order_number = data.order_number;
             currentOrder.current_step = currentStep;
             if (firstName) currentOrder.firstname = firstName;
@@ -1923,12 +1962,14 @@
                 JSON.stringify(currentOrder),
               );
             } catch (_) { }
-            return data.order_number;
+            return { orderNumber: data.order_number };
           }
+
+          return { error: "Could not create order. Please try again." };
         } catch (err) {
           console.error("Failed to record order:", err);
+          return { error: "Network error while creating your order. Please try again." };
         }
-        return null;
       }
 
       function ensureOrderRecorded(details = {}) {
@@ -1944,9 +1985,10 @@
             initialMonths: rawInitial,
             isBusiness: isBizOrder,
             currentStep: details.currentStep || 2,
-          }).then((orderNum) => {
-            if (!orderNum) orderRequestPromise = null;
-            return orderNum;
+            verificationCode: details.verificationCode || null,
+          }).then((result) => {
+            if (!result?.orderNumber) orderRequestPromise = null;
+            return result?.orderNumber || null;
           });
         }
         return orderRequestPromise;
@@ -3000,6 +3042,14 @@
           }
         }
 
+        let pendingVerificationCode = null;
+        const otpBox = document.getElementById("otp-verification-box");
+        const otpInput = document.getElementById("order-otp-input");
+        const otpStatusMsg = document.getElementById("otp-status-msg");
+        const otpErrorMsg = document.getElementById("otp-error-msg");
+        const verifyOtpBtn = document.getElementById("verify-otp-btn");
+        const resendOtpBtn = document.getElementById("resend-otp-btn");
+
         document.querySelectorAll(".order-step-form").forEach((form) => {
           form.addEventListener("submit", async (e) => {
             e.preventDefault();
@@ -3185,6 +3235,50 @@
             btn.textContent = "Saving...";
 
             try {
+              const nextStep = stepNum + 1;
+
+              // On Step 1, call /api/orders FIRST so returning customers must verify
+              // their 6-digit email code before /api/sync_customer_order_step runs
+              if (stepNum === 1) {
+                const orderResult = await recordOrderAndHubSpot({
+                  capCode: cap,
+                  email: activeEmail,
+                  firstName: activeCustomerDetails.firstname,
+                  lastName: activeCustomerDetails.lastname,
+                  phone: activeCustomerDetails.phone,
+                  address: activeCustomerDetails.address,
+                  monthly: rawMonthly,
+                  initialMonths: rawInitial,
+                  isBusiness: isBizOrder,
+                  currentStep: nextStep,
+                  verificationCode: pendingVerificationCode,
+                });
+
+                if (orderResult.requiresVerification) {
+                  if (otpStatusMsg) otpStatusMsg.textContent = orderResult.message;
+                  if (otpErrorMsg) otpErrorMsg.classList.add("hidden");
+                  if (otpBox) otpBox.classList.remove("hidden");
+                  otpInput?.focus();
+                  return;
+                }
+
+                if (orderResult.error) {
+                  pendingVerificationCode = null;
+                  if (otpBox && !otpBox.classList.contains("hidden") && otpErrorMsg) {
+                    otpErrorMsg.textContent = orderResult.error;
+                    otpErrorMsg.classList.remove("hidden");
+                    return;
+                  }
+                  throw new Error(orderResult.error);
+                }
+
+                // Order created/verified -> hide OTP box and continue syncing
+                pendingVerificationCode = null;
+                if (otpBox) otpBox.classList.add("hidden");
+                if (otpErrorMsg) otpErrorMsg.classList.add("hidden");
+                if (otpInput) otpInput.value = "";
+              }
+
               const res = await fetch(
                 "https://leasio-api.onrender.com/api/sync_customer_order_step",
                 {
@@ -3211,14 +3305,7 @@
                 } catch (_) { }
               }
 
-              const nextStep = stepNum + 1;
-              if (stepNum === 1) {
-                await ensureOrderRecorded({
-                  ...activeCustomerDetails,
-                  email: activeEmail,
-                  currentStep: nextStep,
-                });
-              } else {
+              if (stepNum > 1) {
                 await updateOrderStep(nextStep, activeEmail);
               }
 
@@ -3244,6 +3331,68 @@
               btn.innerHTML = origText;
             }
           });
+        });
+
+        // Reset OTP state if the user edits their email address
+        const step1EmailInput = step1Form?.querySelector('[name="email"]');
+        step1EmailInput?.addEventListener("input", () => {
+          pendingVerificationCode = null;
+          otpBox?.classList.add("hidden");
+          otpErrorMsg?.classList.add("hidden");
+          if (otpInput) otpInput.value = "";
+        });
+
+        // Verify & Continue button
+        verifyOtpBtn?.addEventListener("click", () => {
+          const code = (otpInput?.value || "").replace(/\D/g, "").slice(0, 6);
+          if (code.length !== 6) {
+            if (otpErrorMsg) {
+              otpErrorMsg.textContent = "Please enter the full 6-digit verification code.";
+              otpErrorMsg.classList.remove("hidden");
+            }
+            otpInput?.focus();
+            return;
+          }
+          if (otpErrorMsg) otpErrorMsg.classList.add("hidden");
+          pendingVerificationCode = code;
+          step1Form?.requestSubmit();
+        });
+
+        // Allow pressing Enter inside the 6-digit input to verify
+        otpInput?.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            verifyOtpBtn?.click();
+          }
+        });
+
+        // Resend code button
+        resendOtpBtn?.addEventListener("click", async () => {
+          const email = (step1EmailInput?.value || activeEmail || "").trim();
+          if (!email) return;
+          resendOtpBtn.disabled = true;
+          try {
+            const res = await fetch(
+              "https://leasio-api.onrender.com/api/orders/send-code",
+              {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email }),
+              },
+            );
+            const data = await res.json().catch(() => ({}));
+            if (otpStatusMsg) {
+              otpStatusMsg.textContent = res.ok
+                ? "A fresh 6-digit code has been sent to your email."
+                : data.detail || "Could not resend code. Please try again.";
+            }
+          } catch (_) {
+            if (otpStatusMsg) {
+              otpStatusMsg.textContent = "Network error resending code. Please try again.";
+            }
+          } finally {
+            resendOtpBtn.disabled = false;
+          }
         });
 
         // Show Step 1 (or the resumed step when returning from Dashboard)
