@@ -825,107 +825,143 @@
       }
     }
 
+    /* Flat, borderless Returning Customer layout (sits directly on .order-card) */
     .returning-express-card {
-      background-color: #f8fafc;
-      border: 1.5px solid #dce1e9;
-      border-radius: 16px;
-      padding: 22px;
+      background: transparent;
+      border: none;
+      padding: 4px 0 0;
     }
 
+    .returning-verified-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 4px;
+    }
+
+    .returning-verified-tag {
+      font-size: 13px;
+      font-weight: 700;
+      color: #059669;
+    }
+
+    /* GOV.UK / Stripe-style flat summary list */
     .returning-preview-list {
-      margin: 12px 0 16px;
-      padding: 14px 16px;
-      background-color: #ffffff;
-      border: 1px solid #d4edf1;
-      border-radius: 12px;
-      display: grid;
-      gap: 12px;
-      font-size: 13.5px;
+      margin: 0 0 20px;
+      padding: 0;
+      background: transparent;
+      border: none;
+      display: block;
+      font-size: 14.5px;
     }
 
     .returning-preview-group {
-      display: grid;
-      gap: 6px;
-      padding-top: 10px;
-      border-top: 1px solid #eef2f6;
+      padding: 16px 0;
+      border-bottom: 1px solid #e2e8f0;
     }
 
-    .returning-preview-group:first-child {
-      padding-top: 0;
-      border-top: none;
+    .returning-preview-group:last-child {
+      border-bottom: none;
+      padding-bottom: 6px;
+    }
+
+    .returning-preview-group-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
     }
 
     .returning-preview-group-title {
       font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 11.5px;
+      font-size: 15px;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      color: #1e293b;
+      margin: 0;
+    }
+
+    .returning-section-adjust-btn {
+      background: none;
+      border: none;
+      padding: 0;
       color: #00859b;
-      margin: 0 0 2px;
+      font-family: "Source Sans 3", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+    }
+
+    .returning-section-adjust-btn:hover {
+      color: #005f70;
     }
 
     .returning-preview-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px 12px;
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: 4px 16px;
+      padding: 5px 0;
+      align-items: baseline;
+    }
+
+    @media (max-width: 560px) {
+      .returning-preview-row {
+        grid-template-columns: 1fr;
+        gap: 1px;
+        padding: 6px 0;
+      }
     }
 
     .returning-preview-row span.rp-label {
       color: #64748b;
+      font-size: 13.5px;
     }
 
     .returning-preview-row strong.rp-val {
-      color: #363732;
-      text-align: right;
+      color: #1e293b;
+      font-weight: 600;
+      text-align: left;
       display: inline-flex;
       align-items: center;
-      justify-content: flex-end;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 8px;
     }
 
-    .returning-bank-pill {
+    /* Inline bank name + tiny logo without pill border */
+    .returning-bank-inline {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 2px 9px 2px 6px;
-      background-color: #f4f6f8;
-      border: 1px solid #dce1e9;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #363732;
     }
 
-    .returning-bank-pill img {
+    .returning-bank-inline img {
       width: 15px;
       height: 15px;
       border-radius: 3px;
       object-fit: contain;
-      background: #ffffff;
     }
 
     .returning-auto-badge {
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 12px;
+      font-weight: 600;
       color: #059669;
-      background-color: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      padding: 1px 7px;
-      border-radius: 999px;
     }
 
     .returning-adjust-btn {
       background: none;
       border: none;
-      padding: 0 2px;
+      padding: 0;
       color: #00859b;
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 600;
       text-decoration: underline;
+      text-underline-offset: 2px;
       cursor: pointer;
     }
 
@@ -933,14 +969,18 @@
       display: none;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 4px;
-      padding: 10px 12px;
-      background-color: #f8fafc;
-      border: 1px solid #dce1e9;
-      border-radius: 10px;
-      font-size: 12.5px;
-      color: #4b4c46;
+      gap: 10px;
+      margin: 8px 0 4px 166px;
+      padding-left: 12px;
+      border-left: 2px solid #00859b;
+      font-size: 13px;
+      color: #475569;
+    }
+
+    @media (max-width: 560px) {
+      .returning-duration-editor {
+        margin-left: 0;
+      }
     }
 
     .returning-duration-editor.is-open {
@@ -948,75 +988,50 @@
     }
 
     .returning-duration-editor input[type="number"] {
-      width: 64px !important;
+      width: 62px !important;
       padding: 5px 8px !important;
-      font-size: 13px !important;
+      font-size: 13.5px !important;
       border-radius: 8px !important;
       border: 1.5px solid #cfd5df !important;
       background: #ffffff !important;
-      color: #363732 !important;
+      color: #1e293b !important;
     }
 
     .returning-duration-note {
-      font-size: 12px;
+      font-size: 12.5px;
       color: #059669;
       font-weight: 600;
-      margin: 2px 0 0;
+      margin: 6px 0 0 166px;
     }
 
-    .returning-preview-group-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 4px;
+    @media (max-width: 560px) {
+      .returning-duration-note {
+        margin-left: 0;
+      }
     }
 
-    .returning-preview-group-head .returning-preview-group-title {
-      margin: 0;
-    }
-
-    .returning-section-adjust-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px 11px;
-      border-radius: 999px;
-      border: 1.5px solid #00859b;
-      background-color: #ffffff;
-      color: #00859b;
-      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .returning-section-adjust-btn:hover {
-      background-color: #00859b;
-      color: #ffffff;
-    }
-
+    /* Flat inline section editor */
     .returning-section-editor {
       display: grid;
       gap: 14px;
+      padding: 8px 0 12px;
     }
 
     .returning-section-editor-head {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
-      padding-bottom: 10px;
+      padding-bottom: 12px;
       border-bottom: 1px solid #e2e8f0;
     }
 
     .returning-section-editor-title {
       font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 700;
-      color: #363732;
+      color: #1e293b;
       margin: 0;
     }
 
@@ -1025,21 +1040,19 @@
       border: none;
       padding: 0;
       color: #00859b;
-      font-size: 12.5px;
-      font-weight: 700;
+      font-size: 13.5px;
+      font-weight: 600;
       cursor: pointer;
       text-decoration: underline;
+      text-underline-offset: 2px;
     }
 
     .returning-section-saved-toast {
-      padding: 9px 12px;
-      border-radius: 10px;
-      background-color: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      color: #065f46;
-      font-size: 12.5px;
-      font-weight: 700;
-      margin-bottom: 2px;
+      padding: 8px 0 12px;
+      border-bottom: 1px solid #e2e8f0;
+      color: #059669;
+      font-size: 13.5px;
+      font-weight: 600;
     }
 
     /* Smooth open animation for Returning Customer OTP box */
@@ -1258,41 +1271,38 @@
                   </div>
                 </div>
 
-                <!-- Step C: Verified Masked Details Summary & 1-Click Confirm -->
-                <div id="returning-verified-stage"
-                  style="display: none; margin-top: 16px; padding: 18px; border-radius: 14px; background: #f0f9fa; border: 1.5px solid #cce3e8;">
-                  <span
-                    style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px; border-radius: 999px; background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; font-size: 12px; font-weight: 700; margin-bottom: 10px;">
-                    &#10003; Email Verified
-                  </span>
-                  <p id="returning-verified-heading"
-                    style="font-family: 'DM Sans', sans-serif; font-size: 15.5px; font-weight: 700; color: #363732; margin: 0 0 4px;">
-                    Confirm your saved details
-                  </p>
-                  <p id="returning-verified-subtext"
-                    style="font-size: 13.5px; color: #5c5d56; margin: 0; line-height: 1.5;">
-                    For your security, only masked previews are shown below. Your full details stay encrypted on our
-                    server.
-                  </p>
+                <!-- Step C: Flat "Check your details" Summary & Confirm -->
+                <div id="returning-verified-stage" style="display: none; margin-top: 20px; padding-top: 20px; border-top: 1px solid #e2e8f0;">
+                  <div class="returning-verified-header">
+                    <div>
+                      <p id="returning-verified-heading" style="font-family: 'DM Sans', sans-serif; font-size: 18px; font-weight: 700; color: #1e293b; margin: 0 0 4px;">
+                        Check your saved details
+                      </p>
+                      <p id="returning-verified-subtext" style="font-size: 14px; color: #64748b; margin: 0; line-height: 1.45;">
+                        Details are masked for your security. Select Change next to any section to update it.
+                      </p>
+                    </div>
+                    <span class="returning-verified-tag">&#10003; Email verified</span>
+                  </div>
 
                   <div id="returning-preview-list" class="returning-preview-list"></div>
 
-                  <label id="returning-consent-wrap" class="hs-form-booleancheckbox-display"
-                    style="margin: 12px 0 16px;">
-                    <input type="checkbox" id="returning-consent-checkbox" />
-                    <span>I confirm these details are still accurate and allow Leasio to process my personal data for
-                      this lease order. <span class="hs-form-required">*</span></span>
-                  </label>
+                  <div style="padding-top: 16px; border-top: 1px solid #e2e8f0;">
+                    <label id="returning-consent-wrap" class="hs-form-booleancheckbox-display" style="margin: 0 0 18px;">
+                      <input type="checkbox" id="returning-consent-checkbox" />
+                      <span>I confirm these details are still accurate and allow Leasio to process my personal data for this lease order. <span class="hs-form-required">*</span></span>
+                    </label>
 
-                  <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
-                    <button type="button" id="returning-express-submit-btn" class="l-btn l-btn-pri"
-                      style="min-height: 44px; padding: 0 22px; font-size: 14.5px;">
-                      Confirm &amp; continue to payment &rarr;
-                    </button>
-                    <button type="button" id="returning-edit-details-btn" class="l-btn l-btn-sec"
-                      style="min-height: 44px; padding: 0 18px; font-size: 14px;">
-                      Update my details instead
-                    </button>
+                    <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center;">
+                      <button type="button" id="returning-express-submit-btn" class="l-btn l-btn-pri"
+                        style="min-height: 46px; padding: 0 26px; font-size: 15px;">
+                        Confirm &amp; continue to payment &rarr;
+                      </button>
+                      <button type="button" id="returning-edit-details-btn"
+                        style="background: none; border: none; padding: 6px 4px; color: #475569; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; cursor: pointer;">
+                        Start fresh with a new form
+                      </button>
+                    </div>
                   </div>
                 </div>
 
@@ -1483,23 +1493,27 @@
                 <p id="otp-error-msg" class="hidden text-xs font-semibold text-red-600 mt-2"></p>
               </div>
 
-              <div id="returning-confirm-box" class="hidden mt-4 p-4 rounded-xl border border-[#cce3e8] bg-[#f0f9fa]">
-                <p class="text-sm font-bold text-slate-900 mb-1">
-                  &#10003; Email verified &mdash; use your saved details?
-                </p>
-                <p id="returning-confirm-summary" class="text-xs text-slate-600 mb-3 leading-relaxed">
-                  We found your existing details on file. Would you like to use the same details as before to place this
-                  order?
-                </p>
+              <div id="returning-confirm-box" class="hidden" style="margin-top: 22px; padding-top: 20px; border-top: 1px solid #e2e8f0;">
+                <div class="returning-verified-header">
+                  <div>
+                    <p style="font-family: 'DM Sans', sans-serif; font-size: 17px; font-weight: 700; color: #1e293b; margin: 0 0 3px;">
+                      Use your saved details?
+                    </p>
+                    <p id="returning-confirm-summary" style="font-size: 13.5px; color: #64748b; margin: 0;">
+                      Review your saved details below or continue with the new details you entered above.
+                    </p>
+                  </div>
+                  <span class="returning-verified-tag">&#10003; Email verified</span>
+                </div>
                 <div id="returning-confirm-preview" class="returning-preview-list" style="display: none;"></div>
-                <div class="flex flex-wrap items-center gap-2">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-top: 8px;">
                   <button type="button" id="confirm-use-saved-btn" class="l-btn l-btn-pri"
-                    style="min-height: 38px; padding: 0 18px; font-size: 13.5px;">
+                    style="min-height: 42px; padding: 0 20px; font-size: 14px;">
                     Yes, use my saved details
                   </button>
-                  <button type="button" id="confirm-update-details-btn" class="l-btn l-btn-sec"
-                    style="min-height: 38px; padding: 0 18px; font-size: 13.5px;">
-                    No, use these new details
+                  <button type="button" id="confirm-update-details-btn"
+                    style="background: none; border: none; padding: 6px 4px; color: #00859b; font-size: 14px; font-weight: 600; text-decoration: underline; cursor: pointer;">
+                    No, use the new details above
                   </button>
                 </div>
                 <p id="returning-confirm-error" class="hidden text-xs font-semibold text-red-600 mt-2"></p>
@@ -4449,10 +4463,10 @@
             const logoHtml = p.bank_domain
               ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(p.bank_domain)}&sz=64" alt="" onerror="this.style.display='none'" />`
               : "";
-            const bankBadgeHtml = p.bank_name
-              ? `<span class="returning-bank-pill">${logoHtml}<span>${escapeHtml(p.bank_name)}</span></span>`
+              const bankBadgeHtml = p.bank_name
+              ? `<span class="returning-bank-inline">${logoHtml}<span>${escapeHtml(p.bank_name)}</span></span>`
               : "";
-            const acctHtml = p.account_last3 ? `<span>${escapeHtml(p.account_last3)}</span>` : "";
+            const acctHtml = p.account_last3 ? `<span style="color:#64748b;">${escapeHtml(p.account_last3)}</span>` : "";
             bankRows.push(makeRow("Bank account", `${bankBadgeHtml}${acctHtml}`));
           } else {
             bankRows.push(makeRow("Bank account", "Not set"));
@@ -4473,7 +4487,7 @@
           ];
 
           containerEl.innerHTML = sections.join("");
-          containerEl.style.display = "grid";
+          containerEl.style.display = "block";
 
           // Bind per-section Adjust buttons
           containerEl.querySelectorAll("[data-adjust-section]").forEach((btn) => {
@@ -4959,7 +4973,6 @@
         const retConsentWrap = document.getElementById("returning-consent-wrap");
         const retConsentCb = document.getElementById("returning-consent-checkbox");
         const retExpressSubmitBtn = document.getElementById("returning-express-submit-btn");
-        const retEditDetailsBtn = document.getElementById("returning-edit-details-btn");
         const retPanelError = document.getElementById("returning-panel-error");
 
         let returningVerifiedEmail = "";
