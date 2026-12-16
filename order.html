@@ -963,6 +963,84 @@
       font-weight: 600;
       margin: 2px 0 0;
     }
+
+    .returning-preview-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .returning-preview-group-head .returning-preview-group-title {
+      margin: 0;
+    }
+
+    .returning-section-adjust-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 11px;
+      border-radius: 999px;
+      border: 1.5px solid #00859b;
+      background-color: #ffffff;
+      color: #00859b;
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .returning-section-adjust-btn:hover {
+      background-color: #00859b;
+      color: #ffffff;
+    }
+
+    .returning-section-editor {
+      display: grid;
+      gap: 14px;
+    }
+
+    .returning-section-editor-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .returning-section-editor-title {
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: #363732;
+      margin: 0;
+    }
+
+    .returning-section-back-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: #00859b;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .returning-section-saved-toast {
+      padding: 9px 12px;
+      border-radius: 10px;
+      background-color: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
   </style>
 </head>
 
@@ -3590,7 +3668,662 @@
           return parts.join(" ");
         }
 
-        function renderSavedDetailsPreview(containerEl, data, idPrefix) {
+        function syncVerifiedStageCompleteness(idPrefix, isComplete) {
+          if (idPrefix === "express-ret") {
+            if (retVerifiedHeading) {
+              retVerifiedHeading.textContent = isComplete
+                ? "Confirm your saved details"
+                : "Complete your remaining details";
+            }
+            if (retVerifiedSubtext) {
+              retVerifiedSubtext.textContent = isComplete
+                ? "For your security, only masked previews are shown below. Click Adjust on any section to update it before continuing."
+                : "Your email is verified, but some details are missing. Click Adjust on any incomplete section below to finish them.";
+            }
+            if (retConsentWrap) retConsentWrap.style.display = isComplete ? "flex" : "none";
+            if (retExpressSubmitBtn) retExpressSubmitBtn.style.display = isComplete ? "inline-flex" : "none";
+            if (retEditDetailsBtn) {
+              retEditDetailsBtn.textContent = isComplete
+                ? "Re-enter full form instead"
+                : "Fill out full form instead →";
+              retEditDetailsBtn.className = "l-btn l-btn-sec";
+            }
+          } else if (idPrefix === "step1-ret") {
+            if (confirmUseSavedBtn) {
+              confirmUseSavedBtn.style.display = isComplete ? "inline-flex" : "none";
+            }
+          }
+        }
+
+        function setConfirmFooterVisibility(idPrefix, visible) {
+          if (idPrefix === "express-ret") {
+            const actionsRow = retExpressSubmitBtn?.parentElement;
+            if (retConsentWrap) retConsentWrap.style.display = visible ? "" : "none";
+            if (actionsRow) actionsRow.style.display = visible ? "flex" : "none";
+          } else if (idPrefix === "step1-ret") {
+            const actionsRow = confirmUseSavedBtn?.parentElement;
+            if (actionsRow) actionsRow.style.display = visible ? "flex" : "none";
+          }
+        }
+
+        function getActiveVerifiedEmail(idPrefix) {
+          if (idPrefix === "express-ret") {
+            return (returningVerifiedEmail || returningEmailInput?.value || activeEmail || "").trim();
+          }
+          return (step1Form?.querySelector('[name="email"]')?.value || activeEmail || "").trim();
+        }
+
+        function buildCountyOptionsHtml() {
+          return UK_COUNTIES.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+        }
+
+        function buildDegreeOptionsHtml() {
+          const srcSel = document.getElementById("degree-select");
+          if (srcSel) return srcSel.innerHTML;
+          return '<option value="">Select degree...</option><option value="Other">Other</option>';
+        }
+
+        function openSectionEditor(containerEl, currentData, idPrefix, section) {
+          if (!containerEl) return;
+          setConfirmFooterVisibility(idPrefix, false);
+
+          const sectionTitles = {
+            personal: "Adjust Personal Details",
+            address: "Adjust Address History",
+            employment: "Adjust Employment & Income",
+            bank: "Adjust Bank & Billing Details",
+          };
+
+          let fieldsHtml = "";
+          if (section === "personal") {
+            fieldsHtml = `
+              <div class="hs-form-field" style="margin-bottom:0;">
+                <label>Title <span class="hs-form-required">*</span></label>
+                <ul class="inputs-list" style="display:flex;flex-wrap:wrap;gap:8px;">
+                  ${["Mr", "Mrs", "Ms", "Miss", "Dr", "Prof"].map((t) => `
+                    <li class="hs-form-radio">
+                      <label class="hs-form-radio-display">
+                        <input type="radio" name="${idPrefix}-ed-title" value="${t}" /> ${t}
+                      </label>
+                    </li>`).join("")}
+                </ul>
+              </div>
+              <fieldset class="form-columns-2" style="margin-bottom:0 !important;">
+                <div class="hs-form-field">
+                  <label>First Name <span class="hs-form-required">*</span></label>
+                  <input type="text" data-ed-field="first_name" class="hs-input" autocomplete="given-name" />
+                </div>
+                <div class="hs-form-field">
+                  <label>Last Name <span class="hs-form-required">*</span></label>
+                  <input type="text" data-ed-field="last_name" class="hs-input" autocomplete="family-name" />
+                </div>
+              </fieldset>
+              <fieldset class="form-columns-2" style="margin-bottom:0 !important;">
+                <div class="hs-form-field">
+                  <label>Phone Number <span class="hs-form-required">*</span></label>
+                  <div style="display:grid;grid-template-columns:115px minmax(0,1fr);gap:8px;">
+                    <select data-ed-field="phone_country_code" class="hs-input" aria-label="Country code">
+                      <option value="+44" selected>UK (+44)</option>
+                      <option value="+353">IE (+353)</option>
+                      <option value="+1">US/CA (+1)</option>
+                      <option value="+33">FR (+33)</option>
+                      <option value="+49">DE (+49)</option>
+                      <option value="+34">ES (+34)</option>
+                      <option value="+39">IT (+39)</option>
+                      <option value="+31">NL (+31)</option>
+                      <option value="+61">AU (+61)</option>
+                    </select>
+                    <input type="tel" data-ed-field="phone_local" class="hs-input" inputmode="tel" maxlength="12" placeholder="7700 900123" />
+                  </div>
+                </div>
+                <div class="hs-form-field">
+                  <label>Date of Birth <span class="hs-form-required">*</span></label>
+                  <input type="text" data-ed-field="date_of_birth" class="hs-input" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY" />
+                </div>
+              </fieldset>`;
+          } else if (section === "address") {
+            const countyOpts = buildCountyOptionsHtml();
+            fieldsHtml = `
+              <fieldset class="form-columns-2" style="margin-bottom:0 !important;">
+                <div class="hs-form-field">
+                  <label>House Name / Number <span class="hs-form-required">*</span></label>
+                  <input type="text" data-ed-field="house_name" class="hs-input" />
+                </div>
+                <div class="hs-form-field">
+                  <label>Street Address <span class="hs-form-required">*</span></label>
+                  <input type="text" data-ed-field="street_address" class="hs-input" />
+                </div>
+              </fieldset>
+              <fieldset class="form-columns-2" style="margin-bottom:0 !important;">
+                <div class="hs-form-field">
+                  <label>City / Town <span class="hs-form-required">*</span></label>
+                  <input type="text" data-ed-field="city" class="hs-input" />
+                </div>
+                <div class="hs-form-field">
+                  <label>County <span class="hs-form-required">*</span></label>
+                  <select data-ed-field="county" class="hs-input">
+                    <option value="">Select county...</option>
+                    ${countyOpts}
+                  </select>
+                </div>
+              </fieldset>
+              <div class="addr-postcode-row" style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;">
+                <div class="hs-form-field" style="margin-bottom:0;">
+                  <label>Post Code <span class="hs-form-required">*</span></label>
+                  <input type="text" data-ed-field="post_code" data-uk-postcode="true" maxlength="8" placeholder="e.g. SW1A 1AA" class="hs-input" style="text-transform:uppercase;" />
+                </div>
+                <div class="hs-form-field" style="margin-bottom:0;">
+                  <label>Years <span class="hs-form-required">*</span></label>
+                  <input type="number" data-ed-field="years_at_add" min="0" max="99" class="hs-input" />
+                </div>
+                <div class="hs-form-field" style="margin-bottom:0;">
+                  <label>Months <span class="hs-form-required">*</span></label>
+                  <input type="number" data-ed-field="months_at_add" min="0" max="11" class="hs-input" />
+                </div>
+              </div>
+              <div id="${idPrefix}-ed-prev-addresses"></div>`;
+          } else if (section === "employment") {
+            const degreeOpts = buildDegreeOptionsHtml();
+            const curYear = new Date().getFullYear();
+            fieldsHtml = `
+              <div class="hs-form-field" style="margin-bottom:0;">
+                <label>Employment Type <span class="hs-form-required">*</span></label>
+                <select data-ed-field="employment_type" class="hs-input">
+                  <option value="">Select employment type...</option>
+                  <option value="Full-time">Full-time</option>
+                  <option value="Part-time">Part-time</option>
+                  <option value="Self-employed">Self-employed</option>
+                  <option value="Student">Student</option>
+                  <option value="Retired">Retired</option>
+                  <option value="Unemployed">Unemployed</option>
+                </select>
+              </div>
+              <div id="${idPrefix}-ed-emp-roles" style="display:none;">
+                <fieldset class="form-columns-2" style="margin-bottom:0 !important;">
+                  <div class="hs-form-field">
+                    <label>Employment Role <span class="hs-form-required">*</span></label>
+                    <input type="text" data-ed-field="emp_role" class="hs-input" />
+                  </div>
+                  <div class="hs-form-field">
+                    <label>Employment Sub-Role</label>
+                    <input type="text" data-ed-field="emp_sub_role" class="hs-input" />
+                  </div>
+                </fieldset>
+              </div>
+              <div id="${idPrefix}-ed-student" style="display:none;">
+                <fieldset class="form-columns-2" style="margin-bottom:0 !important;">
+                  <div class="hs-form-field">
+                    <label>University Degree <span class="hs-form-required">*</span></label>
+                    <select data-ed-field="degree_choice" class="hs-input">${degreeOpts}</select>
+                    <input type="text" data-ed-field="degree_other" class="hs-input" placeholder="Enter your degree" maxlength="100" style="display:none;margin-top:8px;" />
+                  </div>
+                  <div class="hs-form-field">
+                    <label>Graduation Year <span class="hs-form-required">*</span></label>
+                    <input type="number" data-ed-field="graduation_date" min="${curYear}" max="${curYear + 10}" placeholder="${curYear}" class="hs-input" />
+                  </div>
+                </fieldset>
+              </div>
+              <div class="hs-form-field" style="margin-bottom:0;">
+                <label>Annual Income (£) <span class="hs-form-required">*</span></label>
+                <input type="number" data-ed-field="annual_income" min="0" step="100" class="hs-input" />
+              </div>`;
+          } else if (section === "bank") {
+            const countyOpts = buildCountyOptionsHtml();
+            fieldsHtml = `
+              <div class="hs-form-field" style="margin-bottom:0;">
+                <label>Account Holder Name <span class="hs-form-required">*</span></label>
+                <input type="text" data-ed-field="account_name" class="hs-input" />
+              </div>
+              <fieldset class="form-columns-2" style="margin-bottom:0 !important;">
+                <div class="hs-form-field">
+                  <label>Account Number <span class="hs-form-required">*</span></label>
+                  <input type="text" data-ed-field="account_num" inputmode="numeric" maxlength="10" placeholder="8-10 digits" class="hs-input" />
+                </div>
+                <div class="hs-form-field">
+                  <label>Sort Code <span class="hs-form-required">*</span></label>
+                  <div class="sort-code-box" id="${idPrefix}-ed-sort-box">
+                    <input type="text" data-ed-field="sort_code" id="${idPrefix}-ed-sort-input" inputmode="numeric" maxlength="8" placeholder="00-00-00" class="hs-input" style="border:none !important;box-shadow:none !important;background:transparent !important;width:96px !important;flex-shrink:0;padding:11px 4px 11px 14px !important;" />
+                    <span id="${idPrefix}-ed-bank-badge" class="sort-code-bank-badge" aria-live="polite">
+                      <img id="${idPrefix}-ed-bank-logo" class="sort-code-bank-logo" src="" alt="" />
+                      <span id="${idPrefix}-ed-bank-name" class="sort-code-bank-name"></span>
+                    </span>
+                  </div>
+                  <p id="${idPrefix}-ed-sort-warn" class="sort-code-warning" role="alert"></p>
+                </div>
+              </fieldset>
+              <fieldset class="form-columns-2" style="margin-bottom:0 !important;">
+                <div class="hs-form-field">
+                  <label>Billing House Name / Number <span class="hs-form-required">*</span></label>
+                  <input type="text" data-ed-field="billing_house_name" class="hs-input" />
+                </div>
+                <div class="hs-form-field">
+                  <label>Billing Street Address <span class="hs-form-required">*</span></label>
+                  <input type="text" data-ed-field="billing_street_address" class="hs-input" />
+                </div>
+              </fieldset>
+              <fieldset class="form-columns-2" style="margin-bottom:0 !important;">
+                <div class="hs-form-field">
+                  <label>Billing City / Town <span class="hs-form-required">*</span></label>
+                  <input type="text" data-ed-field="billing_city" class="hs-input" />
+                </div>
+                <div class="hs-form-field">
+                  <label>Billing County <span class="hs-form-required">*</span></label>
+                  <select data-ed-field="billing_county" class="hs-input">
+                    <option value="">Select county...</option>
+                    ${countyOpts}
+                  </select>
+                </div>
+              </fieldset>
+              <div class="hs-form-field" style="margin-bottom:0;">
+                <label>Billing Post Code <span class="hs-form-required">*</span></label>
+                <input type="text" data-ed-field="billing_post_code" data-uk-postcode="true" maxlength="8" placeholder="e.g. SW1A 1AA" class="hs-input" style="text-transform:uppercase;" />
+              </div>`;
+          }
+
+          containerEl.innerHTML = `
+            <div class="returning-section-editor">
+              <div class="returning-section-editor-head">
+                <h4 class="returning-section-editor-title">${escapeHtml(sectionTitles[section] || "Adjust Details")}</h4>
+                <button type="button" id="${idPrefix}-ed-cancel" class="returning-section-back-btn">&larr; Back to saved details</button>
+              </div>
+              ${fieldsHtml}
+              <p id="${idPrefix}-ed-error" style="display:none;color:#dc2626;font-size:13px;font-weight:600;margin:0;"></p>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:4px;">
+                <button type="button" id="${idPrefix}-ed-save" class="l-btn l-btn-pri" style="min-height:42px;padding:0 20px;font-size:14px;">
+                  Save &amp; return to confirmation
+                </button>
+                <button type="button" id="${idPrefix}-ed-cancel-btn" class="l-btn l-btn-sec" style="min-height:42px;padding:0 18px;font-size:13.5px;">
+                  Cancel
+                </button>
+              </div>
+            </div>`;
+          containerEl.style.display = "grid";
+
+          const edError = document.getElementById(`${idPrefix}-ed-error`);
+          const showEdErr = (msg) => {
+            if (!edError) return;
+            edError.textContent = msg || "";
+            edError.style.display = msg ? "block" : "none";
+          };
+
+          const closeEditor = (updatedData, toastMsg = "") => {
+            setConfirmFooterVisibility(idPrefix, true);
+            const nextData = updatedData || currentData;
+            renderSavedDetailsPreview(containerEl, nextData, idPrefix, toastMsg);
+            syncVerifiedStageCompleteness(idPrefix, Boolean(nextData.has_complete_details));
+          };
+
+          document.getElementById(`${idPrefix}-ed-cancel`)?.addEventListener("click", () => closeEditor(currentData));
+          document.getElementById(`${idPrefix}-ed-cancel-btn`)?.addEventListener("click", () => closeEditor(currentData));
+
+          // Section-specific input formatters & dynamic fields
+          if (section === "personal") {
+            const edPhone = containerEl.querySelector('[data-ed-field="phone_local"]');
+            edPhone?.addEventListener("input", (e) => {
+              const rawDigits = e.target.value.replace(/\D/g, "");
+              const startsZero = rawDigits.startsWith("0");
+              const digits = rawDigits.slice(0, startsZero ? 11 : 10);
+              const splitAt = startsZero ? 5 : 4;
+              e.target.value = digits.length > splitAt ? `${digits.slice(0, splitAt)} ${digits.slice(splitAt)}` : digits;
+            });
+            const edDob = containerEl.querySelector('[data-ed-field="date_of_birth"]');
+            edDob?.addEventListener("input", (e) => {
+              const digits = e.target.value.replace(/\D/g, "").slice(0, 8);
+              if (digits.length > 4) e.target.value = `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
+              else if (digits.length > 2) e.target.value = `${digits.slice(0, 2)}/${digits.slice(2)}`;
+              else e.target.value = digits;
+            });
+          }
+
+          let syncEdPrevAddresses = () => {};
+          let collectEdPrevAddresses = () => [];
+          if (section === "address") {
+            const edPrevWrap = document.getElementById(`${idPrefix}-ed-prev-addresses`);
+            const edY = containerEl.querySelector('[data-ed-field="years_at_add"]');
+            const edM = containerEl.querySelector('[data-ed-field="months_at_add"]');
+
+            const makeEdPrevCard = (idx, remMonths) => {
+              const card = document.createElement("div");
+              card.className = "prev-address-card";
+              card.style.marginTop = "8px";
+              card.innerHTML = `
+                <div class="prev-address-header">
+                  <h3 class="prev-address-title">Previous Address ${idx}</h3>
+                  <span class="prev-address-badge">${formatRemainingLabel(remMonths)}</span>
+                </div>
+                <fieldset class="form-columns-2">
+                  <div class="hs-form-field">
+                    <label>House Name / Number <span class="hs-form-required">*</span></label>
+                    <input type="text" data-ed-prev="house_name" class="hs-input" />
+                  </div>
+                  <div class="hs-form-field">
+                    <label>Street Address <span class="hs-form-required">*</span></label>
+                    <input type="text" data-ed-prev="street_address" class="hs-input" />
+                  </div>
+                </fieldset>
+                <fieldset class="form-columns-2">
+                  <div class="hs-form-field">
+                    <label>City / Town <span class="hs-form-required">*</span></label>
+                    <input type="text" data-ed-prev="city" class="hs-input" />
+                  </div>
+                  <div class="hs-form-field">
+                    <label>County <span class="hs-form-required">*</span></label>
+                    <select data-ed-prev="county" class="hs-input">
+                      <option value="">Select county...</option>
+                      ${buildCountyOptionsHtml()}
+                    </select>
+                  </div>
+                </fieldset>
+                <div class="addr-postcode-row" style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;">
+                  <div class="hs-form-field" style="margin-bottom:0;">
+                    <label>Post Code <span class="hs-form-required">*</span></label>
+                    <input type="text" data-ed-prev="post_code" data-uk-postcode="true" maxlength="8" placeholder="e.g. SW1A 1AA" class="hs-input" style="text-transform:uppercase;" />
+                  </div>
+                  <div class="hs-form-field" style="margin-bottom:0;">
+                    <label>Years <span class="hs-form-required">*</span></label>
+                    <input type="number" data-ed-prev="years_at_add" min="0" max="99" class="hs-input ed-prev-dur" />
+                  </div>
+                  <div class="hs-form-field" style="margin-bottom:0;">
+                    <label>Months <span class="hs-form-required">*</span></label>
+                    <input type="number" data-ed-prev="months_at_add" min="0" max="11" class="hs-input ed-prev-dur" />
+                  </div>
+                </div>`;
+              card.querySelectorAll(".ed-prev-dur").forEach((inp) => {
+                inp.addEventListener("input", syncEdPrevAddresses);
+                inp.addEventListener("change", syncEdPrevAddresses);
+              });
+              return card;
+            };
+
+            syncEdPrevAddresses = () => {
+              if (!edPrevWrap || !edY || !edM) return;
+              const cur = parseDurationMonths(edY, edM);
+              if (!cur.hasInput || cur.total >= REQUIRED_ADDRESS_MONTHS) {
+                edPrevWrap.innerHTML = "";
+                return;
+              }
+              let running = cur.total;
+              const cards = Array.from(edPrevWrap.querySelectorAll(".prev-address-card"));
+              if (cards.length === 0) {
+                edPrevWrap.appendChild(makeEdPrevCard(1, REQUIRED_ADDRESS_MONTHS - running));
+                return;
+              }
+              let keep = 0;
+              for (let i = 0; i < cards.length; i++) {
+                keep = i + 1;
+                const rem = Math.max(0, REQUIRED_ADDRESS_MONTHS - running);
+                const tEl = cards[i].querySelector(".prev-address-title");
+                const bEl = cards[i].querySelector(".prev-address-badge");
+                if (tEl) tEl.textContent = `Previous Address ${keep}`;
+                if (bEl) bEl.textContent = formatRemainingLabel(rem);
+                const d = parseDurationMonths(
+                  cards[i].querySelector('[data-ed-prev="years_at_add"]'),
+                  cards[i].querySelector('[data-ed-prev="months_at_add"]'),
+                );
+                if (!d.hasInput) break;
+                running += d.total;
+                if (running >= REQUIRED_ADDRESS_MONTHS) break;
+                if (i === cards.length - 1 && d.total > 0 && cards.length < MAX_PREV_ADDRESSES) {
+                  edPrevWrap.appendChild(makeEdPrevCard(cards.length + 1, REQUIRED_ADDRESS_MONTHS - running));
+                  keep = cards.length + 1;
+                  break;
+                }
+              }
+              Array.from(edPrevWrap.querySelectorAll(".prev-address-card")).slice(keep).forEach((el) => el.remove());
+            };
+
+            collectEdPrevAddresses = () => {
+              if (!edPrevWrap) return [];
+              return Array.from(edPrevWrap.querySelectorAll(".prev-address-card")).map((card) => {
+                const gv = (f) => (card.querySelector(`[data-ed-prev="${f}"]`)?.value || "").trim();
+                return {
+                  house_name: gv("house_name"),
+                  street_address: gv("street_address"),
+                  city: gv("city"),
+                  county: gv("county"),
+                  post_code: gv("post_code").toUpperCase(),
+                  years_at_add: parseInt(gv("years_at_add"), 10) || 0,
+                  months_at_add: parseInt(gv("months_at_add"), 10) || 0,
+                };
+              });
+            };
+
+            edY?.addEventListener("input", syncEdPrevAddresses);
+            edM?.addEventListener("input", syncEdPrevAddresses);
+          }
+
+          if (section === "employment") {
+            const edEmpSel = containerEl.querySelector('[data-ed-field="employment_type"]');
+            const edRoles = document.getElementById(`${idPrefix}-ed-emp-roles`);
+            const edStud = document.getElementById(`${idPrefix}-ed-student`);
+            const edDegSel = containerEl.querySelector('[data-ed-field="degree_choice"]');
+            const edDegOther = containerEl.querySelector('[data-ed-field="degree_other"]');
+
+            const syncEdEmp = () => {
+              const v = (edEmpSel?.value || "").toLowerCase();
+              const isEmp = ["full-time", "part-time", "self-employed"].includes(v);
+              const isStu = v === "student";
+              if (edRoles) edRoles.style.display = isEmp ? "block" : "none";
+              if (edStud) edStud.style.display = isStu ? "block" : "none";
+              if (edDegOther) edDegOther.style.display = isStu && edDegSel?.value === "Other" ? "block" : "none";
+            };
+            edEmpSel?.addEventListener("change", syncEdEmp);
+            edDegSel?.addEventListener("change", syncEdEmp);
+          }
+
+          if (section === "bank") {
+            const edSortInp = document.getElementById(`${idPrefix}-ed-sort-input`);
+            const edSortBox = document.getElementById(`${idPrefix}-ed-sort-box`);
+            const edBadge = document.getElementById(`${idPrefix}-ed-bank-badge`);
+            const edLogo = document.getElementById(`${idPrefix}-ed-bank-logo`);
+            const edName = document.getElementById(`${idPrefix}-ed-bank-name`);
+            const edWarn = document.getElementById(`${idPrefix}-ed-sort-warn`);
+
+            edSortBox?.addEventListener("click", () => edSortInp?.focus());
+            edSortInp?.addEventListener("input", () => {
+              const digits = edSortInp.value.replace(/\D/g, "").slice(0, 6);
+              if (digits.length > 4) edSortInp.value = `${digits.slice(0, 2)}-${digits.slice(2, 4)}-${digits.slice(4)}`;
+              else if (digits.length > 2) edSortInp.value = `${digits.slice(0, 2)}-${digits.slice(2)}`;
+              else edSortInp.value = digits;
+
+              if (digits.length === 6) {
+                const match = lookupLocalBank(digits);
+                if (match) {
+                  if (edWarn) { edWarn.textContent = ""; edWarn.classList.remove("is-visible"); }
+                  edSortBox?.classList.remove("has-warning");
+                  if (edName) edName.textContent = match.name;
+                  if (edLogo && match.domain) {
+                    edLogo.src = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(match.domain)}&sz=64`;
+                    edLogo.style.display = "block";
+                    edLogo.onerror = () => { edLogo.style.display = "none"; };
+                  }
+                  edBadge?.classList.add("is-visible");
+                } else {
+                  edBadge?.classList.remove("is-visible");
+                  const nearMsg = findNearSortCodeMatches(digits);
+                  if (nearMsg && edWarn) {
+                    edWarn.textContent = `⚠ ${nearMsg}`;
+                    edWarn.classList.add("is-visible");
+                    edSortBox?.classList.add("has-warning");
+                  } else if (edWarn) {
+                    edWarn.textContent = "";
+                    edWarn.classList.remove("is-visible");
+                    edSortBox?.classList.remove("has-warning");
+                  }
+                }
+              } else {
+                edBadge?.classList.remove("is-visible");
+                if (edWarn) { edWarn.textContent = ""; edWarn.classList.remove("is-visible"); }
+                edSortBox?.classList.remove("has-warning");
+              }
+            });
+          }
+
+          // Save button -> validate & POST /api/orders/update-saved-section -> return to confirmation
+          const saveBtn = document.getElementById(`${idPrefix}-ed-save`);
+          saveBtn?.addEventListener("click", async () => {
+            showEdErr("");
+            const email = getActiveVerifiedEmail(idPrefix);
+            if (!verifiedToken || !email) {
+              showEdErr("Your verification session expired. Please request a new 6-digit code.");
+              return;
+            }
+
+            const getEd = (f) => (containerEl.querySelector(`[data-ed-field="${f}"]`)?.value || "").trim();
+            const body = {
+              email,
+              verification_token: verifiedToken,
+              section,
+            };
+
+            if (section === "personal") {
+              const titleEl = containerEl.querySelector(`input[name="${idPrefix}-ed-title"]:checked`);
+              const first = getEd("first_name");
+              const last = getEd("last_name");
+              const phoneLocal = getEd("phone_local");
+              const phoneDigits = phoneLocal.replace(/\D/g, "");
+              const reqDigits = phoneDigits.startsWith("0") ? 11 : 10;
+              const dob = getEd("date_of_birth");
+
+              if (!titleEl) return showEdErr("Please select your title.");
+              if (!first || !last) return showEdErr("Please enter your first and last name.");
+              if (phoneDigits.length !== reqDigits) return showEdErr(`Please enter a valid ${reqDigits}-digit phone number.`);
+              if (!isValidUKDate(dob)) return showEdErr("Please enter a valid date of birth (DD/MM/YYYY).");
+
+              body.title = titleEl.value;
+              body.first_name = first;
+              body.last_name = last;
+              body.phone = formatFullPhone(getEd("phone_country_code"), phoneLocal);
+              body.date_of_birth = dob;
+            } else if (section === "address") {
+              const house = getEd("house_name");
+              const street = getEd("street_address");
+              const city = getEd("city");
+              const county = getEd("county");
+              const postcode = getEd("post_code").toUpperCase();
+              const yrsRaw = getEd("years_at_add");
+              const mosRaw = getEd("months_at_add");
+
+              if (!house || !street || !city || !county) return showEdErr("Please fill in all current address fields.");
+              if (!isValidUKPostcode(postcode)) return showEdErr("Please enter a valid UK postcode (e.g. SW1A 1AA).");
+              if (yrsRaw === "" || mosRaw === "") return showEdErr("Please enter years and months at your current address.");
+
+              const yrs = Math.max(0, parseInt(yrsRaw, 10) || 0);
+              const mos = Math.max(0, Math.min(11, parseInt(mosRaw, 10) || 0));
+              const prevList = collectEdPrevAddresses();
+              for (const pa of prevList) {
+                if (!pa.house_name || !pa.street_address || !pa.city || !pa.county) {
+                  return showEdErr("Please complete all fields for your previous address(es).");
+                }
+                if (!isValidUKPostcode(pa.post_code)) {
+                  return showEdErr("Please enter a valid UK postcode for your previous address.");
+                }
+              }
+              const totalMonths = yrs * 12 + mos + prevList.reduce((s, a) => s + a.years_at_add * 12 + a.months_at_add, 0);
+              if (totalMonths < REQUIRED_ADDRESS_MONTHS) {
+                syncEdPrevAddresses();
+                return showEdErr("Please provide at least 3 years of address history.");
+              }
+
+              body.house_name = house;
+              body.street_address = street;
+              body.city = city;
+              body.county = county;
+              body.post_code = postcode;
+              body.years_at_add = yrs;
+              body.months_at_add = mos;
+              body.previous_addresses = prevList;
+            } else if (section === "employment") {
+              const empType = getEd("employment_type");
+              const incRaw = getEd("annual_income");
+              if (!empType) return showEdErr("Please select your employment type.");
+              const low = empType.toLowerCase();
+              if (["full-time", "part-time", "self-employed"].includes(low)) {
+                const role = getEd("emp_role");
+                if (!role) return showEdErr("Please enter your employment role.");
+                body.emp_role = role;
+                const sub = getEd("emp_sub_role");
+                if (sub) body.emp_sub_role = sub;
+              } else if (low === "student") {
+                const degChoice = getEd("degree_choice");
+                const degOther = getEd("degree_other");
+                const grad = getEd("graduation_date");
+                if (!degChoice) return showEdErr("Please select your university degree.");
+                if (degChoice === "Other" && !degOther) return showEdErr("Please enter your degree.");
+                if (!grad) return showEdErr("Please enter your graduation year.");
+                body.degree = degChoice === "Other" ? degOther : degChoice;
+                body.graduation_date = parseInt(grad, 10);
+              }
+              if (incRaw === "") return showEdErr("Please enter your annual income.");
+              body.employment_type = empType;
+              body.annual_income = Math.max(0, parseInt(incRaw, 10) || 0);
+            } else if (section === "bank") {
+              const acctName = getEd("account_name");
+              const acctNum = getEd("account_num").replace(/\D/g, "");
+              const sortCode = getEd("sort_code").replace(/\D/g, "");
+              const bHouse = getEd("billing_house_name");
+              const bStreet = getEd("billing_street_address");
+              const bCity = getEd("billing_city");
+              const bCounty = getEd("billing_county");
+              const bPostcode = getEd("billing_post_code").toUpperCase();
+
+              if (!acctName) return showEdErr("Please enter the account holder name.");
+              if (acctNum.length < 8 || acctNum.length > 10) return showEdErr("Account number must be 8 to 10 digits.");
+              if (sortCode.length !== 6) return showEdErr("Sort code must be 6 digits (00-00-00).");
+              if (!bHouse || !bStreet || !bCity || !bCounty) return showEdErr("Please complete all billing address fields.");
+              if (!isValidUKPostcode(bPostcode)) return showEdErr("Please enter a valid UK billing postcode.");
+
+              body.account_name = acctName;
+              body.account_num = acctNum;
+              body.sort_code = sortCode;
+              body.billing_house_name = bHouse;
+              body.billing_street_address = bStreet;
+              body.billing_city = bCity;
+              body.billing_county = bCounty;
+              body.billing_post_code = bPostcode;
+            }
+
+            const origLabel = saveBtn.textContent;
+            saveBtn.disabled = true;
+            saveBtn.textContent = "Saving...";
+
+            try {
+              const res = await fetch("https://leasio-api.onrender.com/api/orders/update-saved-section", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(body),
+              });
+              const updated = await res.json().catch(() => ({}));
+              if (!res.ok || !updated.success) {
+                throw new Error(updated.detail || "Could not save changes. Please try again.");
+              }
+
+              if (section === "personal") {
+                activeCustomerDetails.firstname = body.first_name;
+                activeCustomerDetails.lastname = body.last_name;
+                activeCustomerDetails.phone = body.phone;
+              } else if (section === "address") {
+                activeCustomerDetails.address = [body.house_name, body.street_address, body.city, body.post_code]
+                  .filter(Boolean)
+                  .join(", ");
+              }
+
+              const labels = {
+                personal: "Personal details updated",
+                address: "Address history updated",
+                employment: "Employment & income updated",
+                bank: "Bank & billing details updated",
+              };
+              closeEditor(updated, labels[section] || "Details updated");
+            } catch (err) {
+              showEdErr(err.message || "Could not save changes.");
+              saveBtn.disabled = false;
+              saveBtn.textContent = origLabel;
+            }
+          });
+        }
+
+        function renderSavedDetailsPreview(containerEl, data, idPrefix, toastMessage = "") {
           if (!containerEl) return;
           const p = data.preview || {};
           pendingDurationOverride = { years: null, months: null };
@@ -3598,19 +4331,21 @@
           const makeRow = (label, valueHtml) =>
             `<div class="returning-preview-row"><span class="rp-label">${escapeHtml(label)}</span><strong class="rp-val">${valueHtml}</strong></div>`;
 
+          const makeGroupHead = (title, sectionKey) =>
+            `<div class="returning-preview-group-head">
+              <p class="returning-preview-group-title">${title}</p>
+              <button type="button" class="returning-section-adjust-btn" data-adjust-section="${sectionKey}">Adjust</button>
+            </div>`;
+
           // 1. Personal
           const personalRows = [];
-          personalRows.push(makeRow("Name", escapeHtml(p.name || data.name_preview || "Saved on file")));
-          if (p.phone || data.phone_preview) {
-            personalRows.push(makeRow("Phone", escapeHtml(p.phone || data.phone_preview)));
-          }
-          if (p.dob) {
-            personalRows.push(makeRow("Date of birth", escapeHtml(p.dob)));
-          }
+          personalRows.push(makeRow("Name", escapeHtml(p.name || data.name_preview || "Not set")));
+          personalRows.push(makeRow("Phone", escapeHtml(p.phone || data.phone_preview || "Not set")));
+          personalRows.push(makeRow("Date of birth", escapeHtml(p.dob || "Not set")));
 
           // 2. Address & Updated Time at Address
           const addressRows = [];
-          addressRows.push(makeRow("Current address", escapeHtml(p.address || data.address_preview || "Saved on file")));
+          addressRows.push(makeRow("Current address", escapeHtml(p.address || data.address_preview || "Not set")));
 
           const adjY = Number.isFinite(Number(p.adjusted_years)) ? Number(p.adjusted_years) : 0;
           const adjM = Number.isFinite(Number(p.adjusted_months)) ? Number(p.adjusted_months) : 0;
@@ -3623,7 +4358,7 @@
           addressRows.push(
             makeRow(
               "Time at address",
-              `<span id="${idPrefix}-dur-display">${escapeHtml(durLabel)}</span> ${autoBadge} <button type="button" id="${idPrefix}-dur-toggle" class="returning-adjust-btn">Adjust</button>`,
+              `<span id="${idPrefix}-dur-display">${escapeHtml(durLabel)}</span> ${autoBadge} <button type="button" id="${idPrefix}-dur-toggle" class="returning-adjust-btn">Adjust duration</button>`,
             ),
           );
 
@@ -3636,7 +4371,7 @@
               <label style="display:inline-flex;align-items:center;gap:4px;margin:0;font-weight:600;">
                 <input type="number" id="${idPrefix}-dur-months" min="0" max="11" value="${adjM}" /> mos
               </label>
-              <span style="font-size:11.5px;color:#64748b;">Moved house? Click &ldquo;Update my details&rdquo; instead.</span>
+              <span style="font-size:11.5px;color:#64748b;">Moved house? Click &ldquo;Adjust&rdquo; above.</span>
             </div>`;
 
           if (Array.isArray(p.previous_addresses) && p.previous_addresses.length > 0) {
@@ -3654,12 +4389,8 @@
 
           // 3. Employment
           const empRows = [];
-          if (p.employment) {
-            empRows.push(makeRow("Employment", escapeHtml(p.employment)));
-          }
-          if (p.income) {
-            empRows.push(makeRow("Annual income", escapeHtml(p.income)));
-          }
+          empRows.push(makeRow("Employment", escapeHtml(p.employment || "Not set")));
+          empRows.push(makeRow("Annual income", escapeHtml(p.income || "Not set")));
 
           // 4. Bank & Billing
           const bankRows = [];
@@ -3672,32 +4403,36 @@
               : "";
             const acctHtml = p.account_last3 ? `<span>${escapeHtml(p.account_last3)}</span>` : "";
             bankRows.push(makeRow("Bank account", `${bankBadgeHtml}${acctHtml}`));
+          } else {
+            bankRows.push(makeRow("Bank account", "Not set"));
           }
-          if (p.account_holder_initials) {
-            bankRows.push(makeRow("Name on account", escapeHtml(p.account_holder_initials)));
-          }
-          if (p.billing_address) {
-            bankRows.push(makeRow("Billing address", escapeHtml(p.billing_address)));
-          }
+          bankRows.push(makeRow("Name on account", escapeHtml(p.account_holder_initials || "Not set")));
+          bankRows.push(makeRow("Billing address", escapeHtml(p.billing_address || "Not set")));
+
+          const toastHtml = toastMessage
+            ? `<div class="returning-section-saved-toast">&#10003; ${escapeHtml(toastMessage)}</div>`
+            : "";
 
           const sections = [
-            `<div class="returning-preview-group"><p class="returning-preview-group-title">Personal details</p>${personalRows.join("")}</div>`,
-            `<div class="returning-preview-group"><p class="returning-preview-group-title">Address history</p>${addressRows.join("")}${durationEditorHtml}</div>`,
+            toastHtml,
+            `<div class="returning-preview-group">${makeGroupHead("Personal details", "personal")}${personalRows.join("")}</div>`,
+            `<div class="returning-preview-group">${makeGroupHead("Address history", "address")}${addressRows.join("")}${durationEditorHtml}</div>`,
+            `<div class="returning-preview-group">${makeGroupHead("Employment &amp; income", "employment")}${empRows.join("")}</div>`,
+            `<div class="returning-preview-group">${makeGroupHead("Bank &amp; billing", "bank")}${bankRows.join("")}</div>`,
           ];
-          if (empRows.length > 0) {
-            sections.push(
-              `<div class="returning-preview-group"><p class="returning-preview-group-title">Employment &amp; income</p>${empRows.join("")}</div>`,
-            );
-          }
-          if (bankRows.length > 0) {
-            sections.push(
-              `<div class="returning-preview-group"><p class="returning-preview-group-title">Bank &amp; billing</p>${bankRows.join("")}</div>`,
-            );
-          }
 
           containerEl.innerHTML = sections.join("");
           containerEl.style.display = "grid";
 
+          // Bind per-section Adjust buttons
+          containerEl.querySelectorAll("[data-adjust-section]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const sec = btn.getAttribute("data-adjust-section");
+              openSectionEditor(containerEl, data, idPrefix, sec);
+            });
+          });
+
+          // Bind inline duration quick-adjust
           const toggleBtn = document.getElementById(`${idPrefix}-dur-toggle`);
           const editorEl = document.getElementById(`${idPrefix}-dur-editor`);
           const yInput = document.getElementById(`${idPrefix}-dur-years`);
@@ -3706,7 +4441,7 @@
 
           toggleBtn?.addEventListener("click", () => {
             const isOpen = editorEl?.classList.toggle("is-open");
-            toggleBtn.textContent = isOpen ? "Done" : "Adjust";
+            toggleBtn.textContent = isOpen ? "Done" : "Adjust duration";
           });
 
           const syncDurationOverride = () => {
