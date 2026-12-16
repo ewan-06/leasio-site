@@ -765,6 +765,204 @@
         visibility 0s linear 0s,
         background-color 0.15s ease;
     }
+
+    /* Step 1 New vs Returning Customer Switcher */
+    .step1-mode-switcher {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      padding: 6px;
+      background-color: #f4f6f8;
+      border: 1.5px solid #dce1e9;
+      border-radius: 14px;
+      margin-bottom: 22px;
+    }
+
+    .step1-mode-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: #5c5d56;
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .step1-mode-btn span.mode-sub {
+      font-family: "Source Sans 3", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      color: #72736b;
+    }
+
+    .step1-mode-btn:hover:not(.is-active) {
+      color: #00859b;
+      background-color: rgba(255, 255, 255, 0.65);
+    }
+
+    .step1-mode-btn.is-active {
+      background-color: #ffffff;
+      color: #00859b;
+      border-color: #cce3e8;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    .step1-mode-btn.is-active span.mode-sub {
+      color: #4b6b72;
+    }
+
+    @media (max-width: 520px) {
+      .step1-mode-switcher {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .returning-express-card {
+      background-color: #f8fafc;
+      border: 1.5px solid #dce1e9;
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .returning-preview-list {
+      margin: 12px 0 16px;
+      padding: 14px 16px;
+      background-color: #ffffff;
+      border: 1px solid #d4edf1;
+      border-radius: 12px;
+      display: grid;
+      gap: 12px;
+      font-size: 13.5px;
+    }
+
+    .returning-preview-group {
+      display: grid;
+      gap: 6px;
+      padding-top: 10px;
+      border-top: 1px solid #eef2f6;
+    }
+
+    .returning-preview-group:first-child {
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .returning-preview-group-title {
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #00859b;
+      margin: 0 0 2px;
+    }
+
+    .returning-preview-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+    }
+
+    .returning-preview-row span.rp-label {
+      color: #64748b;
+    }
+
+    .returning-preview-row strong.rp-val {
+      color: #363732;
+      text-align: right;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .returning-bank-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 9px 2px 6px;
+      background-color: #f4f6f8;
+      border: 1px solid #dce1e9;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #363732;
+    }
+
+    .returning-bank-pill img {
+      width: 15px;
+      height: 15px;
+      border-radius: 3px;
+      object-fit: contain;
+      background: #ffffff;
+    }
+
+    .returning-auto-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: #059669;
+      background-color: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .returning-adjust-btn {
+      background: none;
+      border: none;
+      padding: 0 2px;
+      color: #00859b;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .returning-duration-editor {
+      display: none;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+      padding: 10px 12px;
+      background-color: #f8fafc;
+      border: 1px solid #dce1e9;
+      border-radius: 10px;
+      font-size: 12.5px;
+      color: #4b4c46;
+    }
+
+    .returning-duration-editor.is-open {
+      display: flex;
+    }
+
+    .returning-duration-editor input[type="number"] {
+      width: 64px !important;
+      padding: 5px 8px !important;
+      font-size: 13px !important;
+      border-radius: 8px !important;
+      border: 1.5px solid #cfd5df !important;
+      background: #ffffff !important;
+      color: #363732 !important;
+    }
+
+    .returning-duration-note {
+      font-size: 12px;
+      color: #059669;
+      font-weight: 600;
+      margin: 2px 0 0;
+    }
   </style>
 </head>
 
@@ -772,7 +970,7 @@
 
   <!-- Header -->
   <div id="site-header"></div>
-  <script src="header.js"></script>
+  <script src="/header.js"></script>
 
   <!-- Main Content -->
   <main class="flex-1">
@@ -860,8 +1058,126 @@
               " />
 
           <div id="hubspot-order-form-container">
-            <!-- STEP 1: Personal & Address -->
+            <!-- Step 1 Mode Switcher: New Customer vs Returning Customer (Quick Order) -->
+            <div id="step1-mode-switcher" class="step1-mode-switcher" role="tablist" aria-label="Customer type">
+              <button type="button" id="mode-btn-new" class="step1-mode-btn is-active" role="tab" aria-selected="true">
+                <span>New Customer</span>
+                <span class="mode-sub">Enter your details</span>
+              </button>
+              <button type="button" id="mode-btn-returning" class="step1-mode-btn" role="tab" aria-selected="false">
+                <span>Returning Customer</span>
+                <span class="mode-sub">Quick order with 6-digit code</span>
+              </button>
+            </div>
+
+            <!-- Subtle banner shown to signed-in users who already have saved order details -->
+            <div id="signed-in-returning-hint" class="hidden" style="
+              margin-bottom: 18px;
+              padding: 12px 16px;
+              border-radius: 12px;
+              background: #f0f9fa;
+              border: 1.5px solid #cce3e8;
+              display: none;
+              align-items: center;
+              justify-content: space-between;
+              flex-wrap: wrap;
+              gap: 10px;
+              font-size: 13.5px;
+              color: #363732;
+            ">
+              <span><strong>Welcome back!</strong> We have previous order details on file for your account.</span>
+              <button type="button" id="switch-to-returning-hint-btn" class="l-btn l-btn-sec"
+                style="min-height: 34px; padding: 0 14px; font-size: 13px;">
+                Use Quick Order &rarr;
+              </button>
+            </div>
+
+            <!-- RETURNING CUSTOMER EXPRESS SECTION (Email + 6-digit OTP) -->
+            <div id="order-returning-panel" style="display: none;">
+              <div class="returning-express-card">
+                <p style="font-family: 'DM Sans', sans-serif; font-size: 17px; font-weight: 700; color: #363732; margin: 0 0 6px;">
+                  Fast checkout for returning customers
+                </p>
+                <p style="font-size: 14px; color: #5c5d56; margin: 0 0 18px; line-height: 1.5;">
+                  Enter the email address you used on your previous Leasio order. We'll email you a one-time 6-digit
+                  code to confirm your identity and securely attach your saved details on our server — no need to re-enter your forms.
+                </p>
+
+                <!-- Step A: Email & Send Code -->
+                <div class="hs-form-field" style="margin-bottom: 14px;">
+                  <label for="returning-email-input">Email Address <span class="hs-form-required">*</span></label>
+                  <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch;">
+                    <input type="email" id="returning-email-input" class="hs-input" autocomplete="email"
+                      placeholder="you@example.com" style="flex: 1 1 240px;" />
+                    <button type="button" id="returning-send-code-btn" class="l-btn l-btn-pri"
+                      style="min-height: 46px; padding: 0 22px; font-size: 14.5px; flex: 0 0 auto;">
+                      Send 6-digit code
+                    </button>
+                  </div>
+                </div>
+
+                <p id="returning-send-status" style="display: none; font-size: 13px; color: #006f82; font-weight: 600; margin: 0 0 14px;"></p>
+
+                <!-- Step B: 6-Digit OTP Input -->
+                <div id="returning-otp-stage" style="display: none; margin-top: 14px; padding-top: 16px; border-top: 1px solid #e2e8f0;">
+                  <label for="returning-otp-input" style="display: block; font-size: 13px; font-weight: 600; color: #4b4c46; margin-bottom: 7px;">
+                    6-Digit Verification Code <span class="hs-form-required">*</span>
+                  </label>
+                  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+                    <input id="returning-otp-input" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}"
+                      placeholder="000000" class="hs-input"
+                      style="width: 170px !important; text-align: center; font-weight: 700; letter-spacing: 0.22em;" />
+                    <button type="button" id="returning-verify-btn" class="l-btn l-btn-pri"
+                      style="min-height: 44px; padding: 0 22px; font-size: 14.5px;">
+                      Verify code
+                    </button>
+                    <button type="button" id="returning-resend-btn"
+                      style="background: none; border: none; color: #00859b; font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: underline; padding: 4px 6px;">
+                      Resend code
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Step C: Verified Masked Details Summary & 1-Click Confirm -->
+                <div id="returning-verified-stage" style="display: none; margin-top: 16px; padding: 18px; border-radius: 14px; background: #f0f9fa; border: 1.5px solid #cce3e8;">
+                  <span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px; border-radius: 999px; background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; font-size: 12px; font-weight: 700; margin-bottom: 10px;">
+                    &#10003; Email Verified
+                  </span>
+                  <p id="returning-verified-heading" style="font-family: 'DM Sans', sans-serif; font-size: 15.5px; font-weight: 700; color: #363732; margin: 0 0 4px;">
+                    Confirm your saved details
+                  </p>
+                  <p id="returning-verified-subtext" style="font-size: 13.5px; color: #5c5d56; margin: 0; line-height: 1.5;">
+                    For your security, only masked previews are shown below. Your full details stay encrypted on our server.
+                  </p>
+
+                  <div id="returning-preview-list" class="returning-preview-list"></div>
+
+                  <label id="returning-consent-wrap" class="hs-form-booleancheckbox-display" style="margin: 12px 0 16px;">
+                    <input type="checkbox" id="returning-consent-checkbox" />
+                    <span>I confirm these details are still accurate and allow Leasio to process my personal data for this lease order. <span class="hs-form-required">*</span></span>
+                  </label>
+
+                  <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+                    <button type="button" id="returning-express-submit-btn" class="l-btn l-btn-pri"
+                      style="min-height: 44px; padding: 0 22px; font-size: 14.5px;">
+                      Confirm &amp; continue to payment &rarr;
+                    </button>
+                    <button type="button" id="returning-edit-details-btn" class="l-btn l-btn-sec"
+                      style="min-height: 44px; padding: 0 18px; font-size: 14px;">
+                      Update my details instead
+                    </button>
+                  </div>
+                </div>
+
+                <p id="returning-panel-error" style="display: none; color: #dc2626; font-size: 13px; font-weight: 600; margin: 12px 0 0;"></p>
+              </div>
+            </div>
+
+            <!-- STEP 1: Personal & Address (New Customer / Update Details) -->
             <form id="order-form-step-1" class="order-step-form" data-step="1">
+              <div id="step1-verified-banner" style="display: none; margin-bottom: 18px; padding: 12px 16px; border-radius: 12px; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; font-size: 13.5px; font-weight: 600;">
+                &#10003; Email verified &mdash; submit the form below to update your saved details and continue.
+              </div>
               <div class="hs-form-field">
                 <label>Title <span class="hs-form-required">*</span></label>
                 <ul class="inputs-list" style="display: flex; flex-wrap: wrap; gap: 8px">
@@ -1046,6 +1362,7 @@
                   We found your existing details on file. Would you like to use the same details as before to place this
                   order?
                 </p>
+                <div id="returning-confirm-preview" class="returning-preview-list" style="display: none;"></div>
                 <div class="flex flex-wrap items-center gap-2">
                   <button type="button" id="confirm-use-saved-btn" class="l-btn l-btn-pri"
                     style="min-height: 38px; padding: 0 18px; font-size: 13.5px;">
@@ -1231,8 +1548,8 @@
                       </option>
                       <option value="Physiotherapy">Physiotherapy</option>
                       <option value="Politics">Politics</option>
-                      <option value="Postgradute Certificate in Education (PGCE)">
-                        Postgradute Certificate in Education (PGCE)
+                      <option value="Postgraduate Certificate in Education (PGCE)">
+                        Postgraduate Certificate in Education (PGCE)
                       </option>
                       <option value="Project Management">
                         Project Management
@@ -1423,7 +1740,7 @@
                     color: #363732;
                     margin: 0 0 6px;
                   ">
-                Order Processing Fee
+                Order Processing Fee (£350)
               </h2>
               <p style="
                     font-size: 14px;
@@ -1527,7 +1844,9 @@
                         cursor: pointer;
                       " />
                   <span>
-                    I confirm I have read and understood the terms and conditions as
+                    I confirm I have read and understood the Important Fee &amp; Commission Information Notice,
+                    Initial Disclosure Document, and Terms &amp; Conditions, and consent to paying the £350.00
+                    (inc. VAT) processing fee.
                   </span>
                 </label>
               </div>
@@ -1700,11 +2019,18 @@
         address: signedInUser.address || "",
       };
 
-      // 2. URL params override localStorage order, then fall back to the signed-in account
+      // 2. URL params take priority; for fresh orders, signed-in account details override
+      //    any older guest leasio_last_order values
+      const ACCOUNT_KEYS = new Set(["firstname", "lastname", "email", "phone", "address"]);
       const getParam = (...keys) => {
         for (const k of keys) {
           const urlVal = p.get(k);
           if (urlVal && urlVal.trim()) return urlVal.trim();
+          if (!isResumingOrder && ACCOUNT_KEYS.has(k)) {
+            const accountVal = accountFallbacks[k];
+            if (accountVal && String(accountVal).trim())
+              return String(accountVal).trim();
+          }
           const savedVal = savedOrder[k];
           if (savedVal && String(savedVal).trim())
             return String(savedVal).trim();
@@ -1882,6 +2208,8 @@
         currentStep = 2,
         verificationToken = null,
         useSavedDetails = false,
+        updatedYearsAtAdd = null,
+        updatedMonthsAtAdd = null,
       }) {
         let currentOrder = {};
         try {
@@ -1948,7 +2276,16 @@
                 phone: phone || "",
                 address: address || "",
                 current_step: currentStep,
-                verification_code: verificationCode || null,
+                verification_token: verificationToken || null,
+                use_saved_details: Boolean(useSavedDetails),
+                updated_years_at_add:
+                  updatedYearsAtAdd !== null && updatedYearsAtAdd !== undefined
+                    ? updatedYearsAtAdd
+                    : null,
+                updated_months_at_add:
+                  updatedMonthsAtAdd !== null && updatedMonthsAtAdd !== undefined
+                    ? updatedMonthsAtAdd
+                    : null,
               }),
             },
           );
@@ -1973,8 +2310,11 @@
           if (data.order_number) {
             currentOrder.order_number = data.order_number;
             currentOrder.current_step = currentStep;
-            if (firstName) currentOrder.firstname = firstName;
-            if (lastName) currentOrder.lastname = lastName;
+            if (data.customer_id) currentOrder.customer_id = data.customer_id;
+            const resolvedFirst = data.first_name || firstName;
+            const resolvedLast = data.last_name || lastName;
+            if (resolvedFirst) currentOrder.firstname = resolvedFirst;
+            if (resolvedLast) currentOrder.lastname = resolvedLast;
             if (email) currentOrder.email = email;
             if (phone) currentOrder.phone = phone;
             if (address) currentOrder.address = address;
@@ -1984,7 +2324,13 @@
                 JSON.stringify(currentOrder),
               );
             } catch (_) { }
-            return { orderNumber: data.order_number };
+            return {
+              orderNumber: data.order_number,
+              customerId: data.customer_id || null,
+              firstName: resolvedFirst || "",
+              lastName: resolvedLast || "",
+              verificationToken: data.verification_token || null,
+            };
           }
 
           return { error: "Could not create order. Please try again." };
@@ -2007,7 +2353,8 @@
             initialMonths: rawInitial,
             isBusiness: isBizOrder,
             currentStep: details.currentStep || 2,
-            verificationCode: details.verificationCode || null,
+            verificationToken: details.verificationToken || null,
+            useSavedDetails: Boolean(details.useSavedDetails),
           }).then((result) => {
             if (!result?.orderNumber) orderRequestPromise = null;
             return result?.orderNumber || null;
@@ -2252,7 +2599,6 @@
             successBadge.style.border = "1px solid #a7f3d0";
             successBadge.style.marginBottom = "10px";
           }
-
           if (successHeading)
             successHeading.textContent = "Thank You for Your Order";
           if (successSubtext) {
@@ -2976,20 +3322,69 @@
           address: getParam("address"),
         };
 
+        let currentStep1Mode = "new"; // "new" | "returning"
+
+        function applyStep1Mode(mode) {
+          currentStep1Mode = mode === "returning" ? "returning" : "new";
+          const newBtn = document.getElementById("mode-btn-new");
+          const retBtn = document.getElementById("mode-btn-returning");
+          const step1El = document.getElementById("order-form-step-1");
+          const retPanel = document.getElementById("order-returning-panel");
+          const hintBanner = document.getElementById("signed-in-returning-hint");
+
+          const isRet = currentStep1Mode === "returning";
+          newBtn?.classList.toggle("is-active", !isRet);
+          newBtn?.setAttribute("aria-selected", String(!isRet));
+          retBtn?.classList.toggle("is-active", isRet);
+          retBtn?.setAttribute("aria-selected", String(isRet));
+
+          if (step1El) step1El.style.display = isRet ? "none" : "block";
+          if (retPanel) retPanel.style.display = isRet ? "block" : "none";
+          if (hintBanner && isRet) hintBanner.style.display = "none";
+
+          if (isRet) {
+            updateOrderStepHeader(
+              1,
+              "Returning Customer",
+              "Quick Order for Returning Customers",
+              "Verify your email with a one-time 6-digit code to reuse your saved details and head straight to payment.",
+            );
+          } else {
+            updateOrderStepHeader(
+              1,
+              stepMeta[0].label,
+              stepMeta[0].heading,
+              stepMeta[0].subtext,
+            );
+          }
+        }
+
         function showNativeStep(stepNumber) {
           const idx = Math.max(0, Math.min(2, stepNumber - 1));
           const meta = stepMeta[idx];
-          updateOrderStepHeader(
-            stepNumber,
-            meta.label,
-            meta.heading,
-            meta.subtext,
-          );
+          const switcher = document.getElementById("step1-mode-switcher");
+          const retPanel = document.getElementById("order-returning-panel");
+          const hintBanner = document.getElementById("signed-in-returning-hint");
 
           document.querySelectorAll(".order-step-form").forEach((f) => {
             f.style.display =
               Number(f.dataset.step) === stepNumber ? "block" : "none";
           });
+
+          if (stepNumber === 1) {
+            if (switcher) switcher.style.display = "grid";
+            applyStep1Mode(currentStep1Mode);
+          } else {
+            if (switcher) switcher.style.display = "none";
+            if (retPanel) retPanel.style.display = "none";
+            if (hintBanner) hintBanner.style.display = "none";
+            updateOrderStepHeader(
+              stepNumber,
+              meta.label,
+              meta.heading,
+              meta.subtext,
+            );
+          }
 
           hsContainer
             ?.closest("section")
@@ -3042,42 +3437,288 @@
           return result;
         }
 
-        // Pre-fill Step 1 from signed-in account / saved order
+        // Pre-fill Step 1 & Returning Customer email from signed-in account / saved order
         const step1Form = document.getElementById("order-form-step-1");
-        if (step1Form) {
-          const parsedAddr = parseCombinedAddress(
-            activeCustomerDetails.address,
-          );
+        const returningEmailInput = document.getElementById("returning-email-input");
+
+        function splitPhoneForForm(rawPhone) {
+          const cleaned = String(rawPhone || "").trim();
+          if (!cleaned) return { code: "+44", local: "" };
+          const knownCodes = ["+353", "+44", "+33", "+49", "+34", "+39", "+31", "+61", "+1"];
+          for (const cc of knownCodes) {
+            if (cleaned.startsWith(cc)) {
+              return { code: cc, local: cleaned.slice(cc.length).trim() };
+            }
+          }
+          return { code: "+44", local: cleaned };
+        }
+
+        function applyStep1Prefill(details, overwriteAutofilled = false) {
+          if (!step1Form || !details) return;
+          const parsedAddr = parseCombinedAddress(details.address || "");
+          const phoneSplit = splitPhoneForForm(details.phone || "");
           const prefill = {
-            first_name: activeCustomerDetails.firstname,
-            last_name: activeCustomerDetails.lastname,
-            email: activeEmail,
-            phone_local: (activeCustomerDetails.phone || "").replace(
-              /^\+44/,
-              "",
-            ),
+            first_name: details.firstname || details.first_name || "",
+            last_name: details.lastname || details.last_name || "",
+            email: details.email || "",
+            phone_country_code: phoneSplit.code,
+            phone_local: phoneSplit.local,
             house_name: parsedAddr.house_name || "",
             street_address: parsedAddr.street_address || "",
             city: parsedAddr.city || "",
             county: parsedAddr.county || "",
             post_code: parsedAddr.post_code || "",
           };
+
           Object.entries(prefill).forEach(([k, v]) => {
+            if (!v) return;
             const input = step1Form.querySelector(`[name="${k}"]`);
-            if (input && v && !input.value) input.value = v;
+            if (!input) return;
+            const canFill = !input.value || (overwriteAutofilled && input.dataset.autofilled === "true");
+            if (canFill) {
+              input.value = v;
+              input.dataset.autofilled = "true";
+            }
           });
+
           if (phoneLocalInput && phoneLocalInput.value) {
             phoneLocalInput.dispatchEvent(new Event("input"));
           }
+
+          if (returningEmailInput && prefill.email && (!returningEmailInput.value || overwriteAutofilled)) {
+            returningEmailInput.value = prefill.email;
+          }
         }
 
-        let pendingVerificationCode = null;
+        // Clear autofilled marker once the user manually edits a field
+        step1Form?.addEventListener("input", (e) => {
+          if (e.target && e.target.dataset) {
+            e.target.dataset.autofilled = "false";
+          }
+        });
+
+        // 1. Immediate prefill from cached localStorage user / saved order (zero flicker)
+        applyStep1Prefill({
+          firstname: activeCustomerDetails.firstname,
+          lastname: activeCustomerDetails.lastname,
+          email: activeEmail,
+          phone: activeCustomerDetails.phone,
+          address: activeCustomerDetails.address,
+        });
+
+        // 2. Live refresh from GET /api/account when signed in so edits made after registration always populate
+        (async function hydrateSignedInAccount() {
+          const jwt = localStorage.getItem("leasio_token") || "";
+          if (!jwt) return;
+          try {
+            const res = await fetch("https://leasio-api.onrender.com/api/account", {
+              headers: { Authorization: `Bearer ${jwt}` },
+            });
+            if (!res.ok) return;
+            const data = await res.json().catch(() => ({}));
+            if (!data.success || !data.user) return;
+
+            const u = data.user;
+            try {
+              localStorage.setItem("leasio_user", JSON.stringify(u));
+            } catch (_) { }
+
+            activeEmail = u.email || activeEmail;
+            activeCustomerDetails = {
+              firstname: u.first_name || activeCustomerDetails.firstname,
+              lastname: u.last_name || activeCustomerDetails.lastname,
+              phone: u.phone || activeCustomerDetails.phone,
+              address: u.address || activeCustomerDetails.address,
+            };
+
+            applyStep1Prefill(
+              {
+                first_name: u.first_name || "",
+                last_name: u.last_name || "",
+                email: u.email || "",
+                phone: u.phone || "",
+                address: u.address || "",
+              },
+              true,
+            );
+
+            // If this signed-in user already has complete order details on file, surface a 1-click Quick Order hint
+            const hintBanner = document.getElementById("signed-in-returning-hint");
+            if (data.has_saved_order_details && hintBanner && currentStep1Mode === "new" && !isResumingOrder) {
+              hintBanner.classList.remove("hidden");
+              hintBanner.style.display = "flex";
+            }
+          } catch (_) {
+            // Silently keep cached localStorage prefill
+          }
+        })();
+
+        let verifiedToken = null;
+        let pendingUseSavedDetails = false;
+
         const otpBox = document.getElementById("otp-verification-box");
         const otpInput = document.getElementById("order-otp-input");
         const otpStatusMsg = document.getElementById("otp-status-msg");
         const otpErrorMsg = document.getElementById("otp-error-msg");
         const verifyOtpBtn = document.getElementById("verify-otp-btn");
         const resendOtpBtn = document.getElementById("resend-otp-btn");
+
+        const confirmBox = document.getElementById("returning-confirm-box");
+        const confirmSummary = document.getElementById("returning-confirm-summary");
+        const confirmPreviewList = document.getElementById("returning-confirm-preview");
+        const confirmUseSavedBtn = document.getElementById("confirm-use-saved-btn");
+        const confirmUpdateBtn = document.getElementById("confirm-update-details-btn");
+        const confirmError = document.getElementById("returning-confirm-error");
+
+        let pendingDurationOverride = { years: null, months: null };
+
+        function escapeHtml(str) {
+          return String(str ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+        }
+
+        function formatDurationJS(years, months) {
+          const y = Math.max(0, parseInt(years, 10) || 0);
+          const m = Math.max(0, Math.min(11, parseInt(months, 10) || 0));
+          const parts = [];
+          if (y > 0) parts.push(y === 1 ? "1 yr" : `${y} yrs`);
+          if (m > 0 || parts.length === 0) parts.push(m === 1 ? "1 mo" : `${m} mos`);
+          return parts.join(" ");
+        }
+
+        function renderSavedDetailsPreview(containerEl, data, idPrefix) {
+          if (!containerEl) return;
+          const p = data.preview || {};
+          pendingDurationOverride = { years: null, months: null };
+
+          const makeRow = (label, valueHtml) =>
+            `<div class="returning-preview-row"><span class="rp-label">${escapeHtml(label)}</span><strong class="rp-val">${valueHtml}</strong></div>`;
+
+          // 1. Personal
+          const personalRows = [];
+          personalRows.push(makeRow("Name", escapeHtml(p.name || data.name_preview || "Saved on file")));
+          if (p.phone || data.phone_preview) {
+            personalRows.push(makeRow("Phone", escapeHtml(p.phone || data.phone_preview)));
+          }
+          if (p.dob) {
+            personalRows.push(makeRow("Date of birth", escapeHtml(p.dob)));
+          }
+
+          // 2. Address & Updated Time at Address
+          const addressRows = [];
+          addressRows.push(makeRow("Current address", escapeHtml(p.address || data.address_preview || "Saved on file")));
+
+          const adjY = Number.isFinite(Number(p.adjusted_years)) ? Number(p.adjusted_years) : 0;
+          const adjM = Number.isFinite(Number(p.adjusted_months)) ? Number(p.adjusted_months) : 0;
+          const elapsed = Number(p.elapsed_months || 0);
+          const durLabel = p.time_at_address || formatDurationJS(adjY, adjM);
+          const autoBadge = elapsed > 0
+            ? `<span class="returning-auto-badge" title="Updated from ${escapeHtml(p.saved_time_at_address || "")} (+${elapsed} mos)">Auto-updated</span>`
+            : "";
+
+          addressRows.push(
+            makeRow(
+              "Time at address",
+              `<span id="${idPrefix}-dur-display">${escapeHtml(durLabel)}</span> ${autoBadge} <button type="button" id="${idPrefix}-dur-toggle" class="returning-adjust-btn">Adjust</button>`,
+            ),
+          );
+
+          const durationEditorHtml = `
+            <div id="${idPrefix}-dur-editor" class="returning-duration-editor">
+              <span>Still at this address?</span>
+              <label style="display:inline-flex;align-items:center;gap:4px;margin:0;font-weight:600;">
+                <input type="number" id="${idPrefix}-dur-years" min="0" max="99" value="${adjY}" /> yrs
+              </label>
+              <label style="display:inline-flex;align-items:center;gap:4px;margin:0;font-weight:600;">
+                <input type="number" id="${idPrefix}-dur-months" min="0" max="11" value="${adjM}" /> mos
+              </label>
+              <span style="font-size:11.5px;color:#64748b;">Moved house? Click &ldquo;Update my details&rdquo; instead.</span>
+            </div>`;
+
+          if (Array.isArray(p.previous_addresses) && p.previous_addresses.length > 0) {
+            p.previous_addresses.forEach((pa, idx) => {
+              addressRows.push(
+                makeRow(
+                  `Previous address ${idx + 1}`,
+                  `${escapeHtml(pa.address)} &middot; ${escapeHtml(pa.duration)}`,
+                ),
+              );
+            });
+          } else if (p.previous_addresses_cleared_note) {
+            addressRows.push(`<p class="returning-duration-note">&#10003; ${escapeHtml(p.previous_addresses_cleared_note)}</p>`);
+          }
+
+          // 3. Employment
+          const empRows = [];
+          if (p.employment) {
+            empRows.push(makeRow("Employment", escapeHtml(p.employment)));
+          }
+          if (p.income) {
+            empRows.push(makeRow("Annual income", escapeHtml(p.income)));
+          }
+
+          // 4. Bank & Billing
+          const bankRows = [];
+          if (p.bank_name || p.account_last3) {
+            const logoHtml = p.bank_domain
+              ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(p.bank_domain)}&sz=64" alt="" onerror="this.style.display='none'" />`
+              : "";
+            const bankBadgeHtml = p.bank_name
+              ? `<span class="returning-bank-pill">${logoHtml}<span>${escapeHtml(p.bank_name)}</span></span>`
+              : "";
+            const acctHtml = p.account_last3 ? `<span>${escapeHtml(p.account_last3)}</span>` : "";
+            bankRows.push(makeRow("Bank account", `${bankBadgeHtml}${acctHtml}`));
+          }
+          if (p.account_holder_initials) {
+            bankRows.push(makeRow("Name on account", escapeHtml(p.account_holder_initials)));
+          }
+          if (p.billing_address) {
+            bankRows.push(makeRow("Billing address", escapeHtml(p.billing_address)));
+          }
+
+          const sections = [
+            `<div class="returning-preview-group"><p class="returning-preview-group-title">Personal details</p>${personalRows.join("")}</div>`,
+            `<div class="returning-preview-group"><p class="returning-preview-group-title">Address history</p>${addressRows.join("")}${durationEditorHtml}</div>`,
+          ];
+          if (empRows.length > 0) {
+            sections.push(
+              `<div class="returning-preview-group"><p class="returning-preview-group-title">Employment &amp; income</p>${empRows.join("")}</div>`,
+            );
+          }
+          if (bankRows.length > 0) {
+            sections.push(
+              `<div class="returning-preview-group"><p class="returning-preview-group-title">Bank &amp; billing</p>${bankRows.join("")}</div>`,
+            );
+          }
+
+          containerEl.innerHTML = sections.join("");
+          containerEl.style.display = "grid";
+
+          const toggleBtn = document.getElementById(`${idPrefix}-dur-toggle`);
+          const editorEl = document.getElementById(`${idPrefix}-dur-editor`);
+          const yInput = document.getElementById(`${idPrefix}-dur-years`);
+          const mInput = document.getElementById(`${idPrefix}-dur-months`);
+          const displayEl = document.getElementById(`${idPrefix}-dur-display`);
+
+          toggleBtn?.addEventListener("click", () => {
+            const isOpen = editorEl?.classList.toggle("is-open");
+            toggleBtn.textContent = isOpen ? "Done" : "Adjust";
+          });
+
+          const syncDurationOverride = () => {
+            const yVal = Math.max(0, Math.min(99, parseInt(yInput?.value || "0", 10) || 0));
+            const mVal = Math.max(0, Math.min(11, parseInt(mInput?.value || "0", 10) || 0));
+            pendingDurationOverride = { years: yVal, months: mVal };
+            if (displayEl) displayEl.textContent = formatDurationJS(yVal, mVal);
+          };
+
+          yInput?.addEventListener("input", syncDurationOverride);
+          mInput?.addEventListener("input", syncDurationOverride);
+        }
 
         document.querySelectorAll(".order-step-form").forEach((form) => {
           form.addEventListener("submit", async (e) => {
@@ -3279,40 +3920,70 @@
                   monthly: rawMonthly,
                   initialMonths: rawInitial,
                   isBusiness: isBizOrder,
-                  currentStep: nextStep,
-                  verificationCode: pendingVerificationCode,
+                  currentStep: pendingUseSavedDetails ? 4 : nextStep,
+                  verificationToken: verifiedToken,
+                  useSavedDetails: pendingUseSavedDetails,
+                  updatedYearsAtAdd: pendingUseSavedDetails ? pendingDurationOverride.years : null,
+                  updatedMonthsAtAdd: pendingUseSavedDetails ? pendingDurationOverride.months : null,
                 });
 
                 if (orderResult.requiresVerification) {
                   if (otpStatusMsg) otpStatusMsg.textContent = orderResult.message;
                   if (otpErrorMsg) otpErrorMsg.classList.add("hidden");
-                  if (otpBox) otpBox.classList.remove("hidden");
+                  confirmBox?.classList.add("hidden");
+                  otpBox?.classList.remove("hidden");
                   otpInput?.focus();
                   return;
                 }
 
                 if (orderResult.error) {
-                  pendingVerificationCode = null;
-                  if (otpBox && !otpBox.classList.contains("hidden") && otpErrorMsg) {
-                    otpErrorMsg.textContent = orderResult.error;
-                    otpErrorMsg.classList.remove("hidden");
-                    return;
-                  }
                   throw new Error(orderResult.error);
                 }
 
-                // Order created/verified -> hide OTP box and continue syncing
-                pendingVerificationCode = null;
-                if (otpBox) otpBox.classList.add("hidden");
-                if (otpErrorMsg) otpErrorMsg.classList.add("hidden");
-                if (otpInput) otpInput.value = "";
+                if (orderResult.verificationToken) {
+                  verifiedToken = orderResult.verificationToken;
+                }
+                if (orderResult.customerId) {
+                  payload.customer_id = orderResult.customerId;
+                }
+                if (orderResult.orderNumber) {
+                  payload.order_number = orderResult.orderNumber;
+                }
+
+                // If returning customer chose to reuse saved details, skip Steps 2 & 3
+                // and jump straight to Step 4 (Stripe Payment) without overwriting CustomerDetails
+                if (pendingUseSavedDetails) {
+                  pendingUseSavedDetails = false;
+                  verifiedToken = null;
+                  confirmBox?.classList.add("hidden");
+                  revealPaymentStep(
+                    activeCustomerDetails.firstname,
+                    activeEmail,
+                    activeCustomerDetails.lastname,
+                    activeCustomerDetails.phone,
+                    activeCustomerDetails.address,
+                  );
+                  return;
+                }
+
+                confirmBox?.classList.add("hidden");
+              }
+
+              if (verifiedToken) {
+                payload.verification_token = verifiedToken;
+              }
+
+              const syncHeaders = { "Content-Type": "application/json" };
+              const authToken = localStorage.getItem("leasio_token") || "";
+              if (authToken) {
+                syncHeaders.Authorization = `Bearer ${authToken}`;
               }
 
               const res = await fetch(
                 "https://leasio-api.onrender.com/api/sync_customer_order_step",
                 {
                   method: "POST",
-                  headers: { "Content-Type": "application/json" },
+                  headers: syncHeaders,
                   body: JSON.stringify(payload),
                 },
               );
@@ -3341,6 +4012,7 @@
               if (stepNum < 3) {
                 showNativeStep(nextStep);
               } else {
+                verifiedToken = null;
                 revealPaymentStep(
                   activeCustomerDetails.firstname,
                   activeEmail,
@@ -3362,18 +4034,23 @@
           });
         });
 
-        // Reset OTP state if the user edits their email address
+        // Reset OTP & confirmation state if the user edits their email address
         const step1EmailInput = step1Form?.querySelector('[name="email"]');
         step1EmailInput?.addEventListener("input", () => {
-          pendingVerificationCode = null;
+          verifiedToken = null;
+          pendingUseSavedDetails = false;
           otpBox?.classList.add("hidden");
           otpErrorMsg?.classList.add("hidden");
+          confirmBox?.classList.add("hidden");
+          confirmError?.classList.add("hidden");
+          if (step1VerifiedBanner) step1VerifiedBanner.style.display = "none";
           if (otpInput) otpInput.value = "";
         });
 
-        // Verify & Continue button
-        verifyOtpBtn?.addEventListener("click", () => {
+        // Verify 6-digit OTP -> show returning-customer confirmation prompt
+        verifyOtpBtn?.addEventListener("click", async () => {
           const code = (otpInput?.value || "").replace(/\D/g, "").slice(0, 6);
+          const email = (step1EmailInput?.value || activeEmail || "").trim();
           if (code.length !== 6) {
             if (otpErrorMsg) {
               otpErrorMsg.textContent = "Please enter the full 6-digit verification code.";
@@ -3382,9 +4059,48 @@
             otpInput?.focus();
             return;
           }
-          if (otpErrorMsg) otpErrorMsg.classList.add("hidden");
-          pendingVerificationCode = code;
-          step1Form?.requestSubmit();
+
+          verifyOtpBtn.disabled = true;
+          verifyOtpBtn.textContent = "Verifying...";
+          otpErrorMsg?.classList.add("hidden");
+
+          try {
+            const res = await fetch(
+              "https://leasio-api.onrender.com/api/orders/verify-code",
+              {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email, verification_code: code }),
+              },
+            );
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data.verification_token) {
+              throw new Error(data.detail || "Invalid 6-digit code. Please try again.");
+            }
+
+            verifiedToken = data.verification_token;
+            otpBox?.classList.add("hidden");
+            if (otpInput) otpInput.value = "";
+
+            if (confirmSummary) {
+              confirmSummary.textContent =
+                "We found your saved details on file. Review the masked summary below and choose whether to continue with these details:";
+            }
+            renderSavedDetailsPreview(confirmPreviewList, data, "step1-ret");
+            if (confirmUseSavedBtn) {
+              confirmUseSavedBtn.style.display = data.has_complete_details === false ? "none" : "inline-flex";
+            }
+            confirmError?.classList.add("hidden");
+            confirmBox?.classList.remove("hidden");
+          } catch (err) {
+            if (otpErrorMsg) {
+              otpErrorMsg.textContent = err.message || "Could not verify code.";
+              otpErrorMsg.classList.remove("hidden");
+            }
+          } finally {
+            verifyOtpBtn.disabled = false;
+            verifyOtpBtn.textContent = "Verify & Continue";
+          }
         });
 
         // Allow pressing Enter inside the 6-digit input to verify
@@ -3393,6 +4109,20 @@
             e.preventDefault();
             verifyOtpBtn?.click();
           }
+        });
+
+        // Returning customer chooses to reuse saved details -> jump to Payment
+        confirmUseSavedBtn?.addEventListener("click", () => {
+          pendingUseSavedDetails = true;
+          confirmError?.classList.add("hidden");
+          step1Form?.requestSubmit();
+        });
+
+        // Returning customer chooses to update with new details -> continue to Step 2
+        confirmUpdateBtn?.addEventListener("click", () => {
+          pendingUseSavedDetails = false;
+          confirmError?.classList.add("hidden");
+          step1Form?.requestSubmit();
         });
 
         // Resend code button
@@ -3422,6 +4152,244 @@
           } finally {
             resendOtpBtn.disabled = false;
           }
+        });
+
+        // --- Step 1 Split Switcher & Returning Customer Express Flow ---
+        const modeBtnNew = document.getElementById("mode-btn-new");
+        const modeBtnReturning = document.getElementById("mode-btn-returning");
+        const switchToReturningHintBtn = document.getElementById("switch-to-returning-hint-btn");
+        const step1VerifiedBanner = document.getElementById("step1-verified-banner");
+
+        const retSendBtn = document.getElementById("returning-send-code-btn");
+        const retSendStatus = document.getElementById("returning-send-status");
+        const retOtpStage = document.getElementById("returning-otp-stage");
+        const retOtpInput = document.getElementById("returning-otp-input");
+        const retVerifyBtn = document.getElementById("returning-verify-btn");
+        const retResendBtn = document.getElementById("returning-resend-btn");
+        const retVerifiedStage = document.getElementById("returning-verified-stage");
+        const retVerifiedHeading = document.getElementById("returning-verified-heading");
+        const retVerifiedSubtext = document.getElementById("returning-verified-subtext");
+        const retPreviewList = document.getElementById("returning-preview-list");
+        const retConsentWrap = document.getElementById("returning-consent-wrap");
+        const retConsentCb = document.getElementById("returning-consent-checkbox");
+        const retExpressSubmitBtn = document.getElementById("returning-express-submit-btn");
+        const retEditDetailsBtn = document.getElementById("returning-edit-details-btn");
+        const retPanelError = document.getElementById("returning-panel-error");
+
+        let returningVerifiedEmail = "";
+
+        function showRetError(msg) {
+          if (!retPanelError) return;
+          if (!msg) {
+            retPanelError.style.display = "none";
+            retPanelError.textContent = "";
+          } else {
+            retPanelError.textContent = msg;
+            retPanelError.style.display = "block";
+          }
+        }
+
+        modeBtnNew?.addEventListener("click", () => applyStep1Mode("new"));
+        modeBtnReturning?.addEventListener("click", () => applyStep1Mode("returning"));
+        switchToReturningHintBtn?.addEventListener("click", () => applyStep1Mode("returning"));
+
+        returningEmailInput?.addEventListener("input", () => {
+          verifiedToken = null;
+          returningVerifiedEmail = "";
+          if (retOtpStage) retOtpStage.style.display = "none";
+          if (retVerifiedStage) retVerifiedStage.style.display = "none";
+          if (retSendStatus) retSendStatus.style.display = "none";
+          if (retOtpInput) retOtpInput.value = "";
+          if (step1VerifiedBanner) step1VerifiedBanner.style.display = "none";
+          showRetError("");
+        });
+
+        async function sendReturningOtpCode() {
+          const email = (returningEmailInput?.value || "").trim();
+          if (!email || !email.includes("@")) {
+            showRetError("Please enter a valid email address.");
+            returningEmailInput?.focus();
+            return;
+          }
+
+          showRetError("");
+          if (retSendBtn) {
+            retSendBtn.disabled = true;
+            retSendBtn.textContent = "Sending...";
+          }
+          if (retResendBtn) retResendBtn.disabled = true;
+
+          try {
+            const res = await fetch("https://leasio-api.onrender.com/api/orders/send-code", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ email }),
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+              throw new Error(data.detail || "Could not send verification code. Please try again.");
+            }
+            if (retSendStatus) {
+              retSendStatus.textContent =
+                data.message || "If we have previous order details for this email, a 6-digit code has been sent.";
+              retSendStatus.style.display = "block";
+            }
+            if (retOtpStage) retOtpStage.style.display = "block";
+            if (retVerifiedStage) retVerifiedStage.style.display = "none";
+            retOtpInput?.focus();
+          } catch (err) {
+            showRetError(err.message || "Could not send code. Please try again.");
+          } finally {
+            if (retSendBtn) {
+              retSendBtn.disabled = false;
+              retSendBtn.textContent = "Send 6-digit code";
+            }
+            if (retResendBtn) retResendBtn.disabled = false;
+          }
+        }
+
+        retSendBtn?.addEventListener("click", sendReturningOtpCode);
+        retResendBtn?.addEventListener("click", sendReturningOtpCode);
+        returningEmailInput?.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            sendReturningOtpCode();
+          }
+        });
+
+        retVerifyBtn?.addEventListener("click", async () => {
+          const email = (returningEmailInput?.value || "").trim();
+          const code = (retOtpInput?.value || "").replace(/\D/g, "").slice(0, 6);
+          if (code.length !== 6) {
+            showRetError("Please enter the full 6-digit verification code.");
+            retOtpInput?.focus();
+            return;
+          }
+
+          showRetError("");
+          retVerifyBtn.disabled = true;
+          retVerifyBtn.textContent = "Verifying...";
+
+          try {
+            const res = await fetch("https://leasio-api.onrender.com/api/orders/verify-code", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ email, verification_code: code }),
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data.verification_token) {
+              throw new Error(data.detail || "Invalid or expired 6-digit code.");
+            }
+
+            verifiedToken = data.verification_token;
+            returningVerifiedEmail = email;
+            activeEmail = email;
+
+            if (retOtpStage) retOtpStage.style.display = "none";
+            if (retSendStatus) retSendStatus.style.display = "none";
+            if (retOtpInput) retOtpInput.value = "";
+
+            // Render full grouped masked preview (personal, address + updated duration, employment, bank)
+            renderSavedDetailsPreview(retPreviewList, data, "express-ret");
+
+            const isComplete = Boolean(data.has_complete_details);
+            if (retVerifiedHeading) {
+              retVerifiedHeading.textContent = isComplete
+                ? "Confirm your saved details"
+                : "Complete your remaining details";
+            }
+            if (retVerifiedSubtext) {
+              retVerifiedSubtext.textContent = isComplete
+                ? "For your security, only masked previews are shown below. Your full details will be attached automatically on our server."
+                : "Your email is verified, but some employment or bank details are still missing from your profile. Continue to the form to finish them.";
+            }
+            if (retConsentWrap) retConsentWrap.style.display = isComplete ? "flex" : "none";
+            if (retExpressSubmitBtn) retExpressSubmitBtn.style.display = isComplete ? "inline-flex" : "none";
+            if (retEditDetailsBtn) {
+              retEditDetailsBtn.textContent = isComplete
+                ? "Update my details instead"
+                : "Continue & complete details →";
+              retEditDetailsBtn.className = isComplete ? "l-btn l-btn-sec" : "l-btn l-btn-pri";
+            }
+
+            if (retVerifiedStage) retVerifiedStage.style.display = "block";
+          } catch (err) {
+            showRetError(err.message || "Could not verify code.");
+          } finally {
+            retVerifyBtn.disabled = false;
+            retVerifyBtn.textContent = "Verify code";
+          }
+        });
+
+        retOtpInput?.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            retVerifyBtn?.click();
+          }
+        });
+
+        // 1-Click Express Order Placement using saved backend details -> Step 4 Stripe Payment
+        retExpressSubmitBtn?.addEventListener("click", async () => {
+          if (retConsentCb && !retConsentCb.checked) {
+            showRetError("Please confirm that your saved details are accurate and consent to data processing.");
+            return;
+          }
+          if (!verifiedToken || !returningVerifiedEmail) {
+            showRetError("Your verification session expired. Please request a new 6-digit code.");
+            return;
+          }
+
+          showRetError("");
+          const origLabel = retExpressSubmitBtn.innerHTML;
+          retExpressSubmitBtn.disabled = true;
+          retExpressSubmitBtn.textContent = "Creating order...";
+
+          try {
+            const orderResult = await recordOrderAndHubSpot({
+              capCode: cap,
+              email: returningVerifiedEmail,
+              firstName: activeCustomerDetails.firstname || "",
+              lastName: activeCustomerDetails.lastname || "",
+              phone: activeCustomerDetails.phone || "",
+              address: activeCustomerDetails.address || "",
+              monthly: rawMonthly,
+              initialMonths: rawInitial,
+              isBusiness: isBizOrder,
+              currentStep: 4,
+              verificationToken: verifiedToken,
+              useSavedDetails: true,
+              updatedYearsAtAdd: pendingDurationOverride.years,
+              updatedMonthsAtAdd: pendingDurationOverride.months,
+            });
+
+            if (orderResult.error) {
+              throw new Error(orderResult.error);
+            }
+
+            verifiedToken = null;
+            revealPaymentStep(
+              orderResult.firstName || activeCustomerDetails.firstname,
+              returningVerifiedEmail,
+              orderResult.lastName || activeCustomerDetails.lastname,
+              activeCustomerDetails.phone,
+              activeCustomerDetails.address,
+            );
+          } catch (err) {
+            showRetError(err.message || "Could not create order. Please try again.");
+            retExpressSubmitBtn.disabled = false;
+            retExpressSubmitBtn.innerHTML = origLabel;
+          }
+        });
+
+        // Switch verified returning customer over to the New/Update Details form (keeps verifiedToken!)
+        retEditDetailsBtn?.addEventListener("click", () => {
+          if (step1EmailInput && returningVerifiedEmail) {
+            step1EmailInput.value = returningVerifiedEmail;
+          }
+          if (step1VerifiedBanner && verifiedToken) {
+            step1VerifiedBanner.style.display = "block";
+          }
+          applyStep1Mode("new");
         });
 
         // Show Step 1 (or the resumed step when returning from Dashboard)
