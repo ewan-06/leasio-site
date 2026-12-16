@@ -772,7 +772,7 @@
 
   <!-- Header -->
   <div id="site-header"></div>
-  <script src="/header.js"></script>
+  <script src="header.js"></script>
 
   <!-- Main Content -->
   <main class="flex-1">
@@ -1231,8 +1231,8 @@
                       </option>
                       <option value="Physiotherapy">Physiotherapy</option>
                       <option value="Politics">Politics</option>
-                      <option value="Postgraduate Certificate in Education (PGCE)">
-                        Postgraduate Certificate in Education (PGCE)
+                      <option value="Postgradute Certificate in Education (PGCE)">
+                        Postgradute Certificate in Education (PGCE)
                       </option>
                       <option value="Project Management">
                         Project Management
@@ -1423,7 +1423,7 @@
                     color: #363732;
                     margin: 0 0 6px;
                   ">
-                Order Processing Fee (£350)
+                Order Processing Fee
               </h2>
               <p style="
                     font-size: 14px;
@@ -1527,9 +1527,7 @@
                         cursor: pointer;
                       " />
                   <span>
-                    I confirm I have read and understood the Important Fee &amp; Commission Information Notice,
-                    Initial Disclosure Document, and Terms &amp; Conditions, and consent to paying the £350.00
-                    (inc. VAT) processing fee.
+                    I confirm I have read and understood the terms and conditions as
                   </span>
                 </label>
               </div>
@@ -1950,8 +1948,7 @@
                 phone: phone || "",
                 address: address || "",
                 current_step: currentStep,
-                verification_token: verificationToken || null,
-                use_saved_details: Boolean(useSavedDetails),
+                verification_code: verificationCode || null,
               }),
             },
           );
@@ -1976,7 +1973,6 @@
           if (data.order_number) {
             currentOrder.order_number = data.order_number;
             currentOrder.current_step = currentStep;
-            if (data.customer_id) currentOrder.customer_id = data.customer_id;
             if (firstName) currentOrder.firstname = firstName;
             if (lastName) currentOrder.lastname = lastName;
             if (email) currentOrder.email = email;
@@ -1988,11 +1984,7 @@
                 JSON.stringify(currentOrder),
               );
             } catch (_) { }
-            return {
-              orderNumber: data.order_number,
-              customerId: data.customer_id || null,
-              verificationToken: data.verification_token || null,
-            };
+            return { orderNumber: data.order_number };
           }
 
           return { error: "Could not create order. Please try again." };
@@ -2015,8 +2007,7 @@
             initialMonths: rawInitial,
             isBusiness: isBizOrder,
             currentStep: details.currentStep || 2,
-            verificationToken: details.verificationToken || null,
-            useSavedDetails: Boolean(details.useSavedDetails),
+            verificationCode: details.verificationCode || null,
           }).then((result) => {
             if (!result?.orderNumber) orderRequestPromise = null;
             return result?.orderNumber || null;
@@ -2251,10 +2242,17 @@
             document.getElementById("order-step-subtext");
           if (successBadge) {
             successBadge.innerHTML = "&#10003; Order Confirmed";
+            successBadge.style.display = "inline-flex";
+            successBadge.style.alignItems = "center";
+            successBadge.style.gap = "6px";
+            successBadge.style.padding = "4px 12px";
+            successBadge.style.borderRadius = "999px";
             successBadge.style.background = "#ecfdf5";
             successBadge.style.color = "#059669";
-            successBadge.style.borderColor = "#a7f3d0";
+            successBadge.style.border = "1px solid #a7f3d0";
+            successBadge.style.marginBottom = "10px";
           }
+
           if (successHeading)
             successHeading.textContent = "Thank You for Your Order";
           if (successSubtext) {
@@ -3073,21 +3071,13 @@
           }
         }
 
-        let verifiedToken = null;
-        let pendingUseSavedDetails = false;
-
+        let pendingVerificationCode = null;
         const otpBox = document.getElementById("otp-verification-box");
         const otpInput = document.getElementById("order-otp-input");
         const otpStatusMsg = document.getElementById("otp-status-msg");
         const otpErrorMsg = document.getElementById("otp-error-msg");
         const verifyOtpBtn = document.getElementById("verify-otp-btn");
         const resendOtpBtn = document.getElementById("resend-otp-btn");
-
-        const confirmBox = document.getElementById("returning-confirm-box");
-        const confirmSummary = document.getElementById("returning-confirm-summary");
-        const confirmUseSavedBtn = document.getElementById("confirm-use-saved-btn");
-        const confirmUpdateBtn = document.getElementById("confirm-update-details-btn");
-        const confirmError = document.getElementById("returning-confirm-error");
 
         document.querySelectorAll(".order-step-form").forEach((form) => {
           form.addEventListener("submit", async (e) => {
@@ -3289,68 +3279,40 @@
                   monthly: rawMonthly,
                   initialMonths: rawInitial,
                   isBusiness: isBizOrder,
-                  currentStep: pendingUseSavedDetails ? 4 : nextStep,
-                  verificationToken: verifiedToken,
-                  useSavedDetails: pendingUseSavedDetails,
+                  currentStep: nextStep,
+                  verificationCode: pendingVerificationCode,
                 });
 
                 if (orderResult.requiresVerification) {
                   if (otpStatusMsg) otpStatusMsg.textContent = orderResult.message;
                   if (otpErrorMsg) otpErrorMsg.classList.add("hidden");
-                  confirmBox?.classList.add("hidden");
-                  otpBox?.classList.remove("hidden");
+                  if (otpBox) otpBox.classList.remove("hidden");
                   otpInput?.focus();
                   return;
                 }
 
                 if (orderResult.error) {
+                  pendingVerificationCode = null;
+                  if (otpBox && !otpBox.classList.contains("hidden") && otpErrorMsg) {
+                    otpErrorMsg.textContent = orderResult.error;
+                    otpErrorMsg.classList.remove("hidden");
+                    return;
+                  }
                   throw new Error(orderResult.error);
                 }
 
-                if (orderResult.verificationToken) {
-                  verifiedToken = orderResult.verificationToken;
-                }
-                if (orderResult.customerId) {
-                  payload.customer_id = orderResult.customerId;
-                }
-                if (orderResult.orderNumber) {
-                  payload.order_number = orderResult.orderNumber;
-                }
-
-                // If returning customer chose to reuse saved details, skip Steps 2 & 3
-                // and jump straight to Step 4 (Stripe Payment) without overwriting CustomerDetails
-                if (pendingUseSavedDetails) {
-                  pendingUseSavedDetails = false;
-                  verifiedToken = null;
-                  confirmBox?.classList.add("hidden");
-                  revealPaymentStep(
-                    activeCustomerDetails.firstname,
-                    activeEmail,
-                    activeCustomerDetails.lastname,
-                    activeCustomerDetails.phone,
-                    activeCustomerDetails.address,
-                  );
-                  return;
-                }
-
-                confirmBox?.classList.add("hidden");
-              }
-
-              if (verifiedToken) {
-                payload.verification_token = verifiedToken;
-              }
-
-              const syncHeaders = { "Content-Type": "application/json" };
-              const authToken = localStorage.getItem("leasio_token") || "";
-              if (authToken) {
-                syncHeaders.Authorization = `Bearer ${authToken}`;
+                // Order created/verified -> hide OTP box and continue syncing
+                pendingVerificationCode = null;
+                if (otpBox) otpBox.classList.add("hidden");
+                if (otpErrorMsg) otpErrorMsg.classList.add("hidden");
+                if (otpInput) otpInput.value = "";
               }
 
               const res = await fetch(
                 "https://leasio-api.onrender.com/api/sync_customer_order_step",
                 {
                   method: "POST",
-                  headers: syncHeaders,
+                  headers: { "Content-Type": "application/json" },
                   body: JSON.stringify(payload),
                 },
               );
@@ -3379,7 +3341,6 @@
               if (stepNum < 3) {
                 showNativeStep(nextStep);
               } else {
-                verifiedToken = null;
                 revealPaymentStep(
                   activeCustomerDetails.firstname,
                   activeEmail,
@@ -3401,22 +3362,18 @@
           });
         });
 
-        // Reset OTP & confirmation state if the user edits their email address
+        // Reset OTP state if the user edits their email address
         const step1EmailInput = step1Form?.querySelector('[name="email"]');
         step1EmailInput?.addEventListener("input", () => {
-          verifiedToken = null;
-          pendingUseSavedDetails = false;
+          pendingVerificationCode = null;
           otpBox?.classList.add("hidden");
           otpErrorMsg?.classList.add("hidden");
-          confirmBox?.classList.add("hidden");
-          confirmError?.classList.add("hidden");
           if (otpInput) otpInput.value = "";
         });
 
-        // Verify 6-digit OTP -> show returning-customer confirmation prompt
-        verifyOtpBtn?.addEventListener("click", async () => {
+        // Verify & Continue button
+        verifyOtpBtn?.addEventListener("click", () => {
           const code = (otpInput?.value || "").replace(/\D/g, "").slice(0, 6);
-          const email = (step1EmailInput?.value || activeEmail || "").trim();
           if (code.length !== 6) {
             if (otpErrorMsg) {
               otpErrorMsg.textContent = "Please enter the full 6-digit verification code.";
@@ -3425,45 +3382,9 @@
             otpInput?.focus();
             return;
           }
-
-          verifyOtpBtn.disabled = true;
-          verifyOtpBtn.textContent = "Verifying...";
-          otpErrorMsg?.classList.add("hidden");
-
-          try {
-            const res = await fetch(
-              "https://leasio-api.onrender.com/api/orders/verify-code",
-              {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ email, verification_code: code }),
-              },
-            );
-            const data = await res.json().catch(() => ({}));
-            if (!res.ok || !data.verification_token) {
-              throw new Error(data.detail || "Invalid 6-digit code. Please try again.");
-            }
-
-            verifiedToken = data.verification_token;
-            otpBox?.classList.add("hidden");
-            if (otpInput) otpInput.value = "";
-
-            if (confirmSummary) {
-              const preview = data.address_preview ? ` (${data.address_preview})` : "";
-              confirmSummary.textContent =
-                `We found your saved details on file${preview}. Would you like to use the same details as before to place this order?`;
-            }
-            confirmError?.classList.add("hidden");
-            confirmBox?.classList.remove("hidden");
-          } catch (err) {
-            if (otpErrorMsg) {
-              otpErrorMsg.textContent = err.message || "Could not verify code.";
-              otpErrorMsg.classList.remove("hidden");
-            }
-          } finally {
-            verifyOtpBtn.disabled = false;
-            verifyOtpBtn.textContent = "Verify & Continue";
-          }
+          if (otpErrorMsg) otpErrorMsg.classList.add("hidden");
+          pendingVerificationCode = code;
+          step1Form?.requestSubmit();
         });
 
         // Allow pressing Enter inside the 6-digit input to verify
@@ -3472,20 +3393,6 @@
             e.preventDefault();
             verifyOtpBtn?.click();
           }
-        });
-
-        // Returning customer chooses to reuse saved details -> jump to Payment
-        confirmUseSavedBtn?.addEventListener("click", () => {
-          pendingUseSavedDetails = true;
-          confirmError?.classList.add("hidden");
-          step1Form?.requestSubmit();
-        });
-
-        // Returning customer chooses to update with new details -> continue to Step 2
-        confirmUpdateBtn?.addEventListener("click", () => {
-          pendingUseSavedDetails = false;
-          confirmError?.classList.add("hidden");
-          step1Form?.requestSubmit();
         });
 
         // Resend code button
