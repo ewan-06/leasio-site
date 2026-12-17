@@ -3742,8 +3742,8 @@
             }
             if (retVerifiedSubtext) {
               retVerifiedSubtext.textContent = isComplete
-                ? "For your security, only masked previews are shown below. Click Adjust on any section to update it before continuing."
-                : "Your email is verified, but some details are missing. Click Adjust on any incomplete section below to finish them.";
+                ? "For your security, only masked previews are shown below. Click 'Edit' on any section to update it before continuing."
+                : "Your email is verified, but some details are missing. Click 'Edit' on any incomplete section below to finish them.";
             }
             if (retConsentWrap) retConsentWrap.style.display = isComplete ? "flex" : "none";
             if (retExpressSubmitBtn) retExpressSubmitBtn.style.display = isComplete ? "inline-flex" : "none";
@@ -3792,10 +3792,10 @@
           setConfirmFooterVisibility(idPrefix, false);
 
           const sectionTitles = {
-            personal: "Adjust Personal Details",
-            address: "Adjust Address History",
-            employment: "Adjust Employment & Income",
-            bank: "Adjust Bank & Billing Details",
+            personal: "Edit Personal Details",
+            address: "Edit Address History",
+            employment: "Edit Employment & Income",
+            bank: "Edit Bank & Billing Details",
           };
 
           let fieldsHtml = "";
@@ -4398,7 +4398,7 @@
           const makeGroupHead = (title, sectionKey) =>
             `<div class="returning-preview-group-head">
               <p class="returning-preview-group-title">${title}</p>
-              <button type="button" class="returning-section-adjust-btn" data-adjust-section="${sectionKey}">Adjust</button>
+              <button type="button" class="returning-section-adjust-btn" data-adjust-section="${sectionKey}">Edit</button>
             </div>`;
 
           // 1. Personal
