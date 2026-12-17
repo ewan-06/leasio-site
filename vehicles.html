@@ -432,54 +432,217 @@
       background-attachment: scroll !important;
     }
 
-    /* Model & Type/Trim Selector on vehicles.html */
-    .vehicle-type-picker {
+    /* Custom Trim Selector on vehicles.html */
+    .trim-picker-wrap {
       margin-top: 22px;
-      padding: 18px 20px;
-      background-color: #f8fafc;
-      border: 1.5px solid #dce1e9;
-      border-radius: 16px;
+      position: relative;
     }
 
-    .vehicle-type-picker-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
+    .trim-picker-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
     }
 
-    .vehicle-type-picker-grid.single-col {
-      grid-template-columns: 1fr;
+    .trim-picker-label {
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #475569;
     }
 
-    @media (max-width: 640px) {
-      .vehicle-type-picker-grid {
-        grid-template-columns: 1fr;
-      }
+    .trim-picker-count {
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748b;
     }
 
-    .vehicle-picker-select {
+    .trim-picker-trigger {
       width: 100%;
-      appearance: none;
-      -webkit-appearance: none;
-      background-color: #ffffff !important;
-      border: 1.5px solid #cfd5df !important;
-      border-radius: 12px;
-      padding: 11px 38px 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      background-color: #f8fafc;
+      border: 1.5px solid #cfd5df;
+      border-radius: 14px;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .trim-picker-trigger:hover {
+      border-color: #00859b;
+      background-color: #ffffff;
+    }
+
+    .trim-picker-trigger.is-open {
+      border-color: #00859b;
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(0, 133, 155, 0.14);
+    }
+
+    .trim-trigger-main {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .trim-trigger-title {
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: #1e293b;
+      line-height: 1.3;
+    }
+
+    .trim-trigger-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .trim-pill-fuel {
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+      background-color: #eef2f6;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .trim-pill-pack {
+      font-size: 11px;
+      font-weight: 700;
+      color: #006f82;
+      background-color: #e8f5f7;
+      border: 1px solid #cce3e8;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .trim-trigger-chevron {
+      width: 18px;
+      height: 18px;
+      color: #64748b;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .trim-picker-trigger.is-open .trim-trigger-chevron {
+      transform: rotate(180deg);
+      color: #00859b;
+    }
+
+    .trim-picker-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background-color: #ffffff;
+      border: 1.5px solid #cfd5df;
+      border-radius: 16px;
+      box-shadow: 0 18px 38px rgba(15, 23, 42, 0.14);
+      overflow: hidden;
+    }
+
+    .trim-picker-search-wrap {
+      padding: 10px 12px;
+      border-bottom: 1px solid #eef2f6;
+      background-color: #f8fafc;
+    }
+
+    .trim-picker-search {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 8px 12px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #1e293b;
+      background-color: #ffffff;
+      border: 1.5px solid #dce1e9;
+      border-radius: 10px;
+      outline: none;
+    }
+
+    .trim-picker-search:focus {
+      border-color: #00859b;
+      box-shadow: 0 0 0 3px rgba(0, 133, 155, 0.12);
+    }
+
+    .trim-picker-list {
+      max-height: 310px;
+      overflow-y: auto;
+      padding: 6px;
+    }
+
+    .trim-group-heading {
+      padding: 8px 10px 4px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748b;
+    }
+
+    .trim-option-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.12s ease;
+    }
+
+    .trim-option-btn:hover {
+      background-color: #f1f5f9;
+    }
+
+    .trim-option-btn.is-active {
+      background-color: #f0f9fa;
+    }
+
+    .trim-option-left {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .trim-option-name {
       font-size: 14px;
       font-weight: 600;
-      color: #363732;
-      cursor: pointer;
-      outline: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235c5d56' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 12px center;
-      background-size: 16px 16px;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      color: #1e293b;
+      line-height: 1.3;
     }
 
-    .vehicle-picker-select:focus {
-      border-color: #00859b !important;
-      box-shadow: 0 0 0 3px rgba(0, 133, 155, 0.14);
+    .trim-option-btn.is-active .trim-option-name {
+      color: #006f82;
+      font-weight: 700;
+    }
+
+    .trim-option-check {
+      width: 18px;
+      height: 18px;
+      color: #00859b;
+      flex-shrink: 0;
+      opacity: 0;
+    }
+
+    .trim-option-btn.is-active .trim-option-check {
+      opacity: 1;
     }
   </style>
 </head>
@@ -544,27 +707,31 @@
               <!-- Trim / Derivative -->
               <p id="dyn-derivative" class="mt-4 text-lg font-medium text-slate-500 pending-load"></p>
 
-              <!-- Choose Model & Trim / Type -->
-              <div id="vehicle-type-picker" class="vehicle-type-picker hidden">
-                <div class="flex items-center justify-between gap-2 mb-3">
-                  <span id="vehicle-picker-heading" class="text-xs font-bold uppercase tracking-wider" style="color: #00859b;">
-                    Choose your trim &amp; pack
-                  </span>
-                  <span id="vehicle-type-count" class="text-xs font-semibold text-slate-500"></span>
+              <!-- Custom Trim & Pack Picker -->
+              <div id="vehicle-type-picker" class="trim-picker-wrap hidden">
+                <div class="trim-picker-header">
+                  <span class="trim-picker-label">Trim &amp; specification</span>
+                  <span id="vehicle-type-count" class="trim-picker-count"></span>
                 </div>
-                <div id="vehicle-type-picker-grid" class="vehicle-type-picker-grid">
-                  <div id="vehicle-model-wrap">
-                    <label for="vehicle-model-select" class="block text-xs font-semibold text-slate-600 mb-1.5">
-                      Model
-                    </label>
-                    <select id="vehicle-model-select" class="vehicle-picker-select" aria-label="Choose model"></select>
+
+                <button type="button" id="trim-picker-trigger" class="trim-picker-trigger" aria-haspopup="listbox"
+                  aria-expanded="false">
+                  <span class="trim-trigger-main">
+                    <span id="trim-trigger-title" class="trim-trigger-title">Loading trims...</span>
+                    <span id="trim-trigger-meta" class="trim-trigger-meta"></span>
+                  </span>
+                  <svg class="trim-trigger-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6"></path>
+                  </svg>
+                </button>
+
+                <div id="trim-picker-menu" class="trim-picker-menu hidden" role="listbox" aria-label="Choose trim">
+                  <div id="trim-picker-search-wrap" class="trim-picker-search-wrap hidden">
+                    <input type="text" id="trim-picker-search" class="trim-picker-search"
+                      placeholder="Filter trims or packs (e.g. M Sport, Tech Pack)..." autocomplete="off" />
                   </div>
-                  <div>
-                    <label for="vehicle-type-select" class="block text-xs font-semibold text-slate-600 mb-1.5">
-                      Type / Trim
-                    </label>
-                    <select id="vehicle-type-select" class="vehicle-picker-select" aria-label="Choose vehicle type or trim"></select>
-                  </div>
+                  <div id="trim-picker-list" class="trim-picker-list"></div>
                 </div>
               </div>
 
@@ -1049,16 +1216,96 @@
           return chosen;
         }
 
-        async function initMakeTypePicker(makeName, initialModel = "") {
-          const picker = document.getElementById('vehicle-type-picker');
-          const pickerGrid = document.getElementById('vehicle-type-picker-grid');
-          const pickerHeading = document.getElementById('vehicle-picker-heading');
-          const modelWrap = document.getElementById('vehicle-model-wrap');
-          const modelSelect = document.getElementById('vehicle-model-select');
-          const typeSelect = document.getElementById('vehicle-type-select');
-          if (!picker || !typeSelect || !makeName) return;
+        function parseTrimParts(rawName) {
+          const full = String(rawName || "Standard Spec").trim();
+          const packMatch = full.match(/\[([^\]]+)\]/);
+          const pack = packMatch ? packMatch[1].trim() : "";
+          const base = full.replace(/\s*\[[^\]]+\]\s*/g, " ").replace(/\s{2,}/g, " ").trim() || full;
+          return { base, pack, hasPack: Boolean(pack) || /\bpack\b/i.test(full) };
+        }
 
-          const lockedModel = (initialModel || urlModelParam || "").trim();
+        function escapeTrimHtml(str) {
+          return String(str ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+        }
+
+        function updateTrimTriggerDisplay(trimObj) {
+          const titleEl = document.getElementById('trim-trigger-title');
+          const metaEl = document.getElementById('trim-trigger-meta');
+          if (!titleEl || !trimObj) return;
+
+          const { base, pack } = parseTrimParts(trimObj.type_name);
+          titleEl.textContent = base;
+          if (metaEl) {
+            const pills = [];
+            if (trimObj.fuel) pills.push(`<span class="trim-pill-fuel">${escapeTrimHtml(trimObj.fuel)}</span>`);
+            if (pack) pills.push(`<span class="trim-pill-pack">${escapeTrimHtml(pack)}</span>`);
+            metaEl.innerHTML = pills.join('');
+          }
+        }
+
+        function renderTrimOptions(filterText = "") {
+          const listEl = document.getElementById('trim-picker-list');
+          if (!listEl) return;
+
+          const q = filterText.trim().toLowerCase();
+          const filtered = q
+            ? makeTypesCache.filter(t => `${t.type_name} ${t.fuel}`.toLowerCase().includes(q))
+            : makeTypesCache;
+
+          if (filtered.length === 0) {
+            listEl.innerHTML = `<p style="padding: 14px 12px; font-size: 13px; color: #64748b; text-align: center; margin: 0;">No trims match &ldquo;${escapeTrimHtml(filterText)}&rdquo;</p>`;
+            return;
+          }
+
+          const standardTrims = filtered.filter(t => !parseTrimParts(t.type_name).hasPack);
+          const packTrims = filtered.filter(t => parseTrimParts(t.type_name).hasPack);
+
+          const buildRow = (t) => {
+            const { base, pack } = parseTrimParts(t.type_name);
+            const isActive = t.cap_code === activeCapCode;
+            const badges = [];
+            if (t.fuel) badges.push(`<span class="trim-pill-fuel">${escapeTrimHtml(t.fuel)}</span>`);
+            if (pack) badges.push(`<span class="trim-pill-pack">${escapeTrimHtml(pack)}</span>`);
+            return `
+              <button type="button" class="trim-option-btn ${isActive ? 'is-active' : ''}"
+                role="option" aria-selected="${isActive}" data-trim-cap="${escapeTrimHtml(t.cap_code)}">
+                <span class="trim-option-left">
+                  <span class="trim-option-name">${escapeTrimHtml(base)}</span>
+                  ${badges.length ? `<span class="trim-trigger-meta">${badges.join('')}</span>` : ''}
+                </span>
+                <svg class="trim-option-check" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </button>`;
+          };
+
+          let html = "";
+          if (standardTrims.length && packTrims.length) {
+            html += `<div class="trim-group-heading">Standard trims</div>` + standardTrims.map(buildRow).join('');
+            html += `<div class="trim-group-heading" style="margin-top: 6px; border-top: 1px solid #eef2f6; padding-top: 10px;">With optional packs</div>` + packTrims.map(buildRow).join('');
+          } else {
+            html = filtered.map(buildRow).join('');
+          }
+
+          listEl.innerHTML = html;
+        }
+
+        async function initTrimPicker(makeName, modelName) {
+          const picker = document.getElementById('vehicle-type-picker');
+          const countEl = document.getElementById('vehicle-type-count');
+          const trigger = document.getElementById('trim-picker-trigger');
+          const menu = document.getElementById('trim-picker-menu');
+          const searchWrap = document.getElementById('trim-picker-search-wrap');
+          const searchInput = document.getElementById('trim-picker-search');
+          const listEl = document.getElementById('trim-picker-list');
+          if (!picker || !trigger || !menu || !listEl || !makeName) return;
+
+          const lockedModel = (modelName || urlModelParam || "").trim();
 
           try {
             const typesUrl = lockedModel
@@ -1069,51 +1316,78 @@
             makeTypesCache = Array.isArray(data.types) ? data.types : [];
             if (makeTypesCache.length <= 1) return;
 
-            const models = [...new Set(makeTypesCache.map(t => t.model || '').filter(Boolean))].sort();
-            const currentMatch = makeTypesCache.find(t => t.cap_code === activeCapCode);
-            const activeModel = lockedModel || (currentMatch && currentMatch.model) || models[0] || "";
-
-            if (!lockedModel && models.length > 1 && modelSelect && modelWrap) {
-              modelSelect.innerHTML = models.map(m => `<option value="${m}">${m}</option>`).join('');
-              modelSelect.value = activeModel;
-              modelWrap.classList.remove('hidden');
-              pickerGrid?.classList.remove('single-col');
-              if (pickerHeading) pickerHeading.textContent = "Choose your model & trim";
-            } else {
-              modelWrap?.classList.add('hidden');
-              pickerGrid?.classList.add('single-col');
-              if (pickerHeading) pickerHeading.textContent = "Choose your trim & pack";
+            if (countEl) {
+              countEl.textContent = `${makeTypesCache.length} trims available`;
             }
 
-            const resolvedCap = populateTypeDropdownForModel(activeModel, activeCapCode);
+            if (searchWrap && makeTypesCache.length >= 6) {
+              searchWrap.classList.remove('hidden');
+            }
+
+            const currentTrim = makeTypesCache.find(t => t.cap_code === activeCapCode) || makeTypesCache[0];
+            if (currentTrim) {
+              if (!activeCapCode) await loadVehicleSpecs(currentTrim.cap_code);
+              updateTrimTriggerDisplay(currentTrim);
+            }
+
+            renderTrimOptions("");
             picker.classList.remove('hidden');
 
-            if (!activeCapCode && resolvedCap) {
-              await loadVehicleSpecs(resolvedCap);
-            }
+            const closeMenu = () => {
+              menu.classList.add('hidden');
+              trigger.classList.remove('is-open');
+              trigger.setAttribute('aria-expanded', 'false');
+            };
 
-            modelSelect?.addEventListener('change', async () => {
-              const nextCap = populateTypeDropdownForModel(modelSelect.value, "");
+            trigger.addEventListener('click', () => {
+              const isOpening = menu.classList.contains('hidden');
+              if (isOpening) {
+                menu.classList.remove('hidden');
+                trigger.classList.add('is-open');
+                trigger.setAttribute('aria-expanded', 'true');
+                if (searchInput && !searchWrap?.classList.contains('hidden')) {
+                  searchInput.value = "";
+                  renderTrimOptions("");
+                  searchInput.focus();
+                }
+              } else {
+                closeMenu();
+              }
+            });
+
+            searchInput?.addEventListener('input', () => renderTrimOptions(searchInput.value));
+
+            listEl.addEventListener('click', async (e) => {
+              const btn = e.target.closest('.trim-option-btn');
+              if (!btn) return;
+              const nextCap = (btn.dataset.trimCap || '').trim();
+              const chosenObj = makeTypesCache.find(t => t.cap_code === nextCap);
+              closeMenu();
+
+              if (chosenObj) updateTrimTriggerDisplay(chosenObj);
               if (nextCap && nextCap !== activeCapCode) {
                 await loadVehicleSpecs(nextCap);
+                renderTrimOptions("");
                 if (typeof window.fetchValuation === 'function') window.fetchValuation();
               }
             });
 
-            typeSelect.addEventListener('change', async () => {
-              const nextCap = (typeSelect.value || '').trim();
-              if (nextCap && nextCap !== activeCapCode) {
-                await loadVehicleSpecs(nextCap);
-                if (typeof window.fetchValuation === 'function') window.fetchValuation();
-              }
+            document.addEventListener('click', (e) => {
+              if (!picker.contains(e.target)) closeMenu();
+            });
+            document.addEventListener('keydown', (e) => {
+              if (e.key === 'Escape') closeMenu();
             });
           } catch (err) {
-            console.error("Failed to load vehicle types for make:", err);
+            console.error("Failed to load trims for model:", err);
           }
         }
 
         const initialVehicle = activeCapCode ? await loadVehicleSpecs(activeCapCode) : null;
-        await initMakeTypePicker(activeMake || (initialVehicle && initialVehicle.Make) || "", (initialVehicle && initialVehicle.Model) || urlModelParam || "");
+        await initTrimPicker(
+          activeMake || (initialVehicle && initialVehicle.Make) || "",
+          (initialVehicle && initialVehicle.Model) || urlModelParam || ""
+        );
 
         window.leaseState = { term: 48, mileage: 5000, initial: 12 };
 

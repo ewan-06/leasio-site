@@ -503,8 +503,8 @@
   <div class="min-h-screen bg-[#DCE1E9] flex flex-col">
 
     <!-- Header -->
-	<div id="site-header"></div>
-	<script src="/header.js"></script>
+    <div id="site-header"></div>
+    <script src="/header.js"></script>
 
     <!-- SEARCH & FILTER LAYOUT -->
     <main class="min-h-screen bg-[#DCE1E9]">
@@ -881,8 +881,8 @@
     </main>
 
     <!-- Footer -->
-	<div id="site-footer"></div>
-	<script src="/footer.js"></script>
+    <div id="site-footer"></div>
+    <script src="/footer.js"></script>
   </div>
 
   <!-- WORKING SEARCH SCRIPT LOGIC -->
@@ -1090,9 +1090,14 @@
             ${trimCountBadge}
           </div>
 
-          <h2 class="font-bold text-slate-900" style="font-size: 18px; line-height: 1.25; margin: 2px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;">
-            ${make} ${model}
-          </h2>
+          <div style="margin-top: 2px; min-width: 0;">
+            <h2 class="font-extrabold text-slate-900" style="font-family: 'DM Sans', sans-serif; font-size: 24px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;">
+              ${make}
+            </h2>
+            <p style="font-family: 'DM Sans', sans-serif; font-size: 17px; font-weight: 700; line-height: 1.25; color: #00859b; margin: 2px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;">
+              ${model}
+            </p>
+          </div>
           <p class="text-slate-500" style="font-size: 13px; line-height: 1.35; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;">
             ${cleanDerivative}
           </p>
