@@ -504,7 +504,7 @@
 
     <!-- Header -->
 	<div id="site-header"></div>
-	<script src="header.js"></script>
+	<script src="/header.js"></script>
 
     <!-- SEARCH & FILTER LAYOUT -->
     <main class="min-h-screen bg-[#DCE1E9]">
@@ -1052,6 +1052,7 @@
       const cleanDerivative =
         (car.CAP_Derivative || "").replace(/\s*\b\d+bhp\b/gi, "").trim() || "Standard Spec";
       const fuel = car.Fuel || "Electric";
+      const trimCount = Number(car.TrimCount || 0);
 
       const parsedPrice = parseMonthlyPrice(car.Monthly);
       const hasNumericPrice = parsedPrice !== null;
@@ -1062,7 +1063,7 @@
       const vatSuffix = isBusiness ? '+VAT' : 'inc VAT';
 
       const priceHtml = hasNumericPrice
-        ? `<span class="js-dynamic-price" data-base-price="${baseMonthly.toFixed(2)}" data-current-price="${displayMonthly.toFixed(2)}">£${displayMonthly.toFixed(2)}</span><span class="js-vat-suffix" style="font-size: 12px; font-weight: 500; color: #72736b; margin-left: 4px;">${vatSuffix}</span>`
+        ? `<span style="font-size: 12px; font-weight: 600; color: #64748b; margin-right: 4px;">From</span><span class="js-dynamic-price" data-base-price="${baseMonthly.toFixed(2)}" data-current-price="${displayMonthly.toFixed(2)}">£${displayMonthly.toFixed(2)}</span><span class="js-vat-suffix" style="font-size: 12px; font-weight: 500; color: #72736b; margin-left: 4px;">${vatSuffix}</span>`
         : `<span>POA</span>`;
 
       const rawCardType = String(car.VehicleType || car.vehicle_type || "").toLowerCase();
@@ -1072,6 +1073,10 @@
 
       const sampleImage = cardType === "vans" ? "/images/sample_van.png" : "/images/sample_car.png";
       const imageUrl = car.Image_URL ? car.Image_URL : sampleImage;
+      const trimCountBadge = trimCount > 1
+        ? `<span style="position: absolute; bottom: 10px; left: 10px; z-index: 2; background: rgba(255,255,255,0.94); color: #363732; border: 1px solid #dce1e9; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; white-space: nowrap;">${trimCount.toLocaleString("en-GB")} trims available</span>`
+        : "";
+      const detailUrl = `vehicles.html?cap=${encodeURIComponent(car.CAP_Code)}&type=${cardType}&make=${encodeURIComponent(make)}`;
 
       return `
         <article class="l-search-card">
@@ -1082,13 +1087,14 @@
             <span style="position: absolute; top: 10px; right: 10px; z-index: 2; background: #ffffff; color: #006f82; border: 1px solid #cce3e8; font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 999px; white-space: nowrap;">
               ${fuel}
             </span>
+            ${trimCountBadge}
           </div>
 
-          <h2 class="font-bold text-slate-900" style="font-size: 18px; line-height: 1.25; margin: 2px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;">
-            ${make} ${model}
+          <h2 class="font-bold text-slate-900" style="font-size: 19px; line-height: 1.25; margin: 2px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;">
+            ${make}
           </h2>
           <p class="text-slate-500" style="font-size: 13px; line-height: 1.35; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;">
-            ${cleanDerivative}
+            ${model ? `${model} &middot; ` : ""}${cleanDerivative}
           </p>
           <p style="font-size: 12px; font-weight: 600; color: #64748b; margin: 0;">
             48 mo &middot; 12 mo initial &middot; 5,000 mi/yr
@@ -1103,8 +1109,8 @@
                 + £350 processing fee (inc. VAT)
               </span>
             </div>
-            <a class="l-card-view-btn" href="vehicles.html?cap=${encodeURIComponent(car.CAP_Code)}&type=${cardType}">
-              View
+            <a class="l-card-view-btn" href="${detailUrl}">
+              Choose type
             </a>
           </div>
         </article>`;
@@ -1191,7 +1197,7 @@
       if (updateUrl) syncUrlParams();
 
       try {
-        const query = `${API_BASE}/api/search_vehicles?make=${encodeURIComponent(make)}&fuel=${encodeURIComponent(fuel)}&model=${encodeURIComponent(model)}&vehicle_type=${vehicleType}&sort=${encodeURIComponent(currentSort)}&max_price=${maxPrice}&size=${selectedBodyCategory === 'size' ? encodeURIComponent(selectedBodyValue) : ''}&bodytype=${selectedBodyCategory === 'bodytype' ? encodeURIComponent(selectedBodyValue) : ''}&page=${currentPage}&limit=${PAGE_SIZE}`;
+        const query = `${API_BASE}/api/search_vehicles?make=${encodeURIComponent(make)}&fuel=${encodeURIComponent(fuel)}&model=${encodeURIComponent(model)}&vehicle_type=${vehicleType}&sort=${encodeURIComponent(currentSort)}&max_price=${maxPrice}&size=${selectedBodyCategory === 'size' ? encodeURIComponent(selectedBodyValue) : ''}&bodytype=${selectedBodyCategory === 'bodytype' ? encodeURIComponent(selectedBodyValue) : ''}&group_by_make=true&page=${currentPage}&limit=${PAGE_SIZE}`;
 
         const response = await fetch(query);
         const data = await response.json();
@@ -1455,18 +1461,7 @@
 
       syncVisuals(isBusiness);
 
-      // Listen for slider clicks
-      vatInputs.forEach(input => {
-        input.addEventListener('change', (e) => {
-          const isBusinessMode = e.target.checked;
-          localStorage.setItem('leasio_vat_mode', isBusinessMode ? 'business' : 'personal');
-          syncVisuals(isBusinessMode);
 
-          if (typeof window.refreshPagePrices === 'function') {
-            window.refreshPagePrices(isBusinessMode, true);
-          }
-        });
-      });
     });
 
     // Shared VAT price animator for main.html, search.html, and vehicles.html
