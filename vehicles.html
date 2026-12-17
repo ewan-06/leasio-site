@@ -434,7 +434,7 @@
 
     /* Custom Trim Selector on vehicles.html */
     .trim-picker-wrap {
-      margin-top: 22px;
+      margin-top: 0;
       position: relative;
     }
 
@@ -544,7 +544,7 @@
       top: calc(100% + 8px);
       left: 0;
       right: 0;
-      z-index: 50;
+      z-index: 60;
       background-color: #ffffff;
       border: 1.5px solid #cfd5df;
       border-radius: 16px;
@@ -644,6 +644,87 @@
     .trim-option-btn.is-active .trim-option-check {
       opacity: 1;
     }
+
+    /* Fixed bottom bar: prices stacked directly above Enquire / Order buttons */
+    #sticky-deal-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      background-color: #ffffff;
+      border-top: 1.5px solid #cfd5df;
+      box-shadow: 0 -10px 28px rgba(15, 23, 42, 0.1);
+    }
+
+    .sticky-deal-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 10px 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-sizing: border-box;
+    }
+
+    /* Compact price strip inside the fixed bottom bar */
+    #sticky-deal-bar #live-price-container {
+      margin-bottom: 0 !important;
+      padding: 10px 44px 10px 16px !important;
+      border-radius: 12px !important;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      text-align: left !important;
+    }
+
+    #sticky-deal-bar #live-price-display {
+      font-size: 22px !important;
+      line-height: 1.15;
+    }
+
+    #sticky-deal-bar #live-initial-container {
+      margin-top: 0 !important;
+      padding-top: 0 !important;
+      padding-left: 16px;
+      border-top: none !important;
+      border-left: 1px solid #cce3e8;
+    }
+
+    #sticky-deal-bar #live-initial-display {
+      font-size: 16px !important;
+      line-height: 1.2;
+    }
+
+    #sticky-deal-bar #save-quote-btn {
+      top: 50%;
+      right: 10px;
+      transform: translateY(-50%);
+    }
+
+    .sticky-deal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 560px) {
+      #sticky-deal-bar #live-initial-container {
+        padding-left: 0;
+        border-left: none;
+      }
+
+      .sticky-deal-actions {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* Prevent the fixed bottom bar from covering the footer */
+    #site-footer {
+      padding-bottom: 148px;
+    }
   </style>
 </head>
 
@@ -707,34 +788,6 @@
               <!-- Trim / Derivative -->
               <p id="dyn-derivative" class="mt-4 text-lg font-medium text-slate-500 pending-load"></p>
 
-              <!-- Custom Trim & Pack Picker -->
-              <div id="vehicle-type-picker" class="trim-picker-wrap hidden">
-                <div class="trim-picker-header">
-                  <span class="trim-picker-label">Trim &amp; specification</span>
-                  <span id="vehicle-type-count" class="trim-picker-count"></span>
-                </div>
-
-                <button type="button" id="trim-picker-trigger" class="trim-picker-trigger" aria-haspopup="listbox"
-                  aria-expanded="false">
-                  <span class="trim-trigger-main">
-                    <span id="trim-trigger-title" class="trim-trigger-title">Loading trims...</span>
-                    <span id="trim-trigger-meta" class="trim-trigger-meta"></span>
-                  </span>
-                  <svg class="trim-trigger-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="m6 9 6 6 6-6"></path>
-                  </svg>
-                </button>
-
-                <div id="trim-picker-menu" class="trim-picker-menu hidden" role="listbox" aria-label="Choose trim">
-                  <div id="trim-picker-search-wrap" class="trim-picker-search-wrap hidden">
-                    <input type="text" id="trim-picker-search" class="trim-picker-search"
-                      placeholder="Filter trims or packs (e.g. M Sport, Tech Pack)..." autocomplete="off" />
-                  </div>
-                  <div id="trim-picker-list" class="trim-picker-list"></div>
-                </div>
-              </div>
-
               <!-- Description -->
               <p id="vehicle-description" class="mt-5 max-w-3xl text-sm leading-relaxed text-slate-600 pending-load">
               </p>
@@ -794,31 +847,8 @@
           </div>
 
           <!-- Right column: calculator -->
-          <div
-            class="border border-slate-200 bg-white rounded-2xl p-6 sm:p-8 shadow-xl shadow-slate-900/5 lg:self-start sticky top-28">
-
-            <!-- Static Price Box (always present on load) -->
-            <div id="live-price-container"
-              class="mb-6 border border-blue-100 bg-blue-50 p-5 text-center rounded-2xl shadow-sm">
-              <button type="button" id="save-quote-btn" aria-label="Save quote" title="Save quote">
-                <svg class="save-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"
-                  aria-hidden="true">
-                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
-                </svg>
-                <span class="save-label">Saved</span>
-              </button>
-              <p class="text-xs text-blue-700 mb-1 font-semibold">Monthly rental</p>
-              <p id="live-price-display" class="font-extrabold text-3xl text-blue-600">Calculating...</p>
-
-              <div id="live-initial-container"
-                style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #d4edf1;">
-                <p class="text-xs mb-0.5 font-semibold" style="color: #5c5d56;">
-                  Initial rental (<span id="live-initial-months">12</span> mo)
-                </p>
-                <p id="live-initial-display" class="font-extrabold text-xl" style="color: #363732;">Calculating...</p>
-              </div>
-            </div>
-
+          <div id="lease-calculator-card"
+            class="border border-slate-200 bg-white rounded-2xl p-6 sm:p-8 shadow-xl shadow-slate-900/5 lg:self-start">
             <div class="flex items-center justify-between mb-6">
               <div>
                 <h2 style="font-size: 18px; font-weight: 700; color: #363732; margin: 0 0 2px;">
@@ -907,6 +937,34 @@
                 </div>
               </div>
 
+              <!-- Custom Trim & Pack Picker -->
+              <div id="vehicle-type-picker" class="trim-picker-wrap hidden">
+                <div class="trim-picker-header">
+                  <span class="trim-picker-label">Trim &amp; specification</span>
+                  <span id="vehicle-type-count" class="trim-picker-count"></span>
+                </div>
+
+                <button type="button" id="trim-picker-trigger" class="trim-picker-trigger" aria-haspopup="listbox"
+                  aria-expanded="false">
+                  <span class="trim-trigger-main">
+                    <span id="trim-trigger-title" class="trim-trigger-title">Loading trims...</span>
+                    <span id="trim-trigger-meta" class="trim-trigger-meta"></span>
+                  </span>
+                  <svg class="trim-trigger-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6"></path>
+                  </svg>
+                </button>
+
+                <div id="trim-picker-menu" class="trim-picker-menu hidden" role="listbox" aria-label="Choose trim">
+                  <div id="trim-picker-search-wrap" class="trim-picker-search-wrap hidden">
+                    <input type="text" id="trim-picker-search" class="trim-picker-search"
+                      placeholder="Filter trims or packs (e.g. M Sport, Tech Pack)..." autocomplete="off" />
+                  </div>
+                  <div id="trim-picker-list" class="trim-picker-list"></div>
+                </div>
+              </div>
+
               <!-- Deal Inclusions & Processing Fee Summary -->
               <ul style="
                     list-style: none;
@@ -947,18 +1005,6 @@
                 </li>
               </ul>
 
-              <!-- Action Buttons -->
-              <div class="flex flex-col gap-3 mt-2">
-                <button type="button" id="open-enquiry-btn" disabled
-                  class="w-full py-3 px-5 rounded-xl font-bold text-sm">
-                  Enquire
-                </button>
-
-                <button type="button" id="order-vehicle-btn" disabled
-                  class="w-full font-bold text-sm px-6 py-3.5 rounded-xl shadow-md flex items-center justify-center gap-2">
-                  <span>Order vehicle</span>
-                </button>
-              </div>
               <p style="font-size: 12px; line-height: 1.5; color: #64748b; margin: 2px 0 0; text-align: center;">
                 Leasio is a credit broker, not a lender. Subject to status and availability. We may receive commission
                 from the finance provider — see our
@@ -968,6 +1014,43 @@
               </p>
 
             </div>
+          </div>
+        </div>
+      </div>
+      <!-- Sticky Bottom Price & Action Bar -->
+      <div id="sticky-deal-bar" role="region" aria-label="Selected lease price and actions">
+        <div class="sticky-deal-inner">
+          <div id="live-price-container" class="border border-blue-100 bg-blue-50 shadow-sm">
+            <div>
+              <p class="text-[11px] text-blue-700 mb-0.5 font-semibold">Monthly rental</p>
+              <p id="live-price-display" class="font-extrabold text-blue-600 m-0">Calculating...</p>
+            </div>
+
+            <div id="live-initial-container">
+              <p class="text-[11px] mb-0.5 font-semibold" style="color: #5c5d56;">
+                Initial rental (<span id="live-initial-months">12</span> mo)
+              </p>
+              <p id="live-initial-display" class="font-extrabold m-0" style="color: #363732;">Calculating...</p>
+            </div>
+
+            <button type="button" id="save-quote-btn" aria-label="Save quote" title="Save quote">
+              <svg class="save-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+              </svg>
+              <span class="save-label">Saved</span>
+            </button>
+          </div>
+
+          <div class="sticky-deal-actions">
+            <button type="button" id="open-enquiry-btn" disabled class="w-full py-3 px-5 rounded-xl font-bold text-sm">
+              Enquire
+            </button>
+
+            <button type="button" id="order-vehicle-btn" disabled
+              class="w-full font-bold text-sm px-6 py-3 rounded-xl shadow-md flex items-center justify-center gap-2">
+              <span>Order vehicle</span>
+            </button>
           </div>
         </div>
       </div>
@@ -1391,7 +1474,7 @@
 
         window.leaseState = { term: 48, mileage: 5000, initial: 12 };
 
-        const calculatorContainer = document.querySelector('.sticky.top-28');
+        const calculatorContainer = document.getElementById('lease-calculator-card');
 
         if (calculatorContainer) {
           const priceDisplayBox = document.getElementById('live-price-display');
