@@ -105,11 +105,11 @@
 		}
 
 		.l-card {
-			flex: 0 0 260px;
-			width: 260px;
-			min-width: 260px;
-			max-width: 260px;
-			height: 312px;
+			flex: 0 0 285px;
+			width: 285px;
+			min-width: 285px;
+			max-width: 285px;
+			height: 356px;
 			overflow: hidden;
 			scroll-snap-align: start;
 			border: 1.5px solid #cfd5df;
@@ -423,37 +423,6 @@
 		label:has(.vat-toggle-input)>div::after,
 		label:has(.vat-toggle-input)>div:checked::after {
 			background-color: #ffffff !important;
-		}
-
-		#leasio-cookie-banner {
-			opacity: 0;
-			transform: translateY(18px) scale(0.985);
-			visibility: hidden;
-			pointer-events: none;
-			transition:
-				opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-				transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-				visibility 0s linear 0.32s;
-		}
-
-		#leasio-cookie-banner.is-open {
-			opacity: 1;
-			transform: translateY(0) scale(1);
-			visibility: visible;
-			pointer-events: auto;
-			transition:
-				opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-				transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-				visibility 0s linear 0s;
-		}
-
-		@media (prefers-reduced-motion: reduce) {
-
-			#leasio-cookie-banner,
-			#leasio-cookie-banner.is-open {
-				transition: none;
-				transform: none;
-			}
 		}
 
 		/* Dotted background strictly beneath header and above footer */
@@ -1070,11 +1039,12 @@
 		function createOfferCard(offer, vehicleType) {
 			const make = offer.Make || "";
 			const model = offer.Model || "";
-			const derivative = offer.CAP_Derivative || "Standard Spec";
+			const cleanDerivative =
+				(offer.CAP_Derivative || "").replace(/\s*\b\d+bhp\b/gi, "").trim() || "Standard Spec";
 			const fuel = offer.Fuel || "";
 			const capCode = offer.CAP_Code || "";
 			const isVan = vehicleType === "vans";
-			const typeParam = isVan ? "&type=vans" : "";
+			const cardType = isVan ? "vans" : "car";
 
 			const sampleImage = isVan ? "/images/sample_van.png" : "/images/sample_car.png";
 			const imageUrl = offer.Image_URL ? offer.Image_URL : sampleImage;
@@ -1086,13 +1056,15 @@
 			const vatSuffix = isBusiness ? '+VAT' : 'inc VAT';
 
 			const priceHtml = hasNumericPrice
-				? `<span class="js-dynamic-price" data-base-price="${baseMonthly.toFixed(2)}" data-current-price="${displayMonthly.toFixed(2)}">£${displayMonthly.toFixed(2)}</span><span class="js-vat-suffix" style="font-size: 12px; font-weight: 500; color: #72736b;">${vatSuffix}</span>`
+				? `<span style="font-size: 12px; font-weight: 600; color: #64748b; margin-right: 4px;">From</span><span class="js-dynamic-price" data-base-price="${baseMonthly.toFixed(2)}" data-current-price="${displayMonthly.toFixed(2)}">£${displayMonthly.toFixed(2)}</span><span class="js-vat-suffix" style="font-size: 12px; font-weight: 500; color: #72736b; margin-left: 4px;">${vatSuffix}</span>`
 				: `<span>${offer.Monthly || "POA"}</span>`;
+
+			const detailUrl = `/vehicles.html?cap=${encodeURIComponent(capCode)}&type=${cardType}&make=${encodeURIComponent(make)}&model=${encodeURIComponent(model)}`;
 
 			const card = document.createElement("div");
 			card.className = "l-card";
 			card.innerHTML = `
-				<div style="position: relative; height: 130px; border-radius: 14px; background: #e8f3f5; overflow: hidden; display: flex; align-items: center; justify-content: center; box-sizing: border-box;">
+				<div style="position: relative; height: 132px; border-radius: 14px; background: #e8f3f5; overflow: hidden; display: flex; align-items: center; justify-content: center; box-sizing: border-box;">
 					<img src="${imageUrl}" alt="${make} ${model}" loading="lazy"
 						style="width: 100%; height: 100%; object-fit: contain; padding: 8px; box-sizing: border-box; mix-blend-mode: multiply;"
 						onerror="this.onerror=null; this.src='${sampleImage}';" />
@@ -1100,27 +1072,37 @@
 						${fuel}
 					</span>
 				</div>
-				<h3 class="font-bold text-slate-900" style="font-size: 18px; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;">${make} ${model}</h3>
-				<p class="text-slate-500" style="font-size: 13px; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;">${derivative}</p>
-				<div style="display: flex; flex-direction: column; gap: 3px; margin: 2px 0 0;">
-					<p style="font-size: 12px; font-weight: 600; color: #64748b; margin: 0;">
-                    48 mo &middot; 12 mo initial &middot; 5,000 mi/yr
-                </p>
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 6px;">
-                    <div style="display: flex; flex-direction: column; gap: 1px;">
-                        <span style="font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 20px; color: #00859b; white-space: nowrap; line-height: 1.15;">
-                            ${priceHtml}
-                        </span>
-                        <span style="font-size: 11.5px; font-weight: 500; color: #64748b; line-height: 1.3;">
-                            + £350 processing fee (inc. VAT)
-                        </span>
-                    </div>
-                    <a href="/vehicles.html?cap=${encodeURIComponent(capCode)}${typeParam}" class="l-btn l-btn-sec"
-                        style="min-height: 40px; padding: 0 16px; font-size: 14px;">
-                        View
-                    </a>
-                </div>
 
+				<div style="margin-top: 2px; min-width: 0;">
+					<h3 class="font-extrabold text-slate-900" style="font-family: 'DM Sans', sans-serif; font-size: 24px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;">
+						${make}
+					</h3>
+					<p style="font-family: 'DM Sans', sans-serif; font-size: 17px; font-weight: 700; line-height: 1.25; color: #00859b; margin: 2px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;">
+						${model}
+					</p>
+				</div>
+
+				<p class="text-slate-500" style="font-size: 13px; line-height: 1.35; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;">
+					${cleanDerivative}
+				</p>
+				<p style="font-size: 12px; font-weight: 600; color: #64748b; margin: 0;">
+					48 mo &middot; 12 mo initial &middot; 5,000 mi/yr
+				</p>
+
+				<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto; padding-top: 4px;">
+					<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0;">
+						<span style="font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 19px; color: #00859b; white-space: nowrap; line-height: 1.15;">
+							${priceHtml}
+						</span>
+						<span style="font-size: 11px; font-weight: 500; color: #64748b; line-height: 1.3;">
+							+ £350 processing fee (inc. VAT)
+						</span>
+					</div>
+					<a href="${detailUrl}" class="l-btn l-btn-sec"
+						style="min-height: 38px; padding: 0 16px; font-size: 13.5px; flex-shrink: 0;">
+						View
+					</a>
+				</div>
 			`;
 			return card;
 		}
@@ -1405,7 +1387,7 @@
 			});
 
 			document.querySelectorAll('.js-vat-suffix').forEach((el) => {
-				el.textContent = isBusiness ? ' /mo +VAT' : ' /mo inc VAT';
+				el.textContent = isBusiness ? '+VAT' : 'inc VAT';
 			});
 		};
 		function clearHeroFilters() {
