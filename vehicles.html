@@ -547,8 +547,8 @@
               <!-- Choose Model & Trim / Type -->
               <div id="vehicle-type-picker" class="vehicle-type-picker hidden">
                 <div class="flex items-center justify-between gap-2 mb-3">
-                  <span class="text-xs font-bold uppercase tracking-wider" style="color: #00859b;">
-                    Choose your model &amp; trim
+                  <span id="vehicle-picker-heading" class="text-xs font-bold uppercase tracking-wider" style="color: #00859b;">
+                    Choose your trim &amp; pack
                   </span>
                   <span id="vehicle-type-count" class="text-xs font-semibold text-slate-500"></span>
                 </div>
@@ -926,6 +926,7 @@
         const urlParams = new URLSearchParams(window.location.search);
         const rawCapCode = (urlParams.get('cap') || '').trim();
         const urlMakeParam = (urlParams.get('make') || '').trim();
+        const urlModelParam = (urlParams.get('model') || '').trim();
         const isVans = ["vans", "van"].includes((urlParams.get('type') || '').toLowerCase());
         const sampleImage = isVans ? '/images/sample_van.png' : '/images/sample_car.png';
         const heroImg = document.getElementById('dyn-vehicle-image');
@@ -1051,32 +1052,40 @@
         async function initMakeTypePicker(makeName, initialModel = "") {
           const picker = document.getElementById('vehicle-type-picker');
           const pickerGrid = document.getElementById('vehicle-type-picker-grid');
+          const pickerHeading = document.getElementById('vehicle-picker-heading');
           const modelWrap = document.getElementById('vehicle-model-wrap');
           const modelSelect = document.getElementById('vehicle-model-select');
           const typeSelect = document.getElementById('vehicle-type-select');
           if (!picker || !typeSelect || !makeName) return;
 
+          const lockedModel = (initialModel || urlModelParam || "").trim();
+
           try {
-            const res = await fetch(`https://leasio-api.onrender.com/api/get_types?make=${encodeURIComponent(makeName)}`);
+            const typesUrl = lockedModel
+              ? `https://leasio-api.onrender.com/api/get_types?make=${encodeURIComponent(makeName)}&model=${encodeURIComponent(lockedModel)}`
+              : `https://leasio-api.onrender.com/api/get_types?make=${encodeURIComponent(makeName)}`;
+            const res = await fetch(typesUrl);
             const data = await res.json();
             makeTypesCache = Array.isArray(data.types) ? data.types : [];
             if (makeTypesCache.length <= 1) return;
 
             const models = [...new Set(makeTypesCache.map(t => t.model || '').filter(Boolean))].sort();
             const currentMatch = makeTypesCache.find(t => t.cap_code === activeCapCode);
-            const activeModel = initialModel || (currentMatch && currentMatch.model) || models[0] || "";
+            const activeModel = lockedModel || (currentMatch && currentMatch.model) || models[0] || "";
 
-            if (models.length > 1 && modelSelect && modelWrap) {
+            if (!lockedModel && models.length > 1 && modelSelect && modelWrap) {
               modelSelect.innerHTML = models.map(m => `<option value="${m}">${m}</option>`).join('');
               modelSelect.value = activeModel;
               modelWrap.classList.remove('hidden');
               pickerGrid?.classList.remove('single-col');
+              if (pickerHeading) pickerHeading.textContent = "Choose your model & trim";
             } else {
               modelWrap?.classList.add('hidden');
               pickerGrid?.classList.add('single-col');
+              if (pickerHeading) pickerHeading.textContent = "Choose your trim & pack";
             }
 
-            const resolvedCap = populateTypeDropdownForModel(models.length > 1 ? activeModel : "", activeCapCode);
+            const resolvedCap = populateTypeDropdownForModel(activeModel, activeCapCode);
             picker.classList.remove('hidden');
 
             if (!activeCapCode && resolvedCap) {
@@ -1104,7 +1113,7 @@
         }
 
         const initialVehicle = activeCapCode ? await loadVehicleSpecs(activeCapCode) : null;
-        await initMakeTypePicker(activeMake || (initialVehicle && initialVehicle.Make) || "", (initialVehicle && initialVehicle.Model) || "");
+        await initMakeTypePicker(activeMake || (initialVehicle && initialVehicle.Make) || "", (initialVehicle && initialVehicle.Model) || urlModelParam || "");
 
         window.leaseState = { term: 48, mileage: 5000, initial: 12 };
 

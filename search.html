@@ -1076,7 +1076,7 @@
       const trimCountBadge = trimCount > 1
         ? `<span style="position: absolute; bottom: 10px; left: 10px; z-index: 2; background: rgba(255,255,255,0.94); color: #363732; border: 1px solid #dce1e9; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; white-space: nowrap;">${trimCount.toLocaleString("en-GB")} trims available</span>`
         : "";
-      const detailUrl = `vehicles.html?cap=${encodeURIComponent(car.CAP_Code)}&type=${cardType}&make=${encodeURIComponent(make)}`;
+      const detailUrl = `vehicles.html?cap=${encodeURIComponent(car.CAP_Code)}&type=${cardType}&make=${encodeURIComponent(make)}&model=${encodeURIComponent(model)}`;
 
       return `
         <article class="l-search-card">
@@ -1090,11 +1090,11 @@
             ${trimCountBadge}
           </div>
 
-          <h2 class="font-bold text-slate-900" style="font-size: 19px; line-height: 1.25; margin: 2px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;">
-            ${make}
+          <h2 class="font-bold text-slate-900" style="font-size: 18px; line-height: 1.25; margin: 2px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;">
+            ${make} ${model}
           </h2>
           <p class="text-slate-500" style="font-size: 13px; line-height: 1.35; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;">
-            ${model ? `${model} &middot; ` : ""}${cleanDerivative}
+            ${cleanDerivative}
           </p>
           <p style="font-size: 12px; font-weight: 600; color: #64748b; margin: 0;">
             48 mo &middot; 12 mo initial &middot; 5,000 mi/yr
@@ -1197,7 +1197,7 @@
       if (updateUrl) syncUrlParams();
 
       try {
-        const query = `${API_BASE}/api/search_vehicles?make=${encodeURIComponent(make)}&fuel=${encodeURIComponent(fuel)}&model=${encodeURIComponent(model)}&vehicle_type=${vehicleType}&sort=${encodeURIComponent(currentSort)}&max_price=${maxPrice}&size=${selectedBodyCategory === 'size' ? encodeURIComponent(selectedBodyValue) : ''}&bodytype=${selectedBodyCategory === 'bodytype' ? encodeURIComponent(selectedBodyValue) : ''}&group_by_make=true&page=${currentPage}&limit=${PAGE_SIZE}`;
+        const query = `${API_BASE}/api/search_vehicles?make=${encodeURIComponent(make)}&fuel=${encodeURIComponent(fuel)}&model=${encodeURIComponent(model)}&vehicle_type=${vehicleType}&sort=${encodeURIComponent(currentSort)}&max_price=${maxPrice}&size=${selectedBodyCategory === 'size' ? encodeURIComponent(selectedBodyValue) : ''}&bodytype=${selectedBodyCategory === 'bodytype' ? encodeURIComponent(selectedBodyValue) : ''}&group_by_model=true&page=${currentPage}&limit=${PAGE_SIZE}`;
 
         const response = await fetch(query);
         const data = await response.json();
