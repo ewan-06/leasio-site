@@ -1,5 +1,5 @@
 (function () {
-    // Inject cookie banner animation & hidden-by-default CSS into <head>
+    // Inject cookie banner animation, compact mobile styling & hidden-by-default CSS into <head>
     if (!document.getElementById("leasio-cookie-banner-styles")) {
         const style = document.createElement("style");
         style.id = "leasio-cookie-banner-styles";
@@ -24,6 +24,51 @@
                     transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
                     visibility 0s linear 0s;
             }
+            @media (max-width: 640px) {
+                #leasio-cookie-banner {
+                    left: 10px !important;
+                    right: 10px !important;
+                    bottom: 10px !important;
+                    padding: 12px 14px !important;
+                    border-radius: 14px !important;
+                    max-height: 36vh !important;
+                    overflow-y: auto !important;
+                    box-shadow: 0 12px 28px rgba(54, 55, 50, 0.18) !important;
+                }
+                #leasio-cookie-banner .leasio-cookie-row {
+                    gap: 10px !important;
+                }
+                #leasio-cookie-banner .leasio-cookie-copy {
+                    flex: 1 1 100% !important;
+                    min-width: 0 !important;
+                }
+                #leasio-cookie-banner .leasio-cookie-title {
+                    font-size: 14px !important;
+                    margin: 0 0 3px !important;
+                }
+                #leasio-cookie-banner .leasio-cookie-text {
+                    font-size: 12px !important;
+                    line-height: 1.4 !important;
+                }
+                #leasio-cookie-banner .leasio-cookie-actions {
+                    display: grid !important;
+                    grid-template-columns: 1fr 1fr !important;
+                    gap: 8px !important;
+                    width: 100% !important;
+                }
+                #leasio-cookie-banner #cookie-reject-btn,
+                #leasio-cookie-banner #cookie-accept-btn {
+                    min-height: 36px !important;
+                    padding: 6px 10px !important;
+                    font-size: 12.5px !important;
+                    width: 100% !important;
+                    white-space: nowrap !important;
+                }
+                footer .leasio-footer-links {
+                    gap: 10px 16px !important;
+                    font-size: 13px !important;
+                }
+            }
             @media (prefers-reduced-motion: reduce) {
                 #leasio-cookie-banner,
                 #leasio-cookie-banner.is-open {
@@ -34,12 +79,13 @@
         `;
         document.head.appendChild(style);
     }
+
     const footerHTML = `
     <footer style="background: #363732; color: #ffffff; margin-top: auto;">
         <div class="l-wrap" style="padding-top: 28px; padding-bottom: 24px;">
             <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-size: 14px;">
                 <span class="text-slate-300">&copy; 2026 Leasio. Car &amp; van leasing made simple.</span>
-                <span style="display: flex; gap: 20px; flex-wrap: wrap;" class="text-slate-300">
+                <span class="leasio-footer-links text-slate-300" style="display: flex; gap: 20px; flex-wrap: wrap;">
                 <a href="/about-us.html" class="hover:text-white transition-colors">About Us</a>
                 <a href="/guides.html" class="hover:text-white transition-colors">Guides</a>
                 <a href="/initial-disclosure.html" class="hover:text-white transition-colors">Initial Disclosure</a>
@@ -78,6 +124,7 @@
     if (mount) {
         mount.outerHTML = footerHTML;
     }
+
     if (!document.getElementById("leasio-cookie-banner")) {
         const bannerHTML = `
         <div id="leasio-cookie-banner" role="dialog" aria-label="Cookie consent" aria-live="polite" style="
@@ -92,24 +139,24 @@
             background: #ffffff;
             border: 1.5px solid #cfd5df;
             border-radius: 18px;
-            padding: 20px 24px;
+            padding: 18px 22px;
             box-shadow: 0 18px 42px rgba(54, 55, 50, 0.16);
             font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
             color: #363732;
+            box-sizing: border-box;
         ">
-            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
-            <div style="flex: 1 1 380px; min-width: 240px;">
-                <p style="margin: 0 0 4px; font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 700; color: #363732;">
+            <div class="leasio-cookie-row" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+            <div class="leasio-cookie-copy" style="flex: 1 1 380px; min-width: 240px;">
+                <p class="leasio-cookie-title" style="margin: 0 0 4px; font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 700; color: #363732;">
                 We use cookies on Leasio
                 </p>
-                <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #5c5d56;">
-                We use strictly necessary browser storage to keep you signed in and remember your Personal/Business pricing.
-                With your permission, we also use HubSpot analytics cookies to understand site usage. Read our
+                <p class="leasio-cookie-text" style="margin: 0; font-size: 14px; line-height: 1.5; color: #5c5d56;">
+                We use essential storage for sign-in and pricing, plus optional HubSpot analytics with your consent.
                 <a href="/cookies.html" style="color: #00859b; font-weight: 600; text-decoration: underline;">Cookie Policy</a>.
                 </p>
             </div>
 
-            <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; flex-shrink: 0;">
+            <div class="leasio-cookie-actions" style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; flex-shrink: 0;">
                 <button type="button" id="cookie-reject-btn" style="
                 min-height: 42px;
                 padding: 0 18px;

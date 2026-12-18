@@ -1,66 +1,5 @@
 (function () {
-    if (!document.getElementById("leasio-hover-dropdown-styles")) {
-        const style = document.createElement("style");
-        style.id = "leasio-hover-dropdown-styles";
-        style.textContent = `
-            /* Base closed state (overrides Tailwind's .hidden so open/close can animate) */
-            .leasio-nav-container > .leasio-mega-menu,
-            .leasio-nav-container > .leasio-mega-menu.hidden {
-            display: block !important;
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-            transform: translateY(-6px) scale(0.985);
-            transform-origin: top left;
-            transition:
-                opacity 0.18s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
-                visibility 0s linear 0.18s;
-            }
-
-            /* Invisible bridge across the gap between button and menu so hover doesn't drop */
-            .leasio-nav-container > .leasio-mega-menu::before {
-            content: "";
-            position: absolute;
-            top: -12px;
-            left: 0;
-            right: 0;
-            height: 12px;
-            }
-
-            /* Open state on hover (desktop) or .is-open (click/touch) */
-            .leasio-nav-container:hover > .leasio-mega-menu,
-            .leasio-nav-container.is-open > .leasio-mega-menu {
-            opacity: 1;
-            visibility: visible;
-            pointer-events: auto;
-            transform: translateY(0) scale(1);
-            transition:
-                opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-                visibility 0s linear 0s;
-            }
-
-            /* Keep parent button highlighted and flip chevron while open */
-            .leasio-nav-container:hover > button,
-            .leasio-nav-container.is-open > button {
-            background-color: #00859b !important;
-            color: #ffffff !important;
-            }
-
-            .leasio-nav-container > button svg {
-            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-            }
-
-            .leasio-nav-container:hover > button svg,
-            .leasio-nav-container.is-open > button svg {
-            transform: rotate(180deg);
-            }
-        `;
-        document.head.appendChild(style);
-    }
-
-    // 1. Inject shared header & hover-dropdown CSS once into <head>
+    // 1. Inject shared header, hover-dropdown & mobile responsive CSS once into <head>
     if (!document.getElementById("leasio-header-styles")) {
         const style = document.createElement("style");
         style.id = "leasio-header-styles";
@@ -104,9 +43,9 @@
             transform: translateY(-6px) scale(0.985);
             transform-origin: top left;
             transition:
-            opacity 0.18s cubic-bezier(0.22, 1, 0.36, 1),
-            transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
-            visibility 0s linear 0.18s;
+                opacity 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+                visibility 0s linear 0.18s;
         }
         .leasio-nav-container > .leasio-mega-menu::before {
             content: "";
@@ -123,9 +62,9 @@
             pointer-events: auto;
             transform: translateY(0) scale(1);
             transition:
-            opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-            transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-            visibility 0s linear 0s;
+                opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                visibility 0s linear 0s;
         }
         .leasio-nav-container > button svg {
             transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
@@ -141,13 +80,60 @@
         @media (min-width: 768px) {
             #mobile-menu-btn,
             #mobile-nav-drawer {
-            display: none !important;
+                display: none !important;
             }
         }
-        @media (max-width: 640px) {
+        @media (max-width: 767px) {
+            .leasio-top-bar-inner {
+                height: 32px !important;
+            }
+            .leasio-top-bar-inner a {
+                font-size: 13px !important;
+            }
+            .leasio-header-main {
+                height: 62px !important;
+                gap: 8px !important;
+                padding-left: 14px !important;
+                padding-right: 14px !important;
+            }
+            .leasio-header-left {
+                gap: 8px !important;
+                min-width: 0 !important;
+            }
             header img[alt="Leasio Logo"] {
-            height: 44px !important;
-            max-height: 44px !important;
+                height: 34px !important;
+                max-height: 34px !important;
+                width: auto !important;
+            }
+            #mobile-menu-btn {
+                padding: 6px !important;
+            }
+            #mobile-menu-btn svg {
+                width: 20px !important;
+                height: 20px !important;
+            }
+            .leasio-header-cta {
+                display: none !important;
+            }
+            .leasio-header-vat-wrap {
+                gap: 5px !important;
+            }
+            #label-personal,
+            #label-business {
+                font-size: 11px !important;
+            }
+            .leasio-header-vat-track {
+                width: 34px !important;
+                height: 18px !important;
+            }
+            .leasio-header-vat-track::after {
+                width: 14px !important;
+                height: 14px !important;
+                top: 2px !important;
+                left: 2px !important;
+            }
+            .vat-toggle-input:checked + .leasio-header-vat-track::after {
+                transform: translateX(16px) !important;
             }
         }
         @media (prefers-reduced-motion: reduce) {
@@ -155,8 +141,8 @@
             .leasio-nav-container:hover > .leasio-mega-menu,
             .leasio-nav-container.is-open > .leasio-mega-menu,
             .leasio-nav-container > button svg {
-            transition: none;
-            transform: none;
+                transition: none;
+                transform: none;
             }
         }
         `;
@@ -201,7 +187,7 @@
     <header class="relative z-50 sticky top-0 bg-white border-b border-slate-200/70">
         <!-- Top Contact Bar -->
         <div style="background-color: #f4f6f8; border-bottom: 1px solid #e2e8f0;">
-        <div class="l-wrap" style="height: 38px; display: flex; align-items: center; justify-content: flex-end;">
+        <div class="l-wrap leasio-top-bar-inner" style="height: 38px; display: flex; align-items: center; justify-content: flex-end;">
             <a href="tel:+443701863553"
             style="display: inline-flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 700; color: #363732; text-decoration: none; white-space: nowrap; transition: color 0.15s ease;"
             onmouseover="this.style.color = '#00859b'" onmouseout="this.style.color = '#363732'">
@@ -214,11 +200,11 @@
         </div>
         </div>
 
-        <div class="l-wrap flex items-center justify-between gap-4 relative" style="height: 78px;">
+        <div class="l-wrap leasio-header-main flex items-center justify-between gap-4 relative" style="height: 78px;">
         <!-- Left Side: Logo & Navigation -->
-        <div class="flex items-center gap-4 lg:gap-8">
+        <div class="leasio-header-left flex items-center gap-4 lg:gap-8">
             <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle navigation menu"
-            class="md:hidden inline-flex items-center justify-center p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-blue-600 hover:text-white transition-colors">
+            class="md:hidden inline-flex items-center justify-center p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-blue-600 hover:text-white transition-colors shrink-0">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M4 6h16M4 12h16M4 18h16"></path>
             </svg>
@@ -321,18 +307,18 @@
 
         <!-- Right Side: Global VAT Toggle + Primary CTA -->
         <div class="flex items-center gap-3 shrink-0">
-            <div class="flex items-center gap-2 shrink-0 whitespace-nowrap">
+            <div class="leasio-header-vat-wrap flex items-center gap-2 shrink-0 whitespace-nowrap">
             <span class="text-xs font-semibold leading-none transition-colors text-blue-600" id="label-personal">Personal</span>
 
             <label class="relative inline-flex items-center cursor-pointer shrink-0">
                 <input type="checkbox" class="sr-only peer vat-toggle-input">
-                <div class="w-11 h-6 bg-blue-600 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-200 after:border after:rounded-full after:h-5 after:w-5 after:transition-all"></div>
+                <div class="leasio-header-vat-track w-11 h-6 bg-blue-600 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-200 after:border after:rounded-full after:h-5 after:w-5 after:transition-all"></div>
             </label>
 
             <span class="text-xs font-semibold leading-none transition-colors text-slate-400" id="label-business">Business</span>
             </div>
 
-            <a class="l-btn l-btn-pri shrink-0" style="min-height: 42px; height: 42px; padding: 0 22px; font-size: 14px;"
+            <a class="leasio-header-cta l-btn l-btn-pri shrink-0" style="min-height: 42px; height: 42px; padding: 0 22px; font-size: 14px;"
             href="/search.html">Search deals</a>
         </div>
         </div>
@@ -346,6 +332,9 @@
             <a href="/guides.html" class="px-3 py-2.5 rounded-xl hover:bg-blue-600 hover:text-white transition-colors">Guides</a>
             <a href="/about-us.html" class="px-3 py-2.5 rounded-xl hover:bg-blue-600 hover:text-white transition-colors">About Us</a>
             <a href="/login.html" class="px-3 py-2.5 rounded-xl hover:bg-blue-600 hover:text-white transition-colors">Login</a>
+        </div>
+        <div class="pt-3 border-t border-slate-100">
+            <a href="/search.html" class="l-btn l-btn-pri w-full" style="min-height: 42px; height: 42px; font-size: 14px; box-sizing: border-box;">Search deals</a>
         </div>
         </div>
     </header>`;
@@ -410,19 +399,5 @@
             localStorage.setItem("leasio_vat_mode", next ? "business" : "personal");
             syncVatLabels(next);
         });
-    });
-    window.toggleMegaMenu = function (id) {
-        const target = document.getElementById(id);
-        const targetContainer = target ? target.closest(".leasio-nav-container") : null;
-        document.querySelectorAll(".leasio-nav-container").forEach(c => {
-            if (c !== targetContainer) c.classList.remove("is-open");
-        });
-        if (targetContainer) targetContainer.classList.toggle("is-open");
-    };
-
-    document.addEventListener("click", function (event) {
-        if (!event.target.closest(".leasio-nav-container")) {
-            document.querySelectorAll(".leasio-nav-container").forEach(c => c.classList.remove("is-open"));
-        }
     });
 })();
