@@ -13,11 +13,22 @@
     href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,600;9..40,700;9..40,800&family=Source+Sans+3:wght@400;500;600;700&display=block"
     rel="stylesheet">
   <style>
-    body,
-    main {
+    body {
       margin: 0;
-      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif !important;
+      font-family:
+        "Source Sans 3",
+        -apple-system,
+        BlinkMacSystemFont,
+        sans-serif !important;
       background-color: #f4f6f8 !important;
+      background-image:
+        radial-gradient(rgba(100, 116, 139, 0.28) 1.5px, transparent 1.5px),
+        radial-gradient(460px 460px at 6% 50%, rgba(0, 133, 155, 0.18) 0%, transparent 100%),
+        radial-gradient(460px 460px at 94% 50%, rgba(0, 133, 155, 0.18) 0%, transparent 100%) !important;
+      background-size: 26px 26px, 100% 1100px, 100% 1100px !important;
+      background-position: 0 0, 0 120px, 0 -220px !important;
+      background-repeat: repeat, repeat-y, repeat-y !important;
+      background-attachment: scroll !important;
       color: #363732 !important;
     }
 
@@ -27,7 +38,11 @@
     h4,
     h5,
     h6 {
-      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+      font-family:
+        "DM Sans",
+        -apple-system,
+        BlinkMacSystemFont,
+        sans-serif !important;
       letter-spacing: -0.02em;
       color: #363732 !important;
     }
@@ -118,201 +133,347 @@
       background-color: #ffffff !important;
     }
 
+    main {
+      background-color: transparent !important;
+      color: #363732 !important;
+    }
+
     label:has(.vat-toggle-input)>div::after,
     label:has(.vat-toggle-input)>div:checked::after {
       background-color: #ffffff !important;
     }
 
-    /* Register card, inputs, links, and CTA button */
-    main .bg-white {
+    /* Register Card — matches order.html Step 1 (.order-card) */
+    .register-card {
+      width: 100%;
+      max-width: 760px;
       background-color: #ffffff !important;
       border: 1.5px solid #cfd5df !important;
-      border-radius: 20px !important;
+      border-radius: 20px;
+      padding: 36px 40px;
+      box-sizing: border-box;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
     }
 
-    main label {
-      color: #5c5d56 !important;
+    @media (max-width: 640px) {
+      .register-card {
+        padding: 24px 20px;
+      }
     }
 
-    main input[type="text"],
-    main input[type="email"],
-    main input[type="tel"],
-    main input[type="password"],
-    main textarea {
+    /* Form container — matches #hubspot-order-form-container in order.html */
+    #register-form-container {
+      font-family:
+        "Source Sans 3",
+        -apple-system,
+        BlinkMacSystemFont,
+        sans-serif !important;
+      color: #363732 !important;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    #register-form-container fieldset {
+      border: none !important;
+      padding: 0 !important;
+      margin: 0 0 18px !important;
+      max-width: 100% !important;
+    }
+
+    #register-form-container fieldset.form-columns-2 {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 16px !important;
+    }
+
+    #register-form-container fieldset.form-columns-2 .hs-form-field {
+      width: 100% !important;
+      float: none !important;
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 640px) {
+      #register-form-container fieldset.form-columns-2 {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    #register-form-container .hs-form-field {
+      margin-bottom: 18px;
+    }
+
+    #register-form-container .hs-form-field>label {
+      display: block;
+      font-family:
+        "Source Sans 3",
+        -apple-system,
+        BlinkMacSystemFont,
+        sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: #4b4c46 !important;
+      margin-bottom: 7px;
+    }
+
+    #register-form-container .hs-form-required {
+      color: #00859b;
+      margin-left: 2px;
+    }
+
+    #register-form-container .hs-input:not([type="radio"]):not([type="checkbox"]) {
+      width: 100% !important;
+      box-sizing: border-box;
+      font-family:
+        "Source Sans 3",
+        -apple-system,
+        BlinkMacSystemFont,
+        sans-serif !important;
+      font-size: 15px !important;
+      font-weight: 500 !important;
+      color: #363732 !important;
       background-color: #ffffff !important;
       border: 1.5px solid #cfd5df !important;
       border-radius: 11px !important;
-      color: #363732 !important;
-      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif !important;
-      font-size: 15px !important;
-      font-weight: 500 !important;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      padding: 11px 14px !important;
+      outline: none !important;
+      transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
     }
 
-    main input:focus,
-    main textarea:focus {
-      background-color: #ffffff !important;
+    #register-form-container .hs-input:not([type="radio"]):not([type="checkbox"]):focus {
       border-color: #00859b !important;
       box-shadow: 0 0 0 3px rgba(0, 133, 155, 0.14) !important;
-      outline: none !important;
     }
 
-    main a.text-blue-600 {
-      color: #00859b !important;
+    /* Clean custom chevron & right padding for <select> dropdowns */
+    #register-form-container select.hs-input {
+      appearance: none !important;
+      -webkit-appearance: none !important;
+      -moz-appearance: none !important;
+      padding-right: 40px !important;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235c5d56' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+      background-repeat: no-repeat !important;
+      background-position: right 14px center !important;
+      background-size: 16px 16px !important;
     }
 
-    main a.text-blue-600:hover {
-      color: #006f82 !important;
+    #register-form-container input[type="checkbox"] {
+      accent-color: #00859b;
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+      flex-shrink: 0;
     }
 
-    #register-form button[type="submit"] {
+    /* Data Processing Consent Box — matches order.html .legal-consent-container */
+    #register-form-container .legal-consent-container {
+      margin-top: 22px;
+      padding: 18px 20px;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      font-size: 13.5px;
+      color: #4b4c46;
+    }
+
+    #register-form-container .hs-form-booleancheckbox-display {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #363732 !important;
+      cursor: pointer;
+      margin: 4px 0;
+    }
+
+    #register-form-container .hs-form-booleancheckbox-display input {
+      margin-top: 3px;
+    }
+
+    /* Submit Button — matches order.html .hs-button */
+    #register-form-container .hs-submit {
+      margin-top: 24px !important;
+    }
+
+    #register-form-container .hs-button {
+      width: 100%;
       min-height: 48px;
+      padding: 12px 26px !important;
       border-radius: 999px !important;
+      border: none !important;
       background-color: #00859b !important;
       color: #ffffff !important;
-      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+      font-family:
+        "DM Sans",
+        -apple-system,
+        BlinkMacSystemFont,
+        sans-serif !important;
       font-size: 15.5px !important;
       font-weight: 700 !important;
-      box-shadow: 0 6px 16px rgba(0, 133, 155, 0.2);
       cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 133, 155, 0.2);
+      transition:
+        background-color 0.15s ease,
+        transform 0.15s ease;
     }
 
-    #register-form button[type="submit"]:hover {
+    #register-form-container .hs-button:hover {
       background-color: #006f82 !important;
     }
 
-    ::selection {
+    #register-form-container .hs-button:active {
+      transform: scale(0.99);
+    }
+
+    #register-form-container .hs-button:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .register-signin-link {
+      color: #00859b !important;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .register-signin-link:hover {
+      color: #006f82 !important;
+      text-decoration: underline;
+    }
+
+    ::selection,
+    input::selection,
+    textarea::selection {
       background-color: #00859b !important;
       color: #ffffff !important;
     }
 
-    body {
-      background-color: #f4f6f8 !important;
-      background-image:
-        radial-gradient(rgba(100, 116, 139, 0.45) 1.75px, transparent 1.25px),
-        radial-gradient(circle at 8% 72%, rgba(0, 133, 155, 0.22) 0%, transparent 15%),
-        radial-gradient(circle at 92% 28%, rgba(0, 133, 155, 0.22) 0%, transparent 15%) !important;
-      background-size: 24px 24px, 100% 100%, 100% 100% !important;
-      background-attachment: scroll !important;
-    }
-
-    main {
-      background-color: transparent !important;
+    ::-moz-selection,
+    input::-moz-selection,
+    textarea::-moz-selection {
+      background-color: #00859b !important;
+      color: #ffffff !important;
     }
   </style>
 </head>
 
-<body class="bg-slate-50 min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#00859b] selection:text-white">
 
   <!-- Header -->
-	<div id="site-header"></div>
-	<script src="header.js"></script>
+  <div id="site-header"></div>
+  <script src="header.js"></script>
 
   <main class="flex-1 flex items-center justify-center px-4 py-12">
-    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 w-full max-w-lg">
-      <h2 class="text-2xl font-extrabold text-slate-900 mb-6 text-center">Create your account</h2>
-      <p class="text-xs text-slate-500 text-center mt-4">
-        Already have an account? <a href="login.html" class="text-blue-600 font-bold hover:underline">Sign in</a>
+    <section class="register-card">
+      <span style="display: block; color: #00859b; font-size: 13px; font-weight: 700; margin-bottom: 6px;">
+        Leasio Account &middot; Registration
+      </span>
+      <h1 style="font-size: clamp(28px, 3vw, 36px); font-weight: 800; color: #363732; margin: 0;">
+        Create Your <span style="color: #00859b;">Account.</span>
+      </h1>
+      <p style="font-size: 15px; color: #5c5d56; margin: 8px 0 22px; line-height: 1.55;">
+        Fill in your details below to save quotes, track orders, and check out faster.
+        Already have an account? <a href="login.html" class="register-signin-link">Sign in</a>.
       </p>
 
-      <form id="register-form" class="flex flex-col gap-4">
-        <div class="grid grid-cols-2 gap-4">
-          <div>
-            <label for="first_name" class="block text-xs font-semibold text-slate-600 mb-1">First Name</label>
-            <input type="text" id="first_name" required
-              class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:border-blue-600 focus:ring-1 focus:ring-blue-600 outline-none">
+      <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 0 0 24px;" />
+
+      <div id="register-form-container">
+        <form id="register-form">
+          <fieldset class="form-columns-2">
+            <div class="hs-form-field">
+              <label for="first_name">First Name <span class="hs-form-required">*</span></label>
+              <input type="text" id="first_name" name="first_name" class="hs-input" autocomplete="given-name" required />
+            </div>
+            <div class="hs-form-field">
+              <label for="last_name">Last Name <span class="hs-form-required">*</span></label>
+              <input type="text" id="last_name" name="last_name" class="hs-input" autocomplete="family-name" required />
+            </div>
+          </fieldset>
+
+          <fieldset class="form-columns-2">
+            <div class="hs-form-field">
+              <label for="email">Email <span class="hs-form-required">*</span></label>
+              <input type="email" id="email" name="email" class="hs-input" placeholder="name@example.com"
+                autocomplete="email" required />
+            </div>
+            <div class="hs-form-field">
+              <label for="reg-phone-local">Phone Number <span class="hs-form-required">*</span></label>
+              <div style="display: grid; grid-template-columns: 125px minmax(0, 1fr); gap: 8px;">
+                <select id="reg-phone-country-code" name="phone_country_code" class="hs-input"
+                  aria-label="Country code">
+                  <option value="+44" selected>UK (+44)</option>
+                  <option value="+353">IE (+353)</option>
+                  <option value="+1">US/CA (+1)</option>
+                  <option value="+33">FR (+33)</option>
+                  <option value="+49">DE (+49)</option>
+                  <option value="+34">ES (+34)</option>
+                  <option value="+39">IT (+39)</option>
+                  <option value="+31">NL (+31)</option>
+                  <option value="+61">AU (+61)</option>
+                </select>
+                <input type="tel" id="reg-phone-local" name="phone_local" class="hs-input" inputmode="tel"
+                  maxlength="12" placeholder="7700 900123" autocomplete="tel-national" required />
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="hs-form-field">
+            <label for="reg-street-address">Street Address <span class="hs-form-required">*</span></label>
+            <input type="text" id="reg-street-address" name="street_address" class="hs-input"
+              autocomplete="address-line1" required />
           </div>
-          <div>
-            <label for="last_name" class="block text-xs font-semibold text-slate-600 mb-1">Last Name</label>
-            <input type="text" id="last_name" required
-              class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:border-blue-600 focus:ring-1 focus:ring-blue-600 outline-none">
-          </div>
-        </div>
 
-        <div>
-          <label for="email" class="block text-xs font-semibold text-slate-600 mb-1">Email Address</label>
-          <input type="email" id="email" name="email" placeholder="name@example.com" required
-            class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600">
-        </div>
+          <fieldset class="form-columns-2">
+            <div class="hs-form-field">
+              <label for="reg-city">City / Town <span class="hs-form-required">*</span></label>
+              <input type="text" id="reg-city" name="city" class="hs-input" autocomplete="address-level2" required />
+            </div>
+            <div class="hs-form-field">
+              <label for="reg-county">County <span class="hs-form-required">*</span></label>
+              <select id="reg-county" name="county" class="hs-input uk-county-select" required>
+                <option value="">Select county...</option>
+              </select>
+            </div>
+          </fieldset>
 
-        <!-- Phone Number (Country Code + Dynamic UK Formatting) -->
-        <div>
-          <label for="reg-phone-local" class="block text-xs font-semibold text-slate-600 mb-1.5">
-            Phone Number <span class="text-[#00859b]">*</span>
-          </label>
-          <div style="display: grid; grid-template-columns: 125px minmax(0, 1fr); gap: 8px;">
-            <select id="reg-phone-country-code" name="phone_country_code" aria-label="Country code"
-              class="w-full bg-white border border-slate-300 rounded-xl px-3 py-3 text-sm font-medium text-slate-900">
-              <option value="+44" selected>UK (+44)</option>
-              <option value="+353">IE (+353)</option>
-              <option value="+1">US/CA (+1)</option>
-              <option value="+33">FR (+33)</option>
-              <option value="+49">DE (+49)</option>
-              <option value="+34">ES (+34)</option>
-              <option value="+39">IT (+39)</option>
-              <option value="+31">NL (+31)</option>
-              <option value="+61">AU (+61)</option>
-            </select>
-            <input type="tel" id="reg-phone-local" name="phone_local" inputmode="tel" maxlength="12" required
-              placeholder="7700 900123" autocomplete="tel-national"
-              class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm font-medium text-slate-900" />
-          </div>
-        </div>
+          <fieldset class="form-columns-2">
+            <div class="hs-form-field">
+              <label for="reg-post-code">Post Code <span class="hs-form-required">*</span></label>
+              <input type="text" id="reg-post-code" name="post_code" class="hs-input" autocomplete="postal-code"
+                placeholder="e.g. SW1A 1AA" maxlength="8" style="text-transform: uppercase" required />
+            </div>
+            <div class="hs-form-field">
+              <label for="password">Password <span class="hs-form-required">*</span></label>
+              <input type="password" id="password" name="password" class="hs-input" autocomplete="new-password"
+                placeholder="At least 8 characters" required minlength="8" />
+            </div>
+          </fieldset>
 
-        <!-- Street Address -->
-        <div>
-          <label for="reg-street-address" class="block text-xs font-semibold text-slate-600 mb-1.5">
-            Street Address <span class="text-[#00859b]">*</span>
-          </label>
-          <input type="text" id="reg-street-address" name="street_address" autocomplete="address-line1" required
-            class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm font-medium text-slate-900" />
-        </div>
-
-        <!-- City / Town & County -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label for="reg-city" class="block text-xs font-semibold text-slate-600 mb-1.5">
-              City / Town <span class="text-[#00859b]">*</span>
+          <div class="legal-consent-container">
+            <label class="hs-form-booleancheckbox-display" for="reg-consent-processing">
+              <input type="checkbox" id="reg-consent-processing" name="consent_processing" required />
+              <span>I agree to allow Leasio to store and process my personal data to create and manage my account, in
+                accordance with our <a href="/privacy.html" target="_blank" rel="noopener"
+                  class="register-signin-link" style="text-decoration: underline;">Privacy Notice</a>.
+                <span class="hs-form-required">*</span></span>
             </label>
-            <input type="text" id="reg-city" name="city" autocomplete="address-level2" required
-              class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm font-medium text-slate-900" />
           </div>
-          <div>
-            <label for="reg-county" class="block text-xs font-semibold text-slate-600 mb-1.5">
-              County <span class="text-[#00859b]">*</span>
-            </label>
-            <select id="reg-county" name="county" required
-              class="uk-county-select w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm font-medium text-slate-900">
-              <option value="">Select county...</option>
-            </select>
+
+          <p id="error-message"
+            style="display: none; color: #dc2626; font-size: 13px; font-weight: 600; margin: 14px 0 0;"></p>
+
+          <div class="hs-submit">
+            <button type="submit" class="hs-button">
+              Create Account &rarr;
+            </button>
           </div>
-        </div>
-
-        <!-- Post Code -->
-        <div>
-          <label for="reg-post-code" class="block text-xs font-semibold text-slate-600 mb-1.5">
-            Post Code <span class="text-[#00859b]">*</span>
-          </label>
-          <input type="text" id="reg-post-code" name="post_code" autocomplete="postal-code" placeholder="e.g. SW1A 1AA"
-            maxlength="8" required
-            class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm font-medium text-slate-900 uppercase" />
-        </div>
-
-
-        <div>
-          <label for="password" class="block text-xs font-semibold text-slate-600 mb-1">Password</label>
-          <input type="password" id="password" required minlength="8"
-            class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:border-blue-600 focus:ring-1 focus:ring-blue-600 outline-none">
-        </div>
-
-        <p id="error-message" class="text-red-500 text-xs hidden"></p>
-
-        <button type="submit"
-          class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl transition-colors mt-2">
-          Create Account
-        </button>
-      </form>
-    </div>
+        </form>
+      </div>
+    </section>
 
     <script>
       document.addEventListener("DOMContentLoaded", () => {
@@ -360,6 +521,7 @@
 
         const regPhoneInput = document.getElementById("reg-phone-local");
         const regPostcodeInput = document.getElementById("reg-post-code");
+        const regConsentCheckbox = document.getElementById("reg-consent-processing");
         const UK_POSTCODE_REGEX =
           /^(GIR\s?0AA|[A-PR-UWYZ]([0-9]{1,2}|([A-HK-Y][0-9]([0-9ABEHMNPRV-Y])?)|[0-9][A-HJKPS-UW])\s?[0-9][ABD-HJLNP-UW-Z]{2})$/i;
 
@@ -441,11 +603,15 @@
           const postcodeVal = formatUKPostcodeInput(regPostcodeInput?.value || "");
           const password = document.getElementById("password")?.value || "";
           const errorMsg = document.getElementById("error-message");
-          errorMsg.classList.add("hidden");
+          const showErr = (msg) => {
+            if (!errorMsg) return;
+            errorMsg.textContent = msg || "";
+            errorMsg.style.display = msg ? "block" : "none";
+          };
+          showErr("");
 
           if (!isValidEmail(emailInput)) {
-            errorMsg.textContent = "Please enter a valid email address (e.g., name@example.com).";
-            errorMsg.classList.remove("hidden");
+            showErr("Please enter a valid email address (e.g., name@example.com).");
             return;
           }
 
@@ -465,12 +631,19 @@
             return;
           }
 
+          if (regConsentCheckbox && !regConsentCheckbox.checked) {
+            showErr("Please agree to allow Leasio to store and process your personal data to continue.");
+            regConsentCheckbox.focus();
+            return;
+          }
+
           const formattedPhone = formatFullPhone(phoneCountryCode, regPhoneInput.value);
           const formattedAddress = [streetAddress, city, county, postcodeVal]
             .filter(Boolean)
             .join(", ");
 
           const submitBtn = e.target.querySelector('button[type="submit"]');
+          const origBtnHtml = submitBtn.innerHTML;
           submitBtn.disabled = true;
           submitBtn.textContent = "Creating Account...";
 
@@ -496,15 +669,13 @@
             if (response.ok) {
               window.location.href = "login.html?registered=true";
             } else {
-              errorMsg.textContent = data.detail || "An error occurred during registration.";
-              errorMsg.classList.remove("hidden");
+              showErr(data.detail || "An error occurred during registration.");
             }
           } catch (err) {
-            errorMsg.textContent = "Could not connect to the server.";
-            errorMsg.classList.remove("hidden");
+            showErr("Could not connect to the server.");
           } finally {
             submitBtn.disabled = false;
-            submitBtn.textContent = "Create Account";
+            submitBtn.innerHTML = origBtnHtml;
           }
         });
       });
@@ -531,8 +702,8 @@
   </main>
 
   <!-- Footer -->
-	<div id="site-footer"></div>
-	<script src="/footer.js"></script>
+  <div id="site-footer"></div>
+  <script src="/footer.js"></script>
 
 
   <!-- VAT TOGGLE SYNC SCRIPT -->
