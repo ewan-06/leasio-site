@@ -1239,19 +1239,23 @@
           <ol id="order-stepper" class="order-stepper" aria-label="Order progress">
             <li class="order-step-item is-active" data-step-index="1" aria-current="step">
               <div class="order-step-bar"></div>
-              <span class="order-step-label"><span class="order-step-num">1.</span><span class="order-step-text">Your details</span></span>
+              <span class="order-step-label"><span class="order-step-num">1.</span><span class="order-step-text">Your
+                  details</span></span>
             </li>
             <li class="order-step-item" data-step-index="2">
               <div class="order-step-bar"></div>
-              <span class="order-step-label"><span class="order-step-num">2.</span><span class="order-step-text">Employment</span></span>
+              <span class="order-step-label"><span class="order-step-num">2.</span><span
+                  class="order-step-text">Employment</span></span>
             </li>
             <li class="order-step-item" data-step-index="3">
               <div class="order-step-bar"></div>
-              <span class="order-step-label"><span class="order-step-num">3.</span><span class="order-step-text">Bank details</span></span>
+              <span class="order-step-label"><span class="order-step-num">3.</span><span class="order-step-text">Bank
+                  details</span></span>
             </li>
             <li class="order-step-item" data-step-index="4">
               <div class="order-step-bar"></div>
-              <span class="order-step-label"><span class="order-step-num">4.</span><span class="order-step-text">Payment</span></span>
+              <span class="order-step-label"><span class="order-step-num">4.</span><span
+                  class="order-step-text">Payment</span></span>
             </li>
           </ol>
           <h1 id="order-step-heading" style="
@@ -1365,13 +1369,16 @@
                 </div>
 
                 <!-- Step C: Flat "Check your details" Summary & Confirm -->
-                <div id="returning-verified-stage" style="display: none; margin-top: 20px; padding-top: 20px; border-top: 1px solid #e2e8f0;">
+                <div id="returning-verified-stage"
+                  style="display: none; margin-top: 20px; padding-top: 20px; border-top: 1px solid #e2e8f0;">
                   <div class="returning-verified-header">
                     <div>
-                      <p id="returning-verified-heading" style="font-family: 'DM Sans', sans-serif; font-size: 18px; font-weight: 700; color: #1e293b; margin: 0 0 4px;">
+                      <p id="returning-verified-heading"
+                        style="font-family: 'DM Sans', sans-serif; font-size: 18px; font-weight: 700; color: #1e293b; margin: 0 0 4px;">
                         Check your saved details
                       </p>
-                      <p id="returning-verified-subtext" style="font-size: 14px; color: #64748b; margin: 0; line-height: 1.45;">
+                      <p id="returning-verified-subtext"
+                        style="font-size: 14px; color: #64748b; margin: 0; line-height: 1.45;">
                         Details are masked for your security. Select Change next to any section to update it.
                       </p>
                     </div>
@@ -1381,9 +1388,11 @@
                   <div id="returning-preview-list" class="returning-preview-list"></div>
 
                   <div style="padding-top: 16px; border-top: 1px solid #e2e8f0;">
-                    <label id="returning-consent-wrap" class="hs-form-booleancheckbox-display" style="margin: 0 0 18px;">
+                    <label id="returning-consent-wrap" class="hs-form-booleancheckbox-display"
+                      style="margin: 0 0 18px;">
                       <input type="checkbox" id="returning-consent-checkbox" />
-                      <span>I confirm these details are still accurate and allow Leasio to process my personal data for this lease order. <span class="hs-form-required">*</span></span>
+                      <span>I confirm these details are still accurate and allow Leasio to process my personal data for
+                        this lease order. <span class="hs-form-required">*</span></span>
                     </label>
 
                     <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center;">
@@ -1586,10 +1595,12 @@
                 <p id="otp-error-msg" class="hidden text-xs font-semibold text-red-600 mt-2"></p>
               </div>
 
-              <div id="returning-confirm-box" class="hidden" style="margin-top: 22px; padding-top: 20px; border-top: 1px solid #e2e8f0;">
+              <div id="returning-confirm-box" class="hidden"
+                style="margin-top: 22px; padding-top: 20px; border-top: 1px solid #e2e8f0;">
                 <div class="returning-verified-header">
                   <div>
-                    <p style="font-family: 'DM Sans', sans-serif; font-size: 17px; font-weight: 700; color: #1e293b; margin: 0 0 3px;">
+                    <p
+                      style="font-family: 'DM Sans', sans-serif; font-size: 17px; font-weight: 700; color: #1e293b; margin: 0 0 3px;">
                       Use your saved details?
                     </p>
                     <p id="returning-confirm-summary" style="font-size: 13.5px; color: #64748b; margin: 0;">
@@ -1819,9 +1830,10 @@
               </div>
 
               <div class="hs-form-field">
-                <label>Annual Income (£)
+                <label for="annual-income-input">Annual Income (£)
                   <span class="hs-form-required">*</span></label>
-                <input type="number" name="annual_income" min="0" step="100" class="hs-input" required />
+                <input type="text" id="annual-income-input" name="annual_income" data-currency-comma="true"
+                  inputmode="numeric" maxlength="12" placeholder="e.g. 45,000" class="hs-input" required />
               </div>
 
               <p class="step-error-msg" style="
@@ -1867,6 +1879,23 @@
                   <p id="sort-code-warning" class="sort-code-warning" role="alert"></p>
                 </div>
               </fieldset>
+
+              <div id="billing-same-as-home-wrap" style="
+              margin: 6px 0 18px;
+              padding: 12px 16px;
+              background-color: #f8fafc;
+              border: 1.5px solid #e2e8f0;
+              border-radius: 12px;
+            ">
+                <label for="billing-same-as-home" class="hs-form-booleancheckbox-display" style="margin: 0;">
+                  <input type="checkbox" id="billing-same-as-home" />
+                  <span>
+                    <strong>Billing address is the same as my home address</strong>
+                    <span id="billing-same-home-preview"
+                      style="display: block; font-size: 12.5px; color: #64748b; margin-top: 2px;"></span>
+                  </span>
+                </label>
+              </div>
 
               <fieldset class="form-columns-2">
                 <div class="hs-form-field">
@@ -2965,16 +2994,39 @@
           return UK_POSTCODE_REGEX.test((val || "").trim());
         }
 
+        function formatCommaNumber(raw) {
+          let digits = String(raw || "").replace(/\D/g, "");
+          if (!digits) return "";
+          digits = digits.replace(/^0+(?=\d)/, "");
+          return digits.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        }
+
         if (hsContainer) {
           hsContainer.addEventListener("input", (e) => {
             const target = e.target;
-            if (target && target.matches('[data-uk-postcode="true"]')) {
+            if (!target) return;
+            if (target.matches('[data-uk-postcode="true"]')) {
               target.value = formatUKPostcodeInput(target.value);
               target.setCustomValidity("");
+            } else if (target.matches('[data-currency-comma="true"]')) {
+              const prevVal = target.value;
+              const prevPos = target.selectionStart ?? prevVal.length;
+              const digitsBeforeCursor = prevVal.slice(0, prevPos).replace(/\D/g, "").length;
+              const formatted = formatCommaNumber(prevVal);
+              target.value = formatted;
+              target.setCustomValidity("");
+              if (document.activeElement === target && typeof target.setSelectionRange === "function") {
+                let newPos = 0;
+                let seenDigits = 0;
+                while (newPos < formatted.length && seenDigits < digitsBeforeCursor) {
+                  if (/\d/.test(formatted[newPos])) seenDigits++;
+                  newPos++;
+                }
+                target.setSelectionRange(newPos, newPos);
+              }
             }
           });
         }
-
 
         // Toggle "?" address history tooltip on click (helpful on touch devices)
         document.querySelectorAll(".addr-help-btn").forEach((btn) => {
@@ -3625,6 +3677,9 @@
               meta.heading,
               meta.subtext,
             );
+            if (stepNumber === 3 && typeof refreshBillingSameAsHomeUI === "function") {
+              refreshBillingSameAsHomeUI();
+            }
           }
 
           hsContainer
@@ -3681,6 +3736,89 @@
         // Pre-fill Step 1 & Returning Customer email from signed-in account / saved order
         const step1Form = document.getElementById("order-form-step-1");
         const returningEmailInput = document.getElementById("returning-email-input");
+        const step3Form = document.getElementById("order-form-step-3");
+        const billingSameAsHomeCb = document.getElementById("billing-same-as-home");
+        const billingSameAsHomeWrap = document.getElementById("billing-same-as-home-wrap");
+        const billingSameHomePreview = document.getElementById("billing-same-home-preview");
+
+        const BILLING_FIELD_MAP = [
+          ["house_name", "billing_house_name"],
+          ["street_address", "billing_street_address"],
+          ["city", "billing_city"],
+          ["county", "billing_county"],
+          ["post_code", "billing_post_code"],
+        ];
+
+        function getEnteredHomeAddress() {
+          const fromStep1 = {
+            house_name: (step1Form?.querySelector('[name="house_name"]')?.value || "").trim(),
+            street_address: (step1Form?.querySelector('[name="street_address"]')?.value || "").trim(),
+            city: (step1Form?.querySelector('[name="city"]')?.value || "").trim(),
+            county: (step1Form?.querySelector('[name="county"]')?.value || "").trim(),
+            post_code: formatUKPostcodeInput(step1Form?.querySelector('[name="post_code"]')?.value || ""),
+          };
+          if (fromStep1.house_name || fromStep1.street_address || fromStep1.post_code) {
+            return fromStep1;
+          }
+          const fallback = parseCombinedAddress(activeCustomerDetails.address || savedOrder.address || "");
+          return {
+            house_name: fallback.house_name || "",
+            street_address: fallback.street_address || "",
+            city: fallback.city || "",
+            county: fallback.county || "",
+            post_code: formatUKPostcodeInput(fallback.post_code || ""),
+          };
+        }
+
+        function refreshBillingSameAsHomeUI() {
+          if (!billingSameAsHomeWrap) return;
+          const home = getEnteredHomeAddress();
+          const summary = [home.house_name, home.street_address, home.city, home.county, home.post_code]
+            .filter(Boolean)
+            .join(", ");
+          if (!summary) {
+            billingSameAsHomeWrap.style.display = "none";
+            return;
+          }
+          billingSameAsHomeWrap.style.display = "block";
+          if (billingSameHomePreview) {
+            billingSameHomePreview.textContent = summary;
+          }
+        }
+
+        let previousManualBilling = null;
+        billingSameAsHomeCb?.addEventListener("change", () => {
+          if (!step3Form) return;
+          if (billingSameAsHomeCb.checked) {
+            previousManualBilling = {};
+            const home = getEnteredHomeAddress();
+            BILLING_FIELD_MAP.forEach(([homeKey, billKey]) => {
+              const el = step3Form.querySelector(`[name="${billKey}"]`);
+              if (!el) return;
+              previousManualBilling[billKey] = el.value;
+              el.value = home[homeKey] || "";
+              el.setCustomValidity("");
+            });
+          } else {
+            BILLING_FIELD_MAP.forEach(([, billKey]) => {
+              const el = step3Form.querySelector(`[name="${billKey}"]`);
+              if (!el) return;
+              el.value = (previousManualBilling && previousManualBilling[billKey]) || "";
+            });
+          }
+        });
+
+        BILLING_FIELD_MAP.forEach(([, billKey]) => {
+          const el = step3Form?.querySelector(`[name="${billKey}"]`);
+          const uncheckIfEdited = () => {
+            if (billingSameAsHomeCb?.checked) {
+              billingSameAsHomeCb.checked = false;
+              previousManualBilling = null;
+            }
+          };
+          el?.addEventListener("input", uncheckIfEdited);
+          el?.addEventListener("change", uncheckIfEdited);
+        });
 
         function splitPhoneForForm(rawPhone) {
           const cleaned = String(rawPhone || "").trim();
@@ -4027,7 +4165,7 @@
               </div>
               <div class="hs-form-field" style="margin-bottom:0;">
                 <label>Annual Income (£) <span class="hs-form-required">*</span></label>
-                <input type="number" data-ed-field="annual_income" min="0" step="100" class="hs-input" />
+                <input type="text" data-ed-field="annual_income" data-currency-comma="true" inputmode="numeric" maxlength="12" placeholder="e.g. 45,000" class="hs-input" />
               </div>`;
           } else if (section === "bank") {
             const countyOpts = buildCountyOptionsHtml();
@@ -4416,9 +4554,10 @@
                 body.degree = degChoice === "Other" ? degOther : degChoice;
                 body.graduation_date = parseInt(grad, 10);
               }
-              if (incRaw === "") return showEdErr("Please enter your annual income.");
+              const incDigits = incRaw.replace(/\D/g, "");
+              if (incDigits === "") return showEdErr("Please enter your annual income.");
               body.employment_type = empType;
-              body.annual_income = Math.max(0, parseInt(incRaw, 10) || 0);
+              body.annual_income = Math.max(0, parseInt(incDigits, 10) || 0);
             } else if (section === "bank") {
               const acctName = getEd("account_name");
               const acctNum = getEd("account_num").replace(/\D/g, "");
@@ -4560,7 +4699,7 @@
             const logoHtml = p.bank_domain
               ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(p.bank_domain)}&sz=64" alt="" onerror="this.style.display='none'" />`
               : "";
-              const bankBadgeHtml = p.bank_name
+            const bankBadgeHtml = p.bank_name
               ? `<span class="returning-bank-inline">${logoHtml}<span>${escapeHtml(p.bank_name)}</span></span>`
               : "";
             const acctHtml = p.account_last3 ? `<span style="color:#64748b;">${escapeHtml(p.account_last3)}</span>` : "";
@@ -4761,6 +4900,16 @@
             if (stepNum === 2) {
               delete payload.degree_choice;
               delete payload.degree_other;
+              if (payload.annual_income !== undefined) {
+                const incDigits = String(payload.annual_income).replace(/\D/g, "");
+                if (!incDigits) {
+                  const incInput = form.querySelector('[name="annual_income"]');
+                  incInput?.setCustomValidity("Please enter your annual income.");
+                  incInput?.reportValidity();
+                  return;
+                }
+                payload.annual_income = parseInt(incDigits, 10);
+              }
 
               const isStudent =
                 (payload.employment_type || "").toLowerCase() === "student";
