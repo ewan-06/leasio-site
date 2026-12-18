@@ -249,14 +249,15 @@
 			display: flex;
 			align-items: center;
 			gap: 14px;
-			height: 338px;
+			height: 382px;
 		}
 
 		.offers-viewport {
 			position: relative;
 			overflow: hidden;
 			flex: 1;
-			height: 338px;
+			min-width: 0;
+			height: 382px;
 			padding: 6px 2px 16px;
 			box-sizing: border-box;
 		}
@@ -543,6 +544,177 @@
 		.offers-viewport::after {
 			background: linear-gradient(to left, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 100%) !important;
 		}
+
+		/* Prevent accidental horizontal page scroll on mobile */
+		html,
+		body {
+			overflow-x: hidden;
+			max-width: 100%;
+		}
+
+		@media (max-width: 767px) {
+			/* Keep header logo, Personal/Business toggle, and menu button on one clean compact row */
+			header .l-wrap,
+			header > div {
+				gap: 8px !important;
+			}
+
+			header img[alt="Leasio Logo"] {
+				height: 36px !important;
+				max-height: 36px !important;
+				width: auto !important;
+			}
+
+			/* Compact the Personal / Business slider in the header so it doesn't dominate mobile width */
+			header #label-personal,
+			header #label-business {
+				font-size: 11px !important;
+				white-space: nowrap !important;
+			}
+
+			header div:has(> label > .vat-toggle-input),
+			header div:has(.vat-toggle-input) {
+				gap: 5px !important;
+				flex-shrink: 1 !important;
+				min-width: 0 !important;
+			}
+
+			header label:has(.vat-toggle-input) > div {
+				width: 36px !important;
+				height: 20px !important;
+			}
+
+			header label:has(.vat-toggle-input) > div::after {
+				width: 16px !important;
+				height: 16px !important;
+				top: 2px !important;
+				left: 2px !important;
+			}
+		}
+
+		@media (max-width: 640px) {
+			/* Hero spacing & image height on phones */
+			.l-hero-row {
+				gap: 24px !important;
+				padding-top: 28px !important;
+				padding-bottom: 60px !important;
+			}
+
+			.l-hero-copy {
+				flex: 1 1 100% !important;
+				gap: 14px !important;
+			}
+
+			.l-hero-copy h1 {
+				font-size: 32px !important;
+			}
+
+			.l-hero-copy p {
+				font-size: 15.5px !important;
+			}
+
+			.l-hero-media {
+				flex: 1 1 100% !important;
+				height: 210px !important;
+				border-radius: 18px !important;
+			}
+
+			/* Search bar card on phones */
+			.l-search-section {
+				margin-top: -32px !important;
+			}
+
+			.l-search-card {
+				padding: 18px 16px !important;
+				border-radius: 16px !important;
+			}
+
+			.l-field {
+				flex: 1 1 100% !important;
+				min-width: 100% !important;
+			}
+
+			#hero-search-btn,
+			#hero-clear-btn {
+				flex: 1 1 calc(50% - 6px) !important;
+				min-width: 0 !important;
+				width: auto !important;
+			}
+
+			/* Best Offers section & carousel on phones */
+			#best-offers-section {
+				padding: 32px 0 40px !important;
+			}
+
+			.l-offers-card {
+				padding: 18px 14px 16px !important;
+				border-radius: 16px !important;
+			}
+
+			.l-offers-card h2 {
+				font-size: 24px !important;
+			}
+
+			.l-offers-card > div:first-child {
+				gap: 12px !important;
+				padding-bottom: 14px !important;
+			}
+
+			.l-offers-card > div:first-child > a.l-btn {
+				min-height: 40px !important;
+				padding: 0 18px !important;
+				font-size: 14px !important;
+			}
+
+			.offers-carousel-shell {
+				gap: 6px !important;
+				height: 374px !important;
+			}
+
+			.offers-viewport {
+				height: 374px !important;
+			}
+
+			.offers-viewport::before,
+			.offers-viewport::after {
+				display: none !important;
+			}
+
+			.offers-arrow {
+				width: 32px !important;
+				height: 32px !important;
+			}
+
+			.l-card {
+				flex: 0 0 min(268px, calc(100vw - 132px)) !important;
+				width: min(268px, calc(100vw - 132px)) !important;
+				min-width: 230px !important;
+				max-width: 268px !important;
+				height: 354px !important;
+				padding: 14px !important;
+			}
+
+			/* Value stats band: clean 2x2 grid on mobile */
+			.l-stats-row {
+				display: grid !important;
+				grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+				gap: 20px 14px !important;
+				padding-top: 32px !important;
+				padding-bottom: 32px !important;
+			}
+
+			.l-stat {
+				min-width: 0 !important;
+			}
+
+			.l-stat > span:first-child {
+				font-size: 24px !important;
+			}
+
+			.l-stat > span:last-child {
+				font-size: 12.5px !important;
+			}
+		}
 	</style>
 </head>
 
@@ -557,9 +729,9 @@
 		<!-- Hero Band (Matches Template.dc.html Split Layout & Sizing) -->
 		<section style="background: #e8f3f5;">
 			<!-- Hero Split Row -->
-			<div class="l-wrap"
+			<div class="l-wrap l-hero-row"
 				style="display: flex; gap: 48px; flex-wrap: wrap; align-items: center; padding-top: 48px; padding-bottom: 84px;">
-				<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 18px;">
+				<div class="l-hero-copy" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px;">
 					<h1 class="font-extrabold text-slate-900"
 						style="font-size: clamp(36px, 4.5vw, 52px); line-height: 1.08; margin: 0;">
 						Car &amp; van leasing made <span class="text-blue-600">easy.</span>
@@ -573,8 +745,8 @@
 					</div>
 				</div>
 
-				<div
-					style="flex: 1 1 420px; height: 320px; border-radius: 24px; overflow: hidden; background: #cce3e8; box-shadow: 0 12px 32px rgba(54, 55, 50, 0.08);">
+				<div class="l-hero-media"
+					style="flex: 1 1 420px; min-width: 0; height: 320px; border-radius: 24px; overflow: hidden; background: #cce3e8; box-shadow: 0 12px 32px rgba(54, 55, 50, 0.08);">
 					<img src="images/hero-suv.jpg" alt="SUV driving on an open road" loading="eager"
 						style="width: 100%; height: 100%; object-fit: cover; object-position: 65% 58%; display: block;" />
 				</div>
@@ -582,8 +754,8 @@
 		</section>
 
 		<!-- Overlapping Floating Search Bar (Matches Template.dc.html) -->
-		<section class="l-wrap relative z-40" style="margin-top: -44px;">
-			<div
+		<section class="l-wrap relative z-40 l-search-section" style="margin-top: -44px;">
+			<div class="l-search-card"
 				style="background: #ffffff; border: 1.5px solid #cce3e8; border-radius: 20px; padding: 24px; box-shadow: 0 12px 32px rgba(54, 55, 50, 0.08); box-sizing: border-box;">
 
 				<!-- Cars / Vans Underline Tabs -->
@@ -772,7 +944,7 @@
 		<!-- Best Offers Section (Wrapped in White Card for Contrast & Clean Edge Fades) -->
 		<section id="best-offers-section" style="padding: 48px 0 56px;">
 			<div class="l-wrap">
-				<div style="
+				<div class="l-offers-card" style="
 					background: #ffffff;
 					border: 1.5px solid #cfd5df;
 					border-radius: 20px;
@@ -800,7 +972,7 @@
 						<a href="search.html" class="l-btn l-btn-sec">View all deals</a>
 					</div>
 
-					<div class="offers-carousel-shell" style="height: 338px;">
+					<div class="offers-carousel-shell" style="height: 382px;">
 						<!-- Left Arrow -->
 						<button type="button" id="offers-prev-btn" class="offers-arrow" aria-label="Previous offers"
 							onclick="moveOffersCarousel(-1)">
@@ -811,7 +983,7 @@
 						</button>
 
 						<!-- Clipped Viewport + Sliding Track -->
-						<div class="offers-viewport" style="height: 338px;">
+						<div class="offers-viewport" style="height: 382px;">
 							<div id="best-offers-grid"></div>
 						</div>
 
@@ -830,7 +1002,7 @@
 
 		<!-- Value Stats Band (Matches Template.dc.html Blue Band) -->
 		<section style="background: #00859b; color: #ffffff;">
-			<div class="l-wrap"
+			<div class="l-wrap l-stats-row"
 				style="padding-top: 40px; padding-bottom: 40px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 24px; text-align: center;">
 				<div class="l-stat">
 					<span style="font-family: 'DM Sans', sans-serif; font-size: 32px; font-weight: 700;">9,000+</span>
@@ -1111,7 +1283,7 @@
 			track.innerHTML = "";
 
 			if (!Array.isArray(offers) || offers.length === 0) {
-				track.innerHTML = '<div style="width: 100%; height: 334px; display: flex; align-items: center; justify-content: center;" class="text-slate-500">No active offers found.</div>';
+				track.innerHTML = '<div style="width: 100%; height: 356px; display: flex; align-items: center; justify-content: center;" class="text-slate-500">No active offers found.</div>';
 				return;
 			}
 
@@ -1182,7 +1354,7 @@
 				renderOffersCarousel(track, offers, vehicleType);
 			} catch (err) {
 				console.error("Failed to load best offers:", err);
-				track.innerHTML = '<div style="width: 100%; height: 334px; display: flex; align-items: center; justify-content: center;" class="text-red-500">Failed to load offers. Please try again shortly.</div>';
+				track.innerHTML = '<div style="width: 100%; height: 356px; display: flex; align-items: center; justify-content: center;" class="text-red-500">Failed to load offers. Please try again shortly.</div>';
 			}
 		}
 
