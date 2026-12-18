@@ -849,59 +849,21 @@
             </div>
           </div>
 
-          <!-- Right column: calculator -->
-          <div id="lease-calculator-card"
-            class="border border-slate-200 bg-white rounded-2xl p-6 sm:p-8 shadow-xl shadow-slate-900/5 lg:self-start">
-            <div class="flex items-center justify-between mb-6">
-              <div>
-                <h2 style="font-size: 18px; font-weight: 700; color: #363732; margin: 0 0 2px;">
-                  Lease calculator
-                </h2>
-                <p style="font-size: 13.5px; color: #5c5d56; margin: 0;">
-                  Adjust the options to see your live payment.
-                </p>
-              </div>
-
-              <!-- Sticky Bottom Price & Action Bar -->
-              <div id="sticky-deal-bar" role="region" aria-label="Selected lease price and actions">
-                <div class="sticky-deal-inner">
-                  <div id="live-price-container" class="border border-blue-100 bg-blue-50 shadow-sm">
-                    <div>
-                      <p class="text-[11px] text-blue-700 mb-0.5 font-semibold">Monthly rental</p>
-                      <p id="live-price-display" class="font-extrabold text-blue-600 m-0">Calculating...</p>
-                    </div>
-
-                    <div id="live-initial-container">
-                      <p class="text-[11px] mb-0.5 font-semibold" style="color: #5c5d56;">
-                        Initial rental (<span id="live-initial-months">12</span> mo)
-                      </p>
-                      <p id="live-initial-display" class="font-extrabold m-0" style="color: #363732;">Calculating...</p>
-                    </div>
-
-                    <button type="button" id="save-quote-btn" aria-label="Save quote" title="Save quote">
-                      <svg class="save-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"
-                        aria-hidden="true">
-                        <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
-                      </svg>
-                      <span class="save-label">Saved</span>
-                    </button>
-                  </div>
-
-                  <div class="sticky-deal-actions">
-                    <button type="button" id="open-enquiry-btn" disabled
-                      class="w-full py-3 px-5 rounded-xl font-bold text-sm">
-                      Enquire
-                    </button>
-
-                    <button type="button" id="order-vehicle-btn" disabled
-                      class="w-full font-bold text-sm px-6 py-3 rounded-xl shadow-md flex items-center justify-center gap-2">
-                      <span>Order vehicle</span>
-                    </button>
-                  </div>
+          <!-- Right column: scrolling calculator + bottom-stuck price/order card -->
+          <div id="right-calc-column">
+            <div id="lease-calculator-card"
+              class="border border-slate-200 bg-white rounded-2xl p-6 sm:p-8 shadow-xl shadow-slate-900/5">
+              <div class="flex items-center justify-between mb-6">
+                <div>
+                  <h2 style="font-size: 18px; font-weight: 700; color: #363732; margin: 0 0 2px;">
+                    Lease calculator
+                  </h2>
+                  <p style="font-size: 13.5px; color: #5c5d56; margin: 0;">
+                    Adjust the options to see your live payment.
+                  </p>
                 </div>
-              </div>
 
-              <!-- CALCULATOR VAT TOGGLE -->
+                <!-- CALCULATOR VAT TOGGLE -->
               <div class="flex flex-col items-center gap-1">
                 <label class="relative inline-flex items-center cursor-pointer">
                   <input type="checkbox" class="sr-only peer vat-toggle-input">
@@ -1055,6 +1017,46 @@
                 Images are for illustration purposes only.
               </p>
 
+            </div>
+            </div>
+
+            <!-- Sticky Bottom Price & Action Bar (sticks until bottom of calculator scrolls into view) -->
+            <div id="sticky-deal-bar" role="region" aria-label="Selected lease price and actions">
+              <div class="sticky-deal-inner">
+                <div id="live-price-container" class="border border-blue-100 bg-blue-50 shadow-sm">
+                  <div>
+                    <p class="text-[11px] text-blue-700 mb-0.5 font-semibold">Monthly rental</p>
+                    <p id="live-price-display" class="font-extrabold text-blue-600 m-0">Calculating...</p>
+                  </div>
+
+                  <div id="live-initial-container">
+                    <p class="text-[11px] mb-0.5 font-semibold" style="color: #5c5d56;">
+                      Initial rental (<span id="live-initial-months">12</span> mo)
+                    </p>
+                    <p id="live-initial-display" class="font-extrabold m-0" style="color: #363732;">Calculating...</p>
+                  </div>
+
+                  <button type="button" id="save-quote-btn" aria-label="Save quote" title="Save quote">
+                    <svg class="save-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"
+                      aria-hidden="true">
+                      <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    <span class="save-label">Saved</span>
+                  </button>
+                </div>
+
+                <div class="sticky-deal-actions">
+                  <button type="button" id="open-enquiry-btn" disabled
+                    class="w-full py-3 px-5 rounded-xl font-bold text-sm">
+                    Enquire
+                  </button>
+
+                  <button type="button" id="order-vehicle-btn" disabled
+                    class="w-full font-bold text-sm px-6 py-3 rounded-xl shadow-md flex items-center justify-center gap-2">
+                    <span>Order vehicle</span>
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -1278,30 +1280,6 @@
             console.error("Failed to fetch vehicle data:", error);
           }
           return null;
-        }
-
-        function populateTypeDropdownForModel(selectedModel, preferredCap = "") {
-          const typeSelect = document.getElementById('vehicle-type-select');
-          const countEl = document.getElementById('vehicle-type-count');
-          if (!typeSelect) return "";
-
-          const matching = selectedModel
-            ? makeTypesCache.filter(t => (t.model || '') === selectedModel)
-            : makeTypesCache;
-
-          if (countEl) {
-            countEl.textContent = `${matching.length} option${matching.length === 1 ? '' : 's'}`;
-          }
-
-          typeSelect.innerHTML = matching.map(t => {
-            const label = t.fuel ? `${t.type_name} (${t.fuel})` : t.type_name;
-            return `<option value="${t.cap_code}">${label}</option>`;
-          }).join('');
-
-          const chosen = matching.find(t => t.cap_code === preferredCap)?.cap_code
-            || (matching[0] ? matching[0].cap_code : "");
-          if (chosen) typeSelect.value = chosen;
-          return chosen;
         }
 
         function parseTrimParts(rawName) {
