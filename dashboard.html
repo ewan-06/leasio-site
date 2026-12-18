@@ -221,7 +221,8 @@
     [id^="quote-card-"] {
       background-color: #ffffff !important;
       border: 1.5px solid #cfd5df !important;
-      border-radius: 16px !important;
+      border-radius: 20px !important;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04) !important;
     }
 
     [id^="quote-card-"]:hover {
@@ -428,8 +429,7 @@
     #documents-list-container {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      margin-top: 20px;
+      margin-top: 16px;
     }
 
     .doc-download-btn:hover {
@@ -581,19 +581,45 @@
       background-color: transparent !important;
     }
 
-    /* Give the Welcome header a crisp frosted card backing */
+    /* Keep the Welcome header clean and borderless on the page */
     #dashboard>div:first-child {
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      border: 1.5px solid #cfd5df;
-      border-radius: 20px;
-      padding: 24px 28px;
+      padding: 4px 0 0;
     }
 
-    /* Darken the muted subtitle so it reads clearly */
+    #dashboard>div:first-child h1,
+    #dashboard>div:first-child p {
+      text-shadow:
+        0 0 14px #f4f6f8,
+        0 0 8px #f4f6f8,
+        0 0 4px #f4f6f8;
+    }
+
     #dashboard>div:first-child p {
       color: #475569 !important;
+    }
+
+    /* Flat list wrapper (removes nested card-inside-card boxes for Contracts & Saved Quotes) */
+    main .flat-list-wrapper {
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+    }
+
+    /* Clean divider rows inside the Documents card (no nested rectangles) */
+    .doc-list-row {
+      padding: 14px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .doc-list-row:first-child {
+      padding-top: 4px;
+    }
+
+    .doc-list-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
     }
 
     /* Soften dots directly behind section headings (Contracts, Documents, Saved Quotes, etc.) */
@@ -1202,7 +1228,7 @@
                   : `<button type="button" onclick="removeCustomerDocument(${Number(doc.DocumentID)}, this)" class="doc-remove-btn">Remove</button>`;
 
                 return `
-              <div style="background:#f4f6f8;border:1.5px solid #cfd5df;border-radius:14px;padding:14px 16px;" class="flex items-center justify-between gap-3">
+              <div class="doc-list-row flex items-center justify-between gap-3">
                 <div class="min-w-0">
                   <div class="flex flex-wrap items-center gap-2 mb-1">
                     ${badgeHtml}
@@ -1478,23 +1504,23 @@
             populateOrderSelect(orders);
             if (!Array.isArray(orders) || orders.length === 0) {
               container.classList.remove(
+                "flat-list-wrapper",
                 "grid",
                 "grid-cols-1",
                 "gap-5",
-                "p-6",
                 "text-left",
               );
-              container.classList.add("p-8", "text-center");
+              container.classList.add("bg-white", "p-8", "text-center");
               container.innerHTML = `<p class="text-slate-500 font-medium">You have no active contracts at this time.</p>`;
               return;
             }
 
-            container.classList.remove("p-8", "text-center");
+            container.classList.remove("bg-white", "p-8", "text-center");
             container.classList.add(
+              "flat-list-wrapper",
               "grid",
               "grid-cols-1",
               "gap-5",
-              "p-6",
               "text-left",
             );
 
@@ -1561,7 +1587,7 @@
                   : `<button type="button" onclick="resumeOrderPayment('${encodeURIComponent(JSON.stringify(order))}')" style="background:#00859b;color:#ffffff;border-radius:999px;padding:7px 16px;font-size:12px;font-weight:700;cursor:pointer;">${stepMeta.btn}</button>`;
 
                 return `
-              <div class="contract-card" data-target-steps="${completedSteps}" data-total-steps="${totalSteps}" style="background:#ffffff;border:1.5px solid #cfd5df;border-radius:16px;padding:22px;">
+              <div class="contract-card" data-target-steps="${completedSteps}" data-total-steps="${totalSteps}" style="background:#ffffff;border:1.5px solid #cfd5df;border-radius:20px;padding:24px;box-shadow:0 8px 24px rgba(15, 23, 42, 0.04);">
                 <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                   <div class="flex flex-col sm:flex-row sm:items-center gap-4 min-w-0">
                     <a href="${vehicleUrl}" class="vehicle-preview-link" aria-label="View ${escapeHtml(order.VehicleName)}">
@@ -1686,8 +1712,8 @@
 
           const container = document.getElementById("quotes-container");
           if (container && container.children.length === 0) {
-            container.classList.remove("grid", "grid-cols-1", "gap-4", "p-6");
-            container.classList.add("p-8", "text-center");
+            container.classList.remove("flat-list-wrapper", "grid", "grid-cols-1", "gap-4", "text-left");
+            container.classList.add("bg-white", "p-8", "text-center");
             container.innerHTML = `<p class="text-slate-500 font-medium">You have no saved quotes.</p>`;
           }
         } catch (err) {
@@ -1720,8 +1746,8 @@
             return;
           }
 
-          container.classList.remove("p-8", "text-center");
-          container.classList.add("grid", "grid-cols-1", "gap-4", "p-6");
+          container.classList.remove("bg-white", "p-8", "text-center");
+          container.classList.add("flat-list-wrapper", "grid", "grid-cols-1", "gap-4", "text-left");
 
           container.innerHTML = quotes
             .map((q) => {

@@ -1091,6 +1091,84 @@
         animation: none;
       }
     }
+
+    /* Clean 4-step horizontal checkout progress bar (replaces AI eyebrow text) */
+    .order-stepper {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 0 0 24px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .order-step-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .order-step-bar {
+      height: 4px;
+      border-radius: 999px;
+      background-color: #e2e8f0;
+      transition: background-color 0.2s ease;
+    }
+
+    .order-step-item.is-done .order-step-bar,
+    .order-step-item.is-active .order-step-bar {
+      background-color: #00859b;
+    }
+
+    .order-step-item.is-done .order-step-bar {
+      opacity: 0.45;
+    }
+
+    .order-step-label {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .order-step-item.is-active .order-step-label {
+      color: #1e293b;
+      font-weight: 700;
+    }
+
+    .order-step-item.is-done .order-step-label {
+      color: #475569;
+    }
+
+    .order-step-num {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: inherit;
+    }
+
+    .order-step-item.is-active .order-step-num {
+      color: #00859b;
+    }
+
+    @media (max-width: 560px) {
+      .order-stepper {
+        gap: 6px;
+      }
+
+      .order-step-text {
+        display: none;
+      }
+
+      .order-step-item.is-active .order-step-text {
+        display: inline;
+      }
+    }
   </style>
 </head>
 
@@ -1158,16 +1236,31 @@
       <div class="order-layout-grid">
         <!-- LEFT COLUMN: Multi-Step Order Forms + Payment -->
         <section class="order-card shadow-sm" style="padding: 32px">
-          <span id="order-step-badge"
-            style="display: block; color: #00859b; font-size: 13px; font-weight: 700; margin-bottom: 6px;">Step 1 of 4
-            &middot; Your details</span>
+          <ol id="order-stepper" class="order-stepper" aria-label="Order progress">
+            <li class="order-step-item is-active" data-step-index="1" aria-current="step">
+              <div class="order-step-bar"></div>
+              <span class="order-step-label"><span class="order-step-num">1.</span><span class="order-step-text">Your details</span></span>
+            </li>
+            <li class="order-step-item" data-step-index="2">
+              <div class="order-step-bar"></div>
+              <span class="order-step-label"><span class="order-step-num">2.</span><span class="order-step-text">Employment</span></span>
+            </li>
+            <li class="order-step-item" data-step-index="3">
+              <div class="order-step-bar"></div>
+              <span class="order-step-label"><span class="order-step-num">3.</span><span class="order-step-text">Bank details</span></span>
+            </li>
+            <li class="order-step-item" data-step-index="4">
+              <div class="order-step-bar"></div>
+              <span class="order-step-label"><span class="order-step-num">4.</span><span class="order-step-text">Payment</span></span>
+            </li>
+          </ol>
           <h1 id="order-step-heading" style="
                 font-size: clamp(28px, 3vw, 36px);
                 font-weight: 800;
                 color: #363732;
                 margin: 0;
               ">
-            Complete Your Order
+            Complete Your <span class="text-blue-600">Order.</span>
           </h1>
           <p id="order-step-subtext" style="
                 font-size: 15px;
@@ -2011,8 +2104,6 @@
 
         <!-- RIGHT COLUMN: Compact Sticky Order Summary Box -->
         <aside class="order-card order-summary-box shadow-sm">
-          <p style="font-size: 13px; font-weight: 700; color: #00859b; margin: 0 0 12px;">Your selected vehicle</p>
-
           <!-- Vehicle Image Placeholder -->
           <div class="order-vehicle-image-wrap" id="order-vehicle-image-wrap">
             <img id="order-vehicle-img" src="" alt="Selected vehicle" />
@@ -2563,11 +2654,23 @@
         headingText,
         subtextText,
       ) {
-        const badge = document.getElementById("order-step-badge");
+        const stepper = document.getElementById("order-stepper");
+        if (stepper) {
+          stepper.querySelectorAll(".order-step-item").forEach((item) => {
+            const idx = Number(item.dataset.stepIndex);
+            const isDone = idx < stepNumber;
+            const isActive = idx === stepNumber;
+            item.classList.toggle("is-done", isDone);
+            item.classList.toggle("is-active", isActive);
+            if (isActive) {
+              item.setAttribute("aria-current", "step");
+            } else {
+              item.removeAttribute("aria-current");
+            }
+          });
+        }
         const heading = document.getElementById("order-step-heading");
         const subtext = document.getElementById("order-step-subtext");
-        if (badge)
-          badge.innerHTML = `Step ${stepNumber} of ${TOTAL_ORDER_STEPS} &bull; ${label}`;
         if (heading && headingText) heading.textContent = headingText;
         if (subtext && subtextText) subtext.textContent = subtextText;
       }
@@ -2725,22 +2828,17 @@
                 .order_number || "";
           } catch (_) { }
 
-          const successBadge = document.getElementById("order-step-badge");
+          const stepper = document.getElementById("order-stepper");
           const successHeading =
             document.getElementById("order-step-heading");
           const successSubtext =
             document.getElementById("order-step-subtext");
-          if (successBadge) {
-            successBadge.innerHTML = "&#10003; Order Confirmed";
-            successBadge.style.display = "inline-flex";
-            successBadge.style.alignItems = "center";
-            successBadge.style.gap = "6px";
-            successBadge.style.padding = "4px 12px";
-            successBadge.style.borderRadius = "999px";
-            successBadge.style.background = "#ecfdf5";
-            successBadge.style.color = "#059669";
-            successBadge.style.border = "1px solid #a7f3d0";
-            successBadge.style.marginBottom = "10px";
+          if (stepper) {
+            stepper.querySelectorAll(".order-step-item").forEach((item) => {
+              item.classList.remove("is-active");
+              item.classList.add("is-done");
+              item.removeAttribute("aria-current");
+            });
           }
           if (successHeading)
             successHeading.textContent = "Thank You for Your Order";
