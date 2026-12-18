@@ -13,12 +13,22 @@
     href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,600;9..40,700;9..40,800&family=Source+Sans+3:wght@400;500;600;700&display=block"
     rel="stylesheet">
   <style>
-    body,
-    main {
+    body {
       margin: 0;
-      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif !important;
-      background: #f4f6f8 !important;
-      background-image: none !important;
+      font-family:
+        "Source Sans 3",
+        -apple-system,
+        BlinkMacSystemFont,
+        sans-serif !important;
+      background-color: #f4f6f8 !important;
+      background-image:
+        radial-gradient(rgba(100, 116, 139, 0.28) 1.5px, transparent 1.5px),
+        radial-gradient(460px 460px at 6% 50%, rgba(0, 133, 155, 0.18) 0%, transparent 100%),
+        radial-gradient(460px 460px at 94% 50%, rgba(0, 133, 155, 0.18) 0%, transparent 100%) !important;
+      background-size: 26px 26px, 100% 1100px, 100% 1100px !important;
+      background-position: 0 0, 0 120px, 0 -220px !important;
+      background-repeat: repeat, repeat-y, repeat-y !important;
+      background-attachment: scroll !important;
       color: #363732 !important;
     }
 
@@ -28,7 +38,11 @@
     h4,
     h5,
     h6 {
-      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+      font-family:
+        "DM Sans",
+        -apple-system,
+        BlinkMacSystemFont,
+        sans-serif !important;
       letter-spacing: -0.02em;
       color: #363732 !important;
     }
@@ -119,165 +133,276 @@
       background-color: #ffffff !important;
     }
 
+    main {
+      background-color: transparent !important;
+      color: #363732 !important;
+    }
+
     label:has(.vat-toggle-input)>div::after,
     label:has(.vat-toggle-input)>div:checked::after {
       background-color: #ffffff !important;
     }
 
-    /* Login card, modal, inputs, badges, and buttons */
-    main .bg-white,
-    #forgot-modal .bg-white {
+    /* Login Card — matches order.html Step 1 & register.html */
+    .login-card {
+      width: 100%;
+      max-width: 600px;
       background-color: #ffffff !important;
       border: 1.5px solid #cfd5df !important;
-      border-radius: 20px !important;
+      border-radius: 20px;
+      padding: 36px 40px;
+      box-sizing: border-box;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
     }
 
-    main label,
-    #forgot-modal label {
-      color: #5c5d56 !important;
+    @media (max-width: 640px) {
+      .login-card {
+        padding: 24px 20px;
+      }
     }
 
-    main input[type="text"],
-    main input[type="email"],
-    main input[type="password"],
-    #forgot-modal input[type="email"] {
+    /* Form styling — matches order.html & register.html */
+    #login-form-container,
+    #forgot-modal-card {
+      font-family:
+        "Source Sans 3",
+        -apple-system,
+        BlinkMacSystemFont,
+        sans-serif !important;
+      color: #363732 !important;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    #login-form-container .hs-form-field,
+    #forgot-modal-card .hs-form-field {
+      margin-bottom: 18px;
+    }
+
+    #login-form-container .hs-form-field label,
+    #forgot-modal-card .hs-form-field label {
+      display: block;
+      font-family:
+        "Source Sans 3",
+        -apple-system,
+        BlinkMacSystemFont,
+        sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: #4b4c46 !important;
+      margin-bottom: 7px;
+    }
+
+    .hs-form-required {
+      color: #00859b;
+      margin-left: 2px;
+    }
+
+    #login-form-container .hs-input,
+    #forgot-modal-card .hs-input {
+      width: 100% !important;
+      box-sizing: border-box;
+      font-family:
+        "Source Sans 3",
+        -apple-system,
+        BlinkMacSystemFont,
+        sans-serif !important;
+      font-size: 15px !important;
+      font-weight: 500 !important;
+      color: #363732 !important;
       background-color: #ffffff !important;
       border: 1.5px solid #cfd5df !important;
       border-radius: 11px !important;
-      color: #363732 !important;
-      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif !important;
-      font-size: 15px !important;
-      font-weight: 500 !important;
+      padding: 11px 14px !important;
+      outline: none !important;
+      transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
     }
 
-    main input:focus,
-    #forgot-modal input:focus {
-      background-color: #ffffff !important;
+    #login-form-container .hs-input:focus,
+    #forgot-modal-card .hs-input:focus {
       border-color: #00859b !important;
       box-shadow: 0 0 0 3px rgba(0, 133, 155, 0.14) !important;
-      outline: none !important;
     }
 
-    main .bg-blue-100,
-    #forgot-modal .bg-blue-50 {
-      background-color: #f0f9fa !important;
+    .login-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 7px;
+    }
+
+    #login-form-container .login-label-row label {
+      margin-bottom: 0;
+    }
+
+    .login-accent-link {
       color: #00859b !important;
-      border: 1px solid #d4edf1 !important;
+      font-weight: 700;
+      text-decoration: none;
     }
 
-    main a.text-blue-600,
-    #open-forgot-btn {
-      color: #00859b !important;
-    }
-
-    main a.text-blue-600:hover,
-    #open-forgot-btn:hover {
+    .login-accent-link:hover {
       color: #006f82 !important;
+      text-decoration: underline;
     }
 
-    #submit-btn,
-    #forgot-submit-btn {
+    #login-form-container .hs-submit {
+      margin-top: 24px !important;
+    }
+
+    .hs-button {
+      width: 100%;
       min-height: 48px;
+      padding: 12px 26px !important;
       border-radius: 999px !important;
+      border: none !important;
       background-color: #00859b !important;
       color: #ffffff !important;
-      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+      font-family:
+        "DM Sans",
+        -apple-system,
+        BlinkMacSystemFont,
+        sans-serif !important;
       font-size: 15.5px !important;
       font-weight: 700 !important;
-      box-shadow: 0 6px 16px rgba(0, 133, 155, 0.2) !important;
       cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 133, 155, 0.2);
+      transition:
+        background-color 0.15s ease,
+        transform 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
 
-    #submit-btn:hover,
-    #forgot-submit-btn:hover {
+    .hs-button:hover {
       background-color: #006f82 !important;
     }
 
-    ::selection {
+    .hs-button:active {
+      transform: scale(0.99);
+    }
+
+    .hs-button:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* Forgot Password Modal Card */
+    #forgot-modal-card {
+      background-color: #ffffff !important;
+      border: 1.5px solid #cfd5df !important;
+      border-radius: 20px !important;
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.18);
+    }
+
+    ::selection,
+    input::selection {
       background-color: #00859b !important;
       color: #ffffff !important;
     }
 
-    /* Dotted background strictly beneath header and above footer */
-    main {
-      background-color: #f4f6f8 !important;
-      background-image:
-        radial-gradient(rgba(100, 116, 139, 0.28) 1.5px, transparent 1.5px),
-        radial-gradient(460px 460px at 6% 50%, rgba(0, 133, 155, 0.18) 0%, transparent 100%),
-        radial-gradient(460px 460px at 94% 50%, rgba(0, 133, 155, 0.18) 0%, transparent 100%) !important;
-      background-size: 24px 24px, 100% 100%, 100% 100% !important;
-      background-attachment: scroll !important;
+    ::-moz-selection,
+    input::-moz-selection {
+      background-color: #00859b !important;
+      color: #ffffff !important;
     }
   </style>
 </head>
 
-<body class="antialiased selection:bg-blue-600 selection:text-white">
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#00859b] selection:text-white">
 
   <!-- Header -->
   <div id="site-header"></div>
   <script src="header.js"></script>
 
-  <!-- 2. LOGIN SECTION -->
+  <!-- LOGIN SECTION -->
   <main class="flex-1 flex items-center justify-center px-4 py-12">
-    <div
-      class="bg-white p-8 sm:p-10 rounded-2xl shadow-xl shadow-slate-900/5 border border-slate-200/90 w-full max-w-md">
+    <section class="login-card">
+      <span style="display: block; color: #00859b; font-size: 13px; font-weight: 700; margin-bottom: 6px;">
+        Leasio Account &middot; Sign In
+      </span>
+      <h1 style="font-size: clamp(28px, 3vw, 36px); font-weight: 800; color: #363732; margin: 0;">
+        Welcome <span style="color: #00859b;">Back.</span>
+      </h1>
+      <p style="font-size: 15px; color: #5c5d56; margin: 8px 0 22px; line-height: 1.55;">
+        Sign in to manage your saved quotes and vehicle lease orders.
+        Don't have an account yet? <a href="register.html" class="login-accent-link">Create an account</a>.
+      </p>
 
-      <!-- Header Badge & Title -->
-      <div class="text-center mb-8">
-        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Welcome back</h1>
-        <p class="text-sm text-slate-500 mt-1.5">Sign in to manage your vehicle lease deals</p>
-      </div>
+      <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 0 0 24px;" />
 
       <!-- Registration Success Banner (Shown when redirected from register.html) -->
-      <div id="registered-banner"
-        class="hidden mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold flex items-center gap-2.5">
-        <span
-          class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold shrink-0">✓</span>
+      <div id="registered-banner" class="hidden" style="
+            margin-bottom: 20px;
+            padding: 13px 16px;
+            border-radius: 12px;
+            background-color: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            color: #065f46;
+            font-size: 13.5px;
+            font-weight: 600;
+            display: none;
+            align-items: center;
+            gap: 10px;
+          ">
+        <span style="
+              width: 22px;
+              height: 22px;
+              border-radius: 999px;
+              background-color: #d1fae5;
+              color: #059669;
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              font-weight: 800;
+              flex-shrink: 0;
+            ">&#10003;</span>
         <span>Account created! Please sign in below.</span>
       </div>
 
-      <!-- Login Form -->
-      <form id="login-form" class="flex flex-col gap-5">
-        <div>
-          <label for="email" class="block text-xs font-semibold text-slate-600 mb-1">Email Address or Phone
-            Number</label>
-          <input type="text" id="email" name="identifier" autocomplete="username" required
-            placeholder="name@example.com or 07123 456789"
-            class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600">
-        </div>
-
-        <div>
-          <div class="flex justify-between items-center mb-1.5">
-            <label for="password" class="block text-xs font-semibold text-slate-600">
-              Password
-            </label>
-            <a href="#" id="open-forgot-btn" class="text-xs font-semibold text-blue-600 hover:underline">
-              Forgot password?
-            </a>
+      <div id="login-form-container">
+        <form id="login-form">
+          <div class="hs-form-field">
+            <label for="email">Email Address or Phone Number <span class="hs-form-required">*</span></label>
+            <input type="text" id="email" name="identifier" class="hs-input" autocomplete="username" required
+              placeholder="name@example.com or 07123 456789" />
           </div>
-          <input type="password" id="password" required placeholder="••••••••"
-            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-900 focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 outline-none transition">
-        </div>
 
-        <!-- Error Message Display -->
-        <p id="error-message"
-          class="text-red-600 bg-red-50 border border-red-200 rounded-xl px-4 py-2.5 text-xs font-medium hidden"></p>
+          <div class="hs-form-field">
+            <div class="login-label-row">
+              <label for="password">Password <span class="hs-form-required">*</span></label>
+              <a href="#" id="open-forgot-btn" class="login-accent-link" style="font-size: 13px; font-weight: 600;">
+                Forgot password?
+              </a>
+            </div>
+            <input type="password" id="password" name="password" class="hs-input" autocomplete="current-password"
+              required placeholder="Enter your password" />
+          </div>
 
-        <button type="submit" id="submit-btn"
-          class="w-full bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-sm py-3.5 rounded-xl shadow-md shadow-blue-600/20 hover:shadow-lg hover:shadow-blue-600/30 transition flex items-center justify-center gap-2 mt-1">
-          <span>Sign in</span>
-        </button>
-      </form>
+          <!-- Error Message Display -->
+          <p id="error-message" class="hidden" style="
+                color: #dc2626;
+                background-color: #fef2f2;
+                border: 1px solid #fecaca;
+                border-radius: 11px;
+                padding: 10px 14px;
+                font-size: 13px;
+                font-weight: 600;
+                margin: 0 0 4px;
+              "></p>
 
-      <!-- Footer Link to Register -->
-      <div class="mt-8 pt-6 border-t border-slate-100 text-center">
-        <p class="text-xs text-slate-500 font-medium">
-          Don't have an account yet?
-          <a href="register.html" class="text-blue-600 font-bold hover:text-blue-700 transition ml-1">Create an
-            account</a>
-        </p>
+          <div class="hs-submit">
+            <button type="submit" id="submit-btn" class="hs-button">
+              <span>Sign In &rarr;</span>
+            </button>
+          </div>
+        </form>
       </div>
-    </div>
+    </section>
   </main>
 
   <!-- Footer -->
@@ -301,7 +426,11 @@
     document.addEventListener("DOMContentLoaded", () => {
       const urlParams = new URLSearchParams(window.location.search);
       if (urlParams.get('registered') === 'true') {
-        document.getElementById('registered-banner').classList.remove('hidden');
+        const banner = document.getElementById('registered-banner');
+        if (banner) {
+          banner.classList.remove('hidden');
+          banner.style.display = 'flex';
+        }
       }
     });
 
@@ -352,7 +481,7 @@
         errorMsg.classList.remove('hidden');
       } finally {
         submitBtn.disabled = false;
-        submitBtn.innerHTML = '<span>Sign in</span>';
+        submitBtn.innerHTML = '<span>Sign In &rarr;</span>';
       }
     });
   </script>
@@ -363,7 +492,6 @@
       const vatInputs = document.querySelectorAll('.vat-toggle-input');
       const isBusiness = localStorage.getItem('leasio_vat_mode') === 'business';
 
-      // Set initial visual state on page load
       function syncVisuals(businessMode) {
         vatInputs.forEach(input => input.checked = businessMode);
 
@@ -371,7 +499,6 @@
         const lblBusiness = document.getElementById('label-business');
 
         if (lblPersonal && lblBusiness) {
-          // Whichever side is active gets blue (#00859b), inactive gets muted slate (#989990)
           lblPersonal.style.color = businessMode ? '#989990' : '#00859b';
           lblBusiness.style.color = businessMode ? '#00859b' : '#989990';
         }
@@ -384,14 +511,12 @@
 
       syncVisuals(isBusiness);
 
-      // Listen for slider clicks
       vatInputs.forEach(input => {
         input.addEventListener('change', (e) => {
           const newMode = e.target.checked ? 'business' : 'personal';
           localStorage.setItem('leasio_vat_mode', newMode);
           syncVisuals(e.target.checked);
 
-          // Re-calculate the live price if we are on the vehicles page
           if (typeof window.fetchValuation === 'function') {
             window.fetchValuation();
           }
@@ -399,34 +524,53 @@
       });
     });
   </script>
+
   <!-- Forgot Password Modal -->
   <div id="forgot-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
-    <div class="bg-white border border-slate-200 rounded-2xl shadow-2xl w-full max-w-md p-6 sm:p-8 relative">
-      <div class="flex items-start justify-between gap-4 mb-4">
+    <div id="forgot-modal-card" class="w-full max-w-md p-7 sm:p-8 relative">
+      <div class="flex items-start justify-between gap-4 mb-5">
         <div>
-          <h2 class="text-xl font-extrabold text-slate-900">Reset your password</h2>
-          <p class="text-xs text-slate-500 mt-1">Enter your account email and we'll send you a reset link.</p>
+          <span style="display: block; color: #00859b; font-size: 12px; font-weight: 700; margin-bottom: 4px;">
+            Password Recovery
+          </span>
+          <h2 style="font-size: 22px; font-weight: 800; margin: 0;">Reset your password</h2>
+          <p style="font-size: 13.5px; color: #5c5d56; margin: 6px 0 0; line-height: 1.45;">
+            Enter your account email and we'll send you a reset link.
+          </p>
         </div>
         <button type="button" id="close-forgot-btn" aria-label="Close"
-          class="text-slate-400 hover:text-slate-700 font-bold text-lg leading-none p-1">&times;</button>
+          class="text-slate-400 hover:text-slate-700 font-bold text-xl leading-none p-1">&times;</button>
       </div>
 
-      <form id="forgot-form" class="flex flex-col gap-4" novalidate>
-        <div>
-          <label for="forgot-email" class="block text-xs font-semibold text-slate-600 mb-1">Email Address</label>
-          <input type="email" id="forgot-email" required placeholder="name@example.com"
-            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-semibold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600">
+      <form id="forgot-form" novalidate>
+        <div class="hs-form-field">
+          <label for="forgot-email">Email Address <span class="hs-form-required">*</span></label>
+          <input type="email" id="forgot-email" class="hs-input" required placeholder="name@example.com" />
         </div>
 
-        <p id="forgot-error"
-          class="hidden text-red-600 bg-red-50 border border-red-200 rounded-xl px-4 py-2.5 text-xs font-medium"></p>
-        <p id="forgot-success"
-          class="hidden text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-2.5 text-xs font-semibold">
-        </p>
+        <p id="forgot-error" class="hidden" style="
+              color: #dc2626;
+              background-color: #fef2f2;
+              border: 1px solid #fecaca;
+              border-radius: 11px;
+              padding: 10px 14px;
+              font-size: 13px;
+              font-weight: 600;
+              margin: 0 0 14px;
+            "></p>
+        <p id="forgot-success" class="hidden" style="
+              color: #065f46;
+              background-color: #ecfdf5;
+              border: 1px solid #a7f3d0;
+              border-radius: 11px;
+              padding: 10px 14px;
+              font-size: 13px;
+              font-weight: 600;
+              margin: 0 0 14px;
+            "></p>
 
-        <button type="submit" id="forgot-submit-btn"
-          class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm py-3.5 rounded-xl shadow-md shadow-blue-600/20 transition">
-          Send Reset Link
+        <button type="submit" id="forgot-submit-btn" class="hs-button">
+          Send Reset Link &rarr;
         </button>
       </form>
     </div>
@@ -465,6 +609,9 @@
 
       closeBtn?.addEventListener("click", closeModal);
       modal?.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !modal.classList.contains("hidden")) closeModal();
+      });
 
       form?.addEventListener("submit", async (e) => {
         e.preventDefault();
@@ -501,7 +648,7 @@
           errorEl.classList.remove("hidden");
         } finally {
           submitBtn.disabled = false;
-          submitBtn.textContent = "Send Reset Link";
+          submitBtn.innerHTML = "Send Reset Link &rarr;";
         }
       });
     })();
